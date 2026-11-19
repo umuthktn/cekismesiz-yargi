@@ -1,3 +1,4 @@
+# NOT: Tek seferlik dönüşüm betiği (19 Kasım 2026). Tekrar çalıştırırsan isim/tapu bölümlerini siler. Faz 2de içerik JSONa taşınacak.
 # Prosedürler sayfasındaki işlem bölümlerini doğrulanmış içerikle yeniden üretir.
 # Faz 2'de bu içerik data/islemler.json'a taşınacak.
 TMK = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5"

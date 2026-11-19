@@ -39,6 +39,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - SEO yok: meta description, Open Graph, favicon, sitemap, robots.txt
 - Erişilebilirlik: hiç aria etiketi yok, sosyal medya linkleri `href="#"`
 - KVKK notu yok: kullanıcı TC no giriyor; verinin tarayıcıdan çıkmadığı açıkça yazılmalı
+- Dilekçe sayfaları formu (TC no dahil) localStorage'a kaydediyor → ortak bilgisayarda risk; Faz 3'te kaldırılmalı veya kullanıcıya sorulmalı
 - Lisans yok, deploy yok, test yok
 
 ---
@@ -55,12 +56,14 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Her işlem için kaynak bulundu (TMK, HMK, Noterlik Kanunu, 4787 s. Kanun)
 - [x] Veraset ilamı: noter yolu + mahkeme yolu, ne zaman hangisi
 - [x] Görevli mahkeme düzeltildi: veraset ve ergin kılınma → sulh hukuk, evlenme izni → aile mahkemesi; dilekçelerde "Davacı" → "Talep eden"
-- [x] Kapsam kararı: isim değişikliği ve tapu çıkarıldı
+- [x] Kapsam kararı: önce çıkarıldı, sonra doğru bilgiyle geri eklendi
+  - İsim değişikliği: HMK 382'de çekişmesiz sayılıyor; uygulamada asliye hukuk, davalı nüfus müdürlüğü (TMK 27, NHK 36)
+  - Tapu: yalnızca "tapu kaydında kimlik bilgisi düzeltme" (TMK 1027, sulh hukuk, davalı tapu müdürlüğü). Kayıp tapu ve tapu iptal-tescil kapsam dışı
 - [x] Uydurma adres/saat kaldırıldı → harita araması + TNB bağlantısı
 - [x] Kaynaksız süre bilgileri kaldırıldı
 - [x] Her prosedüre "Kaynaklar" + "Son kontrol" eklendi
 - [ ] Kaynak linklerini tarayıcıda tek tek tıklayıp kontrol et (mevzuat.gov.tr)
-- [ ] Evlenme izni içeriği ve dilekçesi: portfolyoda tutulsun mu? (hassas konu, karar Umut'ta)
+- [x] Evlenme izni: tutulmasına karar verildi (çekişmesiz yargı işi)
 - [ ] Bonus: bir hukuk öğrencisi/avukata içeriği kontrol ettir ve README'de belirt (çok değerli)
 
 ### Faz 2 — Mimari (~1 akşam)
