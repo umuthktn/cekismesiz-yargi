@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çekişmesiz Yargı | İşlemler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-in-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navbar -->
+    <nav class="bg-[#1E3A8A] text-white shadow-lg sticky top-0 z-50 fade-in">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="md:pl-10 flex items-center space-x-2 hover:opacity-80 transition-opacity">
+                    <i class="fas fa-balance-scale text-3xl text-[#B38B6D]"></i>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent tracking-wider">Çekişmesiz Yargı</span>
+                </a>
+                
+                <!-- Mobil menü butonu -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-white focus:outline-none hover:text-indigo-200 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop menü -->
+                <div class="hidden md:flex space-x-12">
+                    <a href="index.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-home mr-2"></i>Ana Sayfa
+                    </a>
+                    <a href="prosedurler.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-tasks mr-2"></i>Prosedürler
+                    </a>
+                    <a href="islemler.html" class="font-medium hover:text-indigo-200 border-b-2 border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-file-alt mr-2"></i>İşlemler
+                    </a>
+                    <a href="hakkimizda.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-info-circle mr-2"></i>Hakkımızda
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobil menü -->
+        <div id="mobile-menu" class="md:hidden hidden bg-indigo-900/95 backdrop-blur-sm">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-home mr-2"></i>Ana Sayfa
+                </a>
+                <a href="prosedurler.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-tasks mr-2"></i>Prosedürler
+                </a>
+                <a href="islemler.html" class="block font-medium hover:text-indigo-200 border-l-4 border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-file-alt mr-2"></i>İşlemler
+                </a>
+                <a href="hakkimizda.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-info-circle mr-2"></i>Hakkımızda
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Başlık Bölümü -->
+    <header class="bg-[#1E3A8A] text-white py-32 fade-in relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] opacity-90"></div>
+        <div class="absolute inset-0 bg-[url('assets/images/pattern.svg')] opacity-10"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="flex justify-center mb-8">
+                <i class="fas fa-balance-scale text-6xl text-[#B38B6D]"></i>
+            </div>
+            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı İşlemleri</h1>
+            <p class="text-lg max-w-2xl mx-auto">Hukuki işlemlerinizi kolayca tamamlamak için aşağıdaki seçeneklerden size uygun olanı seçin.</p>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="page-transition py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Veraset İlamı Kartı -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
+                        <i class="fas fa-scroll text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">Veraset İlamı</h3>
+                        <p class="text-gray-600 mb-4">Mirasçılık belgesi almak için gerekli işlemler ve başvuru adımları</p>
+                        <a href="javascript:void(0)" onclick="showDisclaimerModal('veraset')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
+                    </div>
+                </div>
+                
+                <!-- İsim Değişikliği Kartı -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
+                        <i class="fas fa-id-card text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">İsim Değişikliği</h3>
+                        <p class="text-gray-600 mb-4">Ad ve soyadı değişikliği için gerekli işlemler ve başvuru adımları</p>
+                        <a href="javascript:void(0)" onclick="showDisclaimerModal('isim')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
+                    </div>
+                </div>
+                
+                <!-- Tapu İşlemi Kartı -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
+                        <i class="fas fa-home text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">Tapu İşlemi</h3>
+                        <p class="text-gray-600 mb-4">Tapu kayıtlarının düzeltilmesi ve kayıp tapu işlemleri</p>
+                        <a href="javascript:void(0)" onclick="showDisclaimerModal('tapu')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
+                    </div>
+                </div>
+
+                <!-- Ergin Kılınma Kartı -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
+                        <i class="fas fa-user-check text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">Ergin Kılınma</h3>
+                        <p class="text-gray-600 mb-4">Ergin kılınma işlemleri ve başvuru adımları</p>
+                        <a href="javascript:void(0)" onclick="showDisclaimerModal('ergin')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
+                    </div>
+                </div>
+
+                <!-- Evlenme İzni Kartı -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
+                        <i class="fas fa-ring text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">Evlenme İzni</h3>
+                        <p class="text-gray-600 mb-4">Evlenme yaşı gelmeyenlerin evlenme izni işlemleri</p>
+                        <a href="javascript:void(0)" onclick="showDisclaimerModal('evlenme')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Disclaimer Modal -->
+    <div id="disclaimerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-lg w-full mx-4">
+            <h3 class="text-xl font-bold mb-4">Yasal Uyarı</h3>
+            <p class="mb-6">Bu platform herhangi bir baro, hukuk bürosu veya resmi kuruma bağlı değildir. Burada sunulan bilgiler, genel bilgilendirme amaçlıdır ve hukuki tavsiye niteliği taşımamaktadır. İşlemlerinizi gerçekleştirirken resmi kurumlarla iletişime geçmeniz gerekmektedir.</p>
+            <div class="flex items-start mb-6">
+                <input type="checkbox" id="disclaimerCheckbox" class="mt-1 mr-2">
+                <label for="disclaimerCheckbox" class="text-sm">Yukarıdaki bilgileri okudum ve anladım. İşleme devam etmek istiyorum.</label>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeDisclaimerModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded mr-2">İptal</button>
+                <button id="proceedButton" onclick="proceedToForm()" class="bg-indigo-700 hover:bg-indigo-800 text-white py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed" disabled>Devam Et</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- İşlem Formu -->
+    <div id="processForm" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-start mb-6">
+                <h3 id="formTitle" class="text-2xl font-bold"></h3>
+                <button onclick="closeProcessForm()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="il" class="block text-gray-700 mb-2">İl</label>
+                    <select id="il" class="w-full border border-gray-300 rounded-md px-3 py-2" onchange="updateIlce()">
+                        <option value="">İl Seçiniz</option>
+                        <option value="istanbul">İstanbul</option>
+                        <option value="ankara">Ankara</option>
+                        <option value="izmir">İzmir</option>
+                        <option value="bursa">Bursa</option>
+                        <option value="antalya">Antalya</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ilce" class="block text-gray-700 mb-2">İlçe</label>
+                    <select id="ilce" class="w-full border border-gray-300 rounded-md px-3 py-2">
+                        <option value="">Önce İl Seçiniz</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="adresInfo" class="bg-gray-100 p-4 rounded-md mb-6 hidden">
+                <h4 class="font-semibold mb-2">Başvuru Adresi ve Gerekli Belgeler</h4>
+                <div id="adresDetails"></div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="font-semibold mb-2">Örnek Dilekçe</h4>
+                <p class="mb-2">İşleminiz için gereken örnek dilekçeyi aşağıdaki bağlantıdan görüntüleyebilirsiniz:</p>
+                <a id="pdfLink" href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-md transition duration-300">
+                    <i class="fas fa-file-pdf mr-2"></i> Dilekçe Örneğini Görüntüle
+                </a>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-6">
+                <p class="text-sm text-gray-600">Not: Bu bilgiler genel bilgilendirme amaçlıdır. Güncel bilgiler için ilgili kurumların resmi web sitelerini ziyaret etmeniz önerilir.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 fade-in">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Çekişmesiz Yargı</h4>
+                    <p class="text-gray-400">Hukuki işlemlerinizi kolay ve hızlı bir şekilde gerçekleştirin.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hızlı Erişim</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Ana Sayfa</a></li>
+                        <li><a href="prosedurler.html" class="text-gray-400 hover:text-white">Prosedürler</a></li>
+                        <li><a href="islemler.html" class="text-gray-400 hover:text-white">İşlemler</a></li>
+                        <li><a href="hakkimizda.html" class="text-gray-400 hover:text-white">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">İletişim</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-envelope w-5 text-gray-400"></i> <span class="text-gray-400">info@cekismesizyargi.com</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Takip Edin</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Çekişmesiz Yargı Portal. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobil menü kontrolü
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Global değişkenler
+        let currentProcess = '';
+        
+        // Disclaimer modal kontrolü
+        function showDisclaimerModal(processType) {
+            currentProcess = processType;
+            document.getElementById('disclaimerModal').classList.remove('hidden');
+            document.getElementById('disclaimerModal').classList.add('flex');
+            document.getElementById('disclaimerCheckbox').checked = false;
+            document.getElementById('proceedButton').disabled = true;
+        }
+        
+        function closeDisclaimerModal() {
+            document.getElementById('disclaimerModal').classList.add('hidden');
+            document.getElementById('disclaimerModal').classList.remove('flex');
+        }
+        
+        // Checkbox kontrolü
+        document.getElementById('disclaimerCheckbox').addEventListener('change', function() {
+            document.getElementById('proceedButton').disabled = !this.checked;
+        });
+        
+        // İşlem formuna geçiş
+        function proceedToForm() {
+            closeDisclaimerModal();
+            
+            // Form başlığını ayarla
+            const formTitle = document.getElementById('formTitle');
+            const pdfLink = document.getElementById('pdfLink');
+            
+            if (currentProcess === 'veraset') {
+                formTitle.textContent = 'Veraset İlamı İşlemi';
+                pdfLink.href = 'documents/veraset_ilami_dilekcesi.html';
+            } else if (currentProcess === 'isim') {
+                formTitle.textContent = 'İsim Değişikliği İşlemi';
+                pdfLink.href = 'documents/isim_degisikligi_dilekcesi.html';
+            } else if (currentProcess === 'tapu') {
+                formTitle.textContent = 'Tapu İşlemi';
+                pdfLink.href = 'documents/tapu_islemi_dilekcesi.html';
+            } else if (currentProcess === 'ergin') {
+                formTitle.textContent = 'Ergin Kılınma İşlemi';
+                pdfLink.href = 'documents/ergin_kilinma_dilekcesi.html';
+            } else if (currentProcess === 'evlenme') {
+                formTitle.textContent = 'Evlenme İzni İşlemi';
+                pdfLink.href = 'documents/evlenme_izni_dilekcesi.html';
+            }
+            
+            // Formu göster
+            document.getElementById('processForm').classList.remove('hidden');
+            document.getElementById('processForm').classList.add('flex');
+            
+            // İl-ilçe seçimlerini sıfırla
+            document.getElementById('il').value = '';
+            document.getElementById('ilce').innerHTML = '<option value="">Önce İl Seçiniz</option>';
+            document.getElementById('adresInfo').classList.add('hidden');
+        }
+        
+        // İşlem formunu kapat
+        function closeProcessForm() {
+            document.getElementById('processForm').classList.add('hidden');
+            document.getElementById('processForm').classList.remove('flex');
+        }
+        
+        // İlçeleri güncelle
+        function updateIlce() {
+            const il = document.getElementById('il').value;
+            const ilceSelect = document.getElementById('ilce');
+            
+            // İlçe seçimini sıfırla
+            ilceSelect.innerHTML = '';
+            
+            if (il === '') {
+                ilceSelect.innerHTML = '<option value="">Önce İl Seçiniz</option>';
+                document.getElementById('adresInfo').classList.add('hidden');
+                return;
+            }
+            
+            // İlçeleri doldur
+            let ilceler = [];
+            
+            if (il === 'istanbul') {
+                ilceler = ['Adalar', 'Arnavutköy', 'Ataşehir', 'Avcılar', 'Bağcılar', 'Bahçelievler', 'Bakırköy', 'Başakşehir', 'Bayrampaşa', 'Beşiktaş', 'Beykoz', 'Beylikdüzü', 'Beyoğlu', 'Büyükçekmece', 'Çatalca', 'Çekmeköy', 'Esenler', 'Esenyurt', 'Eyüpsultan', 'Fatih', 'Gaziosmanpaşa', 'Güngören', 'Kadıköy', 'Kağıthane', 'Kartal', 'Küçükçekmece', 'Maltepe', 'Pendik', 'Sancaktepe', 'Sarıyer', 'Silivri', 'Sultanbeyli', 'Sultangazi', 'Şile', 'Şişli', 'Tuzla', 'Ümraniye', 'Üsküdar', 'Zeytinburnu'];
+            } else if (il === 'ankara') {
+                ilceler = ['Akyurt', 'Altındağ', 'Ayaş', 'Balâ', 'Beypazarı', 'Çamlıdere', 'Çankaya', 'Çubuk', 'Elmadağ', 'Etimesgut', 'Evren', 'Gölbaşı', 'Güdül', 'Haymana', 'Kahramankazan', 'Kalecik', 'Keçiören', 'Kızılcahamam', 'Mamak', 'Nallıhan', 'Polatlı', 'Pursaklar', 'Sincan', 'Şereflikoçhisar', 'Yenimahalle'];
+            } else if (il === 'izmir') {
+                ilceler = ['Aliağa', 'Balçova', 'Bayındır', 'Bayraklı', 'Bergama', 'Beydağ', 'Bornova', 'Buca', 'Çeşme', 'Çiğli', 'Dikili', 'Foça', 'Gaziemir', 'Güzelbahçe', 'Karabağlar', 'Karaburun', 'Karşıyaka', 'Kemalpaşa', 'Kınık', 'Kiraz', 'Konak', 'Menderes', 'Menemen', 'Narlıdere', 'Ödemiş', 'Seferihisar', 'Selçuk', 'Tire', 'Torbalı', 'Urla'];
+            } else if (il === 'bursa') {
+                ilceler = ['Büyükorhan', 'Gemlik', 'Gürsu', 'Harmancık', 'İnegöl', 'İznik', 'Karacabey', 'Keles', 'Kestel', 'Mudanya', 'Mustafakemalpaşa', 'Nilüfer', 'Orhaneli', 'Orhangazi', 'Osmangazi', 'Yenişehir', 'Yıldırım'];
+            } else if (il === 'antalya') {
+                ilceler = ['Akseki', 'Aksu', 'Alanya', 'Demre', 'Döşemealtı', 'Elmalı', 'Finike', 'Gazipaşa', 'Gündoğmuş', 'İbradı', 'Kaş', 'Kemer', 'Kepez', 'Konyaaltı', 'Korkuteli', 'Kumluca', 'Manavgat', 'Muratpaşa', 'Serik'];
+            }
+            
+            ilceSelect.innerHTML = '<option value="">İlçe Seçiniz</option>';
+            ilceler.forEach(ilce => {
+                const option = document.createElement('option');
+                option.value = ilce.toLowerCase();
+                option.textContent = ilce;
+                ilceSelect.appendChild(option);
+            });
+            
+            // İlçe seçildiğinde adres bilgisini göster
+            ilceSelect.addEventListener('change', function() {
+                if (this.value) {
+                    showAddressInfo(il, this.value);
+                } else {
+                    document.getElementById('adresInfo').classList.add('hidden');
+                }
+            });
+        }
+        
+        // Adres bilgilerini göster
+        function showAddressInfo(il, ilce) {
+            const adresInfo = document.getElementById('adresInfo');
+            const adresDetails = document.getElementById('adresDetails');
+            
+            // İçeriği temizle
+            adresDetails.innerHTML = '';
+            
+            // İşlem tipine göre içerik
+            let content = '';
+            
+            if (currentProcess === 'veraset') {
+                content = `
+                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Sulh Hukuk Mahkemesi</p>
+                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
+                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
+                    
+                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Nüfus kayıt örneği (Muris ve mirasçılar için)</li>
+                        <li>Vukuatlı nüfus kayıt örneği</li>
+                        <li>Murisin nüfus cüzdanı fotokopisi</li>
+                        <li>Mirasçıların kimlik fotokopileri</li>
+                        <li>Veraset ve intikal vergisi ilişik kesme belgesi</li>
+                    </ul>
+                `;
+            } else if (currentProcess === 'isim') {
+                content = `
+                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
+                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
+                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
+                    
+                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Nüfus cüzdanı fotokopisi</li>
+                        <li>Nüfus kayıt örneği</li>
+                        <li>İsim değişikliği talep dilekçesi</li>
+                        <li>Gerekçe belgeleri (varsa)</li>
+                        <li>Dava harcı dekontu</li>
+                    </ul>
+                `;
+            } else if (currentProcess === 'tapu') {
+                content = `
+                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
+                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
+                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
+                    
+                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Tapu kaydı örneği</li>
+                        <li>Kadastro planı/krokisi</li>
+                        <li>Taşınmazın güncel durumunu gösteren belgeler</li>
+                        <li>Kimlik belgesi fotokopisi</li>
+                        <li>Tapu düzeltme talep dilekçesi</li>
+                        <li>Dava harcı dekontu</li>
+                    </ul>
+                `;
+            } else if (currentProcess === 'ergin') {
+                content = `
+                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
+                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
+                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
+                    
+                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Nüfus cüzdanı fotokopisi</li>
+                        <li>Nüfus kayıt örneği</li>
+                        <li>Ergin kılınma talep dilekçesi</li>
+                        <li>Veli/vasi muvafakat belgesi</li>
+                        <li>Dava harcı dekontu</li>
+                    </ul>
+                `;
+            } else if (currentProcess === 'evlenme') {
+                content = `
+                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
+                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
+                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
+                    
+                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Nüfus cüzdanı fotokopisi</li>
+                        <li>Nüfus kayıt örneği</li>
+                        <li>Evlenme izni talep dilekçesi</li>
+                        <li>Veli/vasi muvafakat belgesi</li>
+                        <li>Evlenecek kişinin nüfus cüzdanı fotokopisi</li>
+                        <li>Dava harcı dekontu</li>
+                    </ul>
+                `;
+            }
+            
+            adresDetails.innerHTML = content;
+            adresInfo.classList.remove('hidden');
+        }
+        
+        // Türkçe karakter destekli capitalize fonksiyonu
+        function capitalizeTr(str) {
+            return str.replace(/\S+/g, function(word) {
+                return word.charAt(0).toUpperCase() + word.substring(1).toLowerCase();
+            });
+        }
+    </script>
+</body>
+</html>

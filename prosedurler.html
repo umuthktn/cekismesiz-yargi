@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çekişmesiz Yargı | Prosedürler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-in-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+            
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navbar -->
+    <nav class="bg-[#1E3A8A] text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="md:pl-10 flex items-center space-x-2 hover:opacity-80 transition-opacity">
+                    <i class="fas fa-balance-scale text-3xl text-[#B38B6D]"></i>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent tracking-wider">Çekişmesiz Yargı</span>
+                </a>
+                
+                <!-- Mobil menü butonu -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-white focus:outline-none hover:text-indigo-200 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop menü -->
+                <div class="hidden md:flex space-x-12">
+                    <a href="index.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-home mr-2"></i>Ana Sayfa
+                    </a>
+                    <a href="prosedurler.html" class="font-medium hover:text-indigo-200 border-b-2 border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-tasks mr-2"></i>Prosedürler
+                    </a>
+                    <a href="islemler.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-file-alt mr-2"></i>İşlemler
+                    </a>
+                    <a href="hakkimizda.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
+                        <i class="fas fa-info-circle mr-2"></i>Hakkımızda
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobil menü -->
+        <div id="mobile-menu" class="md:hidden hidden bg-indigo-900/95 backdrop-blur-sm">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-home mr-2"></i>Ana Sayfa
+                </a>
+                <a href="prosedurler.html" class="block font-medium hover:text-indigo-200 border-l-4 border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-tasks mr-2"></i>Prosedürler
+                </a>
+                <a href="islemler.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-file-alt mr-2"></i>İşlemler
+                </a>
+                <a href="hakkimizda.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
+                    <i class="fas fa-info-circle mr-2"></i>Hakkımızda
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Başlık Bölümü -->
+    <header class="bg-[#1E3A8A] text-white py-32 fade-in relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] opacity-90"></div>
+        <div class="absolute inset-0 bg-[url('assets/images/pattern.svg')] opacity-10"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="flex justify-center mb-8">
+                <i class="fas fa-tasks text-6xl text-[#B38B6D]"></i>
+            </div>
+            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı Prosedürleri</h1>
+            <p class="text-lg max-w-2xl mx-auto">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="page-transition py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row">
+                <!-- Yan Menü -->
+                <div class="lg:w-1/4 mb-8 lg:mb-0">
+                    <div class="bg-gray-100 rounded-lg shadow-md p-4 sticky top-24">
+                        <h3 class="text-lg font-semibold mb-4 text-[#1E3A8A]">Prosedür Kategorileri</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#genel-bilgi" class="text-[#1E3A8A] hover:text-[#B38B6D]">Genel Bilgiler</a></li>
+                            <li><a href="#veraset" class="text-[#1E3A8A] hover:text-[#B38B6D]">Veraset İlamı</a></li>
+                            <li><a href="#isim-degisikligi" class="text-[#1E3A8A] hover:text-[#B38B6D]">İsim Değişikliği</a></li>
+                            <li><a href="#tapu" class="text-[#1E3A8A] hover:text-[#B38B6D]">Tapu İşlemleri</a></li>
+                            <li><a href="#ergin" class="text-[#1E3A8A] hover:text-[#B38B6D]">Ergin Kılınma</a></li>
+                            <li><a href="#evlenme" class="text-[#1E3A8A] hover:text-[#B38B6D]">Evlenme İzni</a></li>
+                            <li><a href="#sss" class="text-[#1E3A8A] hover:text-[#B38B6D]">Sıkça Sorulan Sorular</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- İçerik -->
+                <div class="lg:w-3/4 lg:pl-8">
+                    <!-- Genel Bilgiler -->
+                    <section id="genel-bilgi" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Genel Bilgiler</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">Çekişmesiz yargı, uyuşmazlık niteliğini taşımayan ve mahkemenin re'sen harekete geçtiği bir yargı sürecidir. Çekişmesiz yargı işlemleri, genellikle kişilerin hukuki durumlarını belirlemek veya değiştirmek amacıyla yapılır.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Çekişmesiz Yargının Özellikleri</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>Hasım yoktur, taraflar arasında bir çekişme bulunmaz.</li>
+                                <li>Mahkeme resen araştırma ilkesine göre hareket eder.</li>
+                                <li>Genellikle basit yargılama usulü uygulanır.</li>
+                                <li>Kararlar kesin hüküm niteliği taşımaz, değiştirilebilir.</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Genel Prosedür Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Dilekçe ile Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">İlgili mahkemeye dilekçe ile başvuru yapılır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Belgelerin Sunulması</h4>
+                                    <p class="text-gray-700 mt-2">Gerekli belgeler mahkemeye sunulur.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkeme İncelemesi</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme tarafından inceleme yapılır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Delil ve Tanık Dinleme</h4>
+                                    <p class="text-gray-700 mt-2">Gerekirse deliller toplanır ve tanık dinlenir.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">5</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Karar ve Tebliğ</h4>
+                                    <p class="text-gray-700 mt-2">Karar verilir ve tebliğ edilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Veraset İlamı -->
+                    <section id="veraset" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Veraset İlamı</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">Veraset ilamı (mirasçılık belgesi), bir kişinin vefat etmesinin ardından yasal mirasçılarını ve miras paylarını gösteren resmi bir belgedir.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Gerekli Belgeler</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>Vefat eden kişinin nüfus kayıt örneği</li>
+                                <li>Mirasçıların nüfus kayıt örnekleri</li>
+                                <li>Mirasçıların kimlik fotokopileri</li>
+                                <li>Veraset ilamı talep dilekçesi</li>
+                                <li>Veraset ve intikal vergisi ilişik kesme belgesi</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Sulh Hukuk Mahkemesine Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">Murisi vefat eden kişiler, gerekli belgelerle birlikte sulh hukuk mahkemesine başvururlar.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Vergi Dairesine Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">Veraset ve intikal vergisi beyannamesi verilir ve varsa vergi ödenir.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkemece İnceleme</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme gerekli incelemeleri yapar ve gerekirse tanık dinler.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mirasçılık Belgesinin Alınması</h4>
+                                    <p class="text-gray-700 mt-2">İnceleme sonucunda mirasçılık belgesi düzenlenir ve başvuru sahibine verilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- İsim Değişikliği -->
+                    <section id="isim-degisikligi" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">İsim Değişikliği</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">İsim değişikliği, kişinin adını veya soyadını değiştirmek istediği durumlarda başvurduğu hukuki bir süreçtir.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Gerekli Belgeler</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>Nüfus cüzdanı veya kimlik kartı fotokopisi</li>
+                                <li>Nüfus kayıt örneği</li>
+                                <li>İsim değişikliği talep dilekçesi</li>
+                                <li>Haklı sebep beyanı veya belgeleri</li>
+                                <li>Dava harcı dekontu</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Asliye Hukuk Mahkemesine Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">İsim değişikliği için asliye hukuk mahkemesine dava açılır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Duruşma Günü Belirlenmesi</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme tarafından duruşma günü belirlenir ve başvuru sahibine bildirilir.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Duruşma ve Değerlendirme</h4>
+                                    <p class="text-gray-700 mt-2">Duruşmada hakim tarafından haklı sebepler değerlendirilir.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Kararın Kesinleşmesi ve Nüfusa Tescil</h4>
+                                    <p class="text-gray-700 mt-2">Karar verilir, kesinleşir ve nüfus müdürlüğüne bildirilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Tapu İşlemleri -->
+                    <section id="tapu" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Tapu İşlemleri</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">Tapu işlemleri, taşınmaz malların kayıt ve tescil işlemlerini kapsar. Çekişmesiz yargıda özellikle tapu kayıtlarının düzeltilmesi ve kayıp tapu işlemleri yer alır.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Gerekli Belgeler</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>Kimlik belgesi fotokopisi</li>
+                                <li>Tapu kaydı veya taşınmaza ait belgeler</li>
+                                <li>Tapu düzeltme/kayıp tapu talep dilekçesi</li>
+                                <li>Taşınmazın güncel tapu kaydı örneği</li>
+                                <li>Taşınmazın bulunduğu yerin kadastro planı</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Asliye Hukuk Mahkemesine Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">Tapu düzeltme veya kayıp tapu davası için asliye hukuk mahkemesine başvurulur.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Bilirkişi İncelemesi</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme, taşınmazın yerinde incelenmesi için bilirkişi görevlendirebilir.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Tapu Sicil Müdürlüğünden Bilgi İsteme</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme, tapu sicil müdürlüğünden taşınmaza ilişkin bilgi ve belgeleri ister.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Kararın Kesinleşmesi ve Tapuya Tescil</h4>
+                                    <p class="text-gray-700 mt-2">Karar verildikten sonra, karar kesinleşir ve tapu sicil müdürlüğüne bildirilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Ergin Kılınma -->
+                    <section id="ergin" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Ergin Kılınma</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">Ergin kılınma, 18 yaşından küçük kişilerin belirli şartlar altında ergin kılınması işlemidir. Bu işlem, kişinin kendi işlemlerini yönetebilmesi için gerekli olabilir.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Gerekli Şartlar</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>15 yaşını doldurmuş olmak</li>
+                                <li>Veli veya vasisinin muvafakati</li>
+                                <li>Mahkemenin ergin kılınmayı uygun görmesi</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Dilekçe Hazırlama</h4>
+                                    <p class="text-gray-700 mt-2">Ergin kılınma talep dilekçesi hazırlanır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Muvafakat Belgesi</h4>
+                                    <p class="text-gray-700 mt-2">Veli/vasi muvafakat belgesi alınır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkemeye Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">Gerekli belgelerle birlikte Asliye Hukuk Mahkemesine başvurulur.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkeme İncelemesi</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme tarafından gerekli incelemeler yapılır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">5</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Karar ve Tebliğ</h4>
+                                    <p class="text-gray-700 mt-2">Karar verilir ve tebliğ edilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Evlenme İzni -->
+                    <section id="evlenme" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Evlenme İzni</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
+                            <p class="mb-4">Evlenme yaşı gelmeyen kişilerin evlenebilmesi için mahkemeden izin alması gerekir. Bu işlem, özel durumlar için gerekli olabilir.</p>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Gerekli Şartlar</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>16 yaşını doldurmuş olmak</li>
+                                <li>Veli veya vasisinin muvafakati</li>
+                                <li>Mahkemenin evlenmeye izin vermesi</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3>
+                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Dilekçe Hazırlama</h4>
+                                    <p class="text-gray-700 mt-2">Evlenme izni talep dilekçesi hazırlanır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Muvafakat Belgesi</h4>
+                                    <p class="text-gray-700 mt-2">Veli/vasi muvafakat belgesi alınır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkemeye Başvuru</h4>
+                                    <p class="text-gray-700 mt-2">Gerekli belgelerle birlikte Asliye Hukuk Mahkemesine başvurulur.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkeme İncelemesi</h4>
+                                    <p class="text-gray-700 mt-2">Mahkeme tarafından gerekli incelemeler yapılır.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">5</div>
+                                    <h4 class="font-semibold text-[#1E3A8A]">Karar ve Tebliğ</h4>
+                                    <p class="text-gray-700 mt-2">Karar verilir ve tebliğ edilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Sıkça Sorulan Sorular -->
+                    <section id="sss" class="mb-12">
+                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Sıkça Sorulan Sorular</h2>
+                        <div class="bg-gray-100 rounded-lg shadow-md p-6 space-y-4">
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Çekişmesiz yargı ile normal dava arasındaki fark nedir?</h3>
+                                <p class="text-gray-700">Çekişmesiz yargıda, hasım yoktur ve karşılıklı bir uyuşmazlık bulunmaz. Normal davalarda ise taraflar arasında bir uyuşmazlık söz konusudur ve bu uyuşmazlığın çözümü için mahkeme karar verir.</p>
+                            </div>
+                            
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Çekişmesiz yargı işlemlerinde avukat tutmam gerekir mi?</h3>
+                                <p class="text-gray-700">Çekişmesiz yargı işlemlerinde avukat tutma zorunluluğu yoktur. Ancak, hukuki süreçler karmaşık olabildiğinden, profesyonel yardım almak faydalı olabilir.</p>
+                            </div>
+                            
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Veraset ilamı için nereye başvurmalıyım?</h3>
+                                <p class="text-gray-700">Veraset ilamı için murisin son ikametgâhı sulh hukuk mahkemesine başvurmanız gerekir. E-Devlet üzerinden de veraset ilamı alınabilmektedir.</p>
+                            </div>
+                            
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">İsim değişikliği için haklı sebep ne olabilir?</h3>
+                                <p class="text-gray-700">İsim değişikliği için haklı sebepler arasında; ismin kişiyi küçük düşürücü olması, telaffuz güçlüğü, yabancı kökenli olması, toplumda olumsuz çağrışımlar yapması gibi nedenler sayılabilir.</p>
+                            </div>
+                            
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Tapu düzeltme davası ne kadar sürer?</h3>
+                                <p class="text-gray-700">Tapu düzeltme davası, dava yükü ve işlemin karmaşıklığına bağlı olarak değişmekle birlikte, genellikle 6 ay ile 2 yıl arasında sürebilir.</p>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Ergin kılınma için yaş sınırı nedir?</h3>
+                                <p class="text-gray-700">Ergin kılınma için kişinin 15 yaşını doldurmuş olması gerekir. Ayrıca veli veya vasisinin muvafakati ve mahkemenin uygun görmesi şarttır.</p>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Evlenme izni için hangi belgeler gereklidir?</h3>
+                                <p class="text-gray-700">Evlenme izni için nüfus cüzdanı, nüfus kayıt örneği, evlenme izni talep dilekçesi, veli/vasi muvafakat belgesi ve evlenecek kişinin nüfus cüzdanı fotokopisi gereklidir.</p>
+                            </div>
+
+                            <div>
+                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Ergin kılınma kararı ne kadar sürede verilir?</h3>
+                                <p class="text-gray-700">Ergin kılınma kararı, başvurunun yapıldığı tarihten itibaren genellikle 1-3 ay içerisinde verilir. Bu süre, mahkemenin iş yüküne ve dosyanın karmaşıklığına göre değişebilir.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- İşlem Yönlendirme -->
+    <section class="bg-[#1E3A8A] py-16">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h2 class="text-3xl font-bold mb-4">İşlemlerinize Başlamaya Hazır mısınız?</h2>
+            <p class="text-lg max-w-2xl mx-auto mb-8">Çekişmesiz yargı işlemlerinizi yapmak için hemen işlemler sayfasına geçebilirsiniz.</p>
+            <a href="islemler.html" class="bg-[#B38B6D] text-white hover:bg-[#1E3A8A] px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Çekişmesiz Yargı</h4>
+                    <p class="text-gray-400">Hukuki işlemlerinizi kolay ve hızlı bir şekilde gerçekleştirin.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hızlı Erişim</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Ana Sayfa</a></li>
+                        <li><a href="prosedurler.html" class="text-gray-400 hover:text-white">Prosedürler</a></li>
+                        <li><a href="islemler.html" class="text-gray-400 hover:text-white">İşlemler</a></li>
+                        <li><a href="hakkimizda.html" class="text-gray-400 hover:text-white">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">İletişim</h4>
+                    <ul class="space-y-2">
+                        
+                        <li class="flex items-center"><i class="fas fa-envelope w-5 text-gray-400"></i> <span class="text-gray-400">info@cekismesizyargi.com</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Takip Edin</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Çekişmesiz Yargı Portal. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // Mobil menü kontrolü
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

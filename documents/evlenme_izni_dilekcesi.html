@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evlenme İzni Dilekçesi Örneği</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                padding: 0;
+                margin: 0;
+            }
+            .print-content {
+                padding: 20px;
+            }
+        }
+        input, textarea {
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            width: 100%;
+            border-radius: 0.375rem;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1E3A8A;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="no-print flex justify-between items-center mb-8">
+            <h1 class="text-2xl font-bold">Evlenme İzni Dilekçesi Örneği</h1>
+            <div class="space-x-4">
+                <button onclick="window.print()" class="bg-[#B38B6D] text-white px-4 py-2 rounded hover:bg-[#1E3A8A] transition duration-300">
+                    <i class="fas fa-print mr-2"></i>Yazdır
+                </button>
+                <button onclick="downloadPDF()" class="bg-[#1E3A8A] text-white px-4 py-2 rounded hover:bg-[#B38B6D] transition duration-300">
+                    <i class="fas fa-download mr-2"></i>PDF İndir
+                </button>
+            </div>
+        </div>
+
+        <!-- Form Bölümü -->
+        <div class="bg-white p-8 rounded-lg shadow-md mb-8">
+            <h2 class="text-xl font-semibold mb-4">Dilekçe Bilgileri</h2>
+            <form id="dilekceForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Ad Soyad</label>
+                        <input type="text" id="adSoyad" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">TC Kimlik No</label>
+                        <input type="text" id="tcNo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Adres</label>
+                        <input type="text" id="adres" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Doğum Tarihi</label>
+                        <input type="date" id="dogumTarihi" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Veli Ad Soyad</label>
+                        <input type="text" id="veliAdSoyad" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Veli TC Kimlik No</label>
+                        <input type="text" id="veliTcNo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Evlenme İzni Nedeni</label>
+                    <textarea id="evlenmeIzniNedeni" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#1E3A8A] focus:ring-[#1E3A8A]"></textarea>
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="downloadFillablePDF()" class="bg-[#B38B6D] text-white px-4 py-2 rounded hover:bg-[#1E3A8A] transition duration-300">
+                        <i class="fas fa-file-pdf mr-2"></i>Doldurulabilir PDF İndir
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Dilekçe İçeriği -->
+        <div class="bg-white p-8 rounded-lg shadow-md">
+            <div class="print-content space-y-4 text-gray-700">
+                <p class="text-right">T.C.<br>
+                SULH HUKUK MAHKEMESİ SAYIN HAKİMLİĞİNE</p>
+                
+                <p class="font-semibold">DAVACI</p>
+                <p>Ad Soyad: <span id="previewAdSoyad"></span><br>
+                TC Kimlik No: <span id="previewTcNo"></span><br>
+                Adres: <span id="previewAdres"></span></p>
+                
+                <p class="font-semibold">KONU</p>
+                <p>Evlenme izni talebi.</p>
+                
+                <p class="font-semibold">AÇIKLAMALAR</p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    <li>Davacı, <span id="previewDogumTarihi"></span> tarihinde doğmuş olup, halen velayet altındadır.</li>
+                    <li>Davacının velisi <span id="previewVeliAdSoyad"></span> (TC: <span id="previewVeliTcNo"></span>)'dir.</li>
+                    <li>Evlenme izni talebinin nedeni: <span id="previewEvlenmeIzniNedeni"></span></li>
+                </ol>
+                
+                <p class="font-semibold">HUKUKİ NEDENLER</p>
+                <p>4721 sayılı Türk Medeni Kanunu m. 124 vd.</p>
+                
+                <p class="font-semibold">SONUÇ VE İSTEM</p>
+                <p>Yukarıda açıklanan nedenlerle, evlenme iznimin verilmesini saygılarımla dilerim.</p>
+                
+                <p class="text-right mt-8">
+                    <span id="previewTarih"></span><br>
+                    Davacı<br>
+                    <span id="previewAdSoyad2"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function updatePreview() {
+            const formData = {
+                adSoyad: document.getElementById('adSoyad').value || '[Ad Soyad]',
+                tcNo: document.getElementById('tcNo').value || '[TC No]',
+                adres: document.getElementById('adres').value || '[Adres]',
+                dogumTarihi: document.getElementById('dogumTarihi').value || '[Doğum Tarihi]',
+                veliAdSoyad: document.getElementById('veliAdSoyad').value || '[Veli Ad Soyad]',
+                veliTcNo: document.getElementById('veliTcNo').value || '[Veli TC No]',
+                evlenmeIzniNedeni: document.getElementById('evlenmeIzniNedeni').value || '[Evlenme İzni Nedeni]'
+            };
+
+            document.getElementById('previewAdSoyad').textContent = formData.adSoyad;
+            document.getElementById('previewTcNo').textContent = formData.tcNo;
+            document.getElementById('previewAdres').textContent = formData.adres;
+            document.getElementById('previewDogumTarihi').textContent = formData.dogumTarihi;
+            document.getElementById('previewVeliAdSoyad').textContent = formData.veliAdSoyad;
+            document.getElementById('previewVeliTcNo').textContent = formData.veliTcNo;
+            document.getElementById('previewEvlenmeIzniNedeni').textContent = formData.evlenmeIzniNedeni;
+            document.getElementById('previewAdSoyad2').textContent = formData.adSoyad;
+            document.getElementById('previewTarih').textContent = new Date().toLocaleDateString('tr-TR');
+        }
+
+        function downloadPDF() {
+            updatePreview();
+            const element = document.querySelector('.print-content');
+            const opt = {
+                margin: 1,
+                filename: 'evlenme_izni_dilekcesi.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function downloadFillablePDF() {
+            const formData = {
+                adSoyad: document.getElementById('adSoyad').value,
+                tcNo: document.getElementById('tcNo').value,
+                adres: document.getElementById('adres').value,
+                dogumTarihi: document.getElementById('dogumTarihi').value,
+                veliAdSoyad: document.getElementById('veliAdSoyad').value,
+                veliTcNo: document.getElementById('veliTcNo').value,
+                evlenmeIzniNedeni: document.getElementById('evlenmeIzniNedeni').value
+            };
+
+            localStorage.setItem('evlenmeIzniFormData', JSON.stringify(formData));
+            downloadPDF();
+        }
+
+        window.onload = function() {
+            const savedData = localStorage.getItem('evlenmeIzniFormData');
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                Object.keys(formData).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.value = formData[key];
+                    }
+                });
+            }
+            updatePreview();
+        }
+
+        // Form alanları değiştiğinde önizlemeyi güncelle
+        document.querySelectorAll('input, textarea').forEach(element => {
+            element.addEventListener('input', updatePreview);
+        });
+    </script>
+</body>
+</html> 
