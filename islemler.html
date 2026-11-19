@@ -110,30 +110,6 @@
                     </div>
                 </div>
                 
-                <!-- İsim Değişikliği Kartı -->
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
-                        <i class="fas fa-id-card text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">İsim Değişikliği</h3>
-                        <p class="text-gray-600 mb-4">Ad ve soyadı değişikliği için gerekli işlemler ve başvuru adımları</p>
-                        <a href="javascript:void(0)" onclick="showDisclaimerModal('isim')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
-                    </div>
-                </div>
-                
-                <!-- Tapu İşlemi Kartı -->
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                    <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
-                        <i class="fas fa-home text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-indigo-800 mb-3">Tapu İşlemi</h3>
-                        <p class="text-gray-600 mb-4">Tapu kayıtlarının düzeltilmesi ve kayıp tapu işlemleri</p>
-                        <a href="javascript:void(0)" onclick="showDisclaimerModal('tapu')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</a>
-                    </div>
-                </div>
-
                 <!-- Ergin Kılınma Kartı -->
                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
                     <div class="h-48 bg-indigo-600 flex items-center justify-center p-6">
@@ -308,12 +284,6 @@
             if (currentProcess === 'veraset') {
                 formTitle.textContent = 'Veraset İlamı İşlemi';
                 pdfLink.href = 'documents/veraset_ilami_dilekcesi.html';
-            } else if (currentProcess === 'isim') {
-                formTitle.textContent = 'İsim Değişikliği İşlemi';
-                pdfLink.href = 'documents/isim_degisikligi_dilekcesi.html';
-            } else if (currentProcess === 'tapu') {
-                formTitle.textContent = 'Tapu İşlemi';
-                pdfLink.href = 'documents/tapu_islemi_dilekcesi.html';
             } else if (currentProcess === 'ergin') {
                 formTitle.textContent = 'Ergin Kılınma İşlemi';
                 pdfLink.href = 'documents/ergin_kilinma_dilekcesi.html';
@@ -409,37 +379,6 @@
                         <li>Murisin nüfus cüzdanı fotokopisi</li>
                         <li>Mirasçıların kimlik fotokopileri</li>
                         <li>Veraset ve intikal vergisi ilişik kesme belgesi</li>
-                    </ul>
-                `;
-            } else if (currentProcess === 'isim') {
-                content = `
-                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
-                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
-                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
-                    
-                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Nüfus cüzdanı fotokopisi</li>
-                        <li>Nüfus kayıt örneği</li>
-                        <li>İsim değişikliği talep dilekçesi</li>
-                        <li>Gerekçe belgeleri (varsa)</li>
-                        <li>Dava harcı dekontu</li>
-                    </ul>
-                `;
-            } else if (currentProcess === 'tapu') {
-                content = `
-                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
-                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
-                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
-                    
-                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Tapu kaydı örneği</li>
-                        <li>Kadastro planı/krokisi</li>
-                        <li>Taşınmazın güncel durumunu gösteren belgeler</li>
-                        <li>Kimlik belgesi fotokopisi</li>
-                        <li>Tapu düzeltme talep dilekçesi</li>
-                        <li>Dava harcı dekontu</li>
                     </ul>
                 `;
             } else if (currentProcess === 'ergin') {
