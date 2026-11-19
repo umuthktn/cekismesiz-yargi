@@ -355,65 +355,62 @@
             });
         }
         
-        // Adres bilgilerini göster
+        // Başvuru yeri ve gerekli belgeleri göster
+        // Not: Adres ve çalışma saati uydurmamak için harita araması ve resmi kaynak bağlantısı veriyoruz.
+        function haritaLinki(sorgu) {
+            return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sorgu);
+        }
+
+        function baglanti(href, metin) {
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 mr-3 text-indigo-700 underline hover:text-indigo-900">${metin}</a>`;
+        }
+
         function showAddressInfo(il, ilce) {
             const adresInfo = document.getElementById('adresInfo');
             const adresDetails = document.getElementById('adresDetails');
-            
-            // İçeriği temizle
-            adresDetails.innerHTML = '';
-            
-            // İşlem tipine göre içerik
+            const yer = `${capitalizeTr(ilce)} / ${capitalizeTr(il)}`;
             let content = '';
-            
+
             if (currentProcess === 'veraset') {
                 content = `
-                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Sulh Hukuk Mahkemesi</p>
-                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
-                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
-                    
-                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <p class="mb-2"><strong>1. Seçenek – Noter (genellikle aynı gün):</strong> Türkiye'deki herhangi bir noterliğe başvurabilirsiniz. Mirasçılık durumu nüfus kayıtlarından açıkça anlaşılıyorsa noter belgeyi düzenler.</p>
+                    <p class="mb-3">${baglanti(haritaLinki(yer + ' noter'), 'Yakındaki noterleri haritada gör')}${baglanti('https://www.tnb.org.tr', 'Türkiye Noterler Birliği')}</p>
+                    <p class="mb-2"><strong>2. Seçenek – Sulh Hukuk Mahkemesi:</strong> Noterin belge veremediği durumlarda (yargılama gerekiyorsa, nüfus kayıtları yetersizse veya talep eden yabancıysa) ${yer} sulh hukuk mahkemesine dilekçeyle başvurulur.</p>
+                    <p class="mb-4">${baglanti(haritaLinki(yer + ' adliyesi'), 'Adliyeyi haritada gör')}</p>
+                    <h5 class="font-semibold mb-2">Notere götürmeniz gerekenler:</h5>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li>Nüfus kayıt örneği (Muris ve mirasçılar için)</li>
-                        <li>Vukuatlı nüfus kayıt örneği</li>
-                        <li>Murisin nüfus cüzdanı fotokopisi</li>
-                        <li>Mirasçıların kimlik fotokopileri</li>
-                        <li>Veraset ve intikal vergisi ilişik kesme belgesi</li>
+                        <li>T.C. kimlik numaralı kimlik belgeniz</li>
+                        <li>Vefat eden kişinin T.C. kimlik numarası</li>
+                        <li>Vekil aracılığıyla başvuruluyorsa yetkiyi açıkça içeren vekâletname</li>
                     </ul>
                 `;
             } else if (currentProcess === 'ergin') {
                 content = `
-                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
-                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
-                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
-                    
-                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <p class="mb-2"><strong>Başvuru yeri:</strong> ${yer} Sulh Hukuk Mahkemesi (HMK m. 383–384)</p>
+                    <p class="mb-4">${baglanti(haritaLinki(yer + ' adliyesi'), 'Adliyeyi haritada gör')}</p>
+                    <h5 class="font-semibold mb-2">Hazırlamanız gerekenler:</h5>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li>Nüfus cüzdanı fotokopisi</li>
-                        <li>Nüfus kayıt örneği</li>
-                        <li>Ergin kılınma talep dilekçesi</li>
-                        <li>Veli/vasi muvafakat belgesi</li>
-                        <li>Dava harcı dekontu</li>
+                        <li>Ergin kılınma talep dilekçesi (gerekçesiyle birlikte)</li>
+                        <li>Küçüğün ve velinin kimlik belgeleri</li>
+                        <li>Velinin rızası (mahkeme veliyi ayrıca dinler)</li>
+                        <li>Talebin gerekçesini destekleyen belgeler (varsa)</li>
                     </ul>
                 `;
             } else if (currentProcess === 'evlenme') {
                 content = `
-                    <p class="mb-2"><strong>Başvuru Yeri:</strong> ${capitalizeTr(il)} ${capitalizeTr(ilce)} Asliye Hukuk Mahkemesi</p>
-                    <p class="mb-2"><strong>Adres:</strong> ${capitalizeTr(il)} Adalet Sarayı, ${capitalizeTr(ilce)}</p>
-                    <p class="mb-4"><strong>Çalışma Saatleri:</strong> Hafta içi 09:00-17:00</p>
-                    
-                    <h5 class="font-semibold mb-2">Gerekli Belgeler:</h5>
+                    <p class="mb-2"><strong>17 yaşındaysanız:</strong> Yasal temsilcinin izni yeterlidir; mahkemeye başvurmanız gerekmez.</p>
+                    <p class="mb-2"><strong>16 yaşındaysanız:</strong> ${yer} Aile Mahkemesine başvurulur. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. İzin ancak olağanüstü durum ve pek önemli sebep varsa verilir.</p>
+                    <p class="mb-4">${baglanti(haritaLinki(yer + ' adliyesi'), 'Adliyeyi haritada gör')}</p>
+                    <h5 class="font-semibold mb-2">Hazırlamanız gerekenler:</h5>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li>Nüfus cüzdanı fotokopisi</li>
-                        <li>Nüfus kayıt örneği</li>
                         <li>Evlenme izni talep dilekçesi</li>
-                        <li>Veli/vasi muvafakat belgesi</li>
-                        <li>Evlenecek kişinin nüfus cüzdanı fotokopisi</li>
-                        <li>Dava harcı dekontu</li>
+                        <li>Kimlik belgeleri</li>
+                        <li>Olağanüstü durumu ve pek önemli sebebi gösteren belgeler</li>
                     </ul>
                 `;
             }
-            
+
+            content += `<p class="mt-4 text-sm text-gray-600">Harç ve masraf tutarları her yıl değişir; güncel bilgiyi başvuracağınız noterlik veya adliyeden öğrenin.</p>`;
             adresDetails.innerHTML = content;
             adresInfo.classList.remove('hidden');
         }
@@ -421,7 +418,7 @@
         // Türkçe karakter destekli capitalize fonksiyonu
         function capitalizeTr(str) {
             return str.replace(/\S+/g, function(word) {
-                return word.charAt(0).toUpperCase() + word.substring(1).toLowerCase();
+                return word.charAt(0).toLocaleUpperCase('tr-TR') + word.substring(1).toLocaleLowerCase('tr-TR');
             });
         }
     </script>

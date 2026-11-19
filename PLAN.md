@@ -52,13 +52,15 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] LICENSE (MIT) ekle
 
 ### Faz 1 — İçerik doğruluğu (~2-3 saat) (!)
-- [ ] Her işlem için resmi kaynak bul (mevzuat.gov.tr, adalet.gov.tr, tnb.org.tr, tkgm.gov.tr)
-- [ ] Veraset ilamı: noter yolu + mahkeme yolu, ne zaman hangisi
-- [ ] Görevli mahkeme tutarsızlıklarını düzelt (dilekçe başlıkları ↔ prosedürler)
-- [ ] Kapsam kararı: isim değişikliği ve tapu → çıkar mı, "çekişmeli/idari" diye mi etiketle
-- [ ] Uydurma adres/saat → "Adliyenizi bulun" resmi linki
-- [ ] Kaynaksız süre bilgilerini kaldır ya da kaynakla
-- [ ] Her prosedüre "Kaynaklar" + "Son kontrol: <tarih>" ekle
+- [x] Her işlem için kaynak bulundu (TMK, HMK, Noterlik Kanunu, 4787 s. Kanun)
+- [x] Veraset ilamı: noter yolu + mahkeme yolu, ne zaman hangisi
+- [x] Görevli mahkeme düzeltildi: veraset ve ergin kılınma → sulh hukuk, evlenme izni → aile mahkemesi; dilekçelerde "Davacı" → "Talep eden"
+- [x] Kapsam kararı: isim değişikliği ve tapu çıkarıldı
+- [x] Uydurma adres/saat kaldırıldı → harita araması + TNB bağlantısı
+- [x] Kaynaksız süre bilgileri kaldırıldı
+- [x] Her prosedüre "Kaynaklar" + "Son kontrol" eklendi
+- [ ] Kaynak linklerini tarayıcıda tek tek tıklayıp kontrol et (mevzuat.gov.tr)
+- [ ] Evlenme izni içeriği ve dilekçesi: portfolyoda tutulsun mu? (hassas konu, karar Umut'ta)
 - [ ] Bonus: bir hukuk öğrencisi/avukata içeriği kontrol ettir ve README'de belirt (çok değerli)
 
 ### Faz 2 — Mimari (~1 akşam)
