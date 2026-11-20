@@ -51,10 +51,9 @@ function islemSonucu(islem, not) {
     </h2>
     <p class="text-gray-700 mb-4">${islem.ozet}</p>
     ${not ? `<p class="bg-yellow-50 border-l-4 border-yellow-400 p-3 text-sm mb-4">${not}</p>` : ''}
-    <div class="grid sm:grid-cols-2 gap-3">
+    <div class="grid sm:grid-cols-3 gap-3">
       <a href="prosedurler.html#${islem.bolumId}" class="flex items-center gap-3 border-2 border-gray-200 rounded-lg p-4 hover:border-lacivert hover:bg-lacivert-50"><i class="fas fa-book-open text-lacivert" aria-hidden="true"></i>Nasıl yapılır? Prosedürü okuyun</a>
       <a href="islemler.html?islem=${islem.id}" class="flex items-center gap-3 border-2 border-gray-200 rounded-lg p-4 hover:border-lacivert hover:bg-lacivert-50"><i class="fas fa-location-dot text-lacivert" aria-hidden="true"></i>Nereye başvurulur?</a>
-      <a href="kontrol-listesi.html?tur=${islem.id}" class="flex items-center gap-3 border-2 border-gray-200 rounded-lg p-4 hover:border-lacivert hover:bg-lacivert-50"><i class="fas fa-list-check text-lacivert" aria-hidden="true"></i>Belge kontrol listesi</a>
       <a href="dilekce.html?tur=${islem.id}" class="flex items-center gap-3 bg-lacivert text-white rounded-lg p-4 hover:bg-lacivert-800"><i class="fas fa-file-pdf" aria-hidden="true"></i>Dilekçeyi hazırla</a>
     </div>
     ${altButonlar}`;

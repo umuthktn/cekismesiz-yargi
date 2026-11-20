@@ -91,8 +91,7 @@ ilceSec.addEventListener('change', () => {
   const yer = `${basHarfBuyuk(ilceSec.value)} / ${il.ad}`;
   $('basvuru-detay').innerHTML =
     basvuruBloklari(seciliIslem.basvuru, yer) +
-    `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}
-     <p class="mt-3"><a href="kontrol-listesi.html?tur=${seciliIslem.id}" class="inline-flex items-center text-lacivert-600 underline hover:text-lacivert-900"><i class="fas fa-list-check mr-2" aria-hidden="true"></i>İşaretlenebilir kontrol listesini aç</a></p>`;
+    `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}`;
   $('basvuru-bilgisi').classList.remove('hidden');
 });
 

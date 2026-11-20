@@ -24,7 +24,6 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 ## Öne çıkan özellikler
 
 - **Yönlendirme sihirbazı:** Kullanıcı birkaç soruyu cevaplar, site ona hangi işlem için geldiğini ve sonraki adımları gösterir. Soru ağacı veride tanımlı; her yolun geçerli bir sonuca çıktığı testlerle denetlenir.
-- **Belge kontrol listesi:** Her işlem için işaretlenebilir ve yazdırılabilir belge listesi.
 
 - **İçerik veriden üretilir:** Tüm prosedür metinleri, başvuru bilgileri ve dilekçe şablonları tek bir JSON dosyasında (`src/data/islemler.json`). Yeni bir işlem eklemek kod yazmayı gerektirmez.
 - **Tek dilekçe motoru:** Beş ayrı dilekçe sayfası yerine `dilekce.html?tur=...` şablonu. Form alanları ve dilekçe metni JSON'dan üretilir; şablondaki her `{alan}` için formda karşılık olup olmadığı veri üretilirken kontrol edilir.
@@ -65,7 +64,7 @@ npm test          # birim testleri
 
 ```
 ├── index.html, yardim.html, prosedurler.html, islemler.html, hakkimizda.html
-├── dilekce.html, kontrol-listesi.html
+├── dilekce.html
 ├── public/images/          # statik görseller
 ├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
 ├── tests/                  # Vitest birim testleri

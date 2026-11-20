@@ -57,7 +57,6 @@ export function prosedurIcerik(veri) {
         b.islem
           ? `<div class="mt-6 flex flex-wrap gap-3">
           <a href="islemler.html?islem=${b.islem}" class="inline-block bg-lacivert text-white px-4 py-2 rounded hover:bg-lacivert-800">Başvuru yerini gör ve dilekçe hazırla</a>
-          <a href="kontrol-listesi.html?tur=${b.islem}" class="inline-block border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50"><i class="fas fa-list-check mr-2" aria-hidden="true"></i>Belge kontrol listesi</a>
         </div>`
           : ''
       }

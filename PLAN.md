@@ -100,8 +100,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Yeni işlem: **Mirasın reddi** (TMK 605–610, 615; sulh hukuk; 3 aylık süre; hükmen ret kapsam dışı olarak açıklandı)
 - [x] Yeni işlem: **Kadın için bekleme süresinin kaldırılması** (TMK 132; aile mahkemesi; AYM 2025/181 ile kural yürürlükte)
 - [x] **Yönlendirme sihirbazı** (`yardim.html`, menüde "İşlem Bul"): sorular → "Bu işlem için gelmişsiniz" veya bilgi sonucu; veri `islemler.json > sihirbaz`
-- [x] **Belge kontrol listesi** (`kontrol-listesi.html?tur=...`): işaretlenebilir, yazdırılabilir, ilerleme çubuğu; işaretler tarayıcıda saklanır (kişisel veri yok)
-- [x] Belgeler başvuru metinlerinden ayrıldı → `belgeler` alanı (pencere, kontrol listesi ve sihirbaz aynı kaynaktan)
+- [x] ~~Belge kontrol listesi~~ → Umut'un kararıyla kaldırıldı (20 Kasım 2026). Belgeler işlem penceresinde bilgi olarak gösterilmeye devam ediyor.
+- [x] Belgeler başvuru metinlerinden ayrıldı → `belgeler` alanı
 - [x] Dilekçe motoru: seçim (açılır liste) alanı, boş isteğe bağlı alanın satırı otomatik çıkar, 3 aylık süre için **uyarı** (kesin hesap değil)
 - [x] Testler 42 → 100 (sihirbaz ağacı bütünlüğü, belgeler, alan tipleri, Font Awesome ikonlarının varlığı)
 - [x] Menü 768/1024/1280 genişlikte taşmıyor
