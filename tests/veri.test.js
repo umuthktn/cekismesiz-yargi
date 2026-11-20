@@ -52,3 +52,58 @@ describe('build sırasında üretilen HTML', () => {
     expect(ustMenu('prosedurler')).toMatch(/href="prosedurler\.html" aria-current="page"/);
   });
 });
+
+describe('belgeler', () => {
+  it.each(veri.islemler.map((i) => [i.id, i]))('%s işleminin en az bir belgesi var', (_, i) => {
+    expect(i.belgeler.length).toBeGreaterThan(0);
+    for (const b of i.belgeler) expect(b.metin).toBeTruthy();
+  });
+});
+
+describe('dilekçe alanları', () => {
+  const tipler = new Set(['text', 'tc', 'date', 'textarea', 'secim']);
+  it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s: alan tipleri geçerli, seçim alanlarının seçenekleri var', (_, d) => {
+    for (const a of d.alanlar) {
+      expect(tipler.has(a.tip), `${a.id}: ${a.tip}`).toBe(true);
+      if (a.tip === 'secim') expect(a.secenekler?.length).toBeGreaterThan(1);
+    }
+  });
+});
+
+describe('yönlendirme sihirbazı', () => {
+  const { sorular, bilgiler, baslangic } = veri.sihirbaz;
+  const islemler = new Set(veri.islemler.map((i) => i.id));
+
+  it('her seçenek var olan bir soruya, işleme veya bilgiye gider', () => {
+    for (const [id, s] of Object.entries(sorular)) {
+      for (const sec of s.secenekler) {
+        const hedefler = [sec.sonraki, sec.islem, sec.bilgi].filter(Boolean);
+        expect(hedefler, `${id}: ${sec.metin}`).toHaveLength(1);
+        if (sec.sonraki) expect(sorular[sec.sonraki], sec.sonraki).toBeDefined();
+        if (sec.islem) expect(islemler.has(sec.islem), sec.islem).toBe(true);
+        if (sec.bilgi) expect(bilgiler[sec.bilgi], sec.bilgi).toBeDefined();
+      }
+    }
+  });
+
+  it('bütün sorulara başlangıçtan ulaşılabilir ve her işleme bir yol var', () => {
+    const ulasilan = new Set();
+    const ulasilanIslem = new Set();
+    const sira = [baslangic];
+    while (sira.length) {
+      const id = sira.pop();
+      if (ulasilan.has(id)) continue;
+      ulasilan.add(id);
+      for (const sec of sorular[id].secenekler) {
+        if (sec.sonraki) sira.push(sec.sonraki);
+        if (sec.islem) ulasilanIslem.add(sec.islem);
+      }
+    }
+    expect([...ulasilan].sort()).toEqual(Object.keys(sorular).sort());
+    expect([...ulasilanIslem].sort()).toEqual([...islemler].sort());
+  });
+
+  it('bilgi sonuçlarındaki ilgili işlemler tanımlı', () => {
+    for (const b of Object.values(bilgiler)) if (b.islem) expect(islemler.has(b.islem), b.islem).toBe(true);
+  });
+});

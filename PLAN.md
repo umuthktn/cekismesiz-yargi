@@ -96,6 +96,23 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Performanstaki kayıp yerel test sunucusundan (sıkıştırma/önbellek yok); Vercel/Netlify bunları otomatik sağlar → Faz 4'te tekrar ölçülecek
 - [ ] sitemap.xml, robots.txt ve og:image'ın tam adresi → alan adı belli olunca (Faz 4)
 
+### Faz 3.5 — İçerik ve özellik genişletme ✅ (20 Kasım 2026)
+- [x] Yeni işlem: **Mirasın reddi** (TMK 605–610, 615; sulh hukuk; 3 aylık süre; hükmen ret kapsam dışı olarak açıklandı)
+- [x] Yeni işlem: **Kadın için bekleme süresinin kaldırılması** (TMK 132; aile mahkemesi; AYM 2025/181 ile kural yürürlükte)
+- [x] **Yönlendirme sihirbazı** (`yardim.html`, menüde "İşlem Bul"): sorular → "Bu işlem için gelmişsiniz" veya bilgi sonucu; veri `islemler.json > sihirbaz`
+- [x] **Belge kontrol listesi** (`kontrol-listesi.html?tur=...`): işaretlenebilir, yazdırılabilir, ilerleme çubuğu; işaretler tarayıcıda saklanır (kişisel veri yok)
+- [x] Belgeler başvuru metinlerinden ayrıldı → `belgeler` alanı (pencere, kontrol listesi ve sihirbaz aynı kaynaktan)
+- [x] Dilekçe motoru: seçim (açılır liste) alanı, boş isteğe bağlı alanın satırı otomatik çıkar, 3 aylık süre için **uyarı** (kesin hesap değil)
+- [x] Testler 42 → 100 (sihirbaz ağacı bütünlüğü, belgeler, alan tipleri, Font Awesome ikonlarının varlığı)
+- [x] Menü 768/1024/1280 genişlikte taşmıyor
+
+### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
+- [ ] **İçerikte hata bildir bağlantısı → EN SON yapılacak. Umut'a hatırlat!** (GitHub Issues'a bağlanacak; repo açılınca)
+- [ ] **Yapay zekâ yönlendirme asistanı** → bir sonraki adımda konuşulacak (Faz 5)
+- [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
+- [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var
+- [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
+
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü

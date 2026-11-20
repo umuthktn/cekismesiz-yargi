@@ -32,6 +32,15 @@ export function gelecekteMi(iso, bugun = new Date()) {
   return iso > bugunIso;
 }
 
+/** Tarihe takvim olarak `ay` ay ekler ("2026-01-31" + 1 ay → 2026-02-28 gibi ay sonuna sabitlenir). */
+export function ayEkle(iso, ay) {
+  const [y, a, g] = iso.split('-').map(Number);
+  const hedef = new Date(y, a - 1 + ay, 1);
+  const sonGun = new Date(hedef.getFullYear(), hedef.getMonth() + 1, 0).getDate();
+  hedef.setDate(Math.min(g, sonGun));
+  return hedef;
+}
+
 /**
  * Tek bir alanın değerini, JSON'daki alan tanımına göre denetler.
  * Hata yoksa null, varsa kullanıcıya gösterilecek mesajı döner.
@@ -42,6 +51,8 @@ export function alanDenetle(alan, deger, bugun = new Date()) {
   if (alan.tip === 'tc' && !tcGecerliMi(v)) return `${alan.etiket} geçerli görünmüyor (11 hane ve doğrulama kuralına uymalı).`;
   if (alan.tip === 'date') {
     if (gelecekteMi(v, bugun)) return `${alan.etiket} ileri bir tarih olamaz.`;
+    // Kaba bir süre uyarısıdır, kesin hesap değildir: sürenin başlangıcı ve tatil kuralları kişiye göre değişebilir
+    if (alan.sureUyarisi && bugun > ayEkle(v, alan.sureUyarisi.ay)) return alan.sureUyarisi.mesaj;
     if (alan.yasKurali) {
       const yas = yasHesapla(v, bugun);
       const k = alan.yasKurali;

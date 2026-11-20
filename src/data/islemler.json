@@ -190,18 +190,36 @@
               "harita": "{yer} adliyesi"
             }
           ]
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "T.C. kimlik numaralı kimlik belgeniz",
+          "grup": "Noterden alacaksanız"
         },
         {
-          "tip": "altBaslik",
-          "metin": "Notere götürmeniz gerekenler:"
+          "metin": "Vefat eden kişinin T.C. kimlik numarası",
+          "grup": "Noterden alacaksanız"
         },
         {
-          "tip": "liste",
-          "maddeler": [
-            "T.C. kimlik numaralı kimlik belgeniz",
-            "Vefat eden kişinin T.C. kimlik numarası",
-            "Vekil aracılığıyla başvuruluyorsa yetkiyi açıkça içeren vekâletname"
-          ]
+          "metin": "Vekil aracılığıyla başvuruluyorsa yetkiyi açıkça içeren vekâletname",
+          "grup": "Noterden alacaksanız"
+        },
+        {
+          "metin": "Mirasçılık belgesi talep dilekçesi",
+          "grup": "Mahkemeden alacaksanız"
+        },
+        {
+          "metin": "Kimlik belgeniz",
+          "grup": "Mahkemeden alacaksanız"
+        },
+        {
+          "metin": "Noterin belge vermemesine yol açan durumu gösteren belgeler (varsa)",
+          "grup": "Mahkemeden alacaksanız"
+        },
+        {
+          "metin": "Harç ve gider avansı",
+          "grup": "Mahkemeden alacaksanız"
         }
       ],
       "dilekce": {
@@ -266,6 +284,181 @@
         ],
         "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
         "sonuc": "Yukarıda açıklanan nedenlerle, miras bırakan {muteveffaAdSoyad}'ın mirasçılarını ve miras paylarını gösteren mirasçılık belgesi verilmesini saygılarımla arz ve talep ederim."
+      }
+    },
+    {
+      "id": "mirasin-reddi",
+      "bolumId": "mirasin-reddi",
+      "baslik": "Mirasın Reddi (Reddi Miras)",
+      "kisaBaslik": "Mirasın Reddi",
+      "ikon": "fa-file-circle-xmark",
+      "ozet": "Vefat eden yakınınızın borçlarını üstlenmemek için mirası 3 ay içinde reddetme.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Mirasın reddi, mirasçının miras bırakandan kalan malları ve borçları kabul etmediğini beyan etmesidir (TMK m. 605). Mirası reddeden kişi mirasçılık sıfatını kaybeder: ne mallardan pay alır ne de borçlardan sorumlu olur. Özellikle borçları mallarından fazla olan (borca batık) terekelerde mirasçıyı korur."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Süre: 3 ay",
+            "metin": "Yasal mirasçılar için süre, miras bırakanın ölümünü öğrendikleri tarihten; vasiyetnameyle atanmış mirasçılar için mirasçı olduklarının kendilerine bildirildiği tarihten başlar (TMK m. 606). Süre içinde reddedilmeyen miras kabul edilmiş sayılır. Önemli sebepler varsa sulh hâkimi süreyi uzatabilir veya yeni bir süre verebilir (TMK m. 615)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Nereye ve Nasıl Başvurulur?"
+          },
+          {
+            "tip": "p",
+            "html": "Ret beyanı, miras bırakanın <strong>son yerleşim yerindeki sulh hukuk mahkemesine</strong> sözlü veya yazılı olarak yapılır. Ret kayıtsız ve şartsız olmalıdır; mirasın bir kısmı kabul edilip bir kısmı reddedilemez. Mahkeme beyanı tutanağa geçirir ve özel kütüğe kaydeder; isteyen mirasçıya reddi gösteren bir belge verilir (TMK m. 609). Noterde yapılan ret beyanı geçerli değildir."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Reddetmeden önce mirası sahiplenmeyin",
+            "metin": "Süre dolmadan tereke mallarını sahiplenen, örneğin satan veya kendi malı gibi kullanan mirasçı, reddetme hakkını kaybedebilir (TMK m. 610)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "İşlem Adımları"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Beyan",
+                "aciklama": "Ret dilekçesi sulh hukuk mahkemesine verilir veya ret mahkemede sözlü olarak beyan edilir."
+              },
+              {
+                "baslik": "Harç ve masraflar",
+                "aciklama": "Başvuru harcı ve gider avansı ödenir."
+              },
+              {
+                "baslik": "Tutanak ve tescil",
+                "aciklama": "Hâkim ret beyanını tutanakla tespit eder; süresinde yapılan ret özel kütüğe yazılır."
+              },
+              {
+                "baslik": "Belgenin alınması",
+                "aciklama": "İsteyen mirasçıya reddi gösteren belge verilir. Bu belge alacaklılara karşı kullanılabilir."
+              }
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Süre geçtiyse: hükmen ret",
+            "metin": "Miras bırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse veya resmen tespit edilmişse miras reddedilmiş sayılır (TMK m. 605/2). Bu yol için süre sınırı yoktur; ancak asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Bir avukattan veya baroların adli yardım bürolarından destek almanız önerilir."
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 605–610"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 615"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {yer} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>miras bırakanın son yerleşim yeri</strong> olmalıdır."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "uyari",
+          "html": "Süre 3 aydır ve ölümü öğrendiğiniz tarihten başlar. Son güne bırakmayın; o tarihe kadar tereke mallarını satmayın ve kullanmayın."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Mirasın reddi dilekçesi (veya mahkemede sözlü beyan)"
+        },
+        {
+          "metin": "Kimlik belgeniz"
+        },
+        {
+          "metin": "Miras bırakanın ölüm tarihini gösteren belge veya nüfus kayıt örneği"
+        },
+        {
+          "metin": "Harç ve gider avansı"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Mirasın Reddi Dilekçesi",
+        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "taraf": "TALEP EDEN",
+        "not": "Dilekçe, miras bırakanın son yerleşim yerindeki sulh hukuk mahkemesine verilir. Süre, ölümü öğrendiğiniz tarihten itibaren 3 aydır.",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "muteveffaAdSoyad",
+            "etiket": "Vefat Eden Kişinin Ad Soyadı",
+            "tip": "text"
+          },
+          {
+            "id": "muteveffaTcNo",
+            "etiket": "Vefat Eden Kişinin T.C. Kimlik No",
+            "tip": "tc",
+            "istege": true
+          },
+          {
+            "id": "olumTarihi",
+            "etiket": "Ölüm Tarihi",
+            "tip": "date"
+          },
+          {
+            "id": "ogrenmeTarihi",
+            "etiket": "Ölümü Öğrendiğiniz Tarih",
+            "tip": "date",
+            "sureUyarisi": {
+              "ay": 3,
+              "mesaj": "Ölümü öğrendiğiniz tarihin üzerinden 3 aydan fazla zaman geçmiş görünüyor. Süre kaçırılmış olabilir; bir avukata danışmanızı öneririz."
+            }
+          },
+          {
+            "id": "mirasciSifati",
+            "etiket": "Mirasçılık Sıfatınız",
+            "tip": "text",
+            "ipucu": "örn. oğlu, eşi, kardeşi"
+          }
+        ],
+        "konu": "TMK m. 605 ve devamı uyarınca mirasın reddi beyanıdır.",
+        "aciklamalar": [
+          "Miras bırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
+          "Miras bırakanın T.C. kimlik numarası: {muteveffaTcNo}",
+          "Talep eden, miras bırakanın {mirasciSifati} sıfatıyla yasal mirasçısıdır ve ölümü {ogrenmeTarihi} tarihinde öğrenmiştir. Bu beyan, TMK m. 606'da öngörülen üç aylık süre içinde yapılmaktadır.",
+          "Talep eden, miras bırakanın mirasını kayıtsız ve şartsız olarak reddetmektedir."
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 605, 606, 609; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
+        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin miras bırakan {muteveffaAdSoyad}'ın mirasını kayıtsız ve şartsız reddettiğinin tespitine, ret beyanının tutanağa geçirilerek özel kütüğe tesciline ve talep edene reddi gösteren belge verilmesine karar verilmesini saygılarımla arz ve talep ederim."
       }
     },
     {
@@ -370,18 +563,20 @@
         {
           "tip": "uyari",
           "html": "Adınız nüfus kütüğüne dayanak belgedekinden farklı (hatalı) yazılmışsa bu bir değiştirme değil düzeltmedir; önce nüfus müdürlüğüne başvurun."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Dava dilekçesi (mevcut ad, istenen yeni ad ve haklı sebep açıkça yazılmalı)"
         },
         {
-          "tip": "altBaslik",
-          "metin": "Hazırlamanız gerekenler:"
+          "metin": "Kimlik belgesi"
         },
         {
-          "tip": "liste",
-          "maddeler": [
-            "Dava dilekçesi (mevcut ad, istenen yeni ad ve haklı sebep açıkça yazılmalı)",
-            "Kimlik belgesi",
-            "Haklı sebebi destekleyen deliller: yeni adla tanındığınızı gösteren belgeler, tanık listesi vb."
-          ]
+          "metin": "Haklı sebebi destekleyen deliller: yeni adla tanındığınızı gösteren belgeler, tanık listesi vb."
+        },
+        {
+          "metin": "Harç ve gider avansı"
         }
       ],
       "dilekce": {
@@ -539,21 +734,22 @@
           ]
         },
         {
-          "tip": "altBaslik",
-          "metin": "Hazırlamanız gerekenler:"
-        },
-        {
-          "tip": "liste",
-          "maddeler": [
-            "Kimlik belgesi ve nüfus kayıt örneği",
-            "Tapu senedi veya tapu kaydı bilgileri (ada, parsel, cilt, sayfa)",
-            "Hatanın ne olduğunu gösteren belgeler (eski kimlik, vergi ve belediye kayıtları vb.)",
-            "Mirasçı olarak başvuruluyorsa mirasçılık belgesi"
-          ]
-        },
-        {
           "tip": "not",
           "html": "Bu yol yalnızca kimlik bilgisi hataları içindir. Mülkiyetin kime ait olduğu tartışmalıysa (tapu iptal ve tescil) konu çekişmeli bir davadır ve bu sitenin kapsamı dışındadır."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Kimlik belgesi ve nüfus kayıt örneği"
+        },
+        {
+          "metin": "Tapu senedi veya tapu kaydı bilgileri (ada, parsel, cilt, sayfa)"
+        },
+        {
+          "metin": "Hatanın ne olduğunu gösteren belgeler (eski kimlik, vergi ve belediye kayıtları vb.)"
+        },
+        {
+          "metin": "Mirasçı olarak başvuruluyorsa mirasçılık belgesi"
         }
       ],
       "dilekce": {
@@ -615,7 +811,8 @@
         ],
         "konu": "Tapu kaydındaki kimlik bilgilerinin nüfus kaydına uygun olarak düzeltilmesi talebidir.",
         "aciklamalar": [
-          "Davacı, {tasinmaz} (cilt/sayfa: {ciltSayfa}) taşınmazın tapu kaydında malik olarak görünmektedir.",
+          "Davacı, {tasinmaz} taşınmazın tapu kaydında malik olarak görünmektedir.",
+          "Tapu kaydının cilt/sayfa bilgisi: {ciltSayfa}",
           "Tapu kaydındaki kimlik bilgileri davacının nüfus kaydıyla uyuşmamaktadır. Tapuda: {hataliBilgi}",
           "Nüfus kaydındaki doğru bilgi: {dogruBilgi}"
         ],
@@ -707,19 +904,20 @@
               "harita": "{yer} adliyesi"
             }
           ]
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Ergin kılınma talep dilekçesi (gerekçesiyle birlikte)"
         },
         {
-          "tip": "altBaslik",
-          "metin": "Hazırlamanız gerekenler:"
+          "metin": "Küçüğün ve velinin kimlik belgeleri"
         },
         {
-          "tip": "liste",
-          "maddeler": [
-            "Ergin kılınma talep dilekçesi (gerekçesiyle birlikte)",
-            "Küçüğün ve velinin kimlik belgeleri",
-            "Velinin rızası (mahkeme veliyi ayrıca dinler)",
-            "Talebin gerekçesini destekleyen belgeler (varsa)"
-          ]
+          "metin": "Velinin rızası (mahkeme veliyi ayrıca dinler)"
+        },
+        {
+          "metin": "Talebin gerekçesini destekleyen belgeler (varsa)"
         }
       ],
       "dilekce": {
@@ -878,18 +1076,17 @@
               "harita": "{yer} adliyesi"
             }
           ]
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Evlenme izni talep dilekçesi"
         },
         {
-          "tip": "altBaslik",
-          "metin": "Hazırlamanız gerekenler:"
+          "metin": "Kimlik belgeleri"
         },
         {
-          "tip": "liste",
-          "maddeler": [
-            "Evlenme izni talep dilekçesi",
-            "Kimlik belgeleri",
-            "Olağanüstü durumu ve pek önemli sebebi gösteren belgeler"
-          ]
+          "metin": "Olağanüstü durumu ve pek önemli sebebi gösteren belgeler"
         }
       ],
       "dilekce": {
@@ -951,6 +1148,185 @@
         "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 124/2; 4787 sayılı Kanun m. 4",
         "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin evlenmesine izin verilmesini saygılarımla arz ve talep ederim."
       }
+    },
+    {
+      "id": "bekleme",
+      "bolumId": "bekleme-suresi",
+      "baslik": "Kadın İçin Bekleme Süresinin (İddet Müddeti) Kaldırılması",
+      "kisaBaslik": "Bekleme Süresinin Kaldırılması",
+      "ikon": "fa-calendar-xmark",
+      "ozet": "Evliliği sona eren kadının 300 günlük bekleme süresinin mahkeme kararıyla kaldırılması.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Evliliği sona eren kadın, evliliğin sona ermesinden itibaren 300 gün geçmeden yeniden evlenemez; doğum yaparsa süre sona erer (TMK m. 132). Halk arasında bu süreye \"iddet müddeti\" denir. Boşanmada süre, boşanma kararının kesinleştiği tarihten başlar."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Kural yürürlükte",
+            "metin": "Anayasa Mahkemesi 2025 yılında bu kuralı inceledi ve iptal etmedi. Bekleme süresi bugün de uygulanmaktadır."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Süre Hangi Hâllerde Kaldırılır?"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Kadının önceki evliliğinden <strong>gebe olmadığının anlaşılması</strong>: Uygulamada kadın hastalıkları ve doğum uzmanından alınan sağlık raporu istenir.",
+              "Evliliği sona eren eşlerin <strong>yeniden birbiriyle evlenmek istemesi</strong>: Bu durumda sağlık raporu gerekmez."
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Nereye Başvurulur?"
+          },
+          {
+            "tip": "p",
+            "html": "Talep eden kadının yerleşim yerindeki <strong>aile mahkemesine</strong> dilekçeyle başvurulur. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 4). Karşı taraf yoktur; bu bir çekişmesiz yargı işidir (HMK m. 382)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "İşlem Adımları"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Sağlık raporu",
+                "aciklama": "Gebe olunmadığını gösteren sağlık raporu alınır. Eski eşle yeniden evlenilecekse bu adım gerekmez."
+              },
+              {
+                "baslik": "Dilekçe ve başvuru",
+                "aciklama": "Dilekçe, kesinleşme şerhli boşanma kararı (veya ölüm kaydı) ve diğer belgelerle aile mahkemesine verilir; harç ödenir."
+              },
+              {
+                "baslik": "Mahkemenin incelemesi",
+                "aciklama": "Mahkeme belgeleri inceler; gerekirse sağlık raporu için kendisi sevk yazabilir."
+              },
+              {
+                "baslik": "Karar",
+                "aciklama": "Şartlar varsa mahkeme bekleme süresini kaldırır; karardan sonra evlenme başvurusu yapılabilir."
+              }
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 132"
+          },
+          {
+            "kanun": "AMK",
+            "madde": "m. 4"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {yer} Aile Mahkemesi. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. Kendi yerleşim yerinizdeki mahkemeye başvurursunuz."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "uyari",
+          "html": "Eski eşinizle yeniden evlenecekseniz sağlık raporu gerekmez."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Bekleme süresinin kaldırılması dilekçesi"
+        },
+        {
+          "metin": "Kesinleşme şerhli boşanma kararı (eşin vefatı hâlinde ölüm kaydı)"
+        },
+        {
+          "metin": "Nüfus kayıt örneği"
+        },
+        {
+          "metin": "Kimlik belgesi"
+        },
+        {
+          "metin": "Gebe olunmadığını gösteren sağlık raporu (eski eşle yeniden evlenilecekse gerekmez)"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Bekleme Süresinin Kaldırılması Dilekçesi",
+        "mahkeme": "AİLE MAHKEMESİ",
+        "taraf": "TALEP EDEN",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "sonaErme",
+            "etiket": "Evlilik Nasıl Sona Erdi?",
+            "tip": "secim",
+            "secenekler": [
+              "boşanma kararının kesinleşmesi",
+              "eşin vefatı"
+            ]
+          },
+          {
+            "id": "sonaErmeTarihi",
+            "etiket": "Evliliğin Sona Erdiği Tarih",
+            "tip": "date",
+            "ipucu": "boşanmada kesinleşme tarihi"
+          },
+          {
+            "id": "kaldirmaSebebi",
+            "etiket": "Kaldırma Sebebi",
+            "tip": "secim",
+            "genis": true,
+            "secenekler": [
+              "talep edenin önceki evliliğinden gebe olmadığının sağlık raporuyla anlaşılması",
+              "talep edenin evliliği sona eren eşiyle yeniden evlenmek istemesi"
+            ]
+          },
+          {
+            "id": "ekAciklama",
+            "etiket": "Ek Açıklama",
+            "tip": "textarea",
+            "genis": true,
+            "istege": true,
+            "ipucu": "örn. boşanma kararını veren mahkeme ve dosya numarası"
+          }
+        ],
+        "konu": "TMK m. 132 uyarınca bekleme süresinin kaldırılması talebidir.",
+        "aciklamalar": [
+          "Talep edenin evliliği {sonaErmeTarihi} tarihinde {sonaErme} ile sona ermiştir.",
+          "TMK m. 132 uyarınca işlemekte olan üç yüz günlük bekleme süresinin kaldırılması sebebi: {kaldirmaSebebi}.",
+          "{ekAciklama}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 132; 4787 sayılı Kanun m. 4; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
+        "sonuc": "Yukarıda açıklanan nedenlerle, talep eden hakkında işlemekte olan bekleme süresinin kaldırılmasına karar verilmesini saygılarımla arz ve talep ederim."
+      }
     }
   ],
   "sss": [
@@ -967,6 +1343,10 @@
       "cevap": "Veraset ilamı noterden veya sulh hukuk mahkemesinden alınabilir. Mirasçılık nüfus kayıtlarından açıkça anlaşılıyorsa noterden genellikle aynı gün alınabilir; aksi hâlde sulh hukuk mahkemesine başvurulur. e-Devlet yeni belge düzenlemez, yalnızca daha önce alınmış belgeleri gösterir."
     },
     {
+      "soru": "Mirası reddetmek için ne kadar sürem var?",
+      "cevap": "Yasal mirasçılar için süre, miras bırakanın ölümünü öğrendiğiniz tarihten itibaren 3 aydır (TMK m. 606). Süre geçerse miras kabul edilmiş sayılır. Ret, miras bırakanın son yerleşim yerindeki sulh hukuk mahkemesine yapılır; noterde yapılan ret geçerli değildir."
+    },
+    {
       "soru": "İsim değişikliği için haklı sebep ne olabilir?",
       "cevap": "Kanun haklı sebepleri tek tek saymaz; hâkim her olayı ayrıca değerlendirir. Uygulamada adın gülünç veya küçük düşürücü olması, kişinin uzun süredir başka bir adla tanınması ve telaffuz güçlüğü gibi durumlar haklı sebep sayılabilmektedir (TMK m. 27)."
     },
@@ -977,6 +1357,182 @@
     {
       "soru": "Evlenme izni için hangi belgeler gereklidir?",
       "cevap": "17 yaşındaki kişi için yasal temsilcinin izni yeterlidir ve mahkemeye başvurmak gerekmez. 16 yaşındaki kişi için aile mahkemesine dilekçeyle başvurulur; dilekçeye kimlik bilgileri ve olağanüstü durumu gösteren belgeler eklenir. Mahkeme gerekli gördüğü başka belgeleri de isteyebilir."
+    },
+    {
+      "soru": "Boşandıktan sonra yeniden evlenmek için 300 gün beklemek zorunda mıyım?",
+      "cevap": "Kural olarak evet (TMK m. 132). Ancak gebe olmadığınızı sağlık raporuyla gösterirseniz veya eski eşinizle yeniden evlenecekseniz aile mahkemesinden bu sürenin kaldırılmasını isteyebilirsiniz."
     }
-  ]
+  ],
+  "sihirbaz": {
+    "baslangic": "konu",
+    "sorular": {
+      "konu": {
+        "soru": "Hangi konuda yardım arıyorsunuz?",
+        "secenekler": [
+          {
+            "metin": "Vefat eden bir yakınımla ilgili (miras)",
+            "sonraki": "miras",
+            "ikon": "fa-scroll"
+          },
+          {
+            "metin": "Adım veya kimlik bilgilerim",
+            "sonraki": "kimlik",
+            "ikon": "fa-id-card"
+          },
+          {
+            "metin": "Evlilik",
+            "sonraki": "evlilik",
+            "ikon": "fa-ring"
+          },
+          {
+            "metin": "18 yaşından küçüğüm, hukuki işlemlerimi kendim yapmak istiyorum",
+            "sonraki": "ergin-yas",
+            "ikon": "fa-user-check"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "miras": {
+        "soru": "Ne yapmak istiyorsunuz?",
+        "secenekler": [
+          {
+            "metin": "Mirasçıların kim olduğunu gösteren belgeyi almak (banka, tapu, araç işlemleri için)",
+            "islem": "veraset"
+          },
+          {
+            "metin": "Mirası, özellikle borçları, kabul etmek istemiyorum",
+            "sonraki": "miras-sure"
+          },
+          {
+            "metin": "Tapuda vefat eden kişinin adı veya kimlik bilgileri yanlış yazılmış",
+            "islem": "tapu"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "miras-sure": {
+        "soru": "Vefatı öğrenmenizin üzerinden 3 ay geçti mi?",
+        "secenekler": [
+          {
+            "metin": "Hayır, 3 ay dolmadı",
+            "islem": "mirasin-reddi"
+          },
+          {
+            "metin": "Emin değilim",
+            "islem": "mirasin-reddi",
+            "not": "Sürenin hangi tarihten başladığını prosedür açıklamasında anlattık. Vakit kaybetmeden okuyun."
+          },
+          {
+            "metin": "Evet, 3 ay geçti",
+            "bilgi": "sure-gecti"
+          }
+        ]
+      },
+      "kimlik": {
+        "soru": "Durumunuz hangisi?",
+        "secenekler": [
+          {
+            "metin": "Adım doğru yazılmış ama değiştirmek istiyorum",
+            "islem": "isim"
+          },
+          {
+            "metin": "Adım nüfus kaydına yanlış (hatalı) yazılmış",
+            "bilgi": "nufus-duzeltme"
+          },
+          {
+            "metin": "Tapudaki bilgilerim nüfus kaydımla uyuşmuyor",
+            "islem": "tapu"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "evlilik": {
+        "soru": "Durumunuz hangisi?",
+        "secenekler": [
+          {
+            "metin": "Evliliğim sona erdi; 300 gün dolmadan yeniden evlenmek istiyorum",
+            "islem": "bekleme"
+          },
+          {
+            "metin": "18 yaşından küçüğüm ve evlenmek istiyorum",
+            "sonraki": "evlenme-yas"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "evlenme-yas": {
+        "soru": "Kaç yaşındasınız?",
+        "secenekler": [
+          {
+            "metin": "17 yaşındayım",
+            "bilgi": "yasal-temsilci-izni"
+          },
+          {
+            "metin": "16 yaşındayım",
+            "islem": "evlenme"
+          },
+          {
+            "metin": "16 yaşından küçüğüm",
+            "bilgi": "evlenme-mumkun-degil"
+          }
+        ]
+      },
+      "ergin-yas": {
+        "soru": "Kaç yaşındasınız?",
+        "secenekler": [
+          {
+            "metin": "15, 16 veya 17 yaşındayım",
+            "islem": "ergin"
+          },
+          {
+            "metin": "15 yaşından küçüğüm",
+            "bilgi": "ergin-mumkun-degil"
+          }
+        ]
+      }
+    },
+    "bilgiler": {
+      "kapsam-disi": {
+        "baslik": "Bu konu sitemizin kapsamında değil",
+        "metin": "Bu rehber şimdilik yalnızca aşağıdaki çekişmesiz yargı işlerini kapsıyor. Durumunuz bunlardan biri değilse bir avukata veya baroların adli yardım bürolarına başvurmanızı öneririz. Tüm işlemleri <a href=\"prosedurler.html\" class=\"underline\">prosedürler sayfasında</a> görebilirsiniz."
+      },
+      "sure-gecti": {
+        "baslik": "3 aylık süre geçtiyse: hükmen ret",
+        "metin": "Süre geçtiyse miras kural olarak kabul edilmiş sayılır. Ancak miras bırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse \"hükmen ret\" yoluna başvurulabilir (TMK m. 605/2). Bu, asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Ayrıca önemli bir sebep varsa sulh hâkimi süreyi uzatabilir (TMK m. 615). Vakit kaybetmeden bir avukata veya baroların adli yardım bürolarına danışın.",
+        "islem": "mirasin-reddi"
+      },
+      "nufus-duzeltme": {
+        "baslik": "Bu bir değiştirme değil, düzeltme",
+        "metin": "Adınız dayanak belgede doğru yazıldığı hâlde nüfus kütüğüne hatalı geçmişse bu bir maddi hatadır. Önce ilçe nüfus müdürlüğüne başvurun; bu tür hatalar çoğu zaman idari olarak düzeltilir ve dava gerekmez.",
+        "islem": "isim"
+      },
+      "yasal-temsilci-izni": {
+        "baslik": "Mahkeme izni gerekmez",
+        "metin": "17 yaşını doldurmuş kişi, yasal temsilcisinin (veli veya vasi) izniyle evlenebilir; mahkemeye başvurmanız gerekmez (TMK m. 124, 126).",
+        "islem": "evlenme"
+      },
+      "evlenme-mumkun-degil": {
+        "baslik": "Evlenme mümkün değil",
+        "metin": "Türk Medeni Kanunu'na göre 16 yaşını doldurmamış kişinin evlenmesine hiçbir şekilde izin verilemez (TMK m. 124).",
+        "islem": "evlenme"
+      },
+      "ergin-mumkun-degil": {
+        "baslik": "Ergin kılınma için yaş yeterli değil",
+        "metin": "Mahkeme kararıyla ergin kılınabilmek için 15 yaşın doldurulmuş olması gerekir (TMK m. 12).",
+        "islem": "ergin"
+      }
+    }
+  }
 }

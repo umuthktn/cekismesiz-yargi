@@ -23,6 +23,8 @@ function alanHtml(a) {
   let girdi;
   if (a.tip === 'textarea') girdi = `<textarea ${ortak} rows="3"></textarea>`;
   else if (a.tip === 'date') girdi = `<input type="date" ${ortak}>`;
+  else if (a.tip === 'secim')
+    girdi = `<select ${ortak}><option value="">Seçiniz</option>${a.secenekler.map((s) => `<option>${kacis(s)}</option>`).join('')}</select>`;
   else if (a.tip === 'tc') girdi = `<input type="text" inputmode="numeric" maxlength="11" autocomplete="off" ${ortak}>`;
   else girdi = `<input type="text" ${ortak}>`;
   const istege = a.istege ? ' <span class="font-normal text-gray-500">(isteğe bağlı)</span>' : '';
@@ -54,6 +56,10 @@ function dilekceKur(islem) {
     return v;
   }
 
+  // İsteğe bağlı bir alanı kullanan satır, o alan boşsa dilekçeden tamamen çıkarılır
+  const istegeBagli = new Set(d.alanlar.filter((a) => a.istege).map((a) => a.id));
+  const bosIstegeBagliVar = (satir, v) => [...satir.matchAll(/\{(\w+)\}/g)].some(([, k]) => istegeBagli.has(k) && !v[k]);
+
   // Boş alanlar önizlemede gri yer tutucu olarak görünür, PDF'te de ne eksik olduğu belli olur
   const bos = (k) => `<span class="text-gray-500">[${kacis(etiketler[k] ?? k)}]</span>`;
 
@@ -69,13 +75,17 @@ function dilekceKur(islem) {
       </div>
       ${d.davali ? `<div><p class="font-semibold">DAVALI</p><p>${doldur(d.davali)}</p></div>` : ''}
       <div><p class="font-semibold">KONU</p><p>${kacis(d.konu)}</p></div>
-      <div><p class="font-semibold">AÇIKLAMALAR</p><ol class="list-decimal pl-5 space-y-2">${d.aciklamalar.map((a) => `<li>${doldur(a)}</li>`).join('')}</ol></div>
+      <div><p class="font-semibold">AÇIKLAMALAR</p><ol class="list-decimal pl-5 space-y-2">${d.aciklamalar
+        .filter((a) => !bosIstegeBagliVar(a, v))
+        .map((a) => `<li>${doldur(a)}</li>`)
+        .join('')}</ol></div>
       <div><p class="font-semibold">HUKUKİ NEDENLER</p><p>${kacis(d.hukukiNedenler)}</p></div>
       <div><p class="font-semibold">SONUÇ VE İSTEM</p><p>${doldur(d.sonuc)}</p></div>
       <p class="text-right pt-6">${new Date().toLocaleDateString('tr-TR')}<br>${kacis(basHarfBuyuk(d.taraf))}<br>${v.adSoyad ? kacis(v.adSoyad) : bos('adSoyad')}<br>İmza</p>`;
   }
 
   $('dilekce-form').addEventListener('input', onizle);
+  $('dilekce-form').addEventListener('change', onizle);
   onizle();
 
   // ---------- Doğrulama ----------

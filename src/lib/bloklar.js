@@ -92,3 +92,25 @@ export function basvuruBloklari(bloklar, yer) {
     })
     .join('');
 }
+
+/** Belgeleri gruplarına göre ayırır: [{ grup, belgeler: [...] }] (grubu olmayanlar tek grupta toplanır) */
+export function belgeGruplari(belgeler) {
+  const gruplar = [];
+  for (const b of belgeler) {
+    const ad = b.grup ?? null;
+    let g = gruplar.find((x) => x.grup === ad);
+    if (!g) gruplar.push((g = { grup: ad, belgeler: [] }));
+    g.belgeler.push(b);
+  }
+  return gruplar;
+}
+
+/** İşlem penceresindeki kısa belge listesi (işaretlenemez) */
+export function belgeListesi(belgeler) {
+  return belgeGruplari(belgeler)
+    .map(
+      (g) => `${g.grup ? `<p class="font-medium mt-3 mb-1">${g.grup}:</p>` : ''}
+      <ul class="list-disc pl-5 space-y-1">${g.belgeler.map((b) => `<li>${b.metin}</li>`).join('')}</ul>`,
+    )
+    .join('');
+}

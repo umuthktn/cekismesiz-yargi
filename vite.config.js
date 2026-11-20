@@ -5,7 +5,7 @@ import { altBilgi, ustMenu } from './src/render/kabuk.js';
 import { hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
-const sayfalar = ['index', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
+const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce', 'kontrol-listesi'];
 
 const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/islemler.json'), 'utf8'));
 

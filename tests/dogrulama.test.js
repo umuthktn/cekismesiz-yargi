@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alanDenetle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
+import { alanDenetle, ayEkle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
 
 describe('tcGecerliMi', () => {
   it('algoritmaya uyan numarayı kabul eder', () => {
@@ -40,4 +40,17 @@ describe('alanDenetle', () => {
   it('yaş alt sınırı', () => expect(alanDenetle(ergin, '2012-01-01', bugun)).toBe('küçük'));
   it('yaş üst sınırı', () => expect(alanDenetle(ergin, '2008-01-01', bugun)).toBe('büyük'));
   it('uygun yaş', () => expect(alanDenetle(ergin, '2010-06-01', bugun)).toBeNull());
+});
+
+describe('ayEkle ve süre uyarısı', () => {
+  it('ay sonuna sabitler', () => expect(ayEkle('2026-01-31', 1).getDate()).toBe(28));
+  it('normal ekleme', () => expect(ayEkle('2026-08-20', 3).toDateString()).toBe(new Date(2026, 10, 20).toDateString()));
+  const alan = { etiket: 'Öğrenme', tip: 'date', sureUyarisi: { ay: 3, mesaj: 'geçmiş' } };
+  const bugun = new Date(2026, 10, 20);
+  it('3 aydan fazla geçtiyse uyarır', () => expect(alanDenetle(alan, '2026-08-01', bugun)).toBe('geçmiş'));
+  it('3 ay dolmadıysa uyarmaz', () => expect(alanDenetle(alan, '2026-09-01', bugun)).toBeNull());
+});
+
+describe('seçim alanı', () => {
+  it('boş seçim zorunluysa uyarır', () => expect(alanDenetle({ etiket: 'Sebep', tip: 'secim' }, '')).toMatch(/boş/));
 });

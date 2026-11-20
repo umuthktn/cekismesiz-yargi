@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çekişmesiz Yargı Rehberi | Belge Kontrol Listesi</title>
+    <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <meta name="description" content="Başvurunuz için gereken belgeleri tek tek işaretleyin, eksik kalmasın. Listeyi yazdırıp yanınıza alabilirsiniz.">
+    <meta name="theme-color" content="#1E3A8A">
+    <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Çekişmesiz Yargı Rehberi">
+    <meta property="og:title" content="Çekişmesiz Yargı Rehberi | Belge Kontrol Listesi">
+    <meta property="og:description" content="Başvurunuz için gereken belgeleri tek tek işaretleyin, eksik kalmasın. Listeyi yazdırıp yanınıza alabilirsiniz.">
+    <meta property="og:image" content="/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!--@menu:islemler-->
+
+    <main class="py-10 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="no-print flex flex-wrap gap-4 justify-between items-center mb-6">
+                <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
+                <div class="flex gap-2">
+                    <button id="temizle" type="button" class="bg-white border border-gray-400 px-4 py-2 rounded hover:bg-gray-100">İşaretleri temizle</button>
+                    <button id="yazdir" type="button" class="bg-bakir-700 text-white px-4 py-2 rounded hover:bg-bakir-800"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
+                </div>
+            </div>
+            <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h1 id="liste-baslik" class="text-2xl font-bold text-lacivert mb-1">Belge Kontrol Listesi</h1>
+                <p id="liste-alt" class="text-gray-600 mb-4"></p>
+                <div class="no-print mb-6">
+                    <div class="flex justify-between text-sm mb-1"><span>Hazır olan belgeler</span><span id="ilerleme-metin" aria-live="polite"></span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2"><div id="ilerleme-cubuk" class="bg-lacivert h-2 rounded-full transition-all duration-300" style="width:0%"></div></div>
+                </div>
+                <div id="liste"></div>
+                <div id="liste-baglantilar" class="no-print mt-8 pt-6 border-t border-gray-200 flex flex-wrap gap-3"></div>
+                <p class="mt-6 text-sm text-gray-600">Mahkeme veya noter, dosyanıza göre başka belgeler de isteyebilir. Harç ve masraf tutarları her yıl değişir; güncel bilgiyi başvuracağınız yerden öğrenin.</p>
+                <p class="no-print mt-2 text-sm text-gray-500">İşaretleriniz yalnızca bu tarayıcıda saklanır; kişisel bilgi içermez.</p>
+            </section>
+        </div>
+    </main>
+    <!--@footer-->
+    <script type="module" src="/src/pages/kontrol-listesi.js"></script>
+</body>
+</html>

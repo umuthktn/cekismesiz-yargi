@@ -16,10 +16,15 @@ dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 | Tapuda kimlik bilgisi düzeltme | Önce tapu müdürlüğü, sonra sulh hukuk mahkemesi | TMK m. 1027 |
 | Ergin kılınma | Sulh hukuk mahkemesi | TMK m. 12, HMK m. 383 |
 | Evlenme izni (16 yaş) | Aile mahkemesi | TMK m. 124/2, 4787 s. K. m. 4 |
+| Mirasın reddi | Sulh hukuk mahkemesi (miras bırakanın son yerleşim yeri) | TMK m. 605–610 |
+| Kadın için bekleme süresinin kaldırılması | Aile mahkemesi | TMK m. 132 |
 
 Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer alır.
 
 ## Öne çıkan özellikler
+
+- **Yönlendirme sihirbazı:** Kullanıcı birkaç soruyu cevaplar, site ona hangi işlem için geldiğini ve sonraki adımları gösterir. Soru ağacı veride tanımlı; her yolun geçerli bir sonuca çıktığı testlerle denetlenir.
+- **Belge kontrol listesi:** Her işlem için işaretlenebilir ve yazdırılabilir belge listesi.
 
 - **İçerik veriden üretilir:** Tüm prosedür metinleri, başvuru bilgileri ve dilekçe şablonları tek bir JSON dosyasında (`src/data/islemler.json`). Yeni bir işlem eklemek kod yazmayı gerektirmez.
 - **Tek dilekçe motoru:** Beş ayrı dilekçe sayfası yerine `dilekce.html?tur=...` şablonu. Form alanları ve dilekçe metni JSON'dan üretilir; şablondaki her `{alan}` için formda karşılık olup olmadığı veri üretilirken kontrol edilir.
@@ -34,7 +39,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **42 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı
+- **100 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler
@@ -59,14 +64,15 @@ npm test          # birim testleri
 ## Proje yapısı
 
 ```
-├── index.html, prosedurler.html, islemler.html, hakkimizda.html, dilekce.html
+├── index.html, yardim.html, prosedurler.html, islemler.html, hakkimizda.html
+├── dilekce.html, kontrol-listesi.html
 ├── public/images/          # statik görseller
 ├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
 ├── tests/                  # Vitest birim testleri
 └── src/
     ├── components/layout.js  # ortak menü ve footer
     ├── data/
-    │   ├── islemler.json     # tüm içerik: prosedürler, başvuru bilgileri, dilekçe şablonları, SSS
+    │   ├── islemler.json     # tüm içerik: prosedürler, başvuru bilgileri, belgeler, dilekçe şablonları, sihirbaz, SSS
     │   └── il-ilce.json      # 81 il, 973 ilçe
     ├── lib/
     │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
@@ -82,7 +88,7 @@ npm test          # birim testleri
 ## Veri kaynakları
 
 - İl ve ilçe listesi: [memleketim-tr-cities](https://www.npmjs.com/package/memleketim-tr-cities) (MIT)
-- Hukuki içerik: Türk Medeni Kanunu, Hukuk Muhakemeleri Kanunu, Noterlik Kanunu, Nüfus Hizmetleri Kanunu ve 4787 sayılı Kanun ([mevzuat.gov.tr](https://www.mevzuat.gov.tr))
+- Hukuki içerik: Türk Medeni Kanunu, Hukuk Muhakemeleri Kanunu, Noterlik Kanunu, Nüfus Hizmetleri Kanunu ve 4787 sayılı Kanun ([mevzuat.gov.tr](https://www.mevzuat.gov.tr)); Anayasa Mahkemesi'nin 2024/233 E., 2025/181 K. sayılı kararı
 
 ## Yol haritası
 

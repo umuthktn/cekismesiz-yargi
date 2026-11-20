@@ -1,5 +1,5 @@
 import { sayfaHazirla } from '../components/layout.js';
-import { basvuruBloklari } from '../lib/bloklar.js';
+import { basvuruBloklari, belgeListesi } from '../lib/bloklar.js';
 import { basHarfBuyuk } from '../lib/metin.js';
 import { odakHapsi } from '../lib/odak.js';
 import { islemBul } from '../lib/veri.js';
@@ -89,7 +89,10 @@ ilceSec.addEventListener('change', () => {
   const il = iller.find((x) => x.plaka === ilSec.value);
   if (!il || !ilceSec.value) return $('basvuru-bilgisi').classList.add('hidden');
   const yer = `${basHarfBuyuk(ilceSec.value)} / ${il.ad}`;
-  $('basvuru-detay').innerHTML = basvuruBloklari(seciliIslem.basvuru, yer);
+  $('basvuru-detay').innerHTML =
+    basvuruBloklari(seciliIslem.basvuru, yer) +
+    `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}
+     <p class="mt-3"><a href="kontrol-listesi.html?tur=${seciliIslem.id}" class="inline-flex items-center text-lacivert-600 underline hover:text-lacivert-900"><i class="fas fa-list-check mr-2" aria-hidden="true"></i>İşaretlenebilir kontrol listesini aç</a></p>`;
   $('basvuru-bilgisi').classList.remove('hidden');
 });
 
