@@ -1,91 +1,80 @@
-# Çekişmesiz Yargı Web Sitesi
+# Çekişmesiz Yargı Rehberi
 
-Bu proje, çekişmesiz yargı işlemleri için kullanıcı dostu bir web sitesi oluşturmayı amaçlamaktadır.
+Çekişmesiz yargı işleri için **kaynaklı bilgilendirme rehberi** ve **örnek dilekçe hazırlayıcı**.
+Kullanıcı işlemini ve il/ilçesini seçer; nereye başvuracağını, hangi belgelere ihtiyaç duyduğunu görür ve
+dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 
-## Proje Bileşenleri
+> Bu site bağımsız bir öğrenci projesidir. Hiçbir resmi kurum, baro veya hukuk bürosuyla bağlantısı yoktur.
+> İçerik genel bilgilendirme amaçlıdır ve hukuki tavsiye yerine geçmez.
 
-### Sayfalar
-- **Ana Sayfa**: Tasarım ağırlıklı, kısa slogan ve özet bilgi içeren karşılama sayfası
-- **Prosedürler**: İşlemler hakkında detaylı bilgilendirme ve site kullanım kılavuzu
-- **İşlemler**: Kullanıcıların çekişmesiz yargı işlemlerini gerçekleştirebildiği fonksiyonel bölüm
-- **Hakkımızda**: Kurum bilgileri, misyon ve vizyon
+## Kapsanan işlemler
 
-### Teknolojiler
-- HTML5
-- CSS3
-- JavaScript
-- Tailwind CSS
-- Responsive tasarım (Mobil uyumlu)
+| İşlem | Görevli merci | Dayanak |
+|---|---|---|
+| Veraset ilamı (mirasçılık belgesi) | Noter veya sulh hukuk mahkemesi | TMK m. 598, Noterlik K. m. 71/A |
+| İsim değişikliği | Asliye hukuk mahkemesi (davalı: nüfus müdürlüğü) | TMK m. 27, NHK m. 36 |
+| Tapuda kimlik bilgisi düzeltme | Önce tapu müdürlüğü, sonra sulh hukuk mahkemesi | TMK m. 1027 |
+| Ergin kılınma | Sulh hukuk mahkemesi | TMK m. 12, HMK m. 383 |
+| Evlenme izni (16 yaş) | Aile mahkemesi | TMK m. 124/2, 4787 s. K. m. 4 |
 
-## Yapılacaklar
+Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer alır.
 
+## Öne çıkan özellikler
 
-- [ ] SEO optimizasyonu
-- [ ] Performans optimizasyonu
-- [ ] Tarayıcı uyumluluğu testleri
+- **İçerik veriden üretilir:** Tüm prosedür metinleri, başvuru bilgileri ve dilekçe şablonları tek bir JSON dosyasında (`src/data/islemler.json`). Yeni bir işlem eklemek kod yazmayı gerektirmez.
+- **Tek dilekçe motoru:** Beş ayrı dilekçe sayfası yerine `dilekce.html?tur=...` şablonu. Form alanları ve dilekçe metni JSON'dan üretilir; şablondaki her `{alan}` için formda karşılık olup olmadığı veri üretilirken kontrol edilir.
+- **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
+- **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
+- **81 il, 973 ilçe:** Adres uydurmamak için başvuru yerleri harita aramasına bağlanır.
+- **Performans:** PDF kütüphanesi (~900 kB) yalnızca "PDF İndir"e basıldığında yüklenir.
+- **Erişilebilirlik:** Anlamsal HTML, `aria` etiketleri, klavye ile kapatılabilen pencereler, hareket azaltma tercihine uyum.
 
-## Yapıldı
+## Teknolojiler
 
-- [x] Proje planının oluşturulması
-- [x] Temel klasör yapısının oluşturulması
-- [x] Tailwind CSS'in CDN üzerinden entegrasyonu
-- [x] Mobil uyumlu navbar oluşturulması
-- [x] Ana sayfa tasarımının tamamlanması
-- [x] Prosedürler sayfasının oluşturulması
-- [x] İşlemler sayfasındaki form yapısının oluşturulması
-- [x] Hakkımızda sayfasının tasarlanması
-- [x] Tüm sayfalarda ortak footer kullanımı
-- [x] JavaScript ile mobil menü fonksiyonunun eklenmesi
-- [x] Form işlevselliklerinin JavaScript ile eklenmesi
-- - [x] Proje klasör yapısının oluşturulması
-- [x] Tailwind CSS entegrasyonu
-- [x] Temel HTML yapısının oluşturulması
-- [x] Responsive menü tasarımı
-- [x] Ana sayfa tasarımı
-  - [x] Hero bölümü (slogan ve kısa açıklama)
-  - [x] Hizmet özeti kartları
-  - [x] Çağrı-aksiyonu (CTA) bölümü
-- [x] Prosedürler sayfası
-  - [x] İşlem adımları açıklamaları
-  - [x] Sıkça sorulan sorular
-  - [x] Yardım dokümanları
-- [x] İşlemler sayfası
-  - [x] Form yapıları
-  - [x] Veri doğrulama
-  - [x] İşlem onay akışları
-- [x] Hakkımızda sayfası
-  - [x] Kurum tanıtımı
-  - [x] Misyon & Vizyon
-  - [x] İletişim bilgileri
-- [x] Footer tasarımı
-- [x] JavaScript işlevsellikleri
-  - [x] Form validasyonu
-  - [x] UI animasyonları
-  - [x] Dinamik içerik yükleme
-- [x] Responsive tasarım uygulaması
-  - [x] Mobil görünüm
-  - [x] Tablet görünüm
-  - [x] Masaüstü görünüm
-## Dosya Yapısı
+- [Vite](https://vite.dev/) (çok sayfalı yapı)
+- [Tailwind CSS](https://tailwindcss.com/) v3
+- Vanilla JavaScript (ES modülleri)
+- [html2pdf.js](https://github.com/eKoopmans/html2pdf.js), Font Awesome, Poppins (@fontsource)
+
+## Kurulum
+
+Node.js 20 veya üzeri gerekir.
+
+```bash
+npm install
+npm run dev       # geliştirme sunucusu: http://localhost:5173
+npm run build     # yayın için dist/ klasörü
+npm run preview   # build çıktısını yerelde önizle
+```
+
+## Proje yapısı
 
 ```
-cekismesiz-yargi-web/
-│
-├── index.html               # Ana sayfa
-├── prosedurler.html         # Prosedürler sayfası
-├── islemler.html            # İşlemler sayfası
-├── hakkimizda.html          # Hakkımızda sayfası
-│
-├── css/
-│   ├── style.css            # Ana stil dosyası
-│
-├── js/
-│   ├── main.js              # Ana JavaScript dosyası
-│
-├── assets/
-│   ├── images/              # Görseller
-│   ├── icons/               # İkonlar
-│   └── fonts/               # Yazı tipleri
-│
-└── README.md                # Proje dokümanı
-``` 
+├── index.html, prosedurler.html, islemler.html, hakkimizda.html, dilekce.html
+├── public/images/          # statik görseller
+├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
+└── src/
+    ├── components/layout.js  # ortak menü ve footer
+    ├── data/
+    │   ├── islemler.json     # tüm içerik: prosedürler, başvuru bilgileri, dilekçe şablonları, SSS
+    │   └── il-ilce.json      # 81 il, 973 ilçe
+    ├── lib/
+    │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
+    │   ├── metin.js          # HTML kaçışı, Türkçe büyük harf, şablon doldurma
+    │   └── veri.js
+    ├── pages/                # her sayfanın kendi modülü
+    └── styles/main.css
+```
+
+## Veri kaynakları
+
+- İl ve ilçe listesi: [memleketim-tr-cities](https://www.npmjs.com/package/memleketim-tr-cities) (MIT)
+- Hukuki içerik: Türk Medeni Kanunu, Hukuk Muhakemeleri Kanunu, Noterlik Kanunu, Nüfus Hizmetleri Kanunu ve 4787 sayılı Kanun ([mevzuat.gov.tr](https://www.mevzuat.gov.tr))
+
+## Yol haritası
+
+Ayrıntılı plan ve durum için [PLAN.md](PLAN.md) dosyasına bakın.
+
+## Lisans
+
+MIT

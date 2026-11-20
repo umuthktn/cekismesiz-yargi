@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Adalet terazisi</title>
+  <circle cx="200" cy="200" r="190" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="200" cy="200" r="150" fill="#B38B6D" fill-opacity="0.12"/>
+  <g fill="none" stroke="#B38B6D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 92 V300"/>
+    <path d="M150 312 H250"/>
+    <path d="M170 300 H230"/>
+    <path d="M100 128 L200 112 L300 128"/>
+    <path d="M100 128 L66 214"/>
+    <path d="M100 128 L134 214"/>
+    <path d="M56 214 Q100 262 144 214 Z"/>
+    <path d="M300 128 L266 214"/>
+    <path d="M300 128 L334 214"/>
+    <path d="M256 214 Q300 262 344 214 Z"/>
+  </g>
+  <circle cx="200" cy="92" r="14" fill="#B38B6D"/>
+</svg>

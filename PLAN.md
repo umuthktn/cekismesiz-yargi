@@ -30,6 +30,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 
 ### Teknik sorunlar
 - Git yoktu. **[x] Kuruldu, orijinal hal ilk commit'te**
+- Not: `npm install` Windows'ta kullanıcının kendi bilgisayarında çalıştırılmalı (node_modules repoda yok)
 - Tailwind CDN üzerinden geliyor (production için uygun değil), Font Awesome ve Google Fonts da CDN
 - Header/footer 4 sayfada + 5 dilekçe sayfasında kopyala-yapıştır (9 kopya)
 - 5 dilekçe sayfası neredeyse aynı kod → tek şablon + veri dosyası olmalı
@@ -66,23 +67,29 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Evlenme izni: tutulmasına karar verildi (çekişmesiz yargı işi)
 - [ ] Bonus: bir hukuk öğrencisi/avukata içeriği kontrol ettir ve README'de belirt (çok değerli)
 
-### Faz 2 — Mimari (~1 akşam)
-- [ ] Vite + Tailwind (build), CDN'leri kaldır
-- [ ] İçeriği veriye taşı: `data/islemler.json` (başlık, açıklama, belgeler, adımlar, merci, kaynaklar)
-- [ ] Prosedürler ve işlemler sayfaları JSON'dan render edilsin
-- [ ] 5 dilekçe sayfası → tek `dilekce.html?tur=veraset` şablonu
-- [ ] Ortak header/footer tek kaynaktan
-- [ ] 81 il JSON
-- [ ] Inline JS'leri modüllere ayır, tekrar eden menü kodunu temizle
+### Faz 2 — Mimari ✅ (20 Kasım 2026)
+- [x] Vite (çok sayfalı) + Tailwind v3 (PostCSS); tüm CDN'ler kaldırıldı, paketler npm'den
+- [x] İçerik veriye taşındı: `src/data/islemler.json` (prosedür blokları, kaynaklar, başvuru blokları, dilekçe şablonları, SSS)
+- [x] Prosedürler, işlemler ve ana sayfa kartları JSON'dan render ediliyor
+- [x] 5 dilekçe sayfası → tek `dilekce.html?tur=...` şablonu (şablon/alan tutarlılığı veri üretilirken kontrol edildi)
+- [x] Ortak header/footer tek kaynaktan (`src/components/layout.js`)
+- [x] 81 il / 973 ilçe (`scripts/il-ilce-uret.mjs`, kaynak: memleketim-tr-cities, MIT)
+- [x] Inline JS'ler sayfa modüllerine ayrıldı, tekrar eden menü kodu temizlendi
+- [x] CodePen logosu olan `justice.svg` kaldırıldı → özgün terazi illüstrasyonu (`public/images/terazi.svg`)
+- [x] Hakkımızda: abartılı/yanlış ifadeler ("en üst düzey güvenlik", "dijital dönüşüm") yerine dürüst metin
+- [x] Footer: sahte e-posta ve `href="#"` sosyal medya linkleri kaldırıldı
+- [x] Prosedürlerden "Başvuru yerini gör" butonu → `islemler.html?islem=...` ile doğrudan işlem açılıyor
+- [x] Tarayıcı testi (Playwright/Chrome): 4 sayfa, 5 işlem akışı, 5 dilekçe, PDF indirme, mobil menü, HTML kaçışı — hatasız
 
 ### Faz 3 — Kalite (~1 akşam)
-- [ ] Form validasyonu: TC algoritması, zorunlu alanlar, tarih
-- [ ] KVKK/gizlilik notu: "Girdiğiniz bilgiler tarayıcınızdan çıkmaz"
-- [ ] Erişilebilirlik: aria, klavye ile gezinme, kontrast
-- [ ] SEO: meta, OG görseli, favicon, sitemap.xml, robots.txt
-- [ ] Ölü linkleri (`href="#"`) kaldır
+- [ ] Form validasyonu: T.C. kimlik no algoritması, zorunlu alanlar, tarih kontrolü
+- [x] KVKK/gizlilik notu dilekçe sayfasında: "bilgileriniz tarayıcınızdan çıkmaz"
+- [x] Dilekçe verisi artık localStorage'a kaydedilmiyor
+- [~] Erişilebilirlik: aria etiketleri, Escape ile kapanan pencereler, `prefers-reduced-motion` eklendi → kalan: modal içinde odak hapsi (focus trap), kontrast ölçümü
+- [~] SEO: meta description ve favicon eklendi → kalan: Open Graph görseli, sitemap.xml, robots.txt
+- [x] Ölü linkler (`href="#"`) kaldırıldı
 - [ ] Lighthouse: tüm kategorilerde 90+ hedefi
-- [ ] Basit testler (örn. TC doğrulama fonksiyonu için Vitest)
+- [ ] Birim testleri (Vitest): `sablonDoldur`, `kacis`, `basHarfBuyuk`, T.C. doğrulama
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)

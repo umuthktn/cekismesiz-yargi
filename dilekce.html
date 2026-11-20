@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çekişmesiz Yargı Rehberi | Dilekçe Hazırla</title>
+    <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <meta name="description" content="Bilgilerinizi girerek örnek dilekçenizi hazırlayın, yazdırın veya PDF olarak indirin. Bilgileriniz tarayıcınızdan çıkmaz.">
+</head>
+<body class="bg-gray-50 font-sans">
+    <div id="site-header"></div>
+
+    <main class="py-10 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="no-print flex flex-wrap gap-4 justify-between items-center mb-8">
+                <div>
+                    <a href="islemler.html" class="text-indigo-700 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
+                    <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
+                </div>
+                <div class="flex gap-2">
+                    <button id="yazdir" type="button" class="bg-bakir text-white px-4 py-2 rounded hover:bg-lacivert transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
+                    <button id="pdf-indir" type="button" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-bakir transition duration-300"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
+                </div>
+            </div>
+
+            <div id="dilekce-not" class="no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
+
+            <section class="no-print bg-white p-8 rounded-lg shadow-md mb-8" aria-labelledby="form-baslik">
+                <h2 id="form-baslik" class="text-xl font-semibold mb-1">Dilekçe Bilgileri</h2>
+                <p class="text-sm text-gray-600 mb-4"><i class="fas fa-lock mr-1" aria-hidden="true"></i>Girdiğiniz bilgiler yalnızca bu sayfada işlenir; hiçbir yere gönderilmez ve kaydedilmez. Sayfayı kapattığınızda silinir.</p>
+                <form id="dilekce-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate></form>
+            </section>
+
+            <section class="bg-white p-8 rounded-lg shadow-md" aria-label="Dilekçe önizlemesi">
+                <div id="dilekce-onizleme" class="space-y-4 text-gray-800"></div>
+            </section>
+        </div>
+    </main>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/pages/dilekce.js"></script>
+</body>
+</html>

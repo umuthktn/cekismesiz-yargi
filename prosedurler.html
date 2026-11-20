@@ -3,278 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Çekişmesiz Yargı | Prosedürler</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .page-transition {
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .slide-in {
-            animation: slideIn 0.5s ease-in-out;
-        }
-        @keyframes slideIn {
-            from { transform: translateX(-100%); }
-            to { transform: translateX(0); }
-            
-        }
-    </style>
+    <title>Çekişmesiz Yargı Rehberi | Prosedürler</title>
+    <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <meta name="description" content="Çekişmesiz yargı işlerinde görevli mahkeme, gerekli belgeler ve işlem adımları; kanun maddesi kaynaklarıyla.">
 </head>
 <body class="bg-gray-50 font-sans">
-    <!-- Navbar -->
-    <nav class="bg-[#1E3A8A] text-white shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <a href="index.html" class="md:pl-10 flex items-center space-x-2 hover:opacity-80 transition-opacity">
-                    <i class="fas fa-balance-scale text-3xl text-[#B38B6D]"></i>
-                    <span class="text-2xl font-bold bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent tracking-wider">Çekişmesiz Yargı</span>
-                </a>
-                
-                <!-- Mobil menü butonu -->
-                <div class="md:hidden">
-                    <button id="menu-toggle" class="text-white focus:outline-none hover:text-indigo-200 transition-colors">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-                
-                <!-- Desktop menü -->
-                <div class="hidden md:flex space-x-12">
-                    <a href="index.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
-                        <i class="fas fa-home mr-2"></i>Ana Sayfa
-                    </a>
-                    <a href="prosedurler.html" class="font-medium hover:text-indigo-200 border-b-2 border-white transition-all duration-300 flex items-center">
-                        <i class="fas fa-tasks mr-2"></i>Prosedürler
-                    </a>
-                    <a href="islemler.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
-                        <i class="fas fa-file-alt mr-2"></i>İşlemler
-                    </a>
-                    <a href="hakkimizda.html" class="font-medium hover:text-indigo-200 hover:border-b-2 hover:border-white transition-all duration-300 flex items-center">
-                        <i class="fas fa-info-circle mr-2"></i>Hakkımızda
-                    </a>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Mobil menü -->
-        <div id="mobile-menu" class="md:hidden hidden bg-indigo-900/95 backdrop-blur-sm">
-            <div class="container mx-auto px-4 py-3 space-y-3">
-                <a href="index.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
-                    <i class="fas fa-home mr-2"></i>Ana Sayfa
-                </a>
-                <a href="prosedurler.html" class="block font-medium hover:text-indigo-200 border-l-4 border-white pl-2 transition-all duration-300 flex items-center">
-                    <i class="fas fa-tasks mr-2"></i>Prosedürler
-                </a>
-                <a href="islemler.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
-                    <i class="fas fa-file-alt mr-2"></i>İşlemler
-                </a>
-                <a href="hakkimizda.html" class="block font-medium hover:text-indigo-200 hover:border-l-4 hover:border-white pl-2 transition-all duration-300 flex items-center">
-                    <i class="fas fa-info-circle mr-2"></i>Hakkımızda
-                </a>
-            </div>
-        </div>
-    </nav>
+    <div id="site-header"></div>
 
-    <!-- Başlık Bölümü -->
-    <header class="bg-[#1E3A8A] text-white py-32 fade-in relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] opacity-90"></div>
-        <div class="absolute inset-0 bg-[url('assets/images/pattern.svg')] opacity-10"></div>
+    <header class="bg-lacivert text-white py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-lacivert to-bakir opacity-90"></div>
         <div class="container mx-auto px-4 text-center relative z-10">
             <div class="flex justify-center mb-8">
-                <i class="fas fa-tasks text-6xl text-[#B38B6D]"></i>
+                <i class="fas fa-tasks text-6xl text-bakir" aria-hidden="true"></i>
             </div>
-            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-[#B38B6D] to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı Prosedürleri</h1>
+            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-bakir to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı Prosedürleri</h1>
             <p class="text-lg max-w-2xl mx-auto">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
         </div>
     </header>
 
-    <!-- Ana İçerik -->
-    <main class="page-transition py-16">
+    <main class="sayfa-gecis py-16">
         <div class="container mx-auto px-4">
-            <div class="flex flex-col lg:flex-row">
-                <!-- Yan Menü -->
-                <div class="lg:w-1/4 mb-8 lg:mb-0">
-                    <div class="bg-gray-100 rounded-lg shadow-md p-4 sticky top-24">
-                        <h3 class="text-lg font-semibold mb-4 text-[#1E3A8A]">Prosedür Kategorileri</h3>
-                        <ul class="space-y-2">
-                            <li><a href="#genel-bilgi" class="text-[#1E3A8A] hover:text-[#B38B6D]">Genel Bilgiler</a></li>
-                            <li><a href="#veraset" class="text-[#1E3A8A] hover:text-[#B38B6D]">Veraset İlamı</a></li>
-                            <li><a href="#isim-degisikligi" class="text-[#1E3A8A] hover:text-[#B38B6D]">İsim Değişikliği</a></li>
-                            <li><a href="#tapu-kimlik-duzeltme" class="text-[#1E3A8A] hover:text-[#B38B6D]">Tapuda Kimlik Düzeltme</a></li>
-                            <li><a href="#ergin" class="text-[#1E3A8A] hover:text-[#B38B6D]">Ergin Kılınma</a></li>
-                            <li><a href="#evlenme" class="text-[#1E3A8A] hover:text-[#B38B6D]">Evlenme İzni</a></li>
-                            <li><a href="#sss" class="text-[#1E3A8A] hover:text-[#B38B6D]">Sıkça Sorulan Sorular</a></li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <!-- İçerik -->
-                <div class="lg:w-3/4 lg:pl-8">
-                    <!-- Genel Bilgiler -->
-                    <section id="genel-bilgi" class="mb-12">
-                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Genel Bilgiler</h2>
-                        <div class="bg-gray-100 rounded-lg shadow-md p-6">
-                            <p class="mb-4">Çekişmesiz yargı, taraflar arasında bir uyuşmazlığın bulunmadığı ve hâkimin bir hukuki durumu belirlemek, tespit etmek veya onaylamak için karar verdiği yargı işleridir (HMK m. 382). Kanunda aksine bir düzenleme yoksa görevli mahkeme sulh hukuk mahkemesidir (HMK m. 383); yetkili mahkeme ise talepte bulunan kişinin veya ilgililerden birinin oturduğu yerdeki mahkemedir (HMK m. 384). Çekişmesiz yargı işlemleri, genellikle kişilerin hukuki durumlarını belirlemek veya değiştirmek amacıyla yapılır.</p>
-                            
-                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Çekişmesiz Yargının Özellikleri</h3>
-                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
-                                <li>Hasım yoktur, taraflar arasında bir çekişme bulunmaz.</li>
-                                <li>Mahkeme resen araştırma ilkesine göre hareket eder.</li>
-                                <li>Genellikle basit yargılama usulü uygulanır.</li>
-                                <li>Kararlar kesin hüküm niteliği taşımaz, değiştirilebilir.</li>
-                            </ul>
-                            
-                            <h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Genel Prosedür Adımları</h3>
-                            <div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]">
-                                <div class="relative">
-                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div>
-                                    <h4 class="font-semibold text-[#1E3A8A]">Dilekçe ile Başvuru</h4>
-                                    <p class="text-gray-700 mt-2">İlgili mahkemeye dilekçe ile başvuru yapılır.</p>
-                                </div>
-                                <div class="relative">
-                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div>
-                                    <h4 class="font-semibold text-[#1E3A8A]">Belgelerin Sunulması</h4>
-                                    <p class="text-gray-700 mt-2">Gerekli belgeler mahkemeye sunulur.</p>
-                                </div>
-                                <div class="relative">
-                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div>
-                                    <h4 class="font-semibold text-[#1E3A8A]">Mahkeme İncelemesi</h4>
-                                    <p class="text-gray-700 mt-2">Mahkeme tarafından inceleme yapılır.</p>
-                                </div>
-                                <div class="relative">
-                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div>
-                                    <h4 class="font-semibold text-[#1E3A8A]">Delil ve Tanık Dinleme</h4>
-                                    <p class="text-gray-700 mt-2">Gerekirse deliller toplanır ve tanık dinlenir.</p>
-                                </div>
-                                <div class="relative">
-                                    <div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">5</div>
-                                    <h4 class="font-semibold text-[#1E3A8A]">Karar ve Tebliğ</h4>
-                                    <p class="text-gray-700 mt-2">Karar verilir ve tebliğ edilir.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Veraset İlamı (Mirasçılık Belgesi) -->
-                    <section id="veraset" class="mb-12"><h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Veraset İlamı (Mirasçılık Belgesi)</h2><div class="bg-gray-100 rounded-lg shadow-md p-6"><p class="mb-4">Mirasçılık belgesi (halk arasında veraset ilamı), vefat eden kişinin yasal mirasçılarını ve miras paylarını gösteren belgedir (TMK m. 598). Banka hesapları, tapu ve araç devri gibi miras işlemlerinin çoğu bu belgeyle başlar. İki yoldan alınabilir: <strong>noter</strong> veya <strong>sulh hukuk mahkemesi</strong>.</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">1. Yol: Noterden Almak</h3><p class="text-gray-700 mb-3">Mirasçılık durumu nüfus kayıtlarından açıkça anlaşılıyorsa en hızlı yol budur. Herhangi bir noterliğe başvurulabilir ve belge çoğu zaman aynı gün düzenlenir (Noterlik Kanunu m. 71/A).</p><ul class="list-disc pl-5 space-y-2 text-gray-700"><li>Başvuran mirasçının T.C. kimlik numaralı kimlik belgesi</li><li>Vefat eden kişinin T.C. kimlik numarası</li><li>Vekil aracılığıyla başvuruluyorsa bu yetkiyi açıkça içeren vekâletname</li></ul><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Noterin belge veremediği durumlar</p><p class="text-gray-700">Belge verilmesi yargılama gerektiriyorsa, nüfus kayıtları yeterli değilse veya belgeyi yabancılar talep ediyorsa noter başvuruyu kabul etmez. Bu durumda sulh hukuk mahkemesine başvurulur (Noterlik Kanunu m. 71/B).</p></div><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">2. Yol: Sulh Hukuk Mahkemesinden Almak</h3><p class="text-gray-700 mb-3">Noterden alınamayan durumlarda dilekçeyle sulh hukuk mahkemesine başvurulur. Genellikle vefat eden kişinin son yerleşim yerindeki veya mirasçılardan birinin oturduğu yerdeki mahkeme tercih edilir (HMK m. 384).</p><div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]"><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div><h4 class="font-semibold text-[#1E3A8A]">Dilekçe ile başvuru</h4><p class="text-gray-700 mt-2">Mirasçılardan biri, mirasçılık belgesi talep eden dilekçeyle sulh hukuk mahkemesine başvurur ve harcı öder.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div><h4 class="font-semibold text-[#1E3A8A]">Mahkemenin incelemesi</h4><p class="text-gray-700 mt-2">Mahkeme nüfus kayıtlarını getirtir; gerekirse tanık dinler veya başka belgeler ister.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div><h4 class="font-semibold text-[#1E3A8A]">Belgenin verilmesi</h4><p class="text-gray-700 mt-2">İnceleme sonunda mirasçıları ve paylarını gösteren mirasçılık belgesi düzenlenir.</p></div></div><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Belgeden sonra</p><p class="text-gray-700">Mirasçılık belgesi alındıktan sonra veraset ve intikal vergisi beyannamesi ile tapu, banka veya araç devri gibi intikal işlemleri ayrıca yapılır. Bunlar belgenin alınması için ön şart değildir.</p></div><div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600"><p class="font-semibold mb-1">Kaynaklar</p><ul class="list-disc pl-5 space-y-1"><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4721 sayılı Türk Medeni Kanunu, m. 598</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1512&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">1512 sayılı Noterlik Kanunu, m. 71/A–71/C</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">6100 sayılı Hukuk Muhakemeleri Kanunu, m. 382–384</a></li></ul><p class="mt-2">Son kontrol: 19 Kasım 2026</p></div></div></section>
-
-                    <!-- İsim Değişikliği -->
-                    <section id="isim-degisikligi" class="mb-12"><h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">İsim Değişikliği</h2><div class="bg-gray-100 rounded-lg shadow-md p-6"><p class="mb-4">Nüfus kaydındaki adın değiştirilmesi, ancak <strong>haklı bir sebebe</strong> dayanılarak mahkemeden istenebilir (TMK m. 27). Kanun herkesin dilediği zaman adını değiştirmesine izin vermez; talebin kabulü hâkimin haklı sebebi yeterli bulmasına bağlıdır.</p><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Çekişmesiz yargı mı, dava mı?</p><p class="text-gray-700">Ad değiştirme, HMK m. 382'de çekişmesiz yargı işleri arasında sayılır. Ancak uygulamada bu talep, ilgili nüfus müdürlüğü davalı gösterilerek asliye hukuk mahkemesinde açılan bir dava olarak görülür (5490 sayılı Kanun m. 36). Yani karşınızda gerçek bir uyuşmazlık yoktur ama dilekçede nüfus müdürlüğünü davalı olarak yazmanız gerekir.</p></div><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Haklı Sebep Örnekleri</h3><ul class="list-disc pl-5 space-y-2 text-gray-700"><li>Adın gülünç, küçük düşürücü veya toplumda olumsuz çağrışım yapan bir anlam taşıması</li><li>Kişinin çevresinde uzun süredir başka bir adla tanınıyor olması</li><li>Adın telaffuzunun veya yazımının ciddi güçlük yaratması</li><li>Hâkim, benzer ağırlıktaki başka durumları da haklı sebep sayabilir</li></ul><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Nereye Başvurulur?</h3><p class="text-gray-700 mb-3">Davacının yerleşim yerindeki <strong>asliye hukuk mahkemesine</strong>, ilgili nüfus müdürlüğü davalı gösterilerek dava açılır.</p><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Değiştirme ile düzeltme farklıdır</p><p class="text-gray-700">Adınız doğru ama değiştirmek istiyorsanız bu bölümdeki dava yolu geçerlidir. Adınız dayanak belgede doğru yazılmış olmasına rağmen nüfus kütüğüne hatalı geçmişse bu bir maddi hatadır ve önce nüfus müdürlüğüne idari başvuru yapılır.</p></div><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3><div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]"><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div><h4 class="font-semibold text-[#1E3A8A]">Dava dilekçesi</h4><p class="text-gray-700 mt-2">Mevcut ad, istenen yeni ad ve haklı sebep dilekçede açıkça yazılır; davalı olarak ilgili nüfus müdürlüğü gösterilir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div><h4 class="font-semibold text-[#1E3A8A]">Başvuru ve harç</h4><p class="text-gray-700 mt-2">Dilekçe asliye hukuk mahkemesine verilir, harç ve gider avansı ödenir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div><h4 class="font-semibold text-[#1E3A8A]">Duruşma</h4><p class="text-gray-700 mt-2">Mahkeme haklı sebebi değerlendirir; gerekirse tanık dinler ve belgeleri inceler.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div><h4 class="font-semibold text-[#1E3A8A]">Karar, tescil ve ilan</h4><p class="text-gray-700 mt-2">Talep kabul edilip karar kesinleşince değişiklik nüfus siciline işlenir ve ilan edilir (TMK m. 27/2).</p></div></div><div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600"><p class="font-semibold mb-1">Kaynaklar</p><ul class="list-disc pl-5 space-y-1"><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4721 sayılı Türk Medeni Kanunu, m. 27</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5490&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">5490 sayılı Nüfus Hizmetleri Kanunu, m. 36</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">6100 sayılı Hukuk Muhakemeleri Kanunu, m. 382</a></li></ul><p class="mt-2">Son kontrol: 19 Kasım 2026</p></div></div></section>
-
-                    <!-- Tapu Kaydında Kimlik Bilgisi Düzeltme -->
-                    <section id="tapu-kimlik-duzeltme" class="mb-12"><h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Tapu Kaydında Kimlik Bilgisi Düzeltme</h2><div class="bg-gray-100 rounded-lg shadow-md p-6"><p class="mb-4">Tapuda malik olarak yazan kişinin adı, soyadı, baba adı gibi kimlik bilgileri nüfus kaydıyla uyuşmuyorsa, bu bilgilerin nüfus kaydına uygun hâle getirilmesi istenebilir. Mülkiyet el değiştirmez; yalnızca kayıttaki hata giderilir (TMK m. 1027).</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">1. Yol: Tapu Müdürlüğüne Başvuru</h3><p class="text-gray-700 mb-3">Hata basitse ve tapudaki kişinin siz (veya miras bırakanınız) olduğu belgelerden açıkça anlaşılıyorsa, tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Bu genellikle en hızlı yoldur.</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">2. Yol: Sulh Hukuk Mahkemesi</h3><p class="text-gray-700 mb-3">İdari yoldan sonuç alınamazsa, taşınmazın bulunduğu yerdeki <strong>sulh hukuk mahkemesinde</strong>, tapu müdürlüğü davalı gösterilerek düzeltme istenir. Yargıtay bu talepleri çekişmesiz yargı işi olarak kabul eder (HMK m. 382–383). Davayı malik veya mirasçıları açabilir.</p><div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]"><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div><h4 class="font-semibold text-[#1E3A8A]">Belgeleri toplama</h4><p class="text-gray-700 mt-2">Nüfus kayıt örneği, tapu bilgileri (ada, parsel, cilt, sayfa) ve hatayı gösteren eski kimlik, vergi veya belediye kayıtları hazırlanır.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div><h4 class="font-semibold text-[#1E3A8A]">Dilekçe ile başvuru</h4><p class="text-gray-700 mt-2">Tapudaki hatalı bilgi ve nüfustaki doğru hâli dilekçede açıkça yazılır; davalı olarak tapu müdürlüğü gösterilir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div><h4 class="font-semibold text-[#1E3A8A]">Mahkemenin araştırması</h4><p class="text-gray-700 mt-2">Mahkeme, aynı kimlik bilgilerine sahip başka bir kişi olup olmadığını nüfus müdürlüğünden sorar; tapu ve nüfus kayıtlarını karşılaştırır.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div><h4 class="font-semibold text-[#1E3A8A]">Karar ve tescil</h4><p class="text-gray-700 mt-2">Talep kabul edilirse karar tapu müdürlüğüne bildirilir ve kayıt düzeltilir.</p></div></div><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Kapsam dışı olanlar</p><p class="text-gray-700">Mülkiyetin kime ait olduğu tartışmalıysa (tapu iptal ve tescil davası) konu çekişmelidir ve asliye hukuk mahkemesinde görülür. Kayıp tapu senedi ise mahkeme değil, doğrudan tapu müdürlüğü işlemidir. Bu ikisi bu sitenin kapsamında değildir.</p></div><div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600"><p class="font-semibold mb-1">Kaynaklar</p><ul class="list-disc pl-5 space-y-1"><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4721 sayılı Türk Medeni Kanunu, m. 1027</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">6100 sayılı Hukuk Muhakemeleri Kanunu, m. 382–383</a></li></ul><p class="mt-2">Son kontrol: 19 Kasım 2026</p></div></div></section>
-
-                    <!-- Ergin Kılınma -->
-                    <section id="ergin" class="mb-12"><h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Ergin Kılınma</h2><div class="bg-gray-100 rounded-lg shadow-md p-6"><p class="mb-4">Ergin kılınma, 18 yaşını doldurmamış bir kişinin mahkeme kararıyla tam fiil ehliyeti kazanmasıdır. Ergin kılınan kişi sözleşme yapabilir, dava açabilir ve hukuki işlemlerini tek başına yürütebilir; bu işlemlerin sorumluluğu da kendisine geçer.</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Şartlar (TMK m. 12)</h3><ul class="list-disc pl-5 space-y-2 text-gray-700"><li>15 yaşını doldurmuş olmak</li><li>Küçüğün kendi isteği: Talep küçüğün iradesine dayanmalıdır, mahkeme küçüğü dinler</li><li>Velinin rızası</li><li>Ergin kılınmanın küçüğün yararına olması: Mahkeme bunu ayrıca değerlendirir</li></ul><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Nereye Başvurulur?</h3><p class="text-gray-700 mb-3">Ergin kılınma bir çekişmesiz yargı işidir (HMK m. 382). Görevli mahkeme <strong>sulh hukuk mahkemesidir</strong> (HMK m. 383). Talepte bulunanın oturduğu yerdeki mahkemeye başvurulabilir (HMK m. 384).</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3><div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]"><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div><h4 class="font-semibold text-[#1E3A8A]">Dilekçe hazırlama</h4><p class="text-gray-700 mt-2">Küçük, ergin kılınma talebini ve gerekçesini içeren bir dilekçe hazırlar. Velinin rızası dilekçede belirtilir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div><h4 class="font-semibold text-[#1E3A8A]">Mahkemeye başvuru</h4><p class="text-gray-700 mt-2">Dilekçe ve kimlik bilgileriyle sulh hukuk mahkemesine başvurulur, harç ve masraflar ödenir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div><h4 class="font-semibold text-[#1E3A8A]">Duruşma ve inceleme</h4><p class="text-gray-700 mt-2">Mahkeme küçüğü ve veliyi dinler; talebin küçüğün yararına olup olmadığını değerlendirir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div><h4 class="font-semibold text-[#1E3A8A]">Karar</h4><p class="text-gray-700 mt-2">Talep kabul edilirse karar kesinleştikten sonra nüfus kaydına işlenir.</p></div></div><div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600"><p class="font-semibold mb-1">Kaynaklar</p><ul class="list-disc pl-5 space-y-1"><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4721 sayılı Türk Medeni Kanunu, m. 11–12</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">6100 sayılı Hukuk Muhakemeleri Kanunu, m. 382–384</a></li></ul><p class="mt-2">Son kontrol: 19 Kasım 2026</p></div></div></section>
-
-                    <!-- Evlenme İzni -->
-                    <section id="evlenme" class="mb-12"><h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Evlenme İzni</h2><div class="bg-gray-100 rounded-lg shadow-md p-6"><p class="mb-4">Türk Medeni Kanunu'na göre olağan evlenme yaşı 17'dir. 18 yaşını doldurmamış kişilerin evlenebilmesi için yaşa göre farklı kurallar uygulanır (TMK m. 124).</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Yaşa Göre Durum</h3><ul class="list-disc pl-5 space-y-2 text-gray-700"><li><strong>18 yaş ve üzeri:</strong> İzin gerekmez.</li><li><strong>17 yaş:</strong> Yasal temsilcinin (veli veya vasi) izni gerekir; bu izin varsa mahkemeye başvurmak gerekmez (TMK m. 126).</li><li><strong>16 yaş:</strong> Ancak olağanüstü bir durum ve pek önemli bir sebep varsa, <strong>hâkim kararıyla</strong> evlenilebilir. Veli izni tek başına yeterli değildir; mahkeme mümkün olduğunca ana-babayı veya vasiyi dinler (TMK m. 124/2).</li><li><strong>16 yaşından küçük:</strong> Evlenme hiçbir şekilde mümkün değildir.</li></ul><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">Nereye Başvurulur?</h3><p class="text-gray-700 mb-3">16 yaşındaki kişiler için evlenme izni talebinde görevli mahkeme <strong>aile mahkemesidir</strong>. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 4).</p><h3 class="text-xl font-semibold text-[#1E3A8A] mt-6 mb-3">İşlem Adımları</h3><div class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-[#1E3A8A] before:to-[#B38B6D]"><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">1</div><h4 class="font-semibold text-[#1E3A8A]">Dilekçe hazırlama</h4><p class="text-gray-700 mt-2">Olağanüstü durum ve pek önemli sebep dilekçede açıklanır; bunu destekleyen belgeler eklenir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">2</div><h4 class="font-semibold text-[#1E3A8A]">Mahkemeye başvuru</h4><p class="text-gray-700 mt-2">Dilekçe aile mahkemesine verilir, harç ve masraflar ödenir.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">3</div><h4 class="font-semibold text-[#1E3A8A]">İnceleme</h4><p class="text-gray-700 mt-2">Mahkeme küçüğü ve mümkünse ana-babayı veya vasiyi dinler. Olağanüstü durumu ispat yükü başvurandadır.</p></div><div class="relative"><div class="absolute left-[-29px] bg-gradient-to-r from-[#1E3A8A] to-[#B38B6D] rounded-full w-6 h-6 flex items-center justify-center text-white font-bold">4</div><h4 class="font-semibold text-[#1E3A8A]">Karar</h4><p class="text-gray-700 mt-2">Mahkeme, küçüğün üstün yararını gözeterek izin verir veya talebi reddeder.</p></div></div><div class="bg-white border-l-4 border-[#B38B6D] p-4 mt-4"><p class="font-semibold text-[#1E3A8A] mb-1">Önemli</p><p class="text-gray-700">Mahkeme olağanüstü durum şartını sıkı biçimde değerlendirir ve küçüğün üstün yararını esas alır. Somut durumunuz için bir avukattan veya baroların adli yardım bürolarından destek almanız önerilir.</p></div><div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600"><p class="font-semibold mb-1">Kaynaklar</p><ul class="list-disc pl-5 space-y-1"><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4721 sayılı Türk Medeni Kanunu, m. 124–126</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun, m. 4</a></li><li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="text-[#1E3A8A] underline hover:text-[#B38B6D]">6100 sayılı Hukuk Muhakemeleri Kanunu, m. 382</a></li></ul><p class="mt-2">Son kontrol: 19 Kasım 2026</p></div></div></section>
-
-                    <!-- Sıkça Sorulan Sorular -->
-                    <section id="sss" class="mb-12">
-                        <h2 class="text-2xl font-bold text-[#1E3A8A] mb-4">Sıkça Sorulan Sorular</h2>
-                        <div class="bg-gray-100 rounded-lg shadow-md p-6 space-y-4">
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Çekişmesiz yargı ile normal dava arasındaki fark nedir?</h3>
-                                <p class="text-gray-700">Çekişmesiz yargıda, hasım yoktur ve karşılıklı bir uyuşmazlık bulunmaz. Normal davalarda ise taraflar arasında bir uyuşmazlık söz konusudur ve bu uyuşmazlığın çözümü için mahkeme karar verir.</p>
-                            </div>
-                            
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Çekişmesiz yargı işlemlerinde avukat tutmam gerekir mi?</h3>
-                                <p class="text-gray-700">Çekişmesiz yargı işlemlerinde avukat tutma zorunluluğu yoktur. Ancak, hukuki süreçler karmaşık olabildiğinden, profesyonel yardım almak faydalı olabilir.</p>
-                            </div>
-                            
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Veraset ilamı için nereye başvurmalıyım?</h3>
-                                <p class="text-gray-700">Veraset ilamı noterden veya sulh hukuk mahkemesinden alınabilir. Mirasçılık nüfus kayıtlarından açıkça anlaşılıyorsa noterden genellikle aynı gün alınabilir; aksi hâlde sulh hukuk mahkemesine başvurulur. e-Devlet yeni belge düzenlemez, yalnızca daha önce alınmış belgeleri gösterir.</p>
-                            </div>
-                            
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">İsim değişikliği için haklı sebep ne olabilir?</h3>
-                                <p class="text-gray-700">Kanun haklı sebepleri tek tek saymaz; hâkim her olayı ayrıca değerlendirir. Uygulamada adın gülünç veya küçük düşürücü olması, kişinin uzun süredir başka bir adla tanınması ve telaffuz güçlüğü gibi durumlar haklı sebep sayılabilmektedir (TMK m. 27).</p>
-                            </div>
-
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Ergin kılınma için yaş sınırı nedir?</h3>
-                                <p class="text-gray-700">Ergin kılınma için 15 yaşın doldurulmuş olması gerekir. Ayrıca talebin küçüğün kendi isteğine dayanması, velinin rıza göstermesi ve mahkemenin ergin kılınmayı küçüğün yararına bulması gerekir (TMK m. 12).</p>
-                            </div>
-
-                            <div class="border-b border-gray-200 pb-4">
-                                <h3 class="font-semibold text-[#1E3A8A] mb-2">Evlenme izni için hangi belgeler gereklidir?</h3>
-                                <p class="text-gray-700">17 yaşındaki kişi için yasal temsilcinin izni yeterlidir ve mahkemeye başvurmak gerekmez. 16 yaşındaki kişi için aile mahkemesine dilekçeyle başvurulur; dilekçeye kimlik bilgileri ve olağanüstü durumu gösteren belgeler eklenir. Mahkeme gerekli gördüğü başka belgeleri de isteyebilir.</p>
-                            </div>
-
-                            
-                        </div>
-                    </section>
-                </div>
+            <div class="flex flex-col md:flex-row gap-8">
+                <aside class="md:w-1/4">
+                    <nav class="bg-white rounded-lg shadow-md p-6 sticky top-24" aria-label="Prosedür kategorileri">
+                        <h2 class="text-xl font-semibold text-lacivert mb-4">Prosedür Kategorileri</h2>
+                        <ul id="prosedur-menu" class="space-y-2"></ul>
+                    </nav>
+                </aside>
+                <div id="prosedur-icerik" class="md:w-3/4"></div>
             </div>
         </div>
     </main>
 
-    <!-- İşlem Yönlendirme -->
-    <section class="bg-[#1E3A8A] py-16">
+    <section class="bg-lacivert py-16">
         <div class="container mx-auto px-4 text-center text-white">
             <h2 class="text-3xl font-bold mb-4">İşlemlerinize Başlamaya Hazır mısınız?</h2>
-            <p class="text-lg max-w-2xl mx-auto mb-8">Çekişmesiz yargı işlemlerinizi yapmak için hemen işlemler sayfasına geçebilirsiniz.</p>
-            <a href="islemler.html" class="bg-[#B38B6D] text-white hover:bg-[#1E3A8A] px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>
+            <p class="text-lg max-w-2xl mx-auto mb-8">Başvuru yerini öğrenmek ve örnek dilekçenizi hazırlamak için işlemler sayfasına geçin.</p>
+            <a href="islemler.html" class="bg-bakir text-white hover:bg-white hover:text-lacivert px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Çekişmesiz Yargı</h4>
-                    <p class="text-gray-400">Hukuki işlemlerinizi kolay ve hızlı bir şekilde gerçekleştirin.</p>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Hızlı Erişim</h4>
-                    <ul class="space-y-2">
-                        <li><a href="index.html" class="text-gray-400 hover:text-white">Ana Sayfa</a></li>
-                        <li><a href="prosedurler.html" class="text-gray-400 hover:text-white">Prosedürler</a></li>
-                        <li><a href="islemler.html" class="text-gray-400 hover:text-white">İşlemler</a></li>
-                        <li><a href="hakkimizda.html" class="text-gray-400 hover:text-white">Hakkımızda</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">İletişim</h4>
-                    <ul class="space-y-2">
-                        
-                        <li class="flex items-center"><i class="fas fa-envelope w-5 text-gray-400"></i> <span class="text-gray-400">info@cekismesizyargi.com</span></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Takip Edin</h4>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy; 2025 Çekişmesiz Yargı Portal. Tüm hakları saklıdır.</p>
-            </div>
-        </div>
-    </footer>
-    
-    <script src="js/main.js"></script>
-    <script>
-        // Mobil menü kontrolü
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-    </script>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/pages/prosedurler.js"></script>
 </body>
 </html>

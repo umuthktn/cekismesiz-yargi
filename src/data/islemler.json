@@ -1,0 +1,967 @@
+{
+  "sonKontrol": "19 Kasım 2026",
+  "mevzuat": {
+    "TMK": {
+      "ad": "4721 sayılı Türk Medeni Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "HMK": {
+      "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "NK": {
+      "ad": "1512 sayılı Noterlik Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1512&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "NHK": {
+      "ad": "5490 sayılı Nüfus Hizmetleri Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5490&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "AMK": {
+      "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5"
+    }
+  },
+  "genel": {
+    "baslik": "Genel Bilgiler",
+    "bloklar": [
+      {
+        "tip": "p",
+        "html": "Çekişmesiz yargı, taraflar arasında bir uyuşmazlığın bulunmadığı ve hâkimin bir hukuki durumu belirlemek, tespit etmek veya onaylamak için karar verdiği yargı işleridir (HMK m. 382). Kanunda aksine bir düzenleme yoksa görevli mahkeme sulh hukuk mahkemesidir (HMK m. 383); yetkili mahkeme ise talepte bulunan kişinin veya ilgililerden birinin oturduğu yerdeki mahkemedir (HMK m. 384). Çekişmesiz yargı işlemleri, genellikle kişilerin hukuki durumlarını belirlemek veya değiştirmek amacıyla yapılır."
+      },
+      {
+        "tip": "baslik",
+        "metin": "Çekişmesiz Yargının Özellikleri"
+      },
+      {
+        "tip": "liste",
+        "maddeler": [
+          "Hasım yoktur, taraflar arasında bir çekişme bulunmaz.",
+          "Mahkeme resen araştırma ilkesine göre hareket eder.",
+          "Genellikle basit yargılama usulü uygulanır.",
+          "Kararlar kesin hüküm niteliği taşımaz, değiştirilebilir."
+        ]
+      },
+      {
+        "tip": "baslik",
+        "metin": "Genel Prosedür Adımları"
+      },
+      {
+        "tip": "adimlar",
+        "adimlar": [
+          {
+            "baslik": "Dilekçe ile Başvuru",
+            "aciklama": "İlgili mahkemeye dilekçe ile başvuru yapılır."
+          },
+          {
+            "baslik": "Belgelerin Sunulması",
+            "aciklama": "Gerekli belgeler mahkemeye sunulur."
+          },
+          {
+            "baslik": "Mahkeme İncelemesi",
+            "aciklama": "Mahkeme tarafından inceleme yapılır."
+          },
+          {
+            "baslik": "Delil ve Tanık Dinleme",
+            "aciklama": "Gerekirse deliller toplanır ve tanık dinlenir."
+          },
+          {
+            "baslik": "Karar ve Tebliğ",
+            "aciklama": "Karar verilir ve tebliğ edilir."
+          }
+        ]
+      }
+    ],
+    "kaynaklar": [
+      {
+        "kanun": "HMK",
+        "madde": "m. 382–388"
+      }
+    ]
+  },
+  "islemler": [
+    {
+      "id": "veraset",
+      "bolumId": "veraset",
+      "baslik": "Veraset İlamı (Mirasçılık Belgesi)",
+      "kisaBaslik": "Veraset İlamı",
+      "ikon": "fa-scroll",
+      "ozet": "Mirasçılık belgesi için noter ve mahkeme yolları, gerekli belgeler ve adımlar.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Mirasçılık belgesi (halk arasında veraset ilamı), vefat eden kişinin yasal mirasçılarını ve miras paylarını gösteren belgedir (TMK m. 598). Banka hesapları, tapu ve araç devri gibi miras işlemlerinin çoğu bu belgeyle başlar. İki yoldan alınabilir: <strong>noter</strong> veya <strong>sulh hukuk mahkemesi</strong>."
+          },
+          {
+            "tip": "baslik",
+            "metin": "1. Yol: Noterden Almak"
+          },
+          {
+            "tip": "p",
+            "html": "Mirasçılık durumu nüfus kayıtlarından açıkça anlaşılıyorsa en hızlı yol budur. Herhangi bir noterliğe başvurulabilir ve belge çoğu zaman aynı gün düzenlenir (Noterlik Kanunu m. 71/A)."
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Başvuran mirasçının T.C. kimlik numaralı kimlik belgesi",
+              "Vefat eden kişinin T.C. kimlik numarası",
+              "Vekil aracılığıyla başvuruluyorsa bu yetkiyi açıkça içeren vekâletname"
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Noterin belge veremediği durumlar",
+            "metin": "Belge verilmesi yargılama gerektiriyorsa, nüfus kayıtları yeterli değilse veya belgeyi yabancılar talep ediyorsa noter başvuruyu kabul etmez. Bu durumda sulh hukuk mahkemesine başvurulur (Noterlik Kanunu m. 71/B)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "2. Yol: Sulh Hukuk Mahkemesinden Almak"
+          },
+          {
+            "tip": "p",
+            "html": "Noterden alınamayan durumlarda dilekçeyle sulh hukuk mahkemesine başvurulur. Genellikle vefat eden kişinin son yerleşim yerindeki veya mirasçılardan birinin oturduğu yerdeki mahkeme tercih edilir (HMK m. 384)."
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dilekçe ile başvuru",
+                "aciklama": "Mirasçılardan biri, mirasçılık belgesi talep eden dilekçeyle sulh hukuk mahkemesine başvurur ve harcı öder."
+              },
+              {
+                "baslik": "Mahkemenin incelemesi",
+                "aciklama": "Mahkeme nüfus kayıtlarını getirtir; gerekirse tanık dinler veya başka belgeler ister."
+              },
+              {
+                "baslik": "Belgenin verilmesi",
+                "aciklama": "İnceleme sonunda mirasçıları ve paylarını gösteren mirasçılık belgesi düzenlenir."
+              }
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Belgeden sonra",
+            "metin": "Mirasçılık belgesi alındıktan sonra veraset ve intikal vergisi beyannamesi ile tapu, banka veya araç devri gibi intikal işlemleri ayrıca yapılır. Bunlar belgenin alınması için ön şart değildir."
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 598"
+          },
+          {
+            "kanun": "NK",
+            "madde": "m. 71/A–71/C"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382–384"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>1. Seçenek – Noter (genellikle aynı gün):</strong> Türkiye'deki herhangi bir noterliğe başvurabilirsiniz. Mirasçılık durumu nüfus kayıtlarından açıkça anlaşılıyorsa noter belgeyi düzenler."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Yakındaki noterleri haritada gör",
+              "harita": "{yer} noter"
+            },
+            {
+              "metin": "Türkiye Noterler Birliği",
+              "url": "https://www.tnb.org.tr"
+            }
+          ]
+        },
+        {
+          "tip": "p",
+          "html": "<strong>2. Seçenek – Sulh Hukuk Mahkemesi:</strong> Noterin belge veremediği durumlarda (yargılama gerekiyorsa, nüfus kayıtları yetersizse veya talep eden yabancıysa) {yer} sulh hukuk mahkemesine dilekçeyle başvurulur."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "altBaslik",
+          "metin": "Notere götürmeniz gerekenler:"
+        },
+        {
+          "tip": "liste",
+          "maddeler": [
+            "T.C. kimlik numaralı kimlik belgeniz",
+            "Vefat eden kişinin T.C. kimlik numarası",
+            "Vekil aracılığıyla başvuruluyorsa yetkiyi açıkça içeren vekâletname"
+          ]
+        }
+      ],
+      "dilekce": {
+        "baslik": "Veraset İlamı (Mirasçılık Belgesi) Dilekçesi",
+        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "taraf": "TALEP EDEN",
+        "not": "Bu dilekçe, noterden belge alınamayan durumlarda sulh hukuk mahkemesine başvuru içindir.",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "muteveffaAdSoyad",
+            "etiket": "Vefat Eden Kişinin Ad Soyadı",
+            "tip": "text"
+          },
+          {
+            "id": "olumTarihi",
+            "etiket": "Ölüm Tarihi",
+            "tip": "date"
+          },
+          {
+            "id": "mirasciSifati",
+            "etiket": "Mirasçılık Sıfatınız",
+            "tip": "text",
+            "ipucu": "örn. oğlu, eşi, kardeşi"
+          },
+          {
+            "id": "digerMirascilar",
+            "etiket": "Bilinen Diğer Mirasçılar",
+            "tip": "textarea",
+            "genis": true
+          },
+          {
+            "id": "tereke",
+            "etiket": "Tereke (Miras Kalan Mallar) Bilgisi",
+            "tip": "textarea",
+            "genis": true
+          }
+        ],
+        "konu": "Mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
+        "aciklamalar": [
+          "Miras bırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
+          "Talep eden, miras bırakanın {mirasciSifati} sıfatıyla yasal mirasçısıdır.",
+          "Miras bırakanın bilinen diğer mirasçıları: {digerMirascilar}",
+          "Miras bırakanın terekesi: {tereke}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
+        "sonuc": "Yukarıda açıklanan nedenlerle, miras bırakan {muteveffaAdSoyad}'ın mirasçılarını ve miras paylarını gösteren mirasçılık belgesi verilmesini saygılarımla arz ve talep ederim."
+      }
+    },
+    {
+      "id": "isim",
+      "bolumId": "isim-degisikligi",
+      "baslik": "İsim Değişikliği",
+      "kisaBaslik": "İsim Değişikliği",
+      "ikon": "fa-id-card",
+      "ozet": "Haklı sebeple ad değiştirme davası: başvuru yeri, şartlar ve örnek dilekçe.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Nüfus kaydındaki adın değiştirilmesi, ancak <strong>haklı bir sebebe</strong> dayanılarak mahkemeden istenebilir (TMK m. 27). Kanun herkesin dilediği zaman adını değiştirmesine izin vermez; talebin kabulü hâkimin haklı sebebi yeterli bulmasına bağlıdır."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Çekişmesiz yargı mı, dava mı?",
+            "metin": "Ad değiştirme, HMK m. 382'de çekişmesiz yargı işleri arasında sayılır. Ancak uygulamada bu talep, ilgili nüfus müdürlüğü davalı gösterilerek asliye hukuk mahkemesinde açılan bir dava olarak görülür (5490 sayılı Kanun m. 36). Yani karşınızda gerçek bir uyuşmazlık yoktur ama dilekçede nüfus müdürlüğünü davalı olarak yazmanız gerekir."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Haklı Sebep Örnekleri"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Adın gülünç, küçük düşürücü veya toplumda olumsuz çağrışım yapan bir anlam taşıması",
+              "Kişinin çevresinde uzun süredir başka bir adla tanınıyor olması",
+              "Adın telaffuzunun veya yazımının ciddi güçlük yaratması",
+              "Hâkim, benzer ağırlıktaki başka durumları da haklı sebep sayabilir"
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Nereye Başvurulur?"
+          },
+          {
+            "tip": "p",
+            "html": "Davacının yerleşim yerindeki <strong>asliye hukuk mahkemesine</strong>, ilgili nüfus müdürlüğü davalı gösterilerek dava açılır."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Değiştirme ile düzeltme farklıdır",
+            "metin": "Adınız doğru ama değiştirmek istiyorsanız bu bölümdeki dava yolu geçerlidir. Adınız dayanak belgede doğru yazılmış olmasına rağmen nüfus kütüğüne hatalı geçmişse bu bir maddi hatadır ve önce nüfus müdürlüğüne idari başvuru yapılır."
+          },
+          {
+            "tip": "baslik",
+            "metin": "İşlem Adımları"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dava dilekçesi",
+                "aciklama": "Mevcut ad, istenen yeni ad ve haklı sebep dilekçede açıkça yazılır; davalı olarak ilgili nüfus müdürlüğü gösterilir."
+              },
+              {
+                "baslik": "Başvuru ve harç",
+                "aciklama": "Dilekçe asliye hukuk mahkemesine verilir, harç ve gider avansı ödenir."
+              },
+              {
+                "baslik": "Duruşma",
+                "aciklama": "Mahkeme haklı sebebi değerlendirir; gerekirse tanık dinler ve belgeleri inceler."
+              },
+              {
+                "baslik": "Karar, tescil ve ilan",
+                "aciklama": "Talep kabul edilip karar kesinleşince değişiklik nüfus siciline işlenir ve ilan edilir (TMK m. 27/2)."
+              }
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 27"
+          },
+          {
+            "kanun": "NHK",
+            "madde": "m. 36"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {yer} Asliye Hukuk Mahkemesi. Dava, ikamet ettiğiniz yerdeki mahkemede, ilgili nüfus müdürlüğü davalı gösterilerek açılır."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "uyari",
+          "html": "Adınız nüfus kütüğüne dayanak belgedekinden farklı (hatalı) yazılmışsa bu bir değiştirme değil düzeltmedir; önce nüfus müdürlüğüne başvurun."
+        },
+        {
+          "tip": "altBaslik",
+          "metin": "Hazırlamanız gerekenler:"
+        },
+        {
+          "tip": "liste",
+          "maddeler": [
+            "Dava dilekçesi (mevcut ad, istenen yeni ad ve haklı sebep açıkça yazılmalı)",
+            "Kimlik belgesi",
+            "Haklı sebebi destekleyen deliller: yeni adla tanındığınızı gösteren belgeler, tanık listesi vb."
+          ]
+        }
+      ],
+      "dilekce": {
+        "baslik": "İsim Değişikliği Dava Dilekçesi",
+        "mahkeme": "ASLİYE HUKUK MAHKEMESİ",
+        "taraf": "DAVACI",
+        "davali": "{nufusMudurlugu}",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "nufusMudurlugu",
+            "etiket": "Davalı Nüfus Müdürlüğü",
+            "tip": "text",
+            "ipucu": "örn. Kadıköy İlçe Nüfus Müdürlüğü"
+          },
+          {
+            "id": "dogumTarihi",
+            "etiket": "Doğum Tarihi",
+            "tip": "date"
+          },
+          {
+            "id": "mevcutAd",
+            "etiket": "Mevcut Adınız",
+            "tip": "text"
+          },
+          {
+            "id": "yeniAd",
+            "etiket": "İstediğiniz Yeni Ad",
+            "tip": "text"
+          },
+          {
+            "id": "hakliSebep",
+            "etiket": "Haklı Sebep",
+            "tip": "textarea",
+            "genis": true
+          }
+        ],
+        "konu": "TMK m. 27 uyarınca davacının nüfus kaydındaki adının değiştirilmesi talebidir.",
+        "aciklamalar": [
+          "Davacı, {dogumTarihi} tarihinde doğmuş olup nüfus kaydında \"{mevcutAd}\" adıyla kayıtlıdır.",
+          "Davacı, adının \"{yeniAd}\" olarak değiştirilmesini istemektedir.",
+          "Davacının adını değiştirmek istemesinin haklı sebebi: {hakliSebep}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 27; 5490 sayılı Nüfus Hizmetleri Kanunu m. 36",
+        "sonuc": "Yukarıda açıklanan nedenlerle, davacının nüfus kaydındaki adının \"{yeniAd}\" olarak değiştirilmesine, kararın kesinleşmesinden sonra nüfus siciline işlenmesine ve ilanına karar verilmesini saygılarımla arz ve talep ederim."
+      }
+    },
+    {
+      "id": "tapu",
+      "bolumId": "tapu-kimlik-duzeltme",
+      "baslik": "Tapu Kaydında Kimlik Bilgisi Düzeltme",
+      "kisaBaslik": "Tapuda Kimlik Düzeltme",
+      "ikon": "fa-home",
+      "ozet": "Tapudaki adınız veya kimlik bilgileriniz nüfus kaydınızla uyuşmuyorsa izlenecek yol.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Tapuda malik olarak yazan kişinin adı, soyadı, baba adı gibi kimlik bilgileri nüfus kaydıyla uyuşmuyorsa, bu bilgilerin nüfus kaydına uygun hâle getirilmesi istenebilir. Mülkiyet el değiştirmez; yalnızca kayıttaki hata giderilir (TMK m. 1027)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "1. Yol: Tapu Müdürlüğüne Başvuru"
+          },
+          {
+            "tip": "p",
+            "html": "Hata basitse ve tapudaki kişinin siz (veya miras bırakanınız) olduğu belgelerden açıkça anlaşılıyorsa, tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Bu genellikle en hızlı yoldur."
+          },
+          {
+            "tip": "baslik",
+            "metin": "2. Yol: Sulh Hukuk Mahkemesi"
+          },
+          {
+            "tip": "p",
+            "html": "İdari yoldan sonuç alınamazsa, taşınmazın bulunduğu yerdeki <strong>sulh hukuk mahkemesinde</strong>, tapu müdürlüğü davalı gösterilerek düzeltme istenir. Yargıtay bu talepleri çekişmesiz yargı işi olarak kabul eder (HMK m. 382–383). Davayı malik veya mirasçıları açabilir."
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Belgeleri toplama",
+                "aciklama": "Nüfus kayıt örneği, tapu bilgileri (ada, parsel, cilt, sayfa) ve hatayı gösteren eski kimlik, vergi veya belediye kayıtları hazırlanır."
+              },
+              {
+                "baslik": "Dilekçe ile başvuru",
+                "aciklama": "Tapudaki hatalı bilgi ve nüfustaki doğru hâli dilekçede açıkça yazılır; davalı olarak tapu müdürlüğü gösterilir."
+              },
+              {
+                "baslik": "Mahkemenin araştırması",
+                "aciklama": "Mahkeme, aynı kimlik bilgilerine sahip başka bir kişi olup olmadığını nüfus müdürlüğünden sorar; tapu ve nüfus kayıtlarını karşılaştırır."
+              },
+              {
+                "baslik": "Karar ve tescil",
+                "aciklama": "Talep kabul edilirse karar tapu müdürlüğüne bildirilir ve kayıt düzeltilir."
+              }
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Kapsam dışı olanlar",
+            "metin": "Mülkiyetin kime ait olduğu tartışmalıysa (tapu iptal ve tescil davası) konu çekişmelidir ve asliye hukuk mahkemesinde görülür. Kayıp tapu senedi ise mahkeme değil, doğrudan tapu müdürlüğü işlemidir. Bu ikisi bu sitenin kapsamında değildir."
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 1027"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382–383"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>1. Adım – Tapu Müdürlüğü:</strong> Hata basitse ve tapudaki kişinin siz olduğunuz belgelerden açıkça anlaşılıyorsa, taşınmazın bağlı olduğu tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Önce buraya başvurun."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Tapu müdürlüğünü haritada gör",
+              "harita": "{yer} tapu müdürlüğü"
+            }
+          ]
+        },
+        {
+          "tip": "p",
+          "html": "<strong>2. Adım – Sulh Hukuk Mahkemesi:</strong> İdari yoldan sonuç alamazsanız, taşınmazın bulunduğu yerdeki sulh hukuk mahkemesinde tapu müdürlüğüne karşı dava açılır. Davayı malik veya mirasçıları açabilir."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "altBaslik",
+          "metin": "Hazırlamanız gerekenler:"
+        },
+        {
+          "tip": "liste",
+          "maddeler": [
+            "Kimlik belgesi ve nüfus kayıt örneği",
+            "Tapu senedi veya tapu kaydı bilgileri (ada, parsel, cilt, sayfa)",
+            "Hatanın ne olduğunu gösteren belgeler (eski kimlik, vergi ve belediye kayıtları vb.)",
+            "Mirasçı olarak başvuruluyorsa mirasçılık belgesi"
+          ]
+        },
+        {
+          "tip": "not",
+          "html": "Bu yol yalnızca kimlik bilgisi hataları içindir. Mülkiyetin kime ait olduğu tartışmalıysa (tapu iptal ve tescil) konu çekişmeli bir davadır ve bu sitenin kapsamı dışındadır."
+        }
+      ],
+      "dilekce": {
+        "baslik": "Tapu Kaydında Kimlik Bilgisi Düzeltme Dilekçesi",
+        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "taraf": "DAVACI",
+        "davali": "{tapuIlIlce} Tapu Müdürlüğü",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "tapuIlIlce",
+            "etiket": "Taşınmazın Bağlı Olduğu Tapu Müdürlüğü",
+            "tip": "text",
+            "ipucu": "örn. Nilüfer"
+          },
+          {
+            "id": "tasinmaz",
+            "etiket": "Taşınmaz Bilgileri",
+            "tip": "text",
+            "genis": true,
+            "ipucu": "mahalle, ada, parsel"
+          },
+          {
+            "id": "ciltSayfa",
+            "etiket": "Cilt / Sayfa No",
+            "tip": "text",
+            "ipucu": "biliniyorsa"
+          },
+          {
+            "id": "hataliBilgi",
+            "etiket": "Tapudaki Hatalı Bilgi",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "örn. baba adı Mehmet yazılmış"
+          },
+          {
+            "id": "dogruBilgi",
+            "etiket": "Nüfus Kaydındaki Doğru Bilgi",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "örn. baba adı Ali"
+          }
+        ],
+        "konu": "Tapu kaydındaki kimlik bilgilerinin nüfus kaydına uygun olarak düzeltilmesi talebidir.",
+        "aciklamalar": [
+          "Davacı, {tasinmaz} (cilt/sayfa: {ciltSayfa}) taşınmazın tapu kaydında malik olarak görünmektedir.",
+          "Tapu kaydındaki kimlik bilgileri davacının nüfus kaydıyla uyuşmamaktadır. Tapuda: {hataliBilgi}",
+          "Nüfus kaydındaki doğru bilgi: {dogruBilgi}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 1027; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
+        "sonuc": "Yukarıda açıklanan nedenlerle, tapu kaydındaki kimlik bilgilerinin davacının nüfus kaydına uygun olarak düzeltilmesine karar verilmesini saygılarımla arz ve talep ederim."
+      }
+    },
+    {
+      "id": "ergin",
+      "bolumId": "ergin",
+      "baslik": "Ergin Kılınma",
+      "kisaBaslik": "Ergin Kılınma",
+      "ikon": "fa-user-check",
+      "ozet": "15 yaşını doldurmuş küçüğün mahkeme kararıyla ergin kılınması.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Ergin kılınma, 18 yaşını doldurmamış bir kişinin mahkeme kararıyla tam fiil ehliyeti kazanmasıdır. Ergin kılınan kişi sözleşme yapabilir, dava açabilir ve hukuki işlemlerini tek başına yürütebilir; bu işlemlerin sorumluluğu da kendisine geçer."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Şartlar (TMK m. 12)"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "15 yaşını doldurmuş olmak",
+              "Küçüğün kendi isteği: Talep küçüğün iradesine dayanmalıdır, mahkeme küçüğü dinler",
+              "Velinin rızası",
+              "Ergin kılınmanın küçüğün yararına olması: Mahkeme bunu ayrıca değerlendirir"
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Nereye Başvurulur?"
+          },
+          {
+            "tip": "p",
+            "html": "Ergin kılınma bir çekişmesiz yargı işidir (HMK m. 382). Görevli mahkeme <strong>sulh hukuk mahkemesidir</strong> (HMK m. 383). Talepte bulunanın oturduğu yerdeki mahkemeye başvurulabilir (HMK m. 384)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "İşlem Adımları"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dilekçe hazırlama",
+                "aciklama": "Küçük, ergin kılınma talebini ve gerekçesini içeren bir dilekçe hazırlar. Velinin rızası dilekçede belirtilir."
+              },
+              {
+                "baslik": "Mahkemeye başvuru",
+                "aciklama": "Dilekçe ve kimlik bilgileriyle sulh hukuk mahkemesine başvurulur, harç ve masraflar ödenir."
+              },
+              {
+                "baslik": "Duruşma ve inceleme",
+                "aciklama": "Mahkeme küçüğü ve veliyi dinler; talebin küçüğün yararına olup olmadığını değerlendirir."
+              },
+              {
+                "baslik": "Karar",
+                "aciklama": "Talep kabul edilirse karar kesinleştikten sonra nüfus kaydına işlenir."
+              }
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 11–12"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382–384"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {yer} Sulh Hukuk Mahkemesi (HMK m. 383–384)"
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "altBaslik",
+          "metin": "Hazırlamanız gerekenler:"
+        },
+        {
+          "tip": "liste",
+          "maddeler": [
+            "Ergin kılınma talep dilekçesi (gerekçesiyle birlikte)",
+            "Küçüğün ve velinin kimlik belgeleri",
+            "Velinin rızası (mahkeme veliyi ayrıca dinler)",
+            "Talebin gerekçesini destekleyen belgeler (varsa)"
+          ]
+        }
+      ],
+      "dilekce": {
+        "baslik": "Ergin Kılınma Talep Dilekçesi",
+        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "taraf": "TALEP EDEN",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "dogumTarihi",
+            "etiket": "Doğum Tarihi",
+            "tip": "date"
+          },
+          {
+            "id": "veliAdSoyad",
+            "etiket": "Velinin Ad Soyadı",
+            "tip": "text"
+          },
+          {
+            "id": "veliTcNo",
+            "etiket": "Velinin T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "gerekce",
+            "etiket": "Ergin Kılınma Gerekçesi",
+            "tip": "textarea",
+            "genis": true
+          }
+        ],
+        "konu": "TMK m. 12 uyarınca ergin kılınma talebidir.",
+        "aciklamalar": [
+          "Talep eden, {dogumTarihi} tarihinde doğmuş olup on beş yaşını doldurmuştur ve velayet altındadır.",
+          "Talep edenin velisi {veliAdSoyad} (T.C. {veliTcNo}), ergin kılınma talebine rıza göstermektedir.",
+          "Ergin kılınma talebinin gerekçesi: {gerekce}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 12; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
+        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin ergin kılınmasına karar verilmesini saygılarımla arz ve talep ederim."
+      }
+    },
+    {
+      "id": "evlenme",
+      "bolumId": "evlenme",
+      "baslik": "Evlenme İzni",
+      "kisaBaslik": "Evlenme İzni",
+      "ikon": "fa-ring",
+      "ozet": "18 yaşından küçükler için evlenme yaşı kuralları ve mahkeme izni.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Türk Medeni Kanunu'na göre olağan evlenme yaşı 17'dir. 18 yaşını doldurmamış kişilerin evlenebilmesi için yaşa göre farklı kurallar uygulanır (TMK m. 124)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Yaşa Göre Durum"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "<strong>18 yaş ve üzeri:</strong> İzin gerekmez.",
+              "<strong>17 yaş:</strong> Yasal temsilcinin (veli veya vasi) izni gerekir; bu izin varsa mahkemeye başvurmak gerekmez (TMK m. 126).",
+              "<strong>16 yaş:</strong> Ancak olağanüstü bir durum ve pek önemli bir sebep varsa, <strong>hâkim kararıyla</strong> evlenilebilir. Veli izni tek başına yeterli değildir; mahkeme mümkün olduğunca ana-babayı veya vasiyi dinler (TMK m. 124/2).",
+              "<strong>16 yaşından küçük:</strong> Evlenme hiçbir şekilde mümkün değildir."
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Nereye Başvurulur?"
+          },
+          {
+            "tip": "p",
+            "html": "16 yaşındaki kişiler için evlenme izni talebinde görevli mahkeme <strong>aile mahkemesidir</strong>. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 4)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "İşlem Adımları"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dilekçe hazırlama",
+                "aciklama": "Olağanüstü durum ve pek önemli sebep dilekçede açıklanır; bunu destekleyen belgeler eklenir."
+              },
+              {
+                "baslik": "Mahkemeye başvuru",
+                "aciklama": "Dilekçe aile mahkemesine verilir, harç ve masraflar ödenir."
+              },
+              {
+                "baslik": "İnceleme",
+                "aciklama": "Mahkeme küçüğü ve mümkünse ana-babayı veya vasiyi dinler. Olağanüstü durumu ispat yükü başvurandadır."
+              },
+              {
+                "baslik": "Karar",
+                "aciklama": "Mahkeme, küçüğün üstün yararını gözeterek izin verir veya talebi reddeder."
+              }
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Önemli",
+            "metin": "Mahkeme olağanüstü durum şartını sıkı biçimde değerlendirir ve küçüğün üstün yararını esas alır. Somut durumunuz için bir avukattan veya baroların adli yardım bürolarından destek almanız önerilir."
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 124–126"
+          },
+          {
+            "kanun": "AMK",
+            "madde": "m. 4"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>17 yaşındaysanız:</strong> Yasal temsilcinin izni yeterlidir; mahkemeye başvurmanız gerekmez."
+        },
+        {
+          "tip": "p",
+          "html": "<strong>16 yaşındaysanız:</strong> {yer} Aile Mahkemesine başvurulur. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. İzin ancak olağanüstü durum ve pek önemli sebep varsa verilir."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "Adliyeyi haritada gör",
+              "harita": "{yer} adliyesi"
+            }
+          ]
+        },
+        {
+          "tip": "altBaslik",
+          "metin": "Hazırlamanız gerekenler:"
+        },
+        {
+          "tip": "liste",
+          "maddeler": [
+            "Evlenme izni talep dilekçesi",
+            "Kimlik belgeleri",
+            "Olağanüstü durumu ve pek önemli sebebi gösteren belgeler"
+          ]
+        }
+      ],
+      "dilekce": {
+        "baslik": "Evlenme İzni Talep Dilekçesi",
+        "mahkeme": "AİLE MAHKEMESİ",
+        "taraf": "TALEP EDEN",
+        "not": "Bu dilekçe yalnızca 16 yaşını doldurmuş kişiler içindir. 17 yaşındakiler için yasal temsilcinin izni yeterlidir, mahkemeye başvuru gerekmez.",
+        "alanlar": [
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true
+          },
+          {
+            "id": "dogumTarihi",
+            "etiket": "Doğum Tarihi",
+            "tip": "date"
+          },
+          {
+            "id": "veliAdSoyad",
+            "etiket": "Velinin veya Vasinin Ad Soyadı",
+            "tip": "text"
+          },
+          {
+            "id": "veliTcNo",
+            "etiket": "Velinin veya Vasinin T.C. Kimlik No",
+            "tip": "tc"
+          },
+          {
+            "id": "olaganustuSebep",
+            "etiket": "Olağanüstü Durum ve Pek Önemli Sebep",
+            "tip": "textarea",
+            "genis": true
+          }
+        ],
+        "konu": "TMK m. 124/2 uyarınca evlenme izni verilmesi talebidir.",
+        "aciklamalar": [
+          "Talep eden, {dogumTarihi} tarihinde doğmuş olup on altı yaşını doldurmuştur.",
+          "Talep edenin yasal temsilcisi {veliAdSoyad}'dır (T.C. {veliTcNo}).",
+          "Evlenme iznini gerektiren olağanüstü durum ve pek önemli sebep: {olaganustuSebep}"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 124/2; 4787 sayılı Kanun m. 4",
+        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin evlenmesine izin verilmesini saygılarımla arz ve talep ederim."
+      }
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Çekişmesiz yargı ile normal dava arasındaki fark nedir?",
+      "cevap": "Çekişmesiz yargıda, hasım yoktur ve karşılıklı bir uyuşmazlık bulunmaz. Normal davalarda ise taraflar arasında bir uyuşmazlık söz konusudur ve bu uyuşmazlığın çözümü için mahkeme karar verir."
+    },
+    {
+      "soru": "Çekişmesiz yargı işlemlerinde avukat tutmam gerekir mi?",
+      "cevap": "Çekişmesiz yargı işlemlerinde avukat tutma zorunluluğu yoktur. Ancak, hukuki süreçler karmaşık olabildiğinden, profesyonel yardım almak faydalı olabilir."
+    },
+    {
+      "soru": "Veraset ilamı için nereye başvurmalıyım?",
+      "cevap": "Veraset ilamı noterden veya sulh hukuk mahkemesinden alınabilir. Mirasçılık nüfus kayıtlarından açıkça anlaşılıyorsa noterden genellikle aynı gün alınabilir; aksi hâlde sulh hukuk mahkemesine başvurulur. e-Devlet yeni belge düzenlemez, yalnızca daha önce alınmış belgeleri gösterir."
+    },
+    {
+      "soru": "İsim değişikliği için haklı sebep ne olabilir?",
+      "cevap": "Kanun haklı sebepleri tek tek saymaz; hâkim her olayı ayrıca değerlendirir. Uygulamada adın gülünç veya küçük düşürücü olması, kişinin uzun süredir başka bir adla tanınması ve telaffuz güçlüğü gibi durumlar haklı sebep sayılabilmektedir (TMK m. 27)."
+    },
+    {
+      "soru": "Ergin kılınma için yaş sınırı nedir?",
+      "cevap": "Ergin kılınma için 15 yaşın doldurulmuş olması gerekir. Ayrıca talebin küçüğün kendi isteğine dayanması, velinin rıza göstermesi ve mahkemenin ergin kılınmayı küçüğün yararına bulması gerekir (TMK m. 12)."
+    },
+    {
+      "soru": "Evlenme izni için hangi belgeler gereklidir?",
+      "cevap": "17 yaşındaki kişi için yasal temsilcinin izni yeterlidir ve mahkemeye başvurmak gerekmez. 16 yaşındaki kişi için aile mahkemesine dilekçeyle başvurulur; dilekçeye kimlik bilgileri ve olağanüstü durumu gösteren belgeler eklenir. Mahkeme gerekli gördüğü başka belgeleri de isteyebilir."
+    }
+  ]
+}

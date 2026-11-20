@@ -1,0 +1,66 @@
+/* Yalnızca kullanılan Font Awesome "solid" ikon seti */
+@import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+@import '@fortawesome/fontawesome-free/css/solid.min.css';
+/* Poppins: Türkçe karakterler latin-ext alt kümesinde */
+@import '@fontsource/poppins/latin-300.css';
+@import '@fontsource/poppins/latin-ext-300.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-ext-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-ext-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  a,
+  button {
+    transition: all 0.3s ease;
+  }
+}
+
+@layer components {
+  .sayfa-gecis {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  .form-alan {
+    @apply mt-1 block w-full rounded-md border border-gray-300 p-2 focus:border-lacivert focus:outline-none focus:ring-2 focus:ring-lacivert/20;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sayfa-gecis {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
