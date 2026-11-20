@@ -26,8 +26,16 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
 - **81 il, 973 ilçe:** Adres uydurmamak için başvuru yerleri harita aramasına bağlanır.
+- **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
+- **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
+- **Sayfa geçişleri:** View Transitions API ile yumuşak geçiş; desteklemeyen tarayıcılarda normal açılış.
 - **Performans:** PDF kütüphanesi (~900 kB) yalnızca "PDF İndir"e basıldığında yüklenir.
-- **Erişilebilirlik:** Anlamsal HTML, `aria` etiketleri, klavye ile kapatılabilen pencereler, hareket azaltma tercihine uyum.
+- **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
+
+## Kalite
+
+- **42 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı
+- **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler
 
@@ -45,6 +53,7 @@ npm install
 npm run dev       # geliştirme sunucusu: http://localhost:5173
 npm run build     # yayın için dist/ klasörü
 npm run preview   # build çıktısını yerelde önizle
+npm test          # birim testleri
 ```
 
 ## Proje yapısı
@@ -53,6 +62,7 @@ npm run preview   # build çıktısını yerelde önizle
 ├── index.html, prosedurler.html, islemler.html, hakkimizda.html, dilekce.html
 ├── public/images/          # statik görseller
 ├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
+├── tests/                  # Vitest birim testleri
 └── src/
     ├── components/layout.js  # ortak menü ve footer
     ├── data/
@@ -60,9 +70,12 @@ npm run preview   # build çıktısını yerelde önizle
     │   └── il-ilce.json      # 81 il, 973 ilçe
     ├── lib/
     │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
+    │   ├── dogrulama.js      # T.C. no, yaş ve tarih kontrolleri
     │   ├── metin.js          # HTML kaçışı, Türkçe büyük harf, şablon doldurma
+    │   ├── odak.js           # pencerelerde odak hapsi
     │   └── veri.js
-    ├── pages/                # her sayfanın kendi modülü
+    ├── render/               # build sırasında HTML'e gömülen menü, footer ve içerik
+    ├── pages/                # her sayfanın kendi modülü (davranış)
     └── styles/main.css
 ```
 

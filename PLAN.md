@@ -81,15 +81,20 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Prosedürlerden "Başvuru yerini gör" butonu → `islemler.html?islem=...` ile doğrudan işlem açılıyor
 - [x] Tarayıcı testi (Playwright/Chrome): 4 sayfa, 5 işlem akışı, 5 dilekçe, PDF indirme, mobil menü, HTML kaçışı — hatasız
 
-### Faz 3 — Kalite (~1 akşam)
-- [ ] Form validasyonu: T.C. kimlik no algoritması, zorunlu alanlar, tarih kontrolü
-- [x] KVKK/gizlilik notu dilekçe sayfasında: "bilgileriniz tarayıcınızdan çıkmaz"
-- [x] Dilekçe verisi artık localStorage'a kaydedilmiyor
-- [~] Erişilebilirlik: aria etiketleri, Escape ile kapanan pencereler, `prefers-reduced-motion` eklendi → kalan: modal içinde odak hapsi (focus trap), kontrast ölçümü
-- [~] SEO: meta description ve favicon eklendi → kalan: Open Graph görseli, sitemap.xml, robots.txt
+### Faz 3 — Kalite ✅ (20 Kasım 2026)
+- [x] Renk sistemi: tek lacivert skalası (mor tonlu indigo kaldırıldı), erişilebilir bakır tonu (beyaz/bakır 3.07 → 4.94), gradient başlıklar sadeleştirildi
+- [x] Sayfa geçişleri: View Transitions API (menü sabit, içerik kayarak gelir), `prefers-reduced-motion` desteği
+- [x] Menü, footer ve veriden üretilen içerik build sırasında HTML'e gömülüyor (Vite eklentisi `parcaEkle`): titreme/kayma yok, JS kapalıyken de okunuyor
+- [x] Form doğrulama: T.C. kimlik no algoritması, zorunlu/isteğe bağlı alanlar, ileri tarih ve yaş kuralları (ergin kılınma 15+, evlenme izni 16)
+- [x] Eksik alan varsa PDF/yazdır öncesi özet; "Yine de indir" seçeneği (boş alanlar elle doldurulabilir)
+- [x] Gizlilik notu; dilekçe verisi hiçbir yere kaydedilmiyor
+- [x] Erişilebilirlik: odak hapsi (focus trap), kapanınca odağın geri dönmesi, Escape ve arka plana tıklama ile kapatma, görünür odak çerçevesi, `aria-invalid`/`aria-describedby`
+- [x] SEO: meta description, favicon, Open Graph görseli (`public/og-gorsel.png`), theme-color
 - [x] Ölü linkler (`href="#"`) kaldırıldı
-- [ ] Lighthouse: tüm kategorilerde 90+ hedefi
-- [ ] Birim testleri (Vitest): `sablonDoldur`, `kacis`, `basHarfBuyuk`, T.C. doğrulama
+- [x] Birim testleri (Vitest, 42 test): T.C. doğrulama, yaş/tarih, HTML kaçışı, Türkçe büyük harf, veri tutarlılığı, build HTML'i
+- [x] Lighthouse (mobil, yerel sunucu): Erişilebilirlik 100, En İyi Uygulamalar 100, SEO 100, Performans 89–93
+  - Performanstaki kayıp yerel test sunucusundan (sıkıştırma/önbellek yok); Vercel/Netlify bunları otomatik sağlar → Faz 4'te tekrar ölçülecek
+- [ ] sitemap.xml, robots.txt ve og:image'ın tam adresi → alan adı belli olunca (Faz 4)
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)

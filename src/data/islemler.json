@@ -246,13 +246,15 @@
             "id": "digerMirascilar",
             "etiket": "Bilinen Diğer Mirasçılar",
             "tip": "textarea",
-            "genis": true
+            "genis": true,
+            "istege": true
           },
           {
             "id": "tereke",
             "etiket": "Tereke (Miras Kalan Mallar) Bilgisi",
             "tip": "textarea",
-            "genis": true
+            "genis": true,
+            "istege": true
           }
         ],
         "konu": "Mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
@@ -593,7 +595,8 @@
             "id": "ciltSayfa",
             "etiket": "Cilt / Sayfa No",
             "tip": "text",
-            "ipucu": "biliniyorsa"
+            "ipucu": "biliniyorsa",
+            "istege": true
           },
           {
             "id": "hataliBilgi",
@@ -743,7 +746,13 @@
           {
             "id": "dogumTarihi",
             "etiket": "Doğum Tarihi",
-            "tip": "date"
+            "tip": "date",
+            "yasKurali": {
+              "min": 15,
+              "ustSinir": 18,
+              "altMesaj": "Ergin kılınma için 15 yaşın doldurulmuş olması gerekir (TMK m. 12).",
+              "ustMesaj": "18 yaşını doldurmuş kişi zaten ergindir; ergin kılınma başvurusu gerekmez."
+            }
           },
           {
             "id": "veliAdSoyad",
@@ -908,7 +917,13 @@
           {
             "id": "dogumTarihi",
             "etiket": "Doğum Tarihi",
-            "tip": "date"
+            "tip": "date",
+            "yasKurali": {
+              "min": 16,
+              "ustSinir": 17,
+              "altMesaj": "16 yaşını doldurmamış kişinin evlenmesine hiçbir şekilde izin verilemez (TMK m. 124).",
+              "ustMesaj": "17 yaşını doldurmuş kişi için mahkeme izni gerekmez; yasal temsilcinin izni yeterlidir (TMK m. 126). 18 yaşından sonra izin gerekmez."
+            }
           },
           {
             "id": "veliAdSoyad",

@@ -6,24 +6,32 @@
     <title>Çekişmesiz Yargı Rehberi | İşlemler</title>
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
     <meta name="description" content="İl ve ilçenizi seçin; başvuru yerini, gerekli belgeleri ve örnek dilekçeyi görün.">
+    <meta name="theme-color" content="#1E3A8A">
+    <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Çekişmesiz Yargı Rehberi">
+    <meta property="og:title" content="Çekişmesiz Yargı Rehberi | İşlemler">
+    <meta property="og:description" content="İl ve ilçenizi seçin; başvuru yerini, gerekli belgeleri ve örnek dilekçeyi görün.">
+    <meta property="og:image" content="/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="bg-gray-50 font-sans">
-    <div id="site-header"></div>
+    <!--@menu:islemler-->
 
-    <header class="bg-lacivert text-white py-32 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-lacivert to-bakir opacity-90"></div>
+    <header class="bg-lacivert text-white py-20 relative overflow-hidden border-b-4 border-bakir">
         <div class="container mx-auto px-4 text-center relative z-10">
             <div class="flex justify-center mb-8">
                 <i class="fas fa-balance-scale text-6xl text-bakir" aria-hidden="true"></i>
             </div>
-            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-bakir to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı İşlemleri</h1>
-            <p class="text-lg max-w-2xl mx-auto">İşleminizi seçin; il ve ilçenize göre nereye başvuracağınızı ve hangi belgelere ihtiyacınız olduğunu görün.</p>
+            <h1 class="text-4xl font-bold mb-4 text-white leading-tight">Çekişmesiz Yargı İşlemleri</h1>
+            <p class="text-lg max-w-2xl mx-auto text-lacivert-100">İşleminizi seçin; il ve ilçenize göre nereye başvuracağınızı ve hangi belgelere ihtiyacınız olduğunu görün.</p>
         </div>
     </header>
 
-    <main class="sayfa-gecis py-16">
+    <main class="py-16">
         <div class="container mx-auto px-4">
-            <div id="islem-kartlari" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            <div id="islem-kartlari" class="grid grid-cols-1 md:grid-cols-3 gap-8"><!--@islemKartlari--></div>
         </div>
     </main>
 
@@ -37,7 +45,7 @@
             </div>
             <div class="flex justify-end gap-2">
                 <button id="uyari-iptal" type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">İptal</button>
-                <button id="uyari-devam" type="button" class="bg-indigo-700 hover:bg-indigo-800 text-white py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed" disabled>Devam Et</button>
+                <button id="uyari-devam" type="button" class="bg-lacivert hover:bg-lacivert-800 text-white py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed" disabled>Devam Et</button>
             </div>
         </div>
     </div>
@@ -68,16 +76,16 @@
             <div class="mb-6">
                 <h3 class="font-semibold mb-2">Örnek Dilekçe</h3>
                 <p class="mb-2">Bilgilerinizi girerek dilekçenizi hazırlayabilir, yazdırabilir veya PDF olarak indirebilirsiniz.</p>
-                <a id="dilekce-link" href="dilekce.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-md transition duration-300">
+                <a id="dilekce-link" href="dilekce.html" class="inline-block bg-lacivert hover:bg-lacivert-800 text-white py-2 px-4 rounded-md transition duration-300">
                     <i class="fas fa-file-pdf mr-2" aria-hidden="true"></i>Dilekçeyi Hazırla
                 </a>
             </div>
             <div class="border-t border-gray-200 pt-6">
-                <p class="text-sm text-gray-600">Ayrıntılı bilgi için <a id="prosedur-link" href="prosedurler.html" class="text-indigo-700 underline">prosedür açıklamasına</a> bakabilirsiniz.</p>
+                <p class="text-sm text-gray-600">Ayrıntılı bilgi için <a id="prosedur-link" href="prosedurler.html" class="text-lacivert-600 underline">prosedür açıklamasına</a> bakabilirsiniz.</p>
             </div>
         </div>
     </div>
-    <div id="site-footer"></div>
+    <!--@footer-->
     <script type="module" src="/src/pages/islemler.js"></script>
 </body>
 </html>

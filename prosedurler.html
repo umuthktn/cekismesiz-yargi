@@ -6,31 +6,39 @@
     <title>Çekişmesiz Yargı Rehberi | Prosedürler</title>
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
     <meta name="description" content="Çekişmesiz yargı işlerinde görevli mahkeme, gerekli belgeler ve işlem adımları; kanun maddesi kaynaklarıyla.">
+    <meta name="theme-color" content="#1E3A8A">
+    <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Çekişmesiz Yargı Rehberi">
+    <meta property="og:title" content="Çekişmesiz Yargı Rehberi | Prosedürler">
+    <meta property="og:description" content="Çekişmesiz yargı işlerinde görevli mahkeme, gerekli belgeler ve işlem adımları; kanun maddesi kaynaklarıyla.">
+    <meta property="og:image" content="/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="bg-gray-50 font-sans">
-    <div id="site-header"></div>
+    <!--@menu:prosedurler-->
 
-    <header class="bg-lacivert text-white py-32 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-lacivert to-bakir opacity-90"></div>
+    <header class="bg-lacivert text-white py-20 relative overflow-hidden border-b-4 border-bakir">
         <div class="container mx-auto px-4 text-center relative z-10">
             <div class="flex justify-center mb-8">
                 <i class="fas fa-tasks text-6xl text-bakir" aria-hidden="true"></i>
             </div>
-            <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-bakir to-white bg-clip-text text-transparent leading-tight pb-2">Çekişmesiz Yargı Prosedürleri</h1>
-            <p class="text-lg max-w-2xl mx-auto">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
+            <h1 class="text-4xl font-bold mb-4 text-white leading-tight">Çekişmesiz Yargı Prosedürleri</h1>
+            <p class="text-lg max-w-2xl mx-auto text-lacivert-100">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
         </div>
     </header>
 
-    <main class="sayfa-gecis py-16">
+    <main class="py-16">
         <div class="container mx-auto px-4">
             <div class="flex flex-col md:flex-row gap-8">
                 <aside class="md:w-1/4">
                     <nav class="bg-white rounded-lg shadow-md p-6 sticky top-24" aria-label="Prosedür kategorileri">
                         <h2 class="text-xl font-semibold text-lacivert mb-4">Prosedür Kategorileri</h2>
-                        <ul id="prosedur-menu" class="space-y-2"></ul>
+                        <ul id="prosedur-menu" class="space-y-2"><!--@prosedurMenu--></ul>
                     </nav>
                 </aside>
-                <div id="prosedur-icerik" class="md:w-3/4"></div>
+                <div id="prosedur-icerik" class="md:w-3/4"><!--@prosedurIcerik--></div>
             </div>
         </div>
     </main>
@@ -39,10 +47,10 @@
         <div class="container mx-auto px-4 text-center text-white">
             <h2 class="text-3xl font-bold mb-4">İşlemlerinize Başlamaya Hazır mısınız?</h2>
             <p class="text-lg max-w-2xl mx-auto mb-8">Başvuru yerini öğrenmek ve örnek dilekçenizi hazırlamak için işlemler sayfasına geçin.</p>
-            <a href="islemler.html" class="bg-bakir text-white hover:bg-white hover:text-lacivert px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>
+            <a href="islemler.html" class="bg-bakir-700 text-white hover:bg-bakir-800 px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>
         </div>
     </section>
-    <div id="site-footer"></div>
+    <!--@footer-->
     <script type="module" src="/src/pages/prosedurler.js"></script>
 </body>
 </html>

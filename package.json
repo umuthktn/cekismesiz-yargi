@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "veri:il-ilce": "node scripts/il-ilce-uret.mjs"
+    "veri:il-ilce": "node scripts/il-ilce-uret.mjs",
+    "test": "vitest run"
   },
   "license": "MIT",
   "devDependencies": {
@@ -16,7 +17,8 @@
     "memleketim-tr-cities": "^1.0.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^3.4.19",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

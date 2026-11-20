@@ -1,47 +1,44 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { basvuruBloklari } from '../lib/bloklar.js';
 import { basHarfBuyuk } from '../lib/metin.js';
-import { islemBul, veri } from '../lib/veri.js';
+import { odakHapsi } from '../lib/odak.js';
+import { islemBul } from '../lib/veri.js';
 import iller from '../data/il-ilce.json';
 
-sayfaHazirla('islemler');
+sayfaHazirla();
 
 const $ = (id) => document.getElementById(id);
 let seciliIslem = null;
 
-// Kartlar
-$('islem-kartlari').innerHTML = veri.islemler
-  .map(
-    (i) => `
-    <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      <div class="h-48 bg-indigo-600 flex items-center justify-center p-6"><i class="fas ${i.ikon} text-white text-5xl" aria-hidden="true"></i></div>
-      <div class="p-6 flex flex-col flex-1">
-        <h3 class="text-xl font-semibold text-indigo-800 mb-3">${i.kisaBaslik}</h3>
-        <p class="text-gray-600 mb-4 flex-1">${i.ozet}</p>
-        <button type="button" data-islem="${i.id}" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</button>
-      </div>
-    </article>`,
-  )
-  .join('');
+// Kartlar build sırasında HTML'e gömülür (bkz. src/render/icerik.js)
 
-// Modal yardımcıları
-function modalAc(id) {
+// Modal yardımcıları: görünürlük + klavye odağı yönetimi
+const haps = { 'uyari-modal': odakHapsi($('uyari-modal')), 'islem-modal': odakHapsi($('islem-modal')) };
+const acik = (id) => !$(id).classList.contains('hidden');
+let tetikleyici = null; // pencereyi açan buton; kapanınca odak ona döner
+function modalAc(id, ilkOdak) {
   $(id).classList.remove('hidden');
   $(id).classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  haps[id].ac(ilkOdak);
 }
-function modalKapat(id) {
+function modalKapat(id, secenek) {
+  if (!acik(id)) return;
   $(id).classList.add('hidden');
   $(id).classList.remove('flex');
+  document.body.style.overflow = '';
+  haps[id].kapat();
+  if (secenek?.odagiGeriVer !== false) tetikleyici?.focus();
 }
 
 // 1) Yasal uyarı
 function uyariGoster(islemId) {
   seciliIslem = islemBul(islemId);
   if (!seciliIslem) return;
+  tetikleyici = document.activeElement;
   $('uyari-onay').checked = false;
   $('uyari-devam').disabled = true;
-  modalAc('uyari-modal');
-  $('uyari-onay').focus();
+  modalAc('uyari-modal', $('uyari-onay'));
 }
 $('islem-kartlari').addEventListener('click', (e) => {
   const buton = e.target.closest('[data-islem]');
@@ -56,7 +53,8 @@ const ilceSec = $('ilce');
 ilSec.insertAdjacentHTML('beforeend', iller.map((il) => `<option value="${il.plaka}">${il.ad}</option>`).join(''));
 
 function islemPenceresiAc() {
-  modalKapat('uyari-modal');
+  // Uyarıdan işlem penceresine geçerken odak, en baştaki "İşleme Başla" butonuna dönmek üzere saklanır
+  modalKapat('uyari-modal', { odagiGeriVer: false });
   $('islem-baslik').textContent = seciliIslem.kisaBaslik;
   $('dilekce-link').href = `dilekce.html?tur=${seciliIslem.id}`;
   $('prosedur-link').href = `prosedurler.html#${seciliIslem.bolumId}`;
@@ -64,11 +62,16 @@ function islemPenceresiAc() {
   ilceSec.innerHTML = '<option value="">Önce il seçiniz</option>';
   ilceSec.disabled = true;
   $('basvuru-bilgisi').classList.add('hidden');
-  modalAc('islem-modal');
-  ilSec.focus();
+  modalAc('islem-modal', ilSec);
 }
 $('uyari-devam').addEventListener('click', islemPenceresiAc);
 $('islem-kapat').addEventListener('click', () => modalKapat('islem-modal'));
+// Karartılmış arka plana tıklanınca pencereyi kapat
+for (const id of ['uyari-modal', 'islem-modal']) {
+  $(id).addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) modalKapat(id);
+  });
+}
 
 ilSec.addEventListener('change', () => {
   const il = iller.find((x) => x.plaka === ilSec.value);

@@ -6,22 +6,33 @@
     <title>Çekişmesiz Yargı Rehberi | Dilekçe Hazırla</title>
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
     <meta name="description" content="Bilgilerinizi girerek örnek dilekçenizi hazırlayın, yazdırın veya PDF olarak indirin. Bilgileriniz tarayıcınızdan çıkmaz.">
+    <meta name="theme-color" content="#1E3A8A">
+    <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Çekişmesiz Yargı Rehberi">
+    <meta property="og:title" content="Çekişmesiz Yargı Rehberi | Dilekçe Hazırla">
+    <meta property="og:description" content="Bilgilerinizi girerek örnek dilekçenizi hazırlayın, yazdırın veya PDF olarak indirin. Bilgileriniz tarayıcınızdan çıkmaz.">
+    <meta property="og:image" content="/og-gorsel.png">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="bg-gray-50 font-sans">
-    <div id="site-header"></div>
+    <!--@menu:islemler-->
 
     <main class="py-10 px-4">
         <div class="max-w-4xl mx-auto">
             <div class="no-print flex flex-wrap gap-4 justify-between items-center mb-8">
                 <div>
-                    <a href="islemler.html" class="text-indigo-700 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
+                    <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
                     <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
                 </div>
                 <div class="flex gap-2">
-                    <button id="yazdir" type="button" class="bg-bakir text-white px-4 py-2 rounded hover:bg-lacivert transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
-                    <button id="pdf-indir" type="button" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-bakir transition duration-300"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
+                    <button id="yazdir" type="button" class="bg-bakir-700 text-white px-4 py-2 rounded hover:bg-bakir-800 transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
+                    <button id="pdf-indir" type="button" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-lacivert-800 transition duration-300"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
                 </div>
             </div>
+
+            <div id="dilekce-ozet" class="no-print hidden bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-6" role="alert" tabindex="-1"></div>
 
             <div id="dilekce-not" class="no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
 
@@ -36,7 +47,7 @@
             </section>
         </div>
     </main>
-    <div id="site-footer"></div>
+    <!--@footer-->
     <script type="module" src="/src/pages/dilekce.js"></script>
 </body>
 </html>

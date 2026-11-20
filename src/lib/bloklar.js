@@ -13,13 +13,13 @@ function adimlar(liste) {
     .map(
       (a, i) => `
       <li class="relative">
-        <span class="absolute left-[-29px] bg-gradient-to-r from-lacivert to-bakir rounded-full w-6 h-6 flex items-center justify-center text-white font-bold" aria-hidden="true">${i + 1}</span>
+        <span class="absolute left-[-29px] bg-lacivert rounded-full w-6 h-6 flex items-center justify-center text-white font-bold" aria-hidden="true">${i + 1}</span>
         <h4 class="font-semibold text-lacivert">${a.baslik}</h4>
         <p class="text-gray-700 mt-2">${a.aciklama}</p>
       </li>`,
     )
     .join('');
-  return `<ol class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-lacivert before:to-bakir">${ogeler}</ol>`;
+  return `<ol class="relative pl-8 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-lacivert-200">${ogeler}</ol>`;
 }
 
 /** Prosedürler sayfasındaki bilgi blokları */
@@ -51,7 +51,7 @@ export function kaynakListesi(kaynaklar, mevzuat, sonKontrol) {
   const ogeler = kaynaklar
     .map((k) => {
       const m = mevzuat[k.kanun];
-      return `<li><a href="${m.url}" target="_blank" rel="noopener noreferrer" class="text-lacivert underline hover:text-bakir">${m.ad}, ${k.madde}</a></li>`;
+      return `<li><a href="${m.url}" target="_blank" rel="noopener noreferrer" class="text-lacivert underline hover:text-bakir-700">${m.ad}, ${k.madde}</a></li>`;
     })
     .join('');
   return `
@@ -74,7 +74,7 @@ export function basvuruBloklari(bloklar, yer) {
           return `<p class="mb-3">${b.baglantilar
             .map((l) => {
               const href = l.harita ? haritaLinki(l.harita.replaceAll('{yer}', yer)) : l.url;
-              return `<a href="${kacis(href)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 mr-3 text-indigo-700 underline hover:text-indigo-900">${l.metin}</a>`;
+              return `<a href="${kacis(href)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 mr-3 text-lacivert-600 underline hover:text-lacivert-900">${l.metin}</a>`;
             })
             .join('')}</p>`;
         case 'altBaslik':
