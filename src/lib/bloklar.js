@@ -1,6 +1,7 @@
 // JSON'daki içerik bloklarını HTML'e dönüştürür.
 // Not: Blok metinleri (html alanları) projenin kendi doğrulanmış içeriğidir; kullanıcı girdisi buraya gelmez.
 import { haritaLinki, kacis } from './metin.js';
+import { hataBildirBaglantisi } from './hata-bildir.js';
 
 const H3 = 'text-xl font-semibold text-lacivert mt-6 mb-3';
 
@@ -46,7 +47,7 @@ export function prosedurBloklari(bloklar) {
 }
 
 /** Kaynak listesi ve son kontrol tarihi */
-export function kaynakListesi(kaynaklar, mevzuat, sonKontrol) {
+export function kaynakListesi(kaynaklar, mevzuat, sonKontrol, bolum = '') {
   if (!kaynaklar?.length) return '';
   const ogeler = kaynaklar
     .map((k) => {
@@ -58,7 +59,10 @@ export function kaynakListesi(kaynaklar, mevzuat, sonKontrol) {
     <div class="mt-6 pt-4 border-t border-gray-300 text-sm text-gray-600">
       <p class="font-semibold mb-1">Kaynaklar</p>
       <ul class="list-disc pl-5 space-y-1">${ogeler}</ul>
-      <p class="mt-2">Son kontrol: ${sonKontrol}</p>
+      <div class="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1">
+        <p>Son kontrol: ${sonKontrol}</p>
+        <p>${hataBildirBaglantisi({ sayfa: 'Prosedürler', bolum, sinif: 'text-lacivert-600 underline hover:text-bakir-700' })}</p>
+      </div>
     </div>`;
 }
 

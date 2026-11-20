@@ -178,3 +178,8 @@ main {
     background: white;
   }
 }
+
+/* "İçerikte hata bildir" penceresi (native <dialog>) */
+.hata-pencere::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}

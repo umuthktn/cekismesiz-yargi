@@ -56,6 +56,9 @@ function islemPenceresiAc() {
   // Uyarıdan işlem penceresine geçerken odak, en baştaki "İşleme Başla" butonuna dönmek üzere saklanır
   modalKapat('uyari-modal', { odagiGeriVer: false });
   $('islem-baslik').textContent = seciliIslem.kisaBaslik;
+  const hataLinki = $('islem-hata').querySelector('[data-hata-bildir]');
+  hataLinki.dataset.bolum = seciliIslem.kisaBaslik;
+  hataLinki.dataset.adres = `${location.origin}${location.pathname}?islem=${seciliIslem.id}`;
   $('dilekce-link').href = `dilekce.html?tur=${seciliIslem.id}`;
   $('prosedur-link').href = `prosedurler.html#${seciliIslem.bolumId}`;
   ilSec.value = '';
@@ -97,7 +100,8 @@ ilceSec.addEventListener('change', () => {
 
 // Escape ile açık pencereyi kapat
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  // Üstte açık bir <dialog> (ör. hata bildir) varsa Escape yalnızca onu kapatır
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
   modalKapat('uyari-modal');
   modalKapat('islem-modal');
 });

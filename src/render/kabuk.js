@@ -1,3 +1,6 @@
+import { githubRepoUrl } from '../data/site.js';
+import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
+
 // Ortak menü ve footer HTML'i. Saf fonksiyonlar (DOM kullanmaz): build sırasında Vite eklentisi
 // tarafından HTML'e gömülür, böylece sayfa JavaScript beklemeden hazır gelir.
 
@@ -20,6 +23,7 @@ export function ustMenu(aktif) {
   }).join('');
 
   return `
+  <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-lacivert focus:font-semibold focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">İçeriğe geç</a>
   <nav class="no-print bg-lacivert text-white shadow-lg sticky top-0 z-50" aria-label="Ana menü">
     <div class="container mx-auto px-4">
       <div class="flex justify-between items-center py-4">
@@ -48,6 +52,10 @@ export function altBilgi() {
         <div>
           <h2 class="text-lg font-semibold mb-4">Çekişmesiz Yargı Rehberi</h2>
           <p class="text-gray-400">Çekişmesiz yargı işleri için kaynaklı bilgilendirme ve örnek dilekçeler.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>${hataBildirBaglantisi({ sinif: 'text-gray-300 hover:text-white underline' })}</li>
+            <li><a href="${githubRepoUrl}" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white underline"><i class="fas fa-code-branch mr-1" aria-hidden="true"></i>Kaynak kodu (GitHub)<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+          </ul>
         </div>
         <div>
           <h2 class="text-lg font-semibold mb-4">Hızlı Erişim</h2>
@@ -63,4 +71,11 @@ export function altBilgi() {
       </div>
     </div>
   </footer>`;
+}
+
+const SAYFA_ADI = { ...Object.fromEntries(MENU.map((m) => [m.id, m.metin])), dilekce: 'Dilekçe' };
+
+/** <!--@hataBildir:sayfa--> işareti: sayfanın içine gömülen "İçerikte hata bildir" bağlantısı */
+export function hataBildir(sayfa) {
+  return hataBildirBaglantisi({ sayfa: SAYFA_ADI[sayfa] ?? '', sinif: 'text-lacivert-600 underline hover:text-bakir-700' });
 }

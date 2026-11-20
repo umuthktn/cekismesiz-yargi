@@ -60,7 +60,7 @@ export function prosedurIcerik(veri) {
         </div>`
           : ''
       }
-      ${kaynakListesi(b.kaynaklar, mevzuat, sonKontrol)}
+      ${kaynakListesi(b.kaynaklar, mevzuat, sonKontrol, b.baslik)}
     </div>
   </section>`;
   const sss = `

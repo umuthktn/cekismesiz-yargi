@@ -27,6 +27,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 - **İçerik veriden üretilir:** Tüm prosedür metinleri, başvuru bilgileri ve dilekçe şablonları tek bir JSON dosyasında (`src/data/islemler.json`). Yeni bir işlem eklemek kod yazmayı gerektirmez.
 - **Tek dilekçe motoru:** Beş ayrı dilekçe sayfası yerine `dilekce.html?tur=...` şablonu. Form alanları ve dilekçe metni JSON'dan üretilir; şablondaki her `{alan}` için formda karşılık olup olmadığı veri üretilirken kontrol edilir.
+- **İçerikte hata bildir:** Her bölümde, sayfa ve bölüm bilgisi hazır doldurulmuş bir e-posta taslağı veya GitHub issue'su açan bağlantı. JavaScript kapalıyken de e-posta bağlantısı olarak çalışır.
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
 - **81 il, 973 ilçe:** Adres uydurmamak için başvuru yerleri harita aramasına bağlanır.
@@ -42,7 +43,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **133 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **138 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler

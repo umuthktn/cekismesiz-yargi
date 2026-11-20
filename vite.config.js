@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { altBilgi, ustMenu } from './src/render/kabuk.js';
+import { altBilgi, hataBildir, ustMenu } from './src/render/kabuk.js';
+import { githubRepoUrl } from './src/data/site.js';
 import { hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
@@ -18,6 +19,8 @@ function parcaEkle() {
   const parcalar = {
     menu: (aktif) => ustMenu(aktif),
     footer: () => altBilgi(),
+    hataBildir: (sayfa) => hataBildir(sayfa),
+    repoUrl: () => githubRepoUrl,
     hizmetKartlari: () => hizmetKartlari(veriOku()),
     islemKartlari: () => islemKartlari(veriOku()),
     prosedurMenu: () => prosedurMenu(veriOku()),

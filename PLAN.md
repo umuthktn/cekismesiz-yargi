@@ -118,7 +118,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
-- [ ] **İçerikte hata bildir bağlantısı → EN SON yapılacak. Umut'a hatırlat!** (GitHub Issues'a bağlanacak; repo açılınca)
+- [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`
+- [x] "İçeriğe geç" (skip link) bağlantısı eklendi
 - [ ] **Yapay zekâ yönlendirme asistanı** → bir sonraki adımda konuşulacak (Faz 5)
 - [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
 - [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var

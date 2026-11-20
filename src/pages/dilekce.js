@@ -115,6 +115,7 @@ function dilekceKur(islem) {
   const d = islem.dilekce;
   document.title = `${d.baslik} | Çekişmesiz Yargı Rehberi`;
   $('dilekce-baslik').textContent = d.baslik;
+  $('dilekce-hata').querySelector('[data-hata-bildir]').dataset.bolum = d.baslik;
   if (d.not) {
     $('dilekce-not').textContent = d.not;
     $('dilekce-not').classList.remove('hidden');
