@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { alanDenetle, ayEkle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
+import { alanDenetle, ayEkle, celiskiDenetle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
+import veri from '../src/data/islemler.json';
 
 describe('tcGecerliMi', () => {
   it('algoritmaya uyan numarayı kabul eder', () => {
@@ -53,4 +54,23 @@ describe('ayEkle ve süre uyarısı', () => {
 
 describe('seçim alanı', () => {
   it('boş seçim zorunluysa uyarır', () => expect(alanDenetle({ etiket: 'Sebep', tip: 'secim' }, '')).toMatch(/boş/));
+});
+
+describe('celiskiDenetle (bekleme süresi)', () => {
+  const alan = veri.islemler.find((i) => i.id === 'bekleme').dilekce.alanlar.find((a) => a.id === 'kaldirmaSebebi');
+  const yenidenEvlenme = alan.celiski.secenek;
+  it('eş vefat ettiyse "eşle yeniden evlenme" sebebini reddeder', () => {
+    expect(celiskiDenetle(alan, { kaldirmaSebebi: yenidenEvlenme, sonaErme: 'eşin vefatı' })).toMatch(/vefat/);
+  });
+  it('boşanmada aynı sebebe izin verir', () => {
+    expect(celiskiDenetle(alan, { kaldirmaSebebi: yenidenEvlenme, sonaErme: 'boşanma' })).toBeNull();
+  });
+  it('vefatta sağlık raporu sebebine izin verir', () => {
+    expect(celiskiDenetle(alan, { kaldirmaSebebi: alan.secenekler[0], sonaErme: 'eşin vefatı' })).toBeNull();
+  });
+  it('çelişki tanımı gerçek seçenekleri gösterir', () => {
+    const sonaErme = veri.islemler.find((i) => i.id === 'bekleme').dilekce.alanlar.find((a) => a.id === 'sonaErme');
+    expect(alan.secenekler).toContain(yenidenEvlenme);
+    expect(sonaErme.secenekler).toContain(alan.celiski.deger);
+  });
 });

@@ -62,3 +62,13 @@ export function alanDenetle(alan, deger, bugun = new Date()) {
   }
   return null;
 }
+
+/**
+ * Alanlar arası çelişki denetimi: bir seçenek, başka bir alanın belirli değeriyle birlikte seçilemiyorsa
+ * (ör. eş vefat ettiyse "eşle yeniden evlenme" sebebi) mesaj döndürür.
+ */
+export function celiskiDenetle(alan, degerler) {
+  const c = alan.celiski;
+  if (!c) return null;
+  return degerler[alan.id] === c.secenek && degerler[c.alan] === c.deger ? c.mesaj : null;
+}

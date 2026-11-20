@@ -26,7 +26,8 @@
                     <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
                     <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
+                    <button id="bos-form" type="button" class="bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
                     <button id="yazdir" type="button" class="bg-bakir-700 text-white px-4 py-2 rounded hover:bg-bakir-800 transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
                     <button id="pdf-indir" type="button" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-lacivert-800 transition duration-300"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
                 </div>
@@ -42,8 +43,9 @@
                 <form id="dilekce-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate></form>
             </section>
 
-            <section class="bg-white p-8 rounded-lg shadow-md" aria-label="Dilekçe önizlemesi">
-                <div id="dilekce-onizleme" class="space-y-4 text-gray-800"></div>
+            <section aria-label="Dilekçe önizlemesi">
+                <h2 class="text-lg font-semibold mb-3">Önizleme <span class="text-sm font-normal text-gray-600">(PDF birebir bu düzende oluşturulur)</span></h2>
+                <div class="dk-kagit"><div id="dilekce-onizleme"></div></div>
             </section>
         </div>
     </main>

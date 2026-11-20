@@ -17,11 +17,25 @@ describe('islemler.json', () => {
     for (const k of tum) expect(veri.mevzuat[k.kanun], k.kanun).toBeDefined();
   });
 
-  it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s dilekçesindeki her {alan} formda tanımlı', (_, d) => {
-    const alanlar = new Set(d.alanlar.map((a) => a.id));
-    const metin = [d.davali ?? '', d.sonuc, ...d.aciklamalar].join(' ');
-    const kullanilan = [...metin.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
-    for (const k of kullanilan) expect(alanlar.has(k), `{${k}} tanımsız`).toBe(true);
+  it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s dilekçesindeki her {alan} ve koşul formda tanımlı', (_, d) => {
+    const alanlar = new Map(d.alanlar.map((a) => [a.id, a]));
+    const satirlar = [d.konu, d.davali, d.ekTaraf?.sablon, d.hukukiNedenler, ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter(Boolean);
+    for (const s of satirlar) {
+      const metin = typeof s === 'string' ? s : s.metin;
+      for (const [, k] of metin.matchAll(/\{(\w+)\}/g)) expect(alanlar.has(k), `{${k}} tanımsız`).toBe(true);
+      if (typeof s !== 'string') {
+        const a = alanlar.get(s.kosul.alan);
+        expect(a?.tip, s.kosul.alan).toBe('secim');
+        expect(a.secenekler).toContain(s.kosul.deger);
+      }
+    }
+    for (const i of d.imzalar) expect(alanlar.has(i.alan), i.alan).toBe(true);
+    expect(alanlar.has('adliye') && alanlar.has('adSoyad') && alanlar.has('tcNo') && alanlar.has('adres')).toBe(true);
+  });
+
+  it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s dilekçesinde isimden sonra çekim eki yok', (_, d) => {
+    // "{ad}'ın" gibi ekler isme göre yanlış çıkabilir (Ali'nın)
+    expect(JSON.stringify(d)).not.toMatch(/\}'/);
   });
 
   it('işlem kimlikleri ve bölüm kimlikleri benzersiz', () => {

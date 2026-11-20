@@ -13,6 +13,20 @@
 @import '@fontsource/poppins/latin-700.css';
 @import '@fontsource/poppins/latin-ext-700.css';
 
+/* Dilekçe yazı tipi (PDF ile aynı): Liberation Serif, SIL Open Font License 1.1 */
+@font-face {
+  font-family: 'Dilekce Serif';
+  src: url('../assets/fonts/LiberationSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dilekce Serif';
+  src: url('../assets/fonts/LiberationSerif-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -35,6 +49,71 @@
 @layer components {
   .form-alan {
     @apply mt-1 block w-full rounded-md border border-gray-300 p-2 focus:border-lacivert focus:outline-none focus:ring-2 focus:ring-lacivert/20;
+  }
+}
+
+/* ---------- Dilekçe önizlemesi: A4 kâğıt görünümü (PDF düzeninin aynısı) ---------- */
+.dk-kagit {
+  background: white;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.12);
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 25mm;
+  font-family: 'Dilekce Serif', 'Times New Roman', serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+}
+.dk-baslik {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 1.5em;
+}
+.dk-satir {
+  display: grid;
+  grid-template-columns: 130pt 8pt 1fr;
+  margin-bottom: 0.5em;
+}
+.dk-etiket,
+.dk-iki,
+.dk-bolum {
+  font-weight: 700;
+}
+.dk-bolum {
+  margin-top: 0.5em;
+}
+.dk-liste {
+  list-style: decimal;
+  padding-left: 26pt;
+  margin-bottom: 0.5em;
+}
+.dk-numarasiz {
+  list-style: none;
+  padding-left: 6pt;
+}
+.dk-imzalar {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 20pt;
+  margin: 1.5em 0;
+}
+.dk-imza {
+  width: 200pt;
+  text-align: center;
+}
+.bos-yer {
+  color: #6b7280;
+}
+@media (max-width: 640px) {
+  .dk-kagit {
+    padding: 8mm;
+    font-size: 11pt;
+  }
+  .dk-satir {
+    grid-template-columns: 1fr;
+  }
+  .dk-iki {
+    display: none;
   }
 }
 

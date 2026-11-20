@@ -33,12 +33,16 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
 - **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
 - **Sayfa geçişleri:** View Transitions API ile yumuşak geçiş; desteklemeyen tarayıcılarda normal açılış.
-- **Performans:** PDF kütüphanesi (~900 kB) yalnızca "PDF İndir"e basıldığında yüklenir.
+- **Resmî dilekçe düzeni:** Her işlemin kendine özel dilekçesi var ve HMK m. 119'daki unsurları içerir: mahkeme başlığı, taraflar (T.C. kimlik no ve adres), konu, numaralı açıklamalar, deliller, hukuki nedenler, sonuç ve istem, tarih, imza, ekler. Görevli mahkeme (sulh hukuk, asliye hukuk, aile) işleme göre seçilir.
+- **Gerçek PDF:** Dilekçe ekran görüntüsü olarak değil, [pdf-lib](https://pdf-lib.js.org/) ile vektör PDF olarak üretilir: A4, 2,5 cm kenar boşluğu, 12 punto, Times New Roman ölçülerinde Liberation Serif yazı tipi (Türkçe karakterler gömülü). Metin seçilebilir, sayfa bölünmesinde başlık ile içeriği ve imza bloğu birlikte tutulur.
+- **Doldurulabilir boş form:** Her işlem için Acrobat ve tarayıcıda doldurulabilen form alanlı PDF; koşullu satırlar için onay kutuları.
+- **Çelişki denetimi:** Birlikte seçilemeyecek seçenekler (ör. eş vefat ettiyse "eşle yeniden evlenme" sebebi) formda uyarılır.
+- **Performans:** PDF kütüphanesi ve yazı tipleri yalnızca PDF düğmelerine basıldığında yüklenir.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
 ## Kalite
 
-- **100 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar
+- **133 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler
@@ -46,7 +50,8 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - [Vite](https://vite.dev/) (çok sayfalı yapı)
 - [Tailwind CSS](https://tailwindcss.com/) v3
 - Vanilla JavaScript (ES modülleri)
-- [html2pdf.js](https://github.com/eKoopmans/html2pdf.js), Font Awesome, Poppins (@fontsource)
+- [pdf-lib](https://pdf-lib.js.org/) + @pdf-lib/fontkit (PDF), Font Awesome, Poppins (@fontsource)
+- [Liberation Serif](https://github.com/liberationfonts/liberation-fonts) yazı tipi (SIL Open Font License 1.1, `src/assets/fonts/`)
 
 ## Kurulum
 
@@ -75,9 +80,11 @@ npm test          # birim testleri
     │   └── il-ilce.json      # 81 il, 973 ilçe
     ├── lib/
     │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
-    │   ├── dogrulama.js      # T.C. no, yaş ve tarih kontrolleri
+    │   ├── dilekce-model.js  # dilekçe şablonunu bölümlere ayırır (HTML önizleme ve PDF aynı modeli kullanır)
+    │   ├── dogrulama.js      # T.C. no, yaş, tarih ve çelişki kontrolleri
     │   ├── metin.js          # HTML kaçışı, Türkçe büyük harf, şablon doldurma
     │   ├── odak.js           # pencerelerde odak hapsi
+    │   ├── pdf.js            # pdf-lib ile dizgi: satır kırma, sayfa bölme, form alanları
     │   └── veri.js
     ├── render/               # build sırasında HTML'e gömülen menü, footer ve içerik
     ├── pages/                # her sayfanın kendi modülü (davranış)

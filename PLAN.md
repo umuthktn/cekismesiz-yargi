@@ -106,12 +106,24 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Testler 42 → 100 (sihirbaz ağacı bütünlüğü, belgeler, alan tipleri, Font Awesome ikonlarının varlığı)
 - [x] Menü 768/1024/1280 genişlikte taşmıyor
 
+### ✅ Dilekçe ve PDF yenilemesi (20 Kasım 2026)
+- [x] 7 dilekçenin hepsi işleme özel olarak HMK m. 119 düzeninde yeniden yazıldı: "{ADLİYE} NÖBETÇİ ... MAHKEMESİ'NE" başlığı, taraflar, KONU, AÇIKLAMALAR, DELİLLER, HUKUKİ NEDENLER, SONUÇ VE İSTEM, tarih/imza, EKLER
+- [x] Görevli mahkeme ve taraf sıfatı işleme göre: talep eden (sulh/aile) veya davacı–davalı (isim: nüfus müdürlüğü, tapu: tapu müdürlüğü); ergin kılınmada veli bilgisi ve iki imza
+- [x] html2pdf.js (ekran görüntüsü) kaldırıldı → pdf-lib ile vektör PDF: A4, 2,5 cm kenar, 12 pt Liberation Serif (OFL), seçilebilir metin, sayfa numarası, başlık/imza/ekler bölünmez
+- [x] Her işlem için doldurulabilir boş form (AcroForm alanları + koşullu satırlar için onay kutuları)
+- [x] Önizleme PDF ile aynı modelden üretiliyor (A4 kâğıt görünümü); Yazdır düğmesi PDF'i yeni sekmede açıyor
+- [x] Alan ile bitişik noktalama ("…),") satır başına düşmüyor
+- [x] Bekleme süresi: vefat + "eşle yeniden evlenme" çelişkisi formda uyarılıyor; boşanma kararı satırı yalnızca boşanmada çıkıyor
+- [x] Testler 100 → 133 (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
+- [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
+
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [ ] **İçerikte hata bildir bağlantısı → EN SON yapılacak. Umut'a hatırlat!** (GitHub Issues'a bağlanacak; repo açılınca)
 - [ ] **Yapay zekâ yönlendirme asistanı** → bir sonraki adımda konuşulacak (Faz 5)
 - [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
 - [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var
 - [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
+- [ ] **Adliye adresleri:** harita aramasına dayalı linkler yanlış/kapalı yer gösterebiliyor → HSK Adli Yargı Rehberi + resmî adliye sitelerinden il/ilçe bazında doğrulanacak (sıradaki iş)
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)

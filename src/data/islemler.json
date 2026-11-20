@@ -223,11 +223,17 @@
         }
       ],
       "dilekce": {
-        "baslik": "Veraset İlamı (Mirasçılık Belgesi) Dilekçesi",
-        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "baslik": "Mirasçılık Belgesi (Veraset İlamı) Talep Dilekçesi",
+        "mahkeme": "SULH HUKUK",
         "taraf": "TALEP EDEN",
-        "not": "Bu dilekçe, noterden belge alınamayan durumlarda sulh hukuk mahkemesine başvuru içindir.",
+        "not": "Mirasçılık durumu nüfus kayıtlarından açıkça anlaşılıyorsa belgeyi dilekçe vermeden noterden aynı gün alabilirsiniz. Bu dilekçe, noterin belge veremediği durumlarda sulh hukuk mahkemesine başvuru içindir.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "örn. Trabzon (miras bırakanın son yerleşim yeri veya sizin oturduğunuz yer)"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -246,8 +252,13 @@
           },
           {
             "id": "muteveffaAdSoyad",
-            "etiket": "Vefat Eden Kişinin Ad Soyadı",
+            "etiket": "Miras Bırakanın Ad Soyadı",
             "tip": "text"
+          },
+          {
+            "id": "muteveffaTcNo",
+            "etiket": "Miras Bırakanın T.C. Kimlik No",
+            "tip": "tc"
           },
           {
             "id": "olumTarihi",
@@ -256,34 +267,46 @@
           },
           {
             "id": "mirasciSifati",
-            "etiket": "Mirasçılık Sıfatınız",
+            "etiket": "Miras Bırakana Yakınlığınız",
             "tip": "text",
-            "ipucu": "örn. oğlu, eşi, kardeşi"
+            "ipucu": "örn. oğlu, kızı, eşi, kardeşi"
           },
           {
             "id": "digerMirascilar",
-            "etiket": "Bilinen Diğer Mirasçılar",
+            "etiket": "Bildiğiniz Diğer Mirasçılar",
             "tip": "textarea",
             "genis": true,
-            "istege": true
-          },
-          {
-            "id": "tereke",
-            "etiket": "Tereke (Miras Kalan Mallar) Bilgisi",
-            "tip": "textarea",
-            "genis": true,
-            "istege": true
+            "istege": true,
+            "ipucu": "Ad soyad ve yakınlıkları; ör. Ayşe Yılmaz (eşi), Mehmet Yılmaz (oğlu)"
           }
         ],
-        "konu": "Mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
+        "konu": "Miras bırakanın mirasçılarını ve miras paylarını gösterir mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
         "aciklamalar": [
-          "Miras bırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
-          "Talep eden, miras bırakanın {mirasciSifati} sıfatıyla yasal mirasçısıdır.",
-          "Miras bırakanın bilinen diğer mirasçıları: {digerMirascilar}",
-          "Miras bırakanın terekesi: {tereke}"
+          "Miras bırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir.",
+          "Talep eden, miras bırakanın {mirasciSifati} olup yasal mirasçılarındandır.",
+          "Talep edenin bildiği diğer mirasçılar şunlardır: {digerMirascilar}",
+          "Miras bırakanın mirasçılarının ve miras paylarının belirlenmesi amacıyla mirasçılık belgesi verilmesi için iş bu talepte bulunma zorunluluğu doğmuştur."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
-        "sonuc": "Yukarıda açıklanan nedenlerle, miras bırakan {muteveffaAdSoyad}'ın mirasçılarını ve miras paylarını gösteren mirasçılık belgesi verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Nüfus kayıtları (mahkemece getirtilmesi talep olunur)",
+          "Ölüm kaydı",
+          "Gerektiğinde tanık beyanları",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Miras bırakan {muteveffaAdSoyad} isimli kişinin mirasçılarını ve miras paylarını gösterir mirasçılık belgesi verilmesine karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Nüfus kayıt örneği (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
       }
     },
     {
@@ -398,10 +421,16 @@
       ],
       "dilekce": {
         "baslik": "Mirasın Reddi Dilekçesi",
-        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "mahkeme": "SULH HUKUK",
         "taraf": "TALEP EDEN",
         "not": "Dilekçe, miras bırakanın son yerleşim yerindeki sulh hukuk mahkemesine verilir. Süre, ölümü öğrendiğiniz tarihten itibaren 3 aydır.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "miras bırakanın son yerleşim yeri; örn. Trabzon"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -420,12 +449,12 @@
           },
           {
             "id": "muteveffaAdSoyad",
-            "etiket": "Vefat Eden Kişinin Ad Soyadı",
+            "etiket": "Miras Bırakanın Ad Soyadı",
             "tip": "text"
           },
           {
             "id": "muteveffaTcNo",
-            "etiket": "Vefat Eden Kişinin T.C. Kimlik No",
+            "etiket": "Miras Bırakanın T.C. Kimlik No",
             "tip": "tc",
             "istege": true
           },
@@ -445,20 +474,40 @@
           },
           {
             "id": "mirasciSifati",
-            "etiket": "Mirasçılık Sıfatınız",
+            "etiket": "Miras Bırakana Yakınlığınız",
             "tip": "text",
-            "ipucu": "örn. oğlu, eşi, kardeşi"
+            "ipucu": "örn. oğlu, kızı, eşi, kardeşi"
           }
         ],
-        "konu": "TMK m. 605 ve devamı uyarınca mirasın reddi beyanıdır.",
+        "konu": "Mirasın kayıtsız ve şartsız reddi beyanıdır.",
         "aciklamalar": [
           "Miras bırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
           "Miras bırakanın T.C. kimlik numarası: {muteveffaTcNo}",
-          "Talep eden, miras bırakanın {mirasciSifati} sıfatıyla yasal mirasçısıdır ve ölümü {ogrenmeTarihi} tarihinde öğrenmiştir. Bu beyan, TMK m. 606'da öngörülen üç aylık süre içinde yapılmaktadır.",
-          "Talep eden, miras bırakanın mirasını kayıtsız ve şartsız olarak reddetmektedir."
+          "Miras bırakanın son yerleşim yeri mahkemenizin yargı çevresindedir.",
+          "Talep eden, miras bırakanın {mirasciSifati} olup yasal mirasçılarındandır. Talep eden, miras bırakanın ölümünü {ogrenmeTarihi} tarihinde öğrenmiştir. İş bu beyan, Türk Medeni Kanunu m. 606'da öngörülen üç aylık süre içinde yapılmaktadır.",
+          "Talep eden, miras bırakandan kalan mirası kayıtsız ve şartsız olarak reddetmektedir."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 605, 606, 609; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
-        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin miras bırakan {muteveffaAdSoyad}'ın mirasını kayıtsız ve şartsız reddettiğinin tespitine, ret beyanının tutanağa geçirilerek özel kütüğe tesciline ve talep edene reddi gösteren belge verilmesine karar verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Nüfus kayıtları",
+          "Ölüm kaydı",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 605, 606, 609; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Talep edenin, miras bırakan {muteveffaAdSoyad} isimli kişiden kalan mirası kayıtsız ve şartsız reddettiğinin tespitine,",
+          "Ret beyanının tutanağa geçirilerek mahkemenizin özel kütüğüne tesciline,",
+          "Talep edene mirası reddettiğini gösterir bir belge verilmesine karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Ölüm belgesi veya nüfus kayıt örneği (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
       }
     },
     {
@@ -580,11 +629,17 @@
         }
       ],
       "dilekce": {
-        "baslik": "İsim Değişikliği Dava Dilekçesi",
-        "mahkeme": "ASLİYE HUKUK MAHKEMESİ",
+        "baslik": "Ad Değiştirme Dava Dilekçesi",
+        "mahkeme": "ASLİYE HUKUK",
         "taraf": "DAVACI",
         "davali": "{nufusMudurlugu}",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "yerleşim yeriniz; örn. Kadıköy"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -614,7 +669,7 @@
           },
           {
             "id": "mevcutAd",
-            "etiket": "Mevcut Adınız",
+            "etiket": "Nüfustaki Mevcut Adınız",
             "tip": "text"
           },
           {
@@ -624,19 +679,41 @@
           },
           {
             "id": "hakliSebep",
-            "etiket": "Haklı Sebep",
+            "etiket": "Adınızı Değiştirmek İstemenizin Sebebi",
             "tip": "textarea",
-            "genis": true
+            "genis": true,
+            "ipucu": "örn. Uzun yıllardır çevremde bu adla tanınıyorum; okul ve iş yerimde bu adı kullanıyorum."
           }
         ],
-        "konu": "TMK m. 27 uyarınca davacının nüfus kaydındaki adının değiştirilmesi talebidir.",
+        "konu": "Nüfus kaydındaki adın değiştirilmesi talebidir (Türk Medeni Kanunu m. 27).",
         "aciklamalar": [
-          "Davacı, {dogumTarihi} tarihinde doğmuş olup nüfus kaydında \"{mevcutAd}\" adıyla kayıtlıdır.",
-          "Davacı, adının \"{yeniAd}\" olarak değiştirilmesini istemektedir.",
-          "Davacının adını değiştirmek istemesinin haklı sebebi: {hakliSebep}"
+          "Davacı, {dogumTarihi} doğumlu olup nüfus kaydında \"{mevcutAd}\" adıyla kayıtlıdır.",
+          "Davacı, nüfus kaydındaki adının \"{yeniAd}\" olarak değiştirilmesini istemektedir.",
+          "Davacının adını değiştirmek istemesinin haklı sebebi şudur: {hakliSebep}",
+          "Türk Medeni Kanunu m. 27 uyarınca ad değişikliği haklı sebeplere dayanılarak hâkimden istenebilir. Davacının talebi haklı sebebe dayanmaktadır."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 27; 5490 sayılı Nüfus Hizmetleri Kanunu m. 36",
-        "sonuc": "Yukarıda açıklanan nedenlerle, davacının nüfus kaydındaki adının \"{yeniAd}\" olarak değiştirilmesine, kararın kesinleşmesinden sonra nüfus siciline işlenmesine ve ilanına karar verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Nüfus kayıtları",
+          "Tanık beyanları (tanık listesi ayrıca sunulacaktır)",
+          "Davacının talep ettiği adı kullandığını gösteren belgeler",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 27; 5490 sayılı Nüfus Hizmetleri Kanunu m. 36; 6100 sayılı Hukuk Muhakemeleri Kanunu ve ilgili mevzuat.",
+        "sonuc": [
+          "Davacının nüfus kaydındaki \"{mevcutAd}\" adının \"{yeniAd}\" olarak değiştirilmesine,",
+          "Kararın kesinleşmesinden sonra nüfus siciline işlenmesi ve ilanı için ilgili yerlere bildirilmesine,",
+          "Yargılama giderlerinin davacı üzerinde bırakılmasına karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Talep edilen adın kullanıldığını gösteren belgeler (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Davacı",
+            "alan": "adSoyad"
+          }
+        ]
       }
     },
     {
@@ -754,10 +831,17 @@
       ],
       "dilekce": {
         "baslik": "Tapu Kaydında Kimlik Bilgisi Düzeltme Dilekçesi",
-        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "mahkeme": "SULH HUKUK",
         "taraf": "DAVACI",
-        "davali": "{tapuIlIlce} Tapu Müdürlüğü",
+        "davali": "{tapuMudurlugu}",
+        "not": "Önce tapu müdürlüğüne başvurmanızı öneririz; hata basitse dava gerekmeden idari olarak düzeltilebilir. Dava, taşınmazın bulunduğu yerin sulh hukuk mahkemesinde açılır.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "taşınmazın bulunduğu yer; örn. Nilüfer"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -775,49 +859,101 @@
             "genis": true
           },
           {
-            "id": "tapuIlIlce",
-            "etiket": "Taşınmazın Bağlı Olduğu Tapu Müdürlüğü",
+            "id": "tapuMudurlugu",
+            "etiket": "Davalı Tapu Müdürlüğü",
             "tip": "text",
-            "ipucu": "örn. Nilüfer"
+            "ipucu": "örn. Nilüfer Tapu Müdürlüğü"
+          },
+          {
+            "id": "sifat",
+            "etiket": "Taşınmazla İlginiz",
+            "tip": "secim",
+            "secenekler": [
+              "taşınmazın maliki",
+              "taşınmazın maliki olan kişinin mirasçısı"
+            ]
+          },
+          {
+            "id": "malikAdSoyad",
+            "etiket": "Tapuda Malik Olarak Görünen Kişi",
+            "tip": "text",
+            "istege": true,
+            "ipucu": "mirasçı olarak başvuruyorsanız miras bırakanın adı"
           },
           {
             "id": "tasinmaz",
             "etiket": "Taşınmaz Bilgileri",
             "tip": "text",
             "genis": true,
-            "ipucu": "mahalle, ada, parsel"
-          },
-          {
-            "id": "ciltSayfa",
-            "etiket": "Cilt / Sayfa No",
-            "tip": "text",
-            "ipucu": "biliniyorsa",
-            "istege": true
+            "ipucu": "il, ilçe, mahalle, ada ve parsel; ör. Bursa ili Nilüfer ilçesi Görükle mahallesi 123 ada 4 parsel"
           },
           {
             "id": "hataliBilgi",
             "etiket": "Tapudaki Hatalı Bilgi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "örn. baba adı Mehmet yazılmış"
+            "ipucu": "ör. Tapuda malikin baba adı \"Mehmet\" olarak yazılmıştır."
           },
           {
             "id": "dogruBilgi",
             "etiket": "Nüfus Kaydındaki Doğru Bilgi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "örn. baba adı Ali"
+            "ipucu": "ör. Nüfus kaydında baba adı \"Ali\" olarak kayıtlıdır."
           }
         ],
         "konu": "Tapu kaydındaki kimlik bilgilerinin nüfus kaydına uygun olarak düzeltilmesi talebidir.",
         "aciklamalar": [
-          "Davacı, {tasinmaz} taşınmazın tapu kaydında malik olarak görünmektedir.",
-          "Tapu kaydının cilt/sayfa bilgisi: {ciltSayfa}",
-          "Tapu kaydındaki kimlik bilgileri davacının nüfus kaydıyla uyuşmamaktadır. Tapuda: {hataliBilgi}",
-          "Nüfus kaydındaki doğru bilgi: {dogruBilgi}"
+          "{tasinmaz} olarak kayıtlı taşınmazın tapu kaydında malik olarak görünen kişinin kimlik bilgileri nüfus kaydıyla uyuşmamaktadır.",
+          {
+            "metin": "Davacı, söz konusu taşınmazın malikidir.",
+            "kosul": {
+              "alan": "sifat",
+              "deger": "taşınmazın maliki"
+            }
+          },
+          {
+            "metin": "Tapuda malik olarak görünen {malikAdSoyad} isimli kişi davacının miras bırakanıdır. Davacı, miras bırakanın mirasçısı sıfatıyla iş bu davayı açmaktadır.",
+            "kosul": {
+              "alan": "sifat",
+              "deger": "taşınmazın maliki olan kişinin mirasçısı"
+            }
+          },
+          "Tapu kaydındaki hatalı bilgi şudur: {hataliBilgi}",
+          "Nüfus kaydındaki doğru bilgi şudur: {dogruBilgi}",
+          "Tapu kaydındaki kişi ile nüfus kaydındaki kişi aynı kişi olup kaydın nüfus kaydına uygun hâle getirilmesi gerekmektedir."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 1027; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
-        "sonuc": "Yukarıda açıklanan nedenlerle, tapu kaydındaki kimlik bilgilerinin davacının nüfus kaydına uygun olarak düzeltilmesine karar verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Tapu kaydı ve dayanakları",
+          "Nüfus kayıtları",
+          "Tapu müdürlüğüne yapılan başvuru ve cevabı (varsa)",
+          "Eski kimlik, vergi ve belediye kayıtları",
+          "Gerektiğinde tanık beyanları",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 1027; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Taşınmazın tapu kaydındaki kimlik bilgilerinin nüfus kaydına uygun olarak düzeltilmesine,",
+          "Yargılama giderlerinin davacı üzerinde bırakılmasına karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Tapu senedi veya tapu kaydı örneği",
+          "Nüfus kayıt örneği",
+          {
+            "metin": "Mirasçılık belgesi (veraset ilamı)",
+            "kosul": {
+              "alan": "sifat",
+              "deger": "taşınmazın maliki olan kişinin mirasçısı"
+            }
+          }
+        ],
+        "imzalar": [
+          {
+            "etiket": "Davacı",
+            "alan": "adSoyad"
+          }
+        ]
       }
     },
     {
@@ -922,9 +1058,20 @@
       ],
       "dilekce": {
         "baslik": "Ergin Kılınma Talep Dilekçesi",
-        "mahkeme": "SULH HUKUK MAHKEMESİ",
+        "mahkeme": "SULH HUKUK",
         "taraf": "TALEP EDEN",
+        "ekTaraf": {
+          "etiket": "VELİSİ",
+          "sablon": "{veliAdSoyad} (T.C. Kimlik No: {veliTcNo})"
+        },
+        "not": "Dilekçeyi ergin kılınmak isteyen kişi ve velisi birlikte imzalar.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -964,19 +1111,45 @@
           },
           {
             "id": "gerekce",
-            "etiket": "Ergin Kılınma Gerekçesi",
+            "etiket": "Ergin Kılınmak İstemenizin Sebebi",
             "tip": "textarea",
-            "genis": true
+            "genis": true,
+            "ipucu": "ör. Kendi işimi kurmak ve sözleşmeleri kendi adıma yapabilmek istiyorum."
           }
         ],
-        "konu": "TMK m. 12 uyarınca ergin kılınma talebidir.",
+        "konu": "Türk Medeni Kanunu m. 12 uyarınca ergin kılınma talebidir.",
         "aciklamalar": [
-          "Talep eden, {dogumTarihi} tarihinde doğmuş olup on beş yaşını doldurmuştur ve velayet altındadır.",
-          "Talep edenin velisi {veliAdSoyad} (T.C. {veliTcNo}), ergin kılınma talebine rıza göstermektedir.",
-          "Ergin kılınma talebinin gerekçesi: {gerekce}"
+          "Talep eden, {dogumTarihi} doğumlu olup on beş yaşını doldurmuştur ve velayet altındadır.",
+          "Talep eden, kendi isteğiyle ergin kılınmayı talep etmektedir. Ergin kılınmak istemesinin sebebi şudur: {gerekce}",
+          "Talep edenin velisi {veliAdSoyad}, ergin kılınma talebine rıza göstermekte olup iş bu dilekçeyi talep edenle birlikte imzalamaktadır.",
+          "Talep edenin ergin kılınması kendi yararınadır."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 12; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
-        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin ergin kılınmasına karar verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Nüfus kayıtları",
+          "Velinin rıza beyanı",
+          "Talep edenin ve velisinin dinlenmesi",
+          "Talebin sebebini gösteren belgeler",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 12; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Talep edenin ergin kılınmasına karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Talep edenin kimlik belgesi fotokopisi",
+          "Velinin kimlik belgesi fotokopisi",
+          "Talebin sebebini gösteren belgeler (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          },
+          {
+            "etiket": "Rıza Gösteren Veli",
+            "alan": "veliAdSoyad"
+          }
+        ]
       }
     },
     {
@@ -1090,11 +1263,17 @@
         }
       ],
       "dilekce": {
-        "baslik": "Evlenme İzni Talep Dilekçesi",
-        "mahkeme": "AİLE MAHKEMESİ",
+        "baslik": "Evlenmeye İzin Talep Dilekçesi",
+        "mahkeme": "AİLE",
         "taraf": "TALEP EDEN",
-        "not": "Bu dilekçe yalnızca 16 yaşını doldurmuş kişiler içindir. 17 yaşındakiler için yasal temsilcinin izni yeterlidir, mahkemeye başvuru gerekmez.",
+        "not": "Bu dilekçe yalnızca 16 yaşını doldurmuş kişiler içindir. 17 yaşındakiler için yasal temsilcinin izni yeterlidir, mahkemeye başvuru gerekmez. Aile mahkemesi olmayan yerlerde başvuru, aile mahkemesi sıfatıyla bakan asliye hukuk mahkemesine yapılır.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -1123,13 +1302,18 @@
             }
           },
           {
+            "id": "evlenilecekKisi",
+            "etiket": "Evlenmek İstediğiniz Kişinin Ad Soyadı",
+            "tip": "text"
+          },
+          {
             "id": "veliAdSoyad",
-            "etiket": "Velinin veya Vasinin Ad Soyadı",
+            "etiket": "Yasal Temsilcinin (Veli veya Vasi) Ad Soyadı",
             "tip": "text"
           },
           {
             "id": "veliTcNo",
-            "etiket": "Velinin veya Vasinin T.C. Kimlik No",
+            "etiket": "Yasal Temsilcinin T.C. Kimlik No",
             "tip": "tc"
           },
           {
@@ -1139,14 +1323,34 @@
             "genis": true
           }
         ],
-        "konu": "TMK m. 124/2 uyarınca evlenme izni verilmesi talebidir.",
+        "konu": "Türk Medeni Kanunu m. 124/2 uyarınca evlenmeye izin verilmesi talebidir.",
         "aciklamalar": [
-          "Talep eden, {dogumTarihi} tarihinde doğmuş olup on altı yaşını doldurmuştur.",
-          "Talep edenin yasal temsilcisi {veliAdSoyad}'dır (T.C. {veliTcNo}).",
-          "Evlenme iznini gerektiren olağanüstü durum ve pek önemli sebep: {olaganustuSebep}"
+          "Talep eden, {dogumTarihi} doğumlu olup on altı yaşını doldurmuştur.",
+          "Talep eden, {evlenilecekKisi} isimli kişiyle evlenmek istemektedir.",
+          "Talep edenin yasal temsilcisi {veliAdSoyad} (T.C. Kimlik No: {veliTcNo}) olup mahkemenizce dinlenmesi talep olunur.",
+          "Talep edenin bu yaşta evlenmesini gerektiren olağanüstü durum ve pek önemli sebep şudur: {olaganustuSebep}"
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 124/2; 4787 sayılı Kanun m. 4",
-        "sonuc": "Yukarıda açıklanan nedenlerle, talep edenin evlenmesine izin verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          "Nüfus kayıtları",
+          "Olağanüstü durumu ve pek önemli sebebi gösteren belgeler",
+          "Yasal temsilcinin dinlenmesi",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 124; 4787 sayılı Kanun m. 4; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Talep edenin {evlenilecekKisi} isimli kişiyle evlenmesine izin verilmesine karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Talep edenin kimlik belgesi fotokopisi",
+          "Yasal temsilcinin kimlik belgesi fotokopisi",
+          "Olağanüstü durumu gösteren belgeler"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
       }
     },
     {
@@ -1264,10 +1468,17 @@
         }
       ],
       "dilekce": {
-        "baslik": "Bekleme Süresinin Kaldırılması Dilekçesi",
-        "mahkeme": "AİLE MAHKEMESİ",
+        "baslik": "Bekleme Süresinin (İddet Müddetinin) Kaldırılması Dilekçesi",
+        "mahkeme": "AİLE",
         "taraf": "TALEP EDEN",
+        "not": "Aile mahkemesi olmayan yerlerde başvuru, aile mahkemesi sıfatıyla bakan asliye hukuk mahkemesine yapılır.",
         "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+          },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
@@ -1286,10 +1497,10 @@
           },
           {
             "id": "sonaErme",
-            "etiket": "Evlilik Nasıl Sona Erdi?",
+            "etiket": "Evliliğiniz Nasıl Sona Erdi?",
             "tip": "secim",
             "secenekler": [
-              "boşanma kararının kesinleşmesi",
+              "boşanma",
               "eşin vefatı"
             ]
           },
@@ -1297,7 +1508,14 @@
             "id": "sonaErmeTarihi",
             "etiket": "Evliliğin Sona Erdiği Tarih",
             "tip": "date",
-            "ipucu": "boşanmada kesinleşme tarihi"
+            "ipucu": "boşanmada kararın kesinleştiği tarih"
+          },
+          {
+            "id": "bosanmaKarari",
+            "etiket": "Boşanma Kararını Veren Mahkeme ve Dosya No",
+            "tip": "text",
+            "istege": true,
+            "ipucu": "ör. Trabzon 2. Aile Mahkemesi 2026/123 Esas, 2026/456 Karar"
           },
           {
             "id": "kaldirmaSebebi",
@@ -1305,27 +1523,117 @@
             "tip": "secim",
             "genis": true,
             "secenekler": [
-              "talep edenin önceki evliliğinden gebe olmadığının sağlık raporuyla anlaşılması",
-              "talep edenin evliliği sona eren eşiyle yeniden evlenmek istemesi"
-            ]
-          },
-          {
-            "id": "ekAciklama",
-            "etiket": "Ek Açıklama",
-            "tip": "textarea",
-            "genis": true,
-            "istege": true,
-            "ipucu": "örn. boşanma kararını veren mahkeme ve dosya numarası"
+              "gebe olmadığımın sağlık raporuyla anlaşılması",
+              "evliliği sona eren eşimle yeniden evlenmek istemem"
+            ],
+            "celiski": {
+              "alan": "sonaErme",
+              "deger": "eşin vefatı",
+              "secenek": "evliliği sona eren eşimle yeniden evlenmek istemem",
+              "mesaj": "Evlilik eşin vefatıyla sona erdiyse \"yeniden evlenme\" sebebi kullanılamaz; sağlık raporu seçeneğini seçin."
+            }
           }
         ],
-        "konu": "TMK m. 132 uyarınca bekleme süresinin kaldırılması talebidir.",
+        "konu": "Türk Medeni Kanunu m. 132 uyarınca bekleme süresinin kaldırılması talebidir.",
         "aciklamalar": [
-          "Talep edenin evliliği {sonaErmeTarihi} tarihinde {sonaErme} ile sona ermiştir.",
-          "TMK m. 132 uyarınca işlemekte olan üç yüz günlük bekleme süresinin kaldırılması sebebi: {kaldirmaSebebi}.",
-          "{ekAciklama}"
+          {
+            "metin": "Talep edenin evliliği boşanma ile sona ermiş olup boşanma kararı {sonaErmeTarihi} tarihinde kesinleşmiştir.",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "boşanma"
+            }
+          },
+          {
+            "metin": "Talep edenin evliliği eşinin {sonaErmeTarihi} tarihinde vefatı ile sona ermiştir.",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "eşin vefatı"
+            }
+          },
+          {
+            "metin": "Boşanma kararı {bosanmaKarari} dosyasından verilmiştir.",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "boşanma"
+            }
+          },
+          "Türk Medeni Kanunu m. 132 uyarınca evliliğin sona ermesinden itibaren üç yüz günlük bekleme süresi henüz dolmamıştır.",
+          {
+            "metin": "Talep eden, önceki evliliğinden gebe değildir. Bu durum, ekte sunulan sağlık raporuyla sabittir.",
+            "kosul": {
+              "alan": "kaldirmaSebebi",
+              "deger": "gebe olmadığımın sağlık raporuyla anlaşılması"
+            }
+          },
+          {
+            "metin": "Talep eden, evliliği sona eren eşiyle yeniden evlenmek istemektedir.",
+            "kosul": {
+              "alan": "kaldirmaSebebi",
+              "deger": "evliliği sona eren eşimle yeniden evlenmek istemem"
+            }
+          },
+          "Türk Medeni Kanunu m. 132/3 uyarınca bu durumda bekleme süresinin kaldırılması gerekmektedir."
         ],
-        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 132; 4787 sayılı Kanun m. 4; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 vd.",
-        "sonuc": "Yukarıda açıklanan nedenlerle, talep eden hakkında işlemekte olan bekleme süresinin kaldırılmasına karar verilmesini saygılarımla arz ve talep ederim."
+        "deliller": [
+          {
+            "metin": "Kesinleşme şerhli boşanma kararı",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "boşanma"
+            }
+          },
+          {
+            "metin": "Ölüm kaydı",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "eşin vefatı"
+            }
+          },
+          "Nüfus kayıtları",
+          {
+            "metin": "Gebe olunmadığına dair sağlık raporu",
+            "kosul": {
+              "alan": "kaldirmaSebebi",
+              "deger": "gebe olmadığımın sağlık raporuyla anlaşılması"
+            }
+          },
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 132; 4787 sayılı Kanun m. 4; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Talep eden hakkında işlemekte olan bekleme süresinin kaldırılmasına karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          {
+            "metin": "Kesinleşme şerhli boşanma kararı",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "boşanma"
+            }
+          },
+          {
+            "metin": "Ölüm belgesi",
+            "kosul": {
+              "alan": "sonaErme",
+              "deger": "eşin vefatı"
+            }
+          },
+          "Nüfus kayıt örneği",
+          {
+            "metin": "Gebe olunmadığına dair sağlık raporu",
+            "kosul": {
+              "alan": "kaldirmaSebebi",
+              "deger": "gebe olmadığımın sağlık raporuyla anlaşılması"
+            }
+          }
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
       }
     }
   ],

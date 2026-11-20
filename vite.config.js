@@ -43,8 +43,8 @@ function parcaEkle() {
 export default defineConfig({
   plugins: [parcaEkle()],
   build: {
-    // html2pdf.js (~900 kB) yalnızca "PDF İndir"e basılınca dinamik olarak yüklenir; ilk açılışı etkilemez.
-    chunkSizeWarningLimit: 1000,
+    // PDF motoru (pdf-lib + fontkit, ~1,3 MB) yalnızca PDF oluşturulurken dinamik olarak yüklenir; sayfa açılışını etkilemez.
+    chunkSizeWarningLimit: 1400,
     rollupOptions: {
       input: Object.fromEntries(sayfalar.map((s) => [s, resolve(import.meta.dirname, `${s}.html`)])),
     },
