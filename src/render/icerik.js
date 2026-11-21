@@ -2,19 +2,17 @@
 import { kaynakListesi, prosedurBloklari } from '../lib/bloklar.js';
 
 export function hizmetKartlari(veri) {
-  return veri.islemler
-    .map(
-      (i) => `
-    <div class="w-full md:w-1/3 flex-shrink-0 p-4">
-      <article class="bg-white border-t-4 border-bakir rounded-lg shadow-md p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300 h-full flex flex-col">
-        <div class="text-lacivert mb-4"><i class="fas ${i.ikon} text-4xl" aria-hidden="true"></i></div>
-        <h3 class="text-xl font-semibold mb-2 text-lacivert">${i.kisaBaslik}</h3>
-        <p class="text-gray-700 mb-4 flex-1">${i.ozet}</p>
-        <a href="prosedurler.html#${i.bolumId}" class="text-lacivert-600 font-medium hover:text-bakir-700">Detaylı Bilgi <span aria-hidden="true">→</span></a>
-      </article>
-    </div>`,
-    )
-    .join('');
+  // Kartın tamamı tıklanabilir: bağlantı başlıkta, ::after ile kartı kaplar (bkz. .kart-link)
+  const kart = (ikon, baslik, ozet, href) => `
+    <li class="relative bg-white border-t-4 border-bakir rounded-lg shadow-md p-5 hover:shadow-xl hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-lacivert transition duration-300 flex gap-4 lg:flex-col">
+      <div class="text-lacivert shrink-0"><i class="fas ${ikon} text-3xl" aria-hidden="true"></i></div>
+      <div>
+        <h3 class="text-lg font-semibold mb-1 text-lacivert"><a href="${href}" class="kart-link focus:outline-none">${baslik}</a></h3>
+        <p class="text-gray-700 text-sm">${ozet}</p>
+      </div>
+    </li>`;
+  // "Emin değilim" yönlendirmesi kartların altındaki ayrı bölümde (yardim.html) duruyor
+  return veri.islemler.map((i) => kart(i.ikon, i.kisaBaslik, i.ozet, `prosedurler.html#${i.bolumId}`)).join('');
 }
 
 export function islemKartlari(veri) {

@@ -1,6 +1,6 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { degerleriBicimle, dilekceModeli } from '../lib/dilekce-model.js';
-import { alanDenetle, celiskiDenetle } from '../lib/dogrulama.js';
+import { alanDenetle, alanlarArasiDenetle } from '../lib/dogrulama.js';
 import { kacis } from '../lib/metin.js';
 import { islemBul } from '../lib/veri.js';
 import fontNormalUrl from '../assets/fonts/LiberationSerif-Regular.ttf?url';
@@ -21,8 +21,64 @@ if (!islem) {
 }
 
 // ---------- Form alanları ----------
+// "Adliyemi bilmiyorum": il/ilçe seçince ilçenin bağlı olduğu adliyeyi (HSK Adli Yargı Rehberi) alana yazar
+// (fonksiyon bildirimi: sayfa kurulumu modülün başında çalıştığı için hoisting gerekir)
+function adliyeBulHtml() {
+  return `
+    <details id="adliye-bul" class="mt-1 text-sm">
+      <summary class="text-lacivert-600 underline cursor-pointer w-fit">Adliyemi bilmiyorum, ilçeme göre bul</summary>
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <select id="ab-il" class="form-alan" aria-label="İl"><option value="">İl seçiniz</option></select>
+        <select id="ab-ilce" class="form-alan" aria-label="İlçe" disabled><option value="">Önce il seçiniz</option></select>
+      </div>
+    </details>
+    <p id="ab-sonuc" class="mt-1 text-xs text-green-800" aria-live="polite"></p>`;
+}
+
+async function adliyeBulKur() {
+  const kutu = $('adliye-bul');
+  if (!kutu) return;
+  const yaz = (ad, aciklama) => {
+    $('adliye').value = ad;
+    $('adliye').dispatchEvent(new Event('input', { bubbles: true }));
+    $('ab-sonuc').textContent = aciklama;
+  };
+  // İşlemler sayfasından ?adliye=... ile gelindiyse alan dolu gelir
+  const gelen = new URLSearchParams(location.search).get('adliye');
+  if (gelen && gelen.length <= 40 && !$('adliye').value) yaz(gelen, `${gelen} Adliyesi, işlemler sayfasında seçtiğiniz ilçeye göre yazıldı.`);
+
+  $('adliye').addEventListener('input', (e) => {
+    if (e.isTrusted) $('ab-sonuc').textContent = ''; // elle değiştirilince eski açıklama kalkar
+  });
+
+  let veri;
+  kutu.addEventListener('toggle', async () => {
+    if (!kutu.open || veri) return;
+    const [{ default: iller }, { default: adliyeler }, { adliyeBul }] = await Promise.all([
+      import('../data/il-ilce.json'),
+      import('../data/adliyeler.json'),
+      import('../lib/adliye.js'),
+    ]);
+    veri = { iller, adliyeler, adliyeBul };
+    $('ab-il').insertAdjacentHTML('beforeend', iller.map((il) => `<option value="${il.plaka}">${il.ad}</option>`).join(''));
+  });
+  $('ab-il').addEventListener('change', (e) => {
+    const il = veri?.iller.find((x) => x.plaka === e.target.value);
+    $('ab-ilce').innerHTML = il ? '<option value="">İlçe seçiniz</option>' + il.ilceler.map((ad) => `<option>${ad}</option>`).join('') : '<option value="">Önce il seçiniz</option>';
+    $('ab-ilce').disabled = !il;
+  });
+  $('ab-ilce').addEventListener('change', (e) => {
+    const il = veri?.iller.find((x) => x.plaka === $('ab-il').value);
+    const a = il && veri.adliyeBul(veri.adliyeler, il.plaka, e.target.value, il.ad);
+    if (!a) return;
+    yaz(a.ad, a.kendi ? `${a.ad} Adliyesi yazıldı.` : `${a.ad} Adliyesi yazıldı: ${a.ilce} ilçesi bu adliyenin yargı çevresindedir.`);
+    kutu.open = false;
+  });
+}
 function alanHtml(a) {
-  const ortak = `id="${a.id}" name="${a.id}" class="form-alan" aria-describedby="${a.id}-hata"${a.istege ? '' : ' aria-required="true"'}${a.ipucu ? ` placeholder="${kacis(a.ipucu)}"` : ''}`;
+  // İpucu, yazarken kaybolan placeholder yerine alanın altında kalıcı yardım metni olarak gösterilir
+  const tanimlar = [a.ipucu ? `${a.id}-ipucu` : '', `${a.id}-hata`].filter(Boolean).join(' ');
+  const ortak = `id="${a.id}" name="${a.id}" class="form-alan" aria-describedby="${tanimlar}"${a.istege ? '' : ' aria-required="true"'}`;
   let girdi;
   if (a.tip === 'textarea') girdi = `<textarea ${ortak} rows="3"></textarea>`;
   else if (a.tip === 'date') girdi = `<input type="date" ${ortak}>`;
@@ -33,6 +89,8 @@ function alanHtml(a) {
   const istege = a.istege ? ' <span class="font-normal text-gray-500">(isteğe bağlı)</span>' : '';
   return `<div class="${a.genis ? 'md:col-span-2' : ''}">
     <label for="${a.id}" class="block text-sm font-medium text-gray-700">${a.etiket}${istege}</label>${girdi}
+    ${a.ipucu ? `<p id="${a.id}-ipucu" class="mt-1 text-xs text-gray-600">${kacis(a.ipucu)}</p>` : ''}
+    ${a.id === 'adliye' ? adliyeBulHtml() : ''}
     <p id="${a.id}-hata" class="mt-1 text-sm text-red-700 hidden"></p>
   </div>`;
 }
@@ -133,6 +191,7 @@ function dilekceKur(islem) {
   }
   $('dilekce-form').addEventListener('input', onizle);
   $('dilekce-form').addEventListener('change', onizle);
+  adliyeBulKur();
   onizle();
 
   // ---------- Doğrulama ----------
@@ -152,11 +211,12 @@ function dilekceKur(islem) {
     const a = d.alanlar.find((x) => x.id === e.target.id);
     if (a && e.target.getAttribute('aria-invalid') === 'true' && !denetle(a)) alanGoster(a, null);
   });
-  const denetle = (a) => alanDenetle(a, $(a.id).value) ?? celiskiDenetle(a, hamDegerler());
+  const denetle = (a) => alanDenetle(a, $(a.id).value) ?? alanlarArasiDenetle(a, d.alanlar, hamDegerler());
   const sorunlar = () => d.alanlar.map((a) => ({ a, mesaj: denetle(a) })).filter((x) => x.mesaj);
   // Çelişki, ilgili alanlardan biri değişince hemen gösterilir
   $('dilekce-form').addEventListener('change', () => {
-    d.alanlar.filter((a) => a.celiski).forEach((a) => alanGoster(a, celiskiDenetle(a, hamDegerler())));
+    // Bir alan değişince ona bağlı diğer alanların uyarısı da güncellenir (yalnızca dolu alanlar)
+    d.alanlar.filter((a) => $(a.id).value.trim() && !alanDenetle(a, $(a.id).value)).forEach((a) => alanGoster(a, alanlarArasiDenetle(a, d.alanlar, hamDegerler())));
   });
 
   /** Eksik/hatalı alan varsa özet gösterir; kullanıcı "yine de devam" derse işlemi yapar. */

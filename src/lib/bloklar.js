@@ -2,6 +2,7 @@
 // Not: Blok metinleri (html alanları) projenin kendi doğrulanmış içeriğidir; kullanıcı girdisi buraya gelmez.
 import { haritaLinki, kacis } from './metin.js';
 import { hataBildirBaglantisi } from './hata-bildir.js';
+import { haritaSorgusu, resmiSite } from './adliye.js';
 
 const H3 = 'text-xl font-semibold text-lacivert mt-6 mb-3';
 
@@ -66,9 +67,30 @@ export function kaynakListesi(kaynaklar, mevzuat, sonKontrol, bolum = '') {
     </div>`;
 }
 
-/** İşlemler sayfasındaki "nereye başvurulur" blokları; {yer} yer tutucusu seçilen il/ilçe ile değişir. */
-export function basvuruBloklari(bloklar, yer) {
-  const yerDoldur = (s) => s.replaceAll('{yer}', kacis(yer));
+/** Seçilen ilçenin bağlı olduğu adliye kutusu (HSK Adli Yargı Rehberi'ne göre) */
+export function adliyeKutusu(a, kaynak) {
+  if (!a) return '';
+  const site = resmiSite(a);
+  const baglantiSinif = 'inline-block mt-1 mr-4 text-lacivert-600 underline hover:text-lacivert-900';
+  return `
+    <div class="my-3 bg-white border border-gray-200 rounded-md p-3">
+      <p><strong>Bağlı olduğunuz adliye:</strong> ${kacis(a.ad)} Adliyesi <span class="text-gray-600">(${kacis(a.il)})</span></p>
+      ${a.kendi ? '' : `<p class="text-sm text-gray-700 mt-1">${kacis(a.ilce)} ilçesi, ${kacis(a.ad)} Adliyesinin yargı çevresindedir.</p>`}
+      <p>
+        <a href="${kacis(haritaLinki(haritaSorgusu(a)))}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-map-marker-alt mr-1" aria-hidden="true"></i>Haritada gör<span class="sr-only"> (yeni sekmede açılır)</span></a>
+        ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-landmark mr-1" aria-hidden="true"></i>Resmî site: ${kacis(new URL(site).hostname)}<span class="sr-only"> (yeni sekmede açılır)</span></a>` : ''}
+      </p>
+      <p class="text-sm text-gray-600 mt-2">Adliyede ayrı bir sulh hukuk veya aile mahkemesi yoksa bu işlere asliye hukuk mahkemesi bakar.</p>
+      <p class="text-xs text-gray-500 mt-1">Kaynak: ${kacis(kaynak?.ad ?? 'HSK Adli Yargı Rehberi')} (${kacis(kaynak?.tarih ?? '')}). Harita sonucu Google'a aittir; gitmeden önce adresi resmî siteden veya telefonla teyit edin.</p>
+    </div>`;
+}
+
+/**
+ * İşlemler sayfasındaki "nereye başvurulur" blokları.
+ * {yer}: seçilen "İlçe / İl"; {adliye}: ilçenin bağlı olduğu adliyenin adı (ör. "İstanbul Anadolu").
+ */
+export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null) {
+  const yerDoldur = (s) => s.replaceAll('{yer}', kacis(yer)).replaceAll('{adliye}', kacis(adliye?.ad ?? yer));
   return bloklar
     .map((b) => {
       switch (b.tip) {
@@ -89,6 +111,8 @@ export function basvuruBloklari(bloklar, yer) {
           return `<p class="mb-3 text-sm bg-yellow-50 border-l-4 border-yellow-400 p-2">${yerDoldur(b.html)}</p>`;
         case 'not':
           return `<p class="mt-2 text-sm text-gray-600">${yerDoldur(b.html)}</p>`;
+        case 'adliye':
+          return adliyeKutusu(adliye, kaynak);
         default:
           console.warn('Bilinmeyen blok tipi:', b.tip);
           return '';

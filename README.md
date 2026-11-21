@@ -30,7 +30,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **İçerikte hata bildir:** Her bölümde, sayfa ve bölüm bilgisi hazır doldurulmuş bir e-posta taslağı veya GitHub issue'su açan bağlantı. JavaScript kapalıyken de e-posta bağlantısı olarak çalışır.
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
-- **81 il, 973 ilçe:** Adres uydurmamak için başvuru yerleri harita aramasına bağlanır.
+- **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`scripts/adliye-uret.mjs`, `npm run veri:adliye`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar.
 - **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
 - **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
 - **Sayfa geçişleri:** View Transitions API ile yumuşak geçiş; desteklemeyen tarayıcılarda normal açılış.
@@ -43,7 +43,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **138 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **163 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler

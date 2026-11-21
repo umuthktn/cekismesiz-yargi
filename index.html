@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Çekişmesiz Yargı Rehberi | Ana Sayfa</title>
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <!-- Stil dosyası HTML'den yüklenir: sayfa geliştirme sunucusunda da stilsiz görünmeden açılır -->
+    <link rel="stylesheet" href="/src/styles/main.css">
     <meta name="description" content="Veraset ilamı, isim değişikliği, ergin kılınma gibi çekişmesiz yargı işleri için kaynaklı bilgi ve örnek dilekçe.">
     <meta name="theme-color" content="#1E3A8A">
     <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
@@ -38,20 +40,11 @@
     </header>
 
     <main>
-        <section class="py-16 bg-gray-50" aria-labelledby="hizmetler-baslik">
+        <section class="py-14 bg-gray-50" aria-labelledby="hizmetler-baslik">
             <div class="container mx-auto px-4">
-                <h2 id="hizmetler-baslik" class="text-3xl font-bold text-center mb-12">Hizmetlerimiz</h2>
-                <div class="relative">
-                    <button id="sola" type="button" aria-label="Önceki hizmetler" class="absolute left-0 top-1/2 -translate-y-1/2 bg-lacivert hover:bg-lacivert-800 text-white p-4 rounded-full shadow-md transition duration-300 z-10 hidden">
-                        <i class="fas fa-chevron-left text-xl" aria-hidden="true"></i>
-                    </button>
-                    <div class="overflow-hidden">
-                        <div id="hizmet-kartlari" class="flex transition-transform duration-500 ease-in-out"><!--@hizmetKartlari--></div>
-                    </div>
-                    <button id="saga" type="button" aria-label="Sonraki hizmetler" class="absolute right-0 top-1/2 -translate-y-1/2 bg-lacivert hover:bg-lacivert-800 text-white p-4 rounded-full shadow-md transition duration-300 z-10">
-                        <i class="fas fa-chevron-right text-xl" aria-hidden="true"></i>
-                    </button>
-                </div>
+                <h2 id="hizmetler-baslik" class="text-3xl font-bold text-center mb-3">Hangi işlem için buradasınız?</h2>
+                <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10">Her işlem için nereye başvuracağınızı, hangi belgeleri hazırlayacağınızı ve örnek dilekçeyi bulabilirsiniz.</p>
+                <ul id="hizmet-kartlari" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><!--@hizmetKartlari--></ul>
             </div>
         </section>
 

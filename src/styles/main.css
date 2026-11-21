@@ -183,3 +183,11 @@ main {
 .hata-pencere::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
+
+/* Kartın tamamını tıklanabilir yapan bağlantı (başlıktaki <a> kartı kaplar) */
+.kart-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

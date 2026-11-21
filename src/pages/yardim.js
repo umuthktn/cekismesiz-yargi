@@ -66,6 +66,13 @@ function bilgiSonucu(b) {
     <p class="text-sm font-semibold text-bakir-700 uppercase tracking-wide mb-2">Bilgi</p>
     <h2 id="sihirbaz-baslik" tabindex="-1" class="text-2xl font-bold text-lacivert mb-3 focus:outline-none">${b.baslik}</h2>
     <p class="text-gray-700">${b.metin}</p>
+    ${
+      b.islemListesi
+        ? `<ul class="mt-4 grid sm:grid-cols-2 gap-2">${veri.islemler
+            .map((i) => `<li><a href="prosedurler.html#${i.bolumId}" class="flex items-center gap-2 border border-gray-200 rounded-md px-3 py-2 hover:border-lacivert hover:bg-lacivert-50"><i class="fas ${i.ikon} text-lacivert w-5 text-center" aria-hidden="true"></i>${i.kisaBaslik}</a></li>`)
+            .join('')}</ul>`
+        : ''
+    }
     ${ilgili ? `<p class="mt-4"><a href="prosedurler.html#${ilgili.bolumId}" class="text-lacivert-600 underline">İlgili konu: ${ilgili.kisaBaslik}</a></p>` : ''}
     ${altButonlar}`;
   sonucOlaylari();

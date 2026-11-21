@@ -41,6 +41,12 @@ export function ayEkle(iso, ay) {
   return hedef;
 }
 
+/** "2026-01-31" + 300 gün → Date (yerel saat, gün başı) */
+export function gunEkle(iso, gun) {
+  const [y, a, g] = iso.split('-').map(Number);
+  return new Date(y, a - 1, g + gun);
+}
+
 /**
  * Tek bir alanın değerini, JSON'daki alan tanımına göre denetler.
  * Hata yoksa null, varsa kullanıcıya gösterilecek mesajı döner.
@@ -53,6 +59,8 @@ export function alanDenetle(alan, deger, bugun = new Date()) {
     if (gelecekteMi(v, bugun)) return `${alan.etiket} ileri bir tarih olamaz.`;
     // Kaba bir süre uyarısıdır, kesin hesap değildir: sürenin başlangıcı ve tatil kuralları kişiye göre değişebilir
     if (alan.sureUyarisi && bugun > ayEkle(v, alan.sureUyarisi.ay)) return alan.sureUyarisi.mesaj;
+    // Bir süre zaten dolmuşsa başvuruya gerek kalmaz (ör. 300 günlük bekleme süresi)
+    if (alan.sureDoldu && bugun >= gunEkle(v, alan.sureDoldu.gun)) return alan.sureDoldu.mesaj;
     if (alan.yasKurali) {
       const yas = yasHesapla(v, bugun);
       const k = alan.yasKurali;
@@ -71,4 +79,26 @@ export function celiskiDenetle(alan, degerler) {
   const c = alan.celiski;
   if (!c) return null;
   return degerler[alan.id] === c.secenek && degerler[c.alan] === c.deger ? c.mesaj : null;
+}
+
+/**
+ * Alanlar arası tüm denetimler (alanın kendi değeri geçerliyse çalışır):
+ *  - celiski: birlikte seçilemeyen seçenekler
+ *  - oncesiOlamaz: bu tarih, başka bir tarih alanından önce olamaz (ör. ölümü öğrenme < ölüm tarihi)
+ *  - aynı T.C. kimlik numarasının iki farklı kişi alanına yazılması
+ */
+export function alanlarArasiDenetle(alan, alanlar, degerler) {
+  const v = (degerler[alan.id] ?? '').trim();
+  const g = alan.gerekliEger;
+  if (!v && g && degerler[g.alan] === g.deger) return g.mesaj;
+  if (!v) return null;
+  const celiski = celiskiDenetle(alan, degerler);
+  if (celiski) return celiski;
+  const o = alan.oncesiOlamaz;
+  if (o && degerler[o.alan] && v < degerler[o.alan]) return o.mesaj;
+  if (alan.tip === 'tc') {
+    const once = alanlar.slice(0, alanlar.indexOf(alan)).find((x) => x.tip === 'tc' && (degerler[x.id] ?? '').trim() === v);
+    if (once) return `${alan.etiket}, ${once.etiket} ile aynı olamaz; iki farklı kişinin numarası yazılmalı.`;
+  }
+  return null;
 }

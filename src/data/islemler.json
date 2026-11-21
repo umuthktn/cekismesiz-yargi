@@ -169,7 +169,7 @@
           "tip": "baglantilar",
           "baglantilar": [
             {
-              "metin": "Yakındaki noterleri haritada gör",
+              "metin": "Yakındaki noterleri haritada ara",
               "harita": "{yer} noter"
             },
             {
@@ -180,16 +180,10 @@
         },
         {
           "tip": "p",
-          "html": "<strong>2. Seçenek – Sulh Hukuk Mahkemesi:</strong> Noterin belge veremediği durumlarda (yargılama gerekiyorsa, nüfus kayıtları yetersizse veya talep eden yabancıysa) {yer} sulh hukuk mahkemesine dilekçeyle başvurulur."
+          "html": "<strong>2. Seçenek – Sulh Hukuk Mahkemesi:</strong> Noterin belge veremediği durumlarda (yargılama gerekiyorsa, nüfus kayıtları yetersizse veya talep eden yabancıysa) {adliye} Sulh Hukuk Mahkemesine dilekçeyle başvurulur."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         }
       ],
       "belgeler": [
@@ -232,7 +226,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "örn. Trabzon (miras bırakanın son yerleşim yeri veya sizin oturduğunuz yer)"
+            "ipucu": "miras bırakanın son yerleşim yerinin veya sizin yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -307,7 +301,8 @@
             "alan": "adSoyad"
           }
         ]
-      }
+      },
+      "yerSecimi": "Miras bırakanın son yerleşim yerini veya kendi yerleşim yerinizi seçin."
     },
     {
       "id": "mirasin-reddi",
@@ -389,16 +384,10 @@
       "basvuru": [
         {
           "tip": "p",
-          "html": "<strong>Başvuru yeri:</strong> {yer} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>miras bırakanın son yerleşim yeri</strong> olmalıdır."
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>miras bırakanın son yerleşim yeri</strong> olmalıdır."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         },
         {
           "tip": "uyari",
@@ -429,7 +418,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "miras bırakanın son yerleşim yeri; örn. Trabzon"
+            "ipucu": "miras bırakanın son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -470,6 +459,10 @@
             "sureUyarisi": {
               "ay": 3,
               "mesaj": "Ölümü öğrendiğiniz tarihin üzerinden 3 aydan fazla zaman geçmiş görünüyor. Süre kaçırılmış olabilir; bir avukata danışmanızı öneririz."
+            },
+            "oncesiOlamaz": {
+              "alan": "olumTarihi",
+              "mesaj": "Ölümü öğrendiğiniz tarih, ölüm tarihinden önce olamaz."
             }
           },
           {
@@ -508,7 +501,8 @@
             "alan": "adSoyad"
           }
         ]
-      }
+      },
+      "yerSecimi": "Miras bırakanın son yerleşim yerini seçin."
     },
     {
       "id": "isim",
@@ -598,16 +592,10 @@
       "basvuru": [
         {
           "tip": "p",
-          "html": "<strong>Başvuru yeri:</strong> {yer} Asliye Hukuk Mahkemesi. Dava, ikamet ettiğiniz yerdeki mahkemede, ilgili nüfus müdürlüğü davalı gösterilerek açılır."
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Asliye Hukuk Mahkemesi. Dava, ikamet ettiğiniz yerdeki mahkemede, ilgili nüfus müdürlüğü davalı gösterilerek açılır."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         },
         {
           "tip": "uyari",
@@ -638,7 +626,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yeriniz; örn. Kadıköy"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -714,7 +702,8 @@
             "alan": "adSoyad"
           }
         ]
-      }
+      },
+      "yerSecimi": "Kendi yerleşim yerinizi seçin."
     },
     {
       "id": "tapu",
@@ -792,7 +781,7 @@
           "tip": "baglantilar",
           "baglantilar": [
             {
-              "metin": "Tapu müdürlüğünü haritada gör",
+              "metin": "Tapu müdürlüğünü haritada ara",
               "harita": "{yer} tapu müdürlüğü"
             }
           ]
@@ -802,13 +791,7 @@
           "html": "<strong>2. Adım – Sulh Hukuk Mahkemesi:</strong> İdari yoldan sonuç alamazsanız, taşınmazın bulunduğu yerdeki sulh hukuk mahkemesinde tapu müdürlüğüne karşı dava açılır. Davayı malik veya mirasçıları açabilir."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         },
         {
           "tip": "not",
@@ -840,7 +823,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "taşınmazın bulunduğu yer; örn. Nilüfer"
+            "ipucu": "taşınmazın bulunduğu ilçenin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -878,7 +861,12 @@
             "etiket": "Tapuda Malik Olarak Görünen Kişi",
             "tip": "text",
             "istege": true,
-            "ipucu": "mirasçı olarak başvuruyorsanız miras bırakanın adı"
+            "ipucu": "mirasçı olarak başvuruyorsanız zorunlu: miras bırakanın adı soyadı",
+            "gerekliEger": {
+              "alan": "sifat",
+              "deger": "taşınmazın maliki olan kişinin mirasçısı",
+              "mesaj": "Mirasçı olarak başvuruyorsanız tapuda malik olarak görünen kişinin (miras bırakanın) adını yazın."
+            }
           },
           {
             "id": "tasinmaz",
@@ -953,8 +941,10 @@
             "etiket": "Davacı",
             "alan": "adSoyad"
           }
-        ]
-      }
+        ],
+        "formdaSecilecekler": "taşınmazla ilginizi (malik veya mirasçı)"
+      },
+      "yerSecimi": "Taşınmazın bulunduğu il ve ilçeyi seçin."
     },
     {
       "id": "ergin",
@@ -1030,16 +1020,10 @@
       "basvuru": [
         {
           "tip": "p",
-          "html": "<strong>Başvuru yeri:</strong> {yer} Sulh Hukuk Mahkemesi (HMK m. 383–384)"
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi (HMK m. 383–384)"
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         }
       ],
       "belgeler": [
@@ -1070,7 +1054,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -1150,7 +1134,8 @@
             "alan": "veliAdSoyad"
           }
         ]
-      }
+      },
+      "yerSecimi": "Kendi yerleşim yerinizi seçin."
     },
     {
       "id": "evlenme",
@@ -1184,7 +1169,7 @@
           },
           {
             "tip": "p",
-            "html": "16 yaşındaki kişiler için evlenme izni talebinde görevli mahkeme <strong>aile mahkemesidir</strong>. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 4)."
+            "html": "16 yaşındaki kişiler için evlenme izni talebinde görevli mahkeme <strong>aile mahkemesidir</strong>. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 2 ve 4)."
           },
           {
             "tip": "baslik",
@@ -1239,16 +1224,10 @@
         },
         {
           "tip": "p",
-          "html": "<strong>16 yaşındaysanız:</strong> {yer} Aile Mahkemesine başvurulur. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. İzin ancak olağanüstü durum ve pek önemli sebep varsa verilir."
+          "html": "<strong>16 yaşındaysanız:</strong> {adliye} Aile Mahkemesine başvurulur. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. İzin ancak olağanüstü durum ve pek önemli sebep varsa verilir."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         }
       ],
       "belgeler": [
@@ -1272,7 +1251,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -1351,7 +1330,8 @@
             "alan": "adSoyad"
           }
         ]
-      }
+      },
+      "yerSecimi": "Kendi yerleşim yerinizi seçin."
     },
     {
       "id": "bekleme",
@@ -1388,7 +1368,7 @@
           },
           {
             "tip": "p",
-            "html": "Talep eden kadının yerleşim yerindeki <strong>aile mahkemesine</strong> dilekçeyle başvurulur. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 4). Karşı taraf yoktur; bu bir çekişmesiz yargı işidir (HMK m. 382)."
+            "html": "Talep eden kadının yerleşim yerindeki <strong>aile mahkemesine</strong> dilekçeyle başvurulur. Aile mahkemesi bulunmayan yerlerde asliye hukuk mahkemesi aile mahkemesi sıfatıyla bakar (4787 sayılı Kanun m. 2 ve 4). Karşı taraf yoktur; bu bir çekişmesiz yargı işidir (HMK m. 382)."
           },
           {
             "tip": "baslik",
@@ -1434,16 +1414,10 @@
       "basvuru": [
         {
           "tip": "p",
-          "html": "<strong>Başvuru yeri:</strong> {yer} Aile Mahkemesi. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. Kendi yerleşim yerinizdeki mahkemeye başvurursunuz."
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Aile Mahkemesi. Aile mahkemesi yoksa asliye hukuk mahkemesi bu sıfatla bakar. Kendi yerleşim yerinizdeki mahkemeye başvurursunuz."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Adliyeyi haritada gör",
-              "harita": "{yer} adliyesi"
-            }
-          ]
+          "tip": "adliye"
         },
         {
           "tip": "uyari",
@@ -1477,7 +1451,7 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yeriniz; örn. Trabzon"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
           },
           {
             "id": "adSoyad",
@@ -1508,7 +1482,11 @@
             "id": "sonaErmeTarihi",
             "etiket": "Evliliğin Sona Erdiği Tarih",
             "tip": "date",
-            "ipucu": "boşanmada kararın kesinleştiği tarih"
+            "ipucu": "boşanmada kararın kesinleştiği tarih",
+            "sureDoldu": {
+              "gun": 300,
+              "mesaj": "Evliliğin sona ermesinin üzerinden 300 gün geçmiş görünüyor. Bekleme süresi dolduğu için mahkemeye başvurmanıza gerek yoktur (TMK m. 132)."
+            }
           },
           {
             "id": "bosanmaKarari",
@@ -1633,8 +1611,10 @@
             "etiket": "Talep Eden",
             "alan": "adSoyad"
           }
-        ]
-      }
+        ],
+        "formdaSecilecekler": "evliliğinizin boşanmayla mı yoksa eşin vefatıyla mı sona erdiğini ve kaldırma sebebini"
+      },
+      "yerSecimi": "Kendi yerleşim yerinizi seçin."
     }
   ],
   "sss": [
@@ -1667,8 +1647,8 @@
       "cevap": "17 yaşındaki kişi için yasal temsilcinin izni yeterlidir ve mahkemeye başvurmak gerekmez. 16 yaşındaki kişi için aile mahkemesine dilekçeyle başvurulur; dilekçeye kimlik bilgileri ve olağanüstü durumu gösteren belgeler eklenir. Mahkeme gerekli gördüğü başka belgeleri de isteyebilir."
     },
     {
-      "soru": "Boşandıktan sonra yeniden evlenmek için 300 gün beklemek zorunda mıyım?",
-      "cevap": "Kural olarak evet (TMK m. 132). Ancak gebe olmadığınızı sağlık raporuyla gösterirseniz veya eski eşinizle yeniden evlenecekseniz aile mahkemesinden bu sürenin kaldırılmasını isteyebilirsiniz."
+      "soru": "Boşandıktan sonra yeniden evlenmek için 300 gün beklemem gerekir mi?",
+      "cevap": "Bu kural yalnızca kadınlar için geçerlidir; erkekler için bekleme süresi yoktur. Evliliği sona eren kadın, kural olarak 300 gün geçmeden ya da doğum yapmadan yeniden evlenemez (TMK m. 132). Ancak gebe olmadığınızı sağlık raporuyla gösterirseniz veya eski eşinizle yeniden evlenecekseniz aile mahkemesinden bu sürenin kaldırılmasını isteyebilirsiniz."
     }
   ],
   "sihirbaz": {
@@ -1767,7 +1747,7 @@
         "soru": "Durumunuz hangisi?",
         "secenekler": [
           {
-            "metin": "Evliliğim sona erdi; 300 gün dolmadan yeniden evlenmek istiyorum",
+            "metin": "Kadınım; evliliğim sona erdi ve 300 gün dolmadan yeniden evlenmek istiyorum",
             "islem": "bekleme"
           },
           {
@@ -1814,7 +1794,8 @@
     "bilgiler": {
       "kapsam-disi": {
         "baslik": "Bu konu sitemizin kapsamında değil",
-        "metin": "Bu rehber şimdilik yalnızca aşağıdaki çekişmesiz yargı işlerini kapsıyor. Durumunuz bunlardan biri değilse bir avukata veya baroların adli yardım bürolarına başvurmanızı öneririz. Tüm işlemleri <a href=\"prosedurler.html\" class=\"underline\">prosedürler sayfasında</a> görebilirsiniz."
+        "metin": "Bu rehber şimdilik yalnızca aşağıdaki çekişmesiz yargı işlerini kapsıyor. Durumunuz bunlardan biri değilse bir avukata veya baroların adli yardım bürolarına başvurmanızı öneririz. Tüm işlemleri <a href=\"prosedurler.html\" class=\"underline\">prosedürler sayfasında</a> görebilirsiniz.",
+        "islemListesi": true
       },
       "sure-gecti": {
         "baslik": "3 aylık süre geçtiyse: hükmen ret",

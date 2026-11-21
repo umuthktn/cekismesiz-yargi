@@ -30,7 +30,9 @@ const alanlarIn = (sablon) => [...sablon.matchAll(/\{(\w+)\}/g)].map((m) => m[1]
  *                         isteğe bağlı satırlar düşürülmez (kâğıt üzerinde doldurulabilsin diye)
  */
 export function dilekceModeli(d, degerler = {}, { bosForm = false, bugun = new Date() } = {}) {
-  const istege = new Set(d.alanlar.filter((a) => a.istege).map((a) => a.id));
+  // İsteğe bağlı alan, "gerekliEger" koşulu sağlanıyorsa zorunlu sayılır: satırı düşürülmez, boşsa noktalı yer kalır
+  const kosulluZorunlu = (a) => a.gerekliEger && degerler[a.gerekliEger.alan] === a.gerekliEger.deger;
+  const istege = new Set(d.alanlar.filter((a) => a.istege && !kosulluZorunlu(a)).map((a) => a.id));
 
   // Bir satır (string veya {metin, kosul}) bu değerlerle dilekçeye girer mi?
   function oge(satir) {

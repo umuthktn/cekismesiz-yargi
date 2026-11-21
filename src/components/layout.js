@@ -1,6 +1,5 @@
-// Tüm sayfalarda ortak davranış: stiller ve mobil menü.
+// Tüm sayfalarda ortak davranış: mobil menü ve hata bildirimi. (Stiller HTML'deki <link> ile yüklenir.)
 // Menü ve footer HTML'i build sırasında gömülür (bkz. src/render/kabuk.js, vite.config.js).
-import '../styles/main.css';
 import { hataBildirKur } from '../lib/hata-bildir.js';
 
 export function sayfaHazirla() {

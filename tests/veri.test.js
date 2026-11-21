@@ -121,3 +121,21 @@ describe('yönlendirme sihirbazı', () => {
     for (const b of Object.values(bilgiler)) if (b.islem) expect(islemler.has(b.islem), b.islem).toBe(true);
   });
 });
+
+describe('İşlem penceresi', () => {
+  it('her işlem hangi il ve ilçenin seçileceğini söyler', () => {
+    for (const i of veri.islemler) expect(i.yerSecimi, i.id).toMatch(/seçin\.$/);
+  });
+  it('seçim alanı olan her dilekçe, formda neyin seçileceğini açıklar', () => {
+    for (const i of veri.islemler) {
+      const secimVar = i.dilekce.alanlar.some((a) => a.tip === 'secim');
+      expect(Boolean(i.dilekce.formdaSecilecekler), i.id).toBe(secimVar);
+    }
+  });
+  it('mahkemeye başvurulan her işlem adliye kutusunu gösterir; başvuru metinlerinde ilçe adı mahkeme adı gibi kullanılmaz', () => {
+    for (const i of veri.islemler) {
+      expect(i.basvuru.some((b) => b.tip === 'adliye'), i.id).toBe(true);
+      expect(JSON.stringify(i.basvuru), i.id).not.toMatch(/\{yer\} (Sulh|Asliye|Aile|sulh|asliye|aile)/);
+    }
+  });
+});

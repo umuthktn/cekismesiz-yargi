@@ -114,7 +114,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Önizleme PDF ile aynı modelden üretiliyor (A4 kâğıt görünümü); Yazdır düğmesi PDF'i yeni sekmede açıyor
 - [x] Alan ile bitişik noktalama ("…),") satır başına düşmüyor
 - [x] Bekleme süresi: vefat + "eşle yeniden evlenme" çelişkisi formda uyarılıyor; boşanma kararı satırı yalnızca boşanmada çıkıyor
-- [x] Testler 100 → 133 (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
+- [x] Testler 100 → 133 → 163 (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
 - [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
@@ -124,7 +124,12 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
 - [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var
 - [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
-- [ ] **Adliye adresleri:** harita aramasına dayalı linkler yanlış/kapalı yer gösterebiliyor → HSK Adli Yargı Rehberi + resmî adliye sitelerinden il/ilçe bazında doğrulanacak (sıradaki iş)
+- [x] **Adliye eşlemesi (21 Kasım 2026):** 973 ilçenin hepsi HSK Adli Yargı Rehberi'ne (21.10.2026) göre bağlı olduğu faal adliyeye eşlendi; kapanmış/birleştirilmiş adliyelere giden harita linkleri kaldırıldı. Kaynak dosyalar `scripts/kaynak/`, üretici `scripts/adliye-uret.mjs`, test `tests/adliye.test.js`
+- [x] Dilekçede "Adliyemi bilmiyorum, ilçeme göre bul"; işlemler penceresinden gelince adliye alanı dolu gelir
+- [x] Ana sayfa: "Hizmetlerimiz" → "Hangi işlem için buradasınız?"; karusel yerine 7 işlemin tamamı ızgarada
+- [x] Geliştirme sunucusunda sayfa geçişlerinde stilsiz görünme (FOUC) giderildi: CSS artık HTML'den yükleniyor
+- [x] İşlem penceresi: hangi il/ilçenin seçileceği yazıyor; dilekçe düğmesi mobilde altta sabit; formda yapılacak seçimler belirtiliyor
+- [x] Mantık taraması düzeltmeleri: 300 günlük bekleme yalnızca kadınlar için (SSS + sihirbaz), 4787 m. 2 atfı, ölümü öğrenme < ölüm tarihi, 300 gün dolmuşsa uyarı, iki kişiye aynı T.C. no, tapuda mirasçı başvurusunda miras bırakan adı zorunlu, kapsam dışı sonucunda işlem listesi
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)

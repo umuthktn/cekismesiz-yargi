@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Çekişmesiz Yargı Rehberi | İşlemler</title>
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <!-- Stil dosyası HTML'den yüklenir: sayfa geliştirme sunucusunda da stilsiz görünmeden açılır -->
+    <link rel="stylesheet" href="/src/styles/main.css">
     <meta name="description" content="İl ve ilçenizi seçin; başvuru yerini, gerekli belgeleri ve örnek dilekçeyi görün.">
     <meta name="theme-color" content="#1E3A8A">
     <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
@@ -51,13 +53,14 @@
     </div>
 
     <div id="islem-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="islem-baslik">
-        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-screen overflow-y-auto">
+        <div class="bg-white rounded-lg p-6 md:p-8 max-w-4xl w-full mx-4 max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <h2 id="islem-baslik" class="text-2xl font-bold"></h2>
                 <button id="islem-kapat" type="button" class="text-gray-500 hover:text-gray-700" aria-label="Kapat">
                     <i class="fas fa-times text-xl" aria-hidden="true"></i>
                 </button>
             </div>
+            <p id="yer-secimi" class="text-sm bg-lacivert-50 border-l-4 border-lacivert-600 px-3 py-2 mb-4"></p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                     <label for="il" class="block text-gray-700 mb-2">İl</label>
@@ -73,9 +76,10 @@
                 <div id="basvuru-detay"></div>
                 <p class="mt-4 text-sm text-gray-600">Harç ve masraf tutarları her yıl değişir; güncel bilgiyi başvuracağınız noterlik veya adliyeden öğrenin.</p>
             </div>
-            <div class="mb-6">
-                <h3 class="font-semibold mb-2">Örnek Dilekçe</h3>
-                <p class="mb-2">Bilgilerinizi girerek dilekçenizi hazırlayabilir, yazdırabilir veya PDF olarak indirebilirsiniz.</p>
+            <!-- Mobilde uzun içeriğin altında kaybolmasın diye pencerenin altına yapışır -->
+            <div class="sticky bottom-0 -mx-6 md:-mx-8 px-6 md:px-8 py-3 mb-4 bg-white border-t border-gray-200 shadow-[0_-4px_8px_rgba(0,0,0,0.04)] md:static md:shadow-none md:border-0 md:py-0 md:mb-6">
+                <h3 class="font-semibold mb-1 hidden md:block">Örnek Dilekçe</h3>
+                <p class="mb-2 text-sm md:text-base">Bilgilerinizi girerek dilekçenizi hazırlayabilir, yazdırabilir veya PDF olarak indirebilirsiniz. <span id="dilekce-secimler"></span></p>
                 <a id="dilekce-link" href="dilekce.html" class="inline-block bg-lacivert hover:bg-lacivert-800 text-white py-2 px-4 rounded-md transition duration-300">
                     <i class="fas fa-file-pdf mr-2" aria-hidden="true"></i>Dilekçeyi Hazırla
                 </a>

@@ -1,0 +1,264 @@
+@Adana
+#Adana:Adana,Karaisalı,Karataş,Çukurova>Adana,Sarıçam>Adana,Seyhan>Adana,Yüreğir>Adana
+#Ceyhan:Ceyhan,Yumurtalık
+#Kozan:Kozan,Aladağ,Feke,İmamoğlu,Tufanbeyli,Saimbeyli>Feke
+#Tarsus:Pozantı
+@Adıyaman
+#Adıyaman:Adıyaman,Besni,Gölbaşı (Adıyaman),Çelikhan>Adıyaman,Samsat>Adıyaman,Tut>Gölbaşı (Adıyaman)
+#Kâhta:Kâhta,Gerger,Sincik>Kâhta
+@Afyonkarahisar
+#Afyonkarahisar:Afyonkarahisar,İscehisar,Sinanpaşa,Şuhut,Bayat (Afyonkarahisar)>İscehisar,Çobanlar>Afyonkarahisar,İhsaniye>Afyonkarahisar
+#Bolvadin:Bolvadin,Çay,Emirdağ,Sultandağı>Çay
+#Dinar:Dinar,Dazkırı,Başmakçı>Dazkırı,Evciler>Dazkırı
+#Sandıklı:Sandıklı,Hocalar>Sandıklı,Kızılören>Sandıklı
+@Ağrı
+#Ağrı:Ağrı,Eleşkirt,Taşlıçay,Hamur>Ağrı
+#Doğubayazıt:Doğubayazıt,Diyadin
+#Patnos:Patnos,Tutak
+@Manisa
+#Akhisar:Akhisar,Gördes,Gölmarmara>Akhisar
+#Alaşehir:Alaşehir,Sarıgöl
+#Manisa:Manisa,Saruhanlı,Şehzadeler>Manisa,Yunusemre>Manisa
+#Salihli:Salihli,Demirci,Kula,Selendi,Köprübaşı (Salihli)>Salihli
+#Soma:Soma,Kırkağaç
+#Turgutlu:Turgutlu,Ahmetli>Turgutlu
+@Aksaray
+#Aksaray:Aksaray,Eskil,Ortaköy (Aksaray),Ağaçören>Ortaköy (Aksaray),Gülağaç>Aksaray,Güzelyurt>Aksaray,Sarıyahşi>Şereflikoçhisar,Sultanhanı>Aksaray
+@Ankara
+#Aksaray:Şereflikoçhisar,Evren>Şereflikoçhisar
+#Ankara:Ankara,Akyurt,Balâ,Çubuk,Elmadağ,Gölbaşı (Ankara),Haymana,Kalecik,Altındağ>Ankara,Çankaya>Ankara,Keçiören>Ankara,Mamak>Ankara,Pursaklar>Ankara,Yenimahalle>Ankara
+#Ankara Batı:Ankara Batı,Beypazarı,Kahramankazan,Kızılcahamam,Nallıhan,Ayaş>Ankara Batı,Çamlıdere>Kızılcahamam,Etimesgut>Ankara Batı,Güdül>Beypazarı
+#Polatlı:Polatlı
+@Konya
+#Akşehir:Akşehir,Doğanhisar,Ilgın,Yunak,Çeltik>Yunak,Tuzlukçu>Akşehir
+#Beyşehir:Beyşehir,Derebucak>Beyşehir,Hüyük>Beyşehir
+#Ereğli (Konya):Ereğli (Konya),Karapınar,Emirgazi>Karapınar,Halkapınar>Ereğli (Konya)
+#Konya:Konya,Cihanbeyli,Çumra,Hadim,Kadınhanı,Kulu,Sarayönü,Akören>Konya,Altınekin>Konya,Derbent>Konya,Güneysınır>Çumra,Karatay>Konya,Meram>Konya,Selçuklu>Konya,Taşkent>Hadim
+#Seydişehir:Seydişehir,Bozkır,Ahırlı>Bozkır,Yalıhüyük>Seydişehir
+@Antalya
+#Alanya:Alanya,Gazipaşa
+#Antalya:Antalya,Kemer,Korkuteli,Aksu (Antalya)>Antalya,Döşemealtı>Antalya,Kepez>Antalya,Konyaaltı>Antalya,Muratpaşa>Antalya
+#Elmalı:Elmalı,Demre,Finike,Kaş,Kumluca
+#Manavgat:Manavgat,Akseki,Gündoğmuş,İbradı>Akseki
+#Serik:Serik
+@Amasya
+#Amasya:Amasya,Suluova,Taşova,Göynücek>Amasya
+#Merzifon:Merzifon,Gümüşhacıköy,Hamamözü>Gümüşhacıköy
+@Mersin
+#Anamur:Anamur,Aydıncık,Bozyazı>Anamur
+#Mersin:Mersin,Erdemli,Akdeniz>Mersin,Mezitli>Mersin,Toroslar>Mersin,Yenişehir (Mersin)>Mersin
+#Silifke:Silifke,Gülnar,Mut
+#Tarsus:Tarsus,Çamlıyayla>Tarsus
+@Ardahan
+#Ardahan:Ardahan,Göle,Hanak,Posof,Çıldır>Ardahan,Damal>Hanak
+@Artvin
+#Artvin:Artvin,Arhavi,Borçka,Hopa,Şavşat,Yusufeli,Ardanuç>Artvin,Kemalpaşa (Artvin)>Hopa,Murgul>Borçka
+@Aydın
+#Aydın:Aydın,Çine,Germencik,Efeler>Aydın,İncirliova>Aydın,Karpuzlu>Çine,Koçarlı>Aydın,Köşk>Aydın
+#Nazilli:Nazilli,Bozdoğan,Karacasu,Buharkent>Nazilli,Kuyucak>Nazilli,Sultanhisar>Nazilli,Yenipazar (Aydın)>Nazilli
+#Söke:Söke,Didim,Kuşadası
+@Samsun
+#Bafra:Bafra,Alaçam,Ondokuz Mayıs>Bafra,Yakakent>Alaçam
+#Çarşamba:Çarşamba,Terme,Ayvacık (Çarşamba)>Çarşamba,Salıpazarı>Çarşamba
+#Samsun:Samsun,Kavak,Asarcık>Kavak,Atakum>Samsun,Canik>Samsun,İlkadım>Samsun,Tekkeköy>Samsun
+#Vezirköprü:Vezirköprü,Havza,Lâdik
+@İstanbul
+#Bakırköy:Bakırköy,Büyükçekmece,Bağcılar>Bakırköy,Bahçelievler>Bakırköy,Beylikdüzü>Büyükçekmece,Esenler>Bakırköy,Esenyurt>Büyükçekmece,Güngören>Bakırköy,Zeytinburnu>Bakırköy
+#Gaziosmanpaşa:Gaziosmanpaşa,Arnavutköy>Gaziosmanpaşa,Eyüpsultan>Gaziosmanpaşa,Sultangazi>Gaziosmanpaşa
+#İstanbul:İstanbul,Bayrampaşa>İstanbul,Beşiktaş>İstanbul,Beyoğlu>İstanbul,Fatih>İstanbul,Kağıthane>İstanbul,Sarıyer>İstanbul,Şişli>İstanbul
+#İstanbul Anadolu:İstanbul Anadolu,Adalar,Beykoz,Şile,Ataşehir>İstanbul Anadolu,Çekmeköy>İstanbul Anadolu,Kadıköy>İstanbul Anadolu,Kartal>İstanbul Anadolu,Maltepe>İstanbul Anadolu,Pendik>İstanbul Anadolu,Sancaktepe>İstanbul Anadolu,Sultanbeyli>İstanbul Anadolu,Tuzla>İstanbul Anadolu,Ümraniye>İstanbul Anadolu,Üsküdar>İstanbul Anadolu
+#Küçükçekmece:Küçükçekmece,Avcılar>Küçükçekmece,Başakşehir>Küçükçekmece
+#Silivri:Silivri,Çatalca
+@Balıkesir
+#Balıkesir:Balıkesir,Bigadiç,Dursunbey,İvrindi,Kepsut,Savaştepe,Sındırgı,Susurluk,Altıeylül>Balıkesir,Balya>İvrindi,Karesi>Balıkesir
+#Bandırma:Bandırma,Erdek,Gönen,Manyas,Marmara
+#Burhaniye:Burhaniye,Ayvalık,Edremit,Gömeç>Burhaniye,Havran>Edremit
+@Bartın
+#Bartın:Bartın,Amasra,Ulus,Kurucaşile>Amasra
+@Batman
+#Batman:Batman,Kozluk,Sason,Beşiri>Batman,Hasankeyf>Batman
+#Midyat:Gercüş
+@Bayburt
+#Bayburt:Bayburt,Aydıntepe>Bayburt,Demirözü>Bayburt
+@İzmir
+#Bergama:Bergama,Dikili,Kınık
+#Çeşme:Çeşme,Karaburun
+#İzmir:İzmir,Kemalpaşa,Menderes,Seferihisar,Urla,Balçova>İzmir,Bayraklı>İzmir,Bornova>İzmir,Buca>İzmir,Gaziemir>İzmir,Güzelbahçe>İzmir,Karabağlar>İzmir,Konak>İzmir,Narlıdere>İzmir
+#Karşıyaka:Karşıyaka,Çiğli>Karşıyaka
+#Menemen:Menemen,Aliağa,Foça
+#Ödemiş:Ödemiş,Bayındır,Kiraz,Tire,Beydağ>Ödemiş
+#Torbalı:Torbalı,Selçuk
+@Çanakkale
+#Biga:Biga,Çan,Yenice (Çanakkale)
+#Çanakkale:Çanakkale,Ayvacık,Bayramiç,Ezine,Gökçeada,Lâpseki,Bozcaada>Ezine
+#Keşan:Gelibolu,Eceabat>Gelibolu
+@Bilecik
+#Bilecik:Bilecik,Bozüyük,Gölpazarı,Osmaneli,Söğüt,İnhisar>Söğüt,Pazaryeri>Bozüyük,Yenipazar (Bilecik)>Gölpazarı
+@Bingöl
+#Bingöl:Bingöl,Genç,Karlıova,Kiğı,Solhan,Adaklı>Kiğı,Yedisu>Karlıova
+#Elazığ:Yayladere>Karakoçan
+@Şanlıurfa
+#Birecik:Birecik,Halfeti
+#Siverek:Siverek,Hilvan
+#Şanlıurfa:Şanlıurfa,Akçakale,Bozova,Harran,Suruç,Eyyübiye>Şanlıurfa,Haliliye>Şanlıurfa,Karaköprü>Şanlıurfa
+#Viranşehir:Viranşehir,Ceylânpınar
+@Diyarbakır
+#Bismil:Bismil
+#Diyarbakır:Diyarbakır,Çınar,Eğil,Hani,Hazro,Kulp,Lice,Silvan,Bağlar>Diyarbakır,Kayapınar>Diyarbakır,Kocaköy>Diyarbakır,Sur>Diyarbakır,Yenişehir (Diyarbakır)>Diyarbakır
+#Ergani:Ergani,Çermik,Çüngüş,Dicle
+@Bitlis
+#Bitlis:Bitlis,Güroymak,Mutki
+#Tatvan:Tatvan,Adilcevaz,Ahlat,Hizan
+@Muğla
+#Bodrum:Bodrum
+#Fethiye:Fethiye,Seydikemer
+#Milâs:Milâs
+#Muğla:Muğla,Datça,Marmaris,Yatağan,Kavaklıdere>Yatağan,Menteşe>Muğla,Ula>Muğla
+#Ortaca:Ortaca,Köyceğiz,Dalaman>Ortaca
+@Yozgat
+#Boğazlıyan:Boğazlıyan,Çayıralan,Sarıkaya,Çandır>Çayıralan,Yenifakılı>Boğazlıyan
+#Yozgat:Yozgat,Akdağmadeni,Çekerek,Sorgun,Şefaatli,Yerköy,Aydıncık (Yozgat)>Çekerek,Kadışehri>Çekerek,Saraykent>Akdağmadeni
+@Bolu
+#Bolu:Bolu,Gerede,Göynük,Mengen,Mudurnu,Dörtdivan>Gerede,Kıbrıscık>Bolu,Seben>Bolu,Yeniçağa>Gerede
+@Sinop
+#Boyabat:Boyabat,Durağan,Saraydüzü>Boyabat
+#Sinop:Sinop,Ayancık,Gerze,Türkeli,Dikmen>Gerze,Erfelek>Sinop
+@Burdur
+#Burdur:Burdur,Bucak,Gölhisar,Tefenni,Yeşilova,Ağlasun>Burdur,Altınyayla (Burdur)>Gölhisar,Çavdır>Gölhisar,Çeltikçi>Bucak,Karamanlı>Tefenni,Kemer (Burdur)>Burdur
+@Bursa
+#Bursa:Bursa,Harmancık,Keles,Mudanya,Orhaneli,Büyükorhan>Orhaneli,Gürsu>Bursa,Kestel>Bursa,Nilüfer>Bursa,Osmangazi>Bursa,Yıldırım>Bursa
+#Gemlik:Gemlik,Orhangazi
+#İnegöl:İnegöl,İznik,Yenişehir
+#Mustafakemalpaşa:Mustafakemalpaşa,Karacabey
+@Şırnak
+#Cizre:Cizre,İdil,Silopi,Güçlükonak>Cizre
+#Şırnak:Şırnak,Beytüşşebap,Uludere
+@Çankırı
+#Çankırı:Çankırı,Çerkeş,Ilgaz,Kurşunlu,Şabanözü,Atkaracalar>Kurşunlu,Bayramören>Kurşunlu,Eldivan>Çankırı,Kızılırmak>Çankırı,Korgun>Çankırı,Orta>Şabanözü,Yapraklı>Çankırı
+@Tekirdağ
+#Çerkezköy:Çerkezköy,Saray (Tekirdağ),Kapaklı>Çerkezköy
+#Çorlu:Çorlu,Marmaraereğlisi,Ergene>Çorlu
+#Keşan:Malkara
+#Tekirdağ:Tekirdağ,Hayrabolu,Muratlı,Şarköy,Süleymanpaşa>Tekirdağ
+@Çorum
+#Çorum:Çorum,Bayat,İskilip,Kargı,Osmancık,Dodurga>Osmancık,Lâçin>Osmancık,Mecitözü>Çorum,Oğuzlar>Çorum,Ortaköy (Çorum)>Çorum,Uğurludağ>İskilip
+#Sungurlu:Sungurlu,Alaca,Boğazkale>Sungurlu
+@Denizli
+#Denizli:Denizli,Acıpayam,Buldan,Çal,Çameli,Çardak,Çivril,Kale,Sarayköy,Tavas,Babadağ>Sarayköy,Baklan>Çal,Bekilli>Çal,Beyağaç>Kale,Bozkurt (Denizli)>Çardak,Güney>Buldan,Honaz>Denizli,Merkezefendi>Denizli,Pamukkale>Denizli,Serinhisar>Acıpayam
+@Kayseri
+#Develi:Develi,Tomarza,Yahyalı,Yeşilhisar
+#Kayseri:Kayseri,Bünyan,İncesu,Pınarbaşı,Sarıoğlan,Sarız,Akkışla>Sarıoğlan,Felâhiye>Kayseri,Hacılar>Kayseri,Kocasinan>Kayseri,Melikgazi>Kayseri,Özvatan>Kayseri,Talas>Kayseri
+@Hatay
+#Dörtyol:Dörtyol,Erzin,Payas>Dörtyol
+#Hatay:Hatay,Altınözü,Samandağ,Yayladağı,Antakya>Hatay,Defne>Hatay
+#İskenderun:İskenderun,Arsuz>İskenderun,Belen>İskenderun
+#Kırıkhan:Kırıkhan,Hassa
+#Reyhanlı:Reyhanlı,Kumlu>Reyhanlı
+@Düzce
+#Düzce:Düzce,Akçakoca,Yığılca,Cumayeri>Düzce,Çilimli>Düzce,Gölyaka>Düzce,Gümüşova>Düzce,Kaynaşlı>Düzce
+@Edirne
+#Edirne:Edirne,Uzunköprü,Havsa>Edirne,Lalapaşa>Edirne,Meriç>Uzunköprü,Süloğlu>Edirne
+#Keşan:Keşan,Enez,İpsala
+@Elazığ
+#Elazığ:Elazığ,Karakoçan,Keban,Kovancılar,Maden,Palu,Ağın>Keban,Alacakaya>Maden,Arıcak>Palu,Baskil>Elazığ,Sivrice>Elazığ
+@Tunceli
+#Elazığ:Çemişgezek
+#Tunceli:Tunceli,Hozat,Mazgirt,Nazımiye,Ovacık (Tunceli),Pertek,Pülümür
+@Kahramanmaraş
+#Elbistan:Elbistan,Afşin,Ekinözü>Elbistan,Nurhak>Elbistan
+#Kahramanmaraş:Kahramanmaraş,Andırın,Göksun,Pazarcık,Türkoğlu,Çağlayancerit>Pazarcık,Dulkadiroğlu>Kahramanmaraş,Onikişubat>Kahramanmaraş
+@Tokat
+#Erbaa:Erbaa,Niksar,Başçiftlik>Niksar
+#Tokat:Tokat,Almus,Artova,Reşadiye,Pazar (Tokat)>Tokat,Sulusaray>Artova,Yeşilyurt (Tokat)>Artova
+#Zile:Zile,Turhal
+@Van
+#Erciş:Erciş,Çaldıran,Muradiye
+#Van:Van,Bahçesaray,Başkale,Çatak,Gevaş,Gürpınar,Özalp,Saray (Van),Edremit (Van)>Van,İpekyolu>Van,Tuşba>Van
+@Zonguldak
+#Ereğli (Zonguldak):Ereğli (Zonguldak),Alaplı
+#Zonguldak:Zonguldak,Çaycuma,Devrek,Gökçebey,Kilimli>Zonguldak,Kozlu>Zonguldak
+@Karaman
+#Ermenek:Ermenek,Sarıveliler,Başyayla>Ermenek
+#Karaman:Karaman,Ayrancı>Karaman,Kazımkarabekir>Karaman
+@Erzincan
+#Erzincan:Erzincan,Çayırlı,İliç,Kemah,Kemaliye,Refahiye,Tercan,Otlukbeli>Çayırlı,Üzümlü>Erzincan
+@Erzurum
+#Erzurum:Erzurum,Aşkale,Çat,Horasan,İspir,Karayazı,Pasinler,Tortum,Aziziye>Erzurum,Köprüköy>Pasinler,Palandöken>Erzurum,Pazaryolu>İspir,Uzundere>Tortum,Yakutiye>Erzurum
+#Hınıs:Hınıs,Tekman,Karaçoban>Hınıs
+#Oltu:Oltu,Şenkaya,Narman>Oltu,Olur>Oltu
+@Eskişehir
+#Eskişehir:Eskişehir,Beylikova,Çifteler,İnönü,Mihalıççık,Sivrihisar,Alpu>Beylikova,Günyüzü>Sivrihisar,Han>Çifteler,Mahmudiye>Çifteler,Mihalgazi>Eskişehir,Odunpazarı>Eskişehir,Sarıcakaya>Eskişehir,Seyitgazi>Eskişehir,Tepebaşı>Eskişehir
+@Ordu
+#Fatsa:Fatsa,Aybastı,Korgan,Kumru,Çamaş>Fatsa,Çatalpınar>Fatsa,Kabataş>Aybastı
+#Ordu:Ordu,Gölköy,Gürgentepe,Mesudiye,Perşembe,Altınordu>Ordu,Gülyalı>Ordu,Kabadüz>Ordu,Ulubey (Ordu)>Ordu
+#Ünye:Ünye,Akkuş,Çaybaşı>Ünye,İkizce>Ünye
+@Gaziantep
+#Gaziantep:Gaziantep,Araban,Oğuzeli>Gaziantep,Şahinbey>Gaziantep,Şehitkamil>Gaziantep,Yavuzeli>Gaziantep
+#İslâhiye:İslâhiye,Nurdağı
+#Nizip:Nizip,Karkamış>Nizip
+@Kocaeli
+#Gebze:Gebze,Çayırova>Gebze,Darıca>Gebze,Dilovası>Gebze
+#Kocaeli:Kocaeli,Gölcük,Kandıra,Karamürsel,Körfez,Başiskele>Kocaeli,Derince>Kocaeli,İzmit>Kocaeli,Kartepe>Kocaeli
+@Giresun
+#Giresun:Giresun,Bulancak,Dereli,Espiye,Görele,Tirebolu,Çanakçı>Görele,Doğankent>Tirebolu,Eynesil>Görele,Güce>Tirebolu,Keşap>Giresun,Piraziz>Bulancak,Yağlıdere>Espiye
+#Şebinkarahisar:Şebinkarahisar,Alucra,Çamoluk>Alucra
+@Gümüşhane
+#Gümüşhane:Gümüşhane,Kelkit,Şiran,Torul,Köse>Kelkit,Kürtün>Torul
+@Hakkâri
+#Hakkâri:Hakkâri,Çukurca
+#Yüksekova:Yüksekova,Şemdinli,Derecik>Şemdinli
+@Iğdır
+#Iğdır:Iğdır,Aralık,Tuzluca,Karakoyunlu>Iğdır
+@Isparta
+#Isparta:Isparta,Eğirdir,Keçiborlu,Senirkent,Sütçüler,Aksu>Eğirdir,Atabey>Isparta,Gönen (Isparta)>Isparta,Uluborlu>Keçiborlu
+#Yalvaç:Yalvaç,Şarkikaraağaç,Gelendost>Yalvaç,Yenişarbademli>Şarkikaraağaç
+@Kastamonu
+#İnebolu:İnebolu,Küre,Abana>İnebolu,Ağlı>Küre,Bozkurt (İnebolu)>İnebolu,Çatalzeytin>İnebolu,Doğanyurt>İnebolu
+#Kastamonu:Kastamonu,Araç,Azdavay,Cide,Devrekâni,Taşköprü,Tosya,Daday>Kastamonu,Hanönü>Taşköprü,İhsangazi>Kastamonu,Pınarbaşı (Kastamonu)>Azdavay,Seydiler>Devrekâni,Şenpazar>Cide
+@Osmaniye
+#Kadirli:Kadirli,Sumbas>Kadirli
+#Osmaniye:Osmaniye,Bahçe,Düziçi,Hasanbeyli>Osmaniye,Toprakkale>Osmaniye
+@Karabük
+#Karabük:Karabük,Eskipazar,Safranbolu,Yenice (Karabük),Eflâni>Safranbolu,Ovacık (Karabük)>Karabük
+@Kars
+#Kars:Kars,Arpaçay,Digor,Kağızman,Sarıkamış,Selim,Akyaka>Kars,Susuz>Kars
+@Kırıkkale
+#Kırıkkale:Kırıkkale,Delice,Keskin,Sulakyurt,Bahşılı>Kırıkkale,Balışeyh>Kırıkkale,Çelebi>Keskin,Karakeçili>Kırıkkale,Yahşihan>Kırıkkale
+@Kırklareli
+#Kırklareli:Kırklareli,Babaeski,Demirköy,Kofçaz>Kırklareli,Pehlivanköy>Babaeski
+#Lüleburgaz:Lüleburgaz,Pınarhisar,Vize
+@Kırşehir
+#Kırşehir:Kırşehir,Çiçekdağı,Kaman,Mucur,Akçakent>Çiçekdağı,Akpınar>Kırşehir,Boztepe>Kırşehir
+@Kilis
+#Kilis:Kilis,Elbeyli>Kilis,Musabeyli>Kilis,Polateli>Kilis
+@Kütahya
+#Kütahya:Kütahya,Altıntaş,Gediz,Aslanapa>Kütahya,Çavdarhisar>Gediz,Dumlupınar>Altıntaş,Şaphane>Gediz
+#Tavşanlı:Tavşanlı,Emet,Domaniç>Tavşanlı,Hisarcık>Emet
+#Uşak:Simav,Pazarlar>Simav
+@Malatya
+#Malatya:Malatya,Akçadağ,Arapgir,Darende,Doğanşehir,Hekimhan,Pütürge,Arguvan>Malatya,Battalgazi>Malatya,Doğanyol>Pütürge,Kale (Malatya)>Malatya,Kuluncak>Hekimhan,Yazıhan>Malatya,Yeşilyurt (Malatya)>Malatya
+@Mardin
+#Mardin:Mardin,Derik,Kızıltepe,Mazıdağı,Nusaybin,Ömerli,Savur,Artuklu>Mardin,Yeşilli>Mardin
+#Midyat:Midyat,Dargeçit
+@Muş
+#Muş:Muş,Varto,Hasköy>Muş,Korkut>Muş
+#Patnos:Bulanık,Malazgirt
+@Nevşehir
+#Nevşehir:Nevşehir,Avanos,Derinkuyu,Gülşehir,Hacıbektaş,Kozaklı,Ürgüp,Acıgöl>Nevşehir
+@Niğde
+#Niğde:Niğde,Bor,Çamardı,Çiftlik,Ulukışla,Altunhisar>Bor
+@Rize
+#Rize:Rize,Çayeli,Kalkandere,Pazar,Ardeşen>Pazar,Çamlıhemşin>Pazar,Derepazarı>Rize,Fındıklı>Pazar,Güneysu>Rize,Hemşin>Pazar,İkizdere>Kalkandere,İyidere>Rize
+@Sakarya
+#Sakarya:Sakarya,Akyazı,Ferizli,Geyve,Hendek,Karasu,Kaynarca,Kocaali,Pamukova,Sapanca,Adapazarı>Sakarya,Arifiye>Sakarya,Erenler>Sakarya,Karapürçek>Akyazı,Serdivan>Sakarya,Söğütlü>Sakarya,Taraklı>Geyve
+@Siirt
+#Siirt:Siirt,Baykan,Eruh,Kurtalan,Pervari,Şirvan,Tillo>Siirt
+@Sivas
+#Sivas:Sivas,Divriği,Gemerek,Gürün,Kangal,Şarkışla,Yıldızeli,Zara,Altınyayla (Sivas)>Şarkışla,Doğanşar>Sivas,Hafik>Sivas,Ulaş>Sivas
+#Suşehri:Suşehri,İmranlı,Koyulhisar,Akıncılar>Suşehri,Gölova>Suşehri
+@Trabzon
+#Trabzon:Trabzon,Akçaabat,Araklı,Çaykara,Maçka,Of,Sürmene,Tonya,Vakfıkebir,Arsin>Trabzon,Beşikdüzü>Vakfıkebir,Çarşıbaşı>Vakfıkebir,Dernekpazarı>Sürmene,Düzköy>Akçaabat,Hayrat>Of,Köprübaşı (Trabzon)>Sürmene,Ortahisar>Trabzon,Şalpazarı>Vakfıkebir,Yomra>Trabzon
+@Uşak
+#Uşak:Uşak,Banaz,Eşme,Sivaslı,Karahallı>Sivaslı,Ulubey (Uşak)>Uşak
+@Yalova
+#Yalova:Yalova,Armutlu,Altınova>Yalova,Çınarcık>Yalova,Çiftlikköy>Yalova,Termal>Yalova

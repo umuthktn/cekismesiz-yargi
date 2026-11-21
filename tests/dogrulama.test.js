@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alanDenetle, ayEkle, celiskiDenetle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
+import { alanDenetle, alanlarArasiDenetle, ayEkle, celiskiDenetle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
 import veri from '../src/data/islemler.json';
 
 describe('tcGecerliMi', () => {
@@ -72,5 +72,43 @@ describe('celiskiDenetle (bekleme süresi)', () => {
     const sonaErme = veri.islemler.find((i) => i.id === 'bekleme').dilekce.alanlar.find((a) => a.id === 'sonaErme');
     expect(alan.secenekler).toContain(yenidenEvlenme);
     expect(sonaErme.secenekler).toContain(alan.celiski.deger);
+  });
+});
+
+describe('alanlarArasiDenetle', () => {
+  const islem = (id) => veri.islemler.find((i) => i.id === id).dilekce.alanlar;
+  it('ölümü öğrenme tarihi ölüm tarihinden önce olamaz', () => {
+    const alanlar = islem('mirasin-reddi');
+    const a = alanlar.find((x) => x.id === 'ogrenmeTarihi');
+    expect(alanlarArasiDenetle(a, alanlar, { olumTarihi: '2026-05-10', ogrenmeTarihi: '2026-05-01' })).toMatch(/önce olamaz/);
+    expect(alanlarArasiDenetle(a, alanlar, { olumTarihi: '2026-05-10', ogrenmeTarihi: '2026-05-10' })).toBeNull();
+  });
+  it('iki farklı kişiye aynı T.C. kimlik numarası yazılamaz', () => {
+    const alanlar = islem('veraset');
+    const a = alanlar.find((x) => x.id === 'muteveffaTcNo');
+    expect(alanlarArasiDenetle(a, alanlar, { tcNo: '10000000146', muteveffaTcNo: '10000000146' })).toMatch(/aynı olamaz/);
+    expect(alanlarArasiDenetle(alanlar.find((x) => x.id === 'tcNo'), alanlar, { tcNo: '10000000146', muteveffaTcNo: '10000000146' })).toBeNull();
+  });
+});
+
+describe('sureDoldu (bekleme süresi)', () => {
+  const alan = veri.islemler.find((i) => i.id === 'bekleme').dilekce.alanlar.find((a) => a.id === 'sonaErmeTarihi');
+  const bugun = new Date(2026, 10, 20);
+  it('300 gün geçtiyse başvuruya gerek olmadığını söyler', () => {
+    expect(alanDenetle(alan, '2026-01-01', bugun)).toMatch(/300 gün/); // 323 gün
+  });
+  it('300 gün dolmadıysa uyarı yok', () => {
+    expect(alanDenetle(alan, '2026-03-01', bugun)).toBeNull(); // 264 gün
+  });
+});
+
+describe('gerekliEger (tapu: mirasçı başvurusu)', () => {
+  const alanlar = veri.islemler.find((i) => i.id === 'tapu').dilekce.alanlar;
+  const malik = alanlar.find((a) => a.id === 'malikAdSoyad');
+  it('mirasçı seçildiyse miras bırakanın adı zorunlu', () => {
+    expect(alanlarArasiDenetle(malik, alanlar, { sifat: malik.gerekliEger.deger, malikAdSoyad: '' })).toMatch(/miras bırakanın/);
+  });
+  it('malik seçildiyse boş bırakılabilir', () => {
+    expect(alanlarArasiDenetle(malik, alanlar, { sifat: 'taşınmazın maliki', malikAdSoyad: '' })).toBeNull();
   });
 });

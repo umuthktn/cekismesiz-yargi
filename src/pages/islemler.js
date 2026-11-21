@@ -4,6 +4,8 @@ import { basHarfBuyuk } from '../lib/metin.js';
 import { odakHapsi } from '../lib/odak.js';
 import { islemBul } from '../lib/veri.js';
 import iller from '../data/il-ilce.json';
+import adliyeVerisi from '../data/adliyeler.json';
+import { adliyeBul } from '../lib/adliye.js';
 
 sayfaHazirla();
 
@@ -56,10 +58,14 @@ function islemPenceresiAc() {
   // Uyarıdan işlem penceresine geçerken odak, en baştaki "İşleme Başla" butonuna dönmek üzere saklanır
   modalKapat('uyari-modal', { odagiGeriVer: false });
   $('islem-baslik').textContent = seciliIslem.kisaBaslik;
+  $('yer-secimi').textContent = seciliIslem.yerSecimi;
   const hataLinki = $('islem-hata').querySelector('[data-hata-bildir]');
   hataLinki.dataset.bolum = seciliIslem.kisaBaslik;
   hataLinki.dataset.adres = `${location.origin}${location.pathname}?islem=${seciliIslem.id}`;
   $('dilekce-link').href = `dilekce.html?tur=${seciliIslem.id}`;
+  // Durumunuza göre yapılacak seçimler dilekçe formundadır; kullanıcı bunu burada görsün
+  const secim = seciliIslem.dilekce.formdaSecilecekler;
+  $('dilekce-secimler').textContent = secim ? `Durumunuza uygun metin için formda ${secim} seçeceksiniz.` : '';
   $('prosedur-link').href = `prosedurler.html#${seciliIslem.bolumId}`;
   ilSec.value = '';
   ilceSec.innerHTML = '<option value="">Önce il seçiniz</option>';
@@ -90,10 +96,16 @@ ilSec.addEventListener('change', () => {
 
 ilceSec.addEventListener('change', () => {
   const il = iller.find((x) => x.plaka === ilSec.value);
-  if (!il || !ilceSec.value) return $('basvuru-bilgisi').classList.add('hidden');
+  if (!il || !ilceSec.value) {
+    $('dilekce-link').href = `dilekce.html?tur=${seciliIslem.id}`;
+    return $('basvuru-bilgisi').classList.add('hidden');
+  }
   const yer = `${basHarfBuyuk(ilceSec.value)} / ${il.ad}`;
+  const adliye = adliyeBul(adliyeVerisi, il.plaka, ilceSec.value, il.ad);
+  // Dilekçedeki "Başvurulacak Adliye" alanı seçilen ilçeye göre dolu gelsin
+  $('dilekce-link').href = `dilekce.html?tur=${seciliIslem.id}${adliye ? `&adliye=${encodeURIComponent(adliye.ad)}` : ''}`;
   $('basvuru-detay').innerHTML =
-    basvuruBloklari(seciliIslem.basvuru, yer) +
+    basvuruBloklari(seciliIslem.basvuru, yer, adliye, adliyeVerisi.kaynak) +
     `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}`;
   $('basvuru-bilgisi').classList.remove('hidden');
 });
