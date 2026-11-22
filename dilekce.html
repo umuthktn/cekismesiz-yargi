@@ -28,14 +28,9 @@
                     <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>
                     <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button id="bos-form" type="button" class="bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
-                    <button id="yazdir" type="button" class="bg-bakir-700 text-white px-4 py-2 rounded hover:bg-bakir-800 transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
-                    <button id="pdf-indir" type="button" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-lacivert-800 transition duration-300"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
-                </div>
+                <!-- Boş form, siteye bilgi girmeden elle doldurmak isteyenler içindir; bu yüzden en üstte durur -->
+                <button id="bos-form" type="button" class="bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
             </div>
-
-            <div id="dilekce-ozet" class="no-print hidden bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-6" role="alert" tabindex="-1"></div>
 
             <div id="dilekce-not" class="no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
 
@@ -44,6 +39,17 @@
                 <p class="text-sm text-gray-600 mb-4"><i class="fas fa-lock mr-1" aria-hidden="true"></i>Girdiğiniz bilgiler yalnızca bu sayfada işlenir; hiçbir yere gönderilmez ve kaydedilmez. Sayfayı kapattığınızda silinir.</p>
                 <form id="dilekce-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate></form>
             </section>
+
+            <div id="dilekce-ozet" class="no-print hidden bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-4 scroll-mt-24" role="alert" tabindex="-1"></div>
+
+            <!-- İndirme ve yazdırma: form doldurulurken ekranın altında sabit kalır, formun sonuna gelince yerine oturur -->
+            <div id="dilekce-eylem" class="no-print sticky bottom-0 z-20 -mx-4 md:mx-0 mb-8 px-4 py-3 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] md:rounded-lg md:border md:shadow-md flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-gray-700 hidden sm:block"><i class="fas fa-circle-check text-green-700 mr-1" aria-hidden="true"></i>Bilgileri doldurduktan sonra dilekçenizi indirin veya yazdırın.</p>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button id="yazdir" type="button" class="flex-1 sm:flex-none bg-bakir-700 text-white px-4 py-2.5 rounded hover:bg-bakir-800 transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>
+                    <button id="pdf-indir" type="button" class="flex-1 sm:flex-none bg-lacivert text-white px-4 py-2.5 rounded hover:bg-lacivert-800 transition duration-300 font-medium"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
+                </div>
+            </div>
 
             <section aria-label="Dilekçe önizlemesi">
                 <h2 class="text-lg font-semibold mb-3">Önizleme <span class="text-sm font-normal text-gray-600">(PDF birebir bu düzende oluşturulur)</span></h2>

@@ -22,17 +22,18 @@
     <!--@menu:index-->
 
     <header id="icerik" class="bg-lacivert text-white border-b-4 border-bakir">
-        <div class="container mx-auto px-4 py-20">
+        <div class="container py-12 md:py-20">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 md:pr-10">
-                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Hukuki İşlemleriniz Artık Daha Anlaşılır</h1>
-                    <p class="text-lg mb-8 text-lacivert-100">Çekişmesiz yargı işleriniz için nereye başvuracağınızı, hangi belgelere ihtiyacınız olduğunu öğrenin ve örnek dilekçenizi hazırlayın.</p>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4">Hukuki İşlemleriniz Artık Daha Anlaşılır</h1>
+                    <p class="text-base md:text-lg mb-6 md:mb-8 text-lacivert-100">Çekişmesiz yargı işleriniz için nereye başvuracağınızı, hangi belgelere ihtiyacınız olduğunu öğrenin ve örnek dilekçenizi hazırlayın.</p>
                     <div class="flex flex-wrap gap-4">
                         <a href="yardim.html" class="bg-bakir-700 text-white hover:bg-bakir-800 px-6 py-3 rounded-lg font-medium transition duration-300"><i class="fas fa-compass mr-2" aria-hidden="true"></i>Size Uygun İşlemi Bulun</a>
                         <a href="islemler.html" class="border border-white text-white hover:bg-white hover:text-lacivert px-6 py-3 rounded-lg font-medium transition duration-300">Tüm İşlemler</a>
                     </div>
                 </div>
-                <div class="md:w-1/2 mt-10 md:mt-0">
+                <!-- Dekoratif görsel: telefonda bir ekranı kaplamasın diye yalnızca geniş ekranda gösterilir -->
+                <div class="hidden md:block md:w-1/2">
                     <img src="/images/terazi.svg" alt="" class="w-full max-w-md mx-auto" width="448" height="448">
                 </div>
             </div>
@@ -41,7 +42,7 @@
 
     <main>
         <section class="py-14 bg-gray-50" aria-labelledby="hizmetler-baslik">
-            <div class="container mx-auto px-4">
+            <div class="container">
                 <h2 id="hizmetler-baslik" class="text-3xl font-bold text-center mb-3">Hangi işlem için buradasınız?</h2>
                 <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10">Her işlem için nereye başvuracağınızı, hangi belgeleri hazırlayacağınızı ve örnek dilekçeyi bulabilirsiniz.</p>
                 <ul id="hizmet-kartlari" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><!--@hizmetKartlari--></ul>
@@ -49,7 +50,7 @@
         </section>
 
     <section class="bg-lacivert py-16">
-        <div class="container mx-auto px-4 text-center text-white">
+        <div class="container text-center text-white">
             <h2 class="text-3xl font-bold mb-4">Hangi İşleme İhtiyacınız Olduğundan Emin Değil misiniz?</h2>
             <p class="text-lg max-w-2xl mx-auto mb-8">Birkaç kısa soruyu cevaplayın, sizi doğru işleme yönlendirelim.</p>
             <a href="yardim.html" class="bg-bakir-700 text-white hover:bg-bakir-800 px-8 py-3 rounded-lg font-medium inline-block transition duration-300">Soruları Cevapla</a>

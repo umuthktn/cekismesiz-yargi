@@ -2,6 +2,12 @@
 export default {
   content: ['./*.html', './src/**/*.js'],
   theme: {
+    // Ortak sayfa genişliği: ortalanmış, ekran büyüdükçe kenar boşluğu artar; çok geniş ekranda 1280 px'te durur
+    container: {
+      center: true,
+      padding: { DEFAULT: '1rem', sm: '1.5rem', lg: '2rem', xl: '2.5rem' },
+      screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1280px' },
+    },
     extend: {
       colors: {
         // Kurumsal palet. Kontrast oranları (WCAG): beyaz/lacivert 10.4, beyaz/bakır-700 4.9

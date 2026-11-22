@@ -5,12 +5,38 @@ sayfaHazirla();
 
 const { sorular, bilgiler, baslangic } = veri.sihirbaz;
 const kap = document.getElementById('sihirbaz');
-let gecmis = []; // geri dönebilmek için geçilen soruların listesi
+
+// Sihirbazın adımları tarayıcı geçmişine işlenir: hem sayfadaki "Geri" düğmesi hem de tarayıcının
+// geri tuşu bir önceki soruya döner. ekranlar[i], geçmişteki i. adımda gösterilen ekrandır.
+let ekranlar = [{ tip: 'soru', id: baslangic }];
+let adim = 0;
+
+function goster(e) {
+  if (e.tip === 'soru') soruGoster(e.id);
+  else if (e.tip === 'islem') islemSonucu(islemBul(e.id), e.not);
+  else bilgiSonucu(bilgiler[e.id]);
+}
+function ilerle(e) {
+  ekranlar = [...ekranlar.slice(0, adim + 1), e]; // geri gelip başka seçenek seçildiyse eski dal silinir
+  adim += 1;
+  history.pushState({ sihirbazAdim: adim }, '');
+  goster(e);
+}
+const geri = () => history.back();
+// "Baştan başla": geçmişte ilk soruya kadar geri gidilir (tarayıcının geri tuşuyla tutarlı kalır)
+const bastan = () => (adim > 0 ? history.go(-adim) : goster(ekranlar[0]));
+
+window.addEventListener('popstate', (olay) => {
+  const hedef = olay.state?.sihirbazAdim;
+  if (typeof hedef !== 'number' || !ekranlar[hedef]) return;
+  adim = hedef;
+  goster(ekranlar[adim]);
+});
 
 function soruGoster(id) {
   const s = sorular[id];
   kap.innerHTML = `
-    <p class="text-sm text-gray-500 mb-2">Soru ${gecmis.length + 1}</p>
+    <p class="text-sm text-gray-500 mb-2">Soru ${ekranlar.slice(0, adim + 1).filter((e) => e.tip === 'soru').length}</p>
     <h2 id="sihirbaz-baslik" tabindex="-1" class="text-2xl font-semibold text-lacivert mb-6 focus:outline-none">${s.soru}</h2>
     <div class="grid gap-3">
       ${s.secenekler
@@ -23,16 +49,15 @@ function soruGoster(id) {
         )
         .join('')}
     </div>
-    ${gecmis.length ? '<button type="button" data-geri class="mt-6 text-lacivert-600 hover:underline"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>Geri</button>' : ''}`;
+    ${adim > 0 ? '<button type="button" data-geri class="mt-6 text-lacivert-600 hover:underline"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>Geri</button>' : ''}`;
   kap.onclick = (e) => {
-    if (e.target.closest('[data-geri]')) return soruGoster(gecmis.pop());
+    if (e.target.closest('[data-geri]')) return geri();
     const b = e.target.closest('[data-secenek]');
     if (!b) return;
     const sec = s.secenekler[Number(b.dataset.secenek)];
-    gecmis.push(id);
-    if (sec.sonraki) soruGoster(sec.sonraki);
-    else if (sec.islem) islemSonucu(islemBul(sec.islem), sec.not);
-    else if (sec.bilgi) bilgiSonucu(bilgiler[sec.bilgi]);
+    if (sec.sonraki) ilerle({ tip: 'soru', id: sec.sonraki });
+    else if (sec.islem) ilerle({ tip: 'islem', id: sec.islem, not: sec.not });
+    else if (sec.bilgi) ilerle({ tip: 'bilgi', id: sec.bilgi });
   };
   odakla();
 }
@@ -80,11 +105,8 @@ function bilgiSonucu(b) {
 
 function sonucOlaylari() {
   kap.onclick = (e) => {
-    if (e.target.closest('[data-geri]')) soruGoster(gecmis.pop());
-    if (e.target.closest('[data-bastan]')) {
-      gecmis = [];
-      soruGoster(baslangic);
-    }
+    if (e.target.closest('[data-geri]')) geri();
+    if (e.target.closest('[data-bastan]')) bastan();
   };
   odakla();
 }
@@ -96,4 +118,6 @@ function odakla() {
   document.getElementById('sihirbaz-baslik')?.focus();
 }
 
-soruGoster(baslangic);
+// Sayfa yenilenince (geçmişte ileri bir adım kalmış olsa bile) sihirbaz ilk sorudan başlar
+history.replaceState({ sihirbazAdim: 0 }, '');
+goster(ekranlar[0]);

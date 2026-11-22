@@ -114,7 +114,13 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Önizleme PDF ile aynı modelden üretiliyor (A4 kâğıt görünümü); Yazdır düğmesi PDF'i yeni sekmede açıyor
 - [x] Alan ile bitişik noktalama ("…),") satır başına düşmüyor
 - [x] Bekleme süresi: vefat + "eşle yeniden evlenme" çelişkisi formda uyarılıyor; boşanma kararı satırı yalnızca boşanmada çıkıyor
-- [x] Testler 100 → 133 → 163 (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
+- [x] Testler 100 → 133 → 163 → 167
+- [x] (22 Kasım 2026) Dilekçe: PDF İndir/Yazdır formun altında, doldururken ekranın altında sabit çubuk; eksik alan özeti düğmelerin hemen üstünde
+- [x] Prosedürler: mobilde "Bölümler" düğmesi (alttan açılan panel, okunan bölüm adıyla) ve "Başa dön"; yan menüde okunan bölüm vurgulanıyor
+- [x] Mobilde sayfa başlıkları küçüldü, ana sayfadaki terazi görseli yalnızca geniş ekranda
+- [x] Sihirbaz adımları tarayıcı geçmişine işleniyor: geri/ileri tuşları sorular arasında gezer
+- [x] Ortak sayfa genişliği: kenar boşluğu ekranla artar (16→40 px), çok geniş ekranda içerik 1280 px'te durur; evlenme izni ikonu kalp oldu
+- [ ] Yasal uyarı penceresi: çözüm seçeneği Umut'ta (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
 - [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)

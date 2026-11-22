@@ -15,7 +15,7 @@ if (!islem) {
   $('dilekce-baslik').textContent = 'Dilekçe bulunamadı';
   $('dilekce-form').outerHTML = '<p>Bu adreste bir dilekçe yok. Lütfen <a class="text-lacivert-600 underline" href="islemler.html">işlemler sayfasından</a> bir işlem seçin.</p>';
   $('dilekce-onizleme').closest('section').remove();
-  document.querySelectorAll('#yazdir, #pdf-indir, #bos-form').forEach((b) => b.remove());
+  document.querySelectorAll('#dilekce-eylem, #bos-form').forEach((b) => b.remove());
 } else {
   dilekceKur(islem);
 }

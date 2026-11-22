@@ -191,3 +191,38 @@ main {
   inset: 0;
   border-radius: inherit;
 }
+
+/* Prosedürler: okunan bölüm vurgusu */
+.bolum-aktif {
+  font-weight: 600;
+  color: theme('colors.lacivert.DEFAULT');
+  box-shadow: inset 3px 0 0 theme('colors.bakir.DEFAULT');
+}
+
+/* Mobilde alttan açılan "Bölümler" paneli (native <dialog>) */
+.bolum-panel {
+  margin: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 1rem 1rem 0 0;
+}
+.bolum-panel::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.bolum-panel[open] {
+  animation: alttan-gel 0.25s ease-out;
+}
+@keyframes alttan-gel {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bolum-panel[open] {
+    animation: none;
+  }
+}

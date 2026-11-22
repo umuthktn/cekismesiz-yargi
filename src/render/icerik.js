@@ -40,7 +40,7 @@ function bolumler(veri) {
 
 export function prosedurMenu(veri) {
   return [...bolumler(veri).map((b) => [b.id, b.kisa]), ['sss', 'Sıkça Sorulan Sorular']]
-    .map(([id, metin]) => `<li><a href="#${id}" class="text-lacivert hover:text-bakir-700">${metin}</a></li>`)
+    .map(([id, metin]) => `<li><a href="#${id}" class="block pl-3 py-0.5 text-lacivert hover:text-bakir-700">${metin}</a></li>`)
     .join('');
 }
 

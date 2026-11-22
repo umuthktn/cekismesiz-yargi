@@ -1142,7 +1142,7 @@
       "bolumId": "evlenme",
       "baslik": "Evlenme İzni",
       "kisaBaslik": "Evlenme İzni",
-      "ikon": "fa-ring",
+      "ikon": "fa-heart",
       "ozet": "18 yaşından küçükler için evlenme yaşı kuralları ve mahkeme izni.",
       "prosedur": {
         "bloklar": [
@@ -1670,7 +1670,7 @@
           {
             "metin": "Evlilik",
             "sonraki": "evlilik",
-            "ikon": "fa-ring"
+            "ikon": "fa-heart"
           },
           {
             "metin": "18 yaşından küçüğüm, hukuki işlemlerimi kendim yapmak istiyorum",

@@ -21,18 +21,18 @@
 <body class="bg-gray-50 font-sans">
     <!--@menu:prosedurler-->
 
-    <header class="bg-lacivert text-white py-20 relative overflow-hidden border-b-4 border-bakir">
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <div class="flex justify-center mb-8">
-                <i class="fas fa-tasks text-6xl text-bakir" aria-hidden="true"></i>
+    <header class="bg-lacivert text-white py-10 md:py-20 relative overflow-hidden border-b-4 border-bakir">
+        <div class="container text-center relative z-10">
+            <div class="flex justify-center mb-4 md:mb-8">
+                <i class="fas fa-tasks text-4xl md:text-6xl text-bakir" aria-hidden="true"></i>
             </div>
-            <h1 class="text-4xl font-bold mb-4 text-white leading-tight">Çekişmesiz Yargı Prosedürleri</h1>
-            <p class="text-lg max-w-2xl mx-auto text-lacivert-100">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3 md:mb-4 text-white leading-tight">Çekişmesiz Yargı Prosedürleri</h1>
+            <p class="text-base md:text-lg max-w-2xl mx-auto text-lacivert-100">Hukuki işlemleriniz için gerekli prosedürleri ve adımları öğrenin.</p>
         </div>
     </header>
 
-    <main id="icerik" class="py-16">
-        <div class="container mx-auto px-4">
+    <main id="icerik" tabindex="-1" class="py-8 md:py-16 focus:outline-none">
+        <div class="container">
             <div class="flex flex-col md:flex-row gap-8">
                 <aside class="md:w-1/4">
                     <nav class="bg-white rounded-lg shadow-md p-6 sticky top-24" aria-label="Prosedür kategorileri">
@@ -45,8 +45,29 @@
         </div>
     </main>
 
+    <!-- Uzun sayfada gezinme: mobilde "Bölümler" paneli, her ekranda "Başa dön". Sayfa biraz kaydırılınca görünür. -->
+    <div id="gezinme" class="no-print fixed bottom-4 right-4 left-4 md:left-auto z-40 flex justify-end items-center gap-2 transition duration-300 opacity-0 translate-y-4 pointer-events-none" inert>
+        <button id="bolumler-ac" type="button" class="md:hidden flex items-center gap-2 min-w-0 bg-lacivert text-white pl-4 pr-5 py-3 rounded-full shadow-lg hover:bg-lacivert-800 focus-visible:ring-4 focus-visible:ring-bakir-300" aria-haspopup="dialog" aria-controls="bolumler-panel">
+            <i class="fas fa-list-ul" aria-hidden="true"></i>
+            <span class="font-medium">Bölümler</span>
+            <span id="aktif-bolum" class="truncate text-sm text-lacivert-100 border-l border-lacivert-600 pl-2"></span>
+        </button>
+        <button id="basa-don" type="button" class="shrink-0 w-12 h-12 rounded-full bg-white text-lacivert border border-gray-200 shadow-lg hover:bg-lacivert-50 focus-visible:ring-4 focus-visible:ring-bakir-300" aria-label="Sayfanın başına dön">
+            <i class="fas fa-arrow-up" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <dialog id="bolumler-panel" class="bolum-panel no-print p-0 shadow-2xl" aria-labelledby="bolumler-panel-baslik">
+        <div class="sticky top-0 bg-white flex items-center justify-between px-5 pt-3 pb-2 border-b border-gray-200">
+            <span class="absolute left-1/2 -translate-x-1/2 top-1.5 w-10 h-1 rounded-full bg-gray-300" aria-hidden="true"></span>
+            <h2 id="bolumler-panel-baslik" class="text-lg font-semibold text-lacivert mt-2">Bölümler</h2>
+            <button type="button" data-kapat class="text-gray-500 hover:text-gray-700 mt-2 p-1" aria-label="Kapat"><i class="fas fa-times text-xl" aria-hidden="true"></i></button>
+        </div>
+        <ul id="bolumler-liste" class="px-2 pb-4"></ul>
+    </dialog>
+
     <section class="bg-lacivert py-16">
-        <div class="container mx-auto px-4 text-center text-white">
+        <div class="container text-center text-white">
             <h2 class="text-3xl font-bold mb-4">İşlemlerinize Başlamaya Hazır mısınız?</h2>
             <p class="text-lg max-w-2xl mx-auto mb-8">Başvuru yerini öğrenmek ve örnek dilekçenizi hazırlamak için işlemler sayfasına geçin.</p>
             <a href="islemler.html" class="bg-bakir-700 text-white hover:bg-bakir-800 px-8 py-3 rounded-lg font-medium inline-block transition duration-300">İşlemlere Geç</a>

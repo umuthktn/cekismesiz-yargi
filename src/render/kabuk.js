@@ -25,9 +25,9 @@ export function ustMenu(aktif) {
   return `
   <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-lacivert focus:font-semibold focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">İçeriğe geç</a>
   <nav class="no-print bg-lacivert text-white shadow-lg sticky top-0 z-50" aria-label="Ana menü">
-    <div class="container mx-auto px-4">
+    <div class="container">
       <div class="flex justify-between items-center py-4">
-        <a href="index.html" class="xl:pl-10 flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
+        <a href="index.html" class="flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
           <i class="fas fa-balance-scale text-3xl text-bakir" aria-hidden="true"></i>
           <span class="text-xl lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>
         </a>
@@ -38,7 +38,7 @@ export function ustMenu(aktif) {
       </div>
     </div>
     <div id="mobile-menu" class="md:hidden hidden bg-lacivert-900/95 backdrop-blur-sm">
-      <div class="container mx-auto px-4 py-3 space-y-3">${mobil}</div>
+      <div class="container py-3 space-y-3">${mobil}</div>
     </div>
   </nav>`;
 }
@@ -47,7 +47,7 @@ export function altBilgi() {
   const linkler = MENU.map((m) => `<li><a href="${m.href}" class="text-gray-400 hover:text-white">${m.metin}</a></li>`).join('');
   return `
   <footer class="no-print bg-gray-800 text-white py-12">
-    <div class="container mx-auto px-4">
+    <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <h2 class="text-lg font-semibold mb-4">Çekişmesiz Yargı Rehberi</h2>
