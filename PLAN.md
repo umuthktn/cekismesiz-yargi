@@ -120,7 +120,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Mobilde sayfa başlıkları küçüldü, ana sayfadaki terazi görseli yalnızca geniş ekranda
 - [x] Sihirbaz adımları tarayıcı geçmişine işleniyor: geri/ileri tuşları sorular arasında gezer
 - [x] Ortak sayfa genişliği: kenar boşluğu ekranla artar (16→40 px), çok geniş ekranda içerik 1280 px'te durur; evlenme izni ikonu kalp oldu
-- [ ] Yasal uyarı penceresi: çözüm seçeneği Umut'ta (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
+- [x] Yasal uyarı: onay penceresi kaldırıldı; işlem penceresinin başında sade, kalıcı bir şerit (24 Kasım 2026) (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
 - [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)

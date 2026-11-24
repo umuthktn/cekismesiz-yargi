@@ -15,7 +15,7 @@ let seciliIslem = null;
 // Kartlar build sırasında HTML'e gömülür (bkz. src/render/icerik.js)
 
 // Modal yardımcıları: görünürlük + klavye odağı yönetimi
-const haps = { 'uyari-modal': odakHapsi($('uyari-modal')), 'islem-modal': odakHapsi($('islem-modal')) };
+const haps = { 'islem-modal': odakHapsi($('islem-modal')) };
 const acik = (id) => !$(id).classList.contains('hidden');
 let tetikleyici = null; // pencereyi açan buton; kapanınca odak ona döner
 function modalAc(id, ilkOdak) {
@@ -33,21 +33,17 @@ function modalKapat(id, secenek) {
   if (secenek?.odagiGeriVer !== false) tetikleyici?.focus();
 }
 
-// 1) Yasal uyarı
-function uyariGoster(islemId) {
+// 1) İşlem seçimi. Yasal uyarı, onay penceresi yerine işlem penceresinin başında kalıcı bir şerit olarak durur.
+function islemAc(islemId) {
   seciliIslem = islemBul(islemId);
   if (!seciliIslem) return;
   tetikleyici = document.activeElement;
-  $('uyari-onay').checked = false;
-  $('uyari-devam').disabled = true;
-  modalAc('uyari-modal', $('uyari-onay'));
+  islemPenceresiAc();
 }
 $('islem-kartlari').addEventListener('click', (e) => {
   const buton = e.target.closest('[data-islem]');
-  if (buton) uyariGoster(buton.dataset.islem);
+  if (buton) islemAc(buton.dataset.islem);
 });
-$('uyari-onay').addEventListener('change', (e) => ($('uyari-devam').disabled = !e.target.checked));
-$('uyari-iptal').addEventListener('click', () => modalKapat('uyari-modal'));
 
 // 2) İşlem penceresi: il/ilçe seçimi ve başvuru bilgisi
 const ilSec = $('il');
@@ -55,8 +51,6 @@ const ilceSec = $('ilce');
 ilSec.insertAdjacentHTML('beforeend', iller.map((il) => `<option value="${il.plaka}">${il.ad}</option>`).join(''));
 
 function islemPenceresiAc() {
-  // Uyarıdan işlem penceresine geçerken odak, en baştaki "İşleme Başla" butonuna dönmek üzere saklanır
-  modalKapat('uyari-modal', { odagiGeriVer: false });
   $('islem-baslik').textContent = seciliIslem.kisaBaslik;
   $('yer-secimi').textContent = seciliIslem.yerSecimi;
   const hataLinki = $('islem-hata').querySelector('[data-hata-bildir]');
@@ -73,10 +67,9 @@ function islemPenceresiAc() {
   $('basvuru-bilgisi').classList.add('hidden');
   modalAc('islem-modal', ilSec);
 }
-$('uyari-devam').addEventListener('click', islemPenceresiAc);
 $('islem-kapat').addEventListener('click', () => modalKapat('islem-modal'));
 // Karartılmış arka plana tıklanınca pencereyi kapat
-for (const id of ['uyari-modal', 'islem-modal']) {
+for (const id of ['islem-modal']) {
   $(id).addEventListener('click', (e) => {
     if (e.target === e.currentTarget) modalKapat(id);
   });
@@ -114,10 +107,9 @@ ilceSec.addEventListener('change', () => {
 document.addEventListener('keydown', (e) => {
   // Üstte açık bir <dialog> (ör. hata bildir) varsa Escape yalnızca onu kapatır
   if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-  modalKapat('uyari-modal');
   modalKapat('islem-modal');
 });
 
 // Prosedürler sayfasından ?islem=veraset ile gelindiyse doğrudan o işlemi başlat
 const istenen = new URLSearchParams(location.search).get('islem');
-if (istenen) uyariGoster(istenen);
+if (istenen) islemAc(istenen);

@@ -37,29 +37,19 @@
         </div>
     </main>
 
-    <div id="uyari-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="uyari-baslik">
-        <div class="bg-white rounded-lg p-8 max-w-lg w-full mx-4">
-            <h2 id="uyari-baslik" class="text-xl font-bold mb-4">Yasal Uyarı</h2>
-            <p class="mb-6">Bu platform herhangi bir baro, hukuk bürosu veya resmi kuruma bağlı değildir. Burada sunulan bilgiler genel bilgilendirme amaçlıdır ve hukuki tavsiye niteliği taşımaz. İşlemlerinizi gerçekleştirirken ilgili kurumlardan güncel bilgi almanız gerekir.</p>
-            <div class="flex items-start mb-6">
-                <input type="checkbox" id="uyari-onay" class="mt-1 mr-2">
-                <label for="uyari-onay" class="text-sm">Yukarıdaki bilgileri okudum ve anladım. İşleme devam etmek istiyorum.</label>
-            </div>
-            <div class="flex justify-end gap-2">
-                <button id="uyari-iptal" type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">İptal</button>
-                <button id="uyari-devam" type="button" class="bg-lacivert hover:bg-lacivert-800 text-white py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed" disabled>Devam Et</button>
-            </div>
-        </div>
-    </div>
-
     <div id="islem-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="islem-baslik">
         <div class="bg-white rounded-lg p-6 md:p-8 max-w-4xl w-full mx-4 max-h-[calc(100dvh-2rem)] overflow-y-auto">
-            <div class="flex justify-between items-start mb-6">
+            <div class="flex justify-between items-start mb-2">
                 <h2 id="islem-baslik" class="text-2xl font-bold"></h2>
                 <button id="islem-kapat" type="button" class="text-gray-500 hover:text-gray-700" aria-label="Kapat">
                     <i class="fas fa-times text-xl" aria-hidden="true"></i>
                 </button>
             </div>
+            <!-- Yasal uyarı: onay istemeyen, sade ve kalıcı bir şerit -->
+            <p id="yasal-serit" class="yasal-serit mb-5">
+                <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+                <span><span class="font-medium text-gray-800">Genel bilgilendirmedir, hukuki tavsiye değildir.</span> Başvurmadan önce güncel bilgiyi ilgili kurumdan teyit edin. <a href="hakkimizda.html" class="underline decoration-gray-400 underline-offset-2 hover:text-lacivert whitespace-nowrap">Neden?</a></span>
+            </p>
             <p id="yer-secimi" class="text-sm bg-lacivert-50 border-l-4 border-lacivert-600 px-3 py-2 mb-4"></p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
