@@ -1,0 +1,81 @@
+# Çekişmesiz Yargı Rehberi — Claude Code için proje notları
+
+Bu dosyayı her oturumun başında oku. Projenin geçmişi ve ayrıntılı yol haritası `PLAN.md`'de,
+kullanıcıya dönük özet `README.md`'de.
+
+## Proje ne?
+Çekişmesiz yargı işleri (veraset ilamı, mirasın reddi, isim değişikliği, tapuda kimlik düzeltme,
+ergin kılınma, evlenme izni, bekleme süresinin kaldırılması) için **kaynaklı bilgilendirme rehberi**
+ve **örnek dilekçe hazırlayıcı**. Kullanıcı işlemini ve il/ilçesini seçer; bağlı olduğu adliyeyi,
+gereken belgeleri görür, dilekçesini doldurup resmî formatta PDF indirir.
+Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m. 35).
+
+## Kullanıcı ve çalışma düzeni
+- **Dil:** Türkçe.
+- **İş bölümü:** Fikirler ve kararlar ayrı bir Claude sohbetinde (claude.ai) konuşuluyor.
+  Umut oradan çıkan talimatları buraya getirir; sen kodlar, test eder, commit edersin.
+  O sohbet de aynı klasörü okuyabilir. Bu yüzden:
+  - İşe başlamadan `git status` ve `git log --oneline -5` ile son durumu kontrol et.
+  - Her işi bitirince **commit et** (yarım iş bırakma). Commit mesajları Türkçe.
+  - İstenmeyen işi yapma. Emin olmadığın kararı sor.
+- **Faz 4'e (deploy, GitHub push, yayın) Umut açıkça istemeden geçme.** `git push` yapma.
+
+## Komutlar
+```bash
+npm install          # ilk kurulumda
+npm run dev          # geliştirme sunucusu: http://localhost:5173
+npm run build        # dist/ üretir
+npm test             # Vitest birim testleri (168 test, hepsi geçmeli)
+npm run veri:il-ilce # il-ilçe verisini yeniden üretir
+npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
+```
+Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
+
+## Teknik yapı
+- **Vite 8** çok sayfalı site, **Tailwind CSS v3**, vanilla JS (ES modülleri). Framework yok.
+- Sayfalar: `index.html`, `yardim.html` (İşlem Bul sihirbazı), `prosedurler.html`, `islemler.html`,
+  `hakkimizda.html`, `dilekce.html?tur=<id>`.
+- **Build sırasında HTML üretimi:** `vite.config.js` içindeki `parcaEkle` eklentisi
+  `<!--@menu:aktif-->`, `<!--@footer-->`, `<!--@islemKartlari-->`, `<!--@prosedurIcerik-->`,
+  `<!--@hataBildir:sayfa-->`, `<!--@repoUrl-->` gibi işaretleri `src/render/*.js` çıktısıyla değiştirir.
+- **Tüm içerik veride:** `src/data/islemler.json` (prosedür metinleri, başvuru blokları, belgeler,
+  dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları). Yeni işlem eklemek çoğunlukla JSON işidir.
+- `src/data/il-ilce.json`: 81 il, 973 ilçe.
+- `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
+  kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
+  `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`.
+- `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı).
+- **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
+  `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
+  boş form). Dilekçeler HMK m. 119 düzeninde: başlık, taraflar, KONU, AÇIKLAMALAR, DELİLLER,
+  HUKUKİ NEDENLER, SONUÇ VE İSTEM, tarih/imza, EKLER.
+- **Doğrulama:** `src/lib/dogrulama.js` (T.C. no algoritması, yaş kuralları, süre uyarıları,
+  alanlar arası çelişki/koşullu zorunluluk).
+- Diğer: `src/lib/adliye.js`, `bloklar.js`, `hata-bildir.js` (e-posta + GitHub issue), `odak.js`
+  (pencerelerde odak hapsi), `metin.js` (HTML kaçışı, Türkçe büyük harf).
+
+## Kurallar (bozma)
+- **Doğruluk kritik.** Hukuki içerik kaynaklı olmalı (TMK, HMK, 4787, 5490, Noterlik Kanunu...).
+  Emin olmadığın hukuki bilgiyi yazma; Umut'a sor ve avukat kontrolü öner.
+- **Adres uydurma.** Adliye bilgisi yalnızca HSK verisinden gelir.
+- **Gizlilik:** Dilekçe verisi (T.C. no dahil) yalnızca tarayıcıda işlenir; hiçbir yere gönderme,
+  localStorage'a yazma.
+- **Erişilebilirlik:** WCAG AA kontrast, klavyeyle kullanım, görünür odak, `prefers-reduced-motion`.
+  Kullanıcı girdisini HTML'e eklemeden önce `kacis()` kullan.
+- Türkçe büyük harf için `toLocaleUpperCase('tr-TR')` (İstanbul → İSTANBUL, i → İ).
+- Renkler: `lacivert` (#1E3A8A) ana renk, `bakir` (#B38B6D) vurgu. Bakır yalnızca dekoratif;
+  beyaz yazılı butonlarda `bakir-700`.
+- Yeni Font Awesome ikonu kullanırsan yalnızca "solid" setten seç (ikon testi kontrol eder).
+- Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
+
+## Bekleyen işler (öncelik sırası Umut'ta)
+1. İşlemler sayfası kartları telefonda çok uzun; ana sayfadaki gibi sıkı kartlara çevrilebilir.
+2. Menüde benzer üç kapı ("İşlem Bul", "Prosedürler", "İşlemler"): isimleri netleştirme önerisi
+   ("Rehber", "Başvuru ve Dilekçe"). Prosedürler sayfası kalacak.
+3. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
+4. Tapu ve noter harita linkleri hâlâ genel Google araması.
+5. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
+   "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
+6. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
+7. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
+8. **Faz 4 (deploy) yalnızca Umut isteyince.**
