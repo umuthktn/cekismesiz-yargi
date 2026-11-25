@@ -25,7 +25,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (168 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (181 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -75,13 +75,14 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
-1. İşlemler sayfası kartları telefonda çok uzun; ana sayfadaki gibi sıkı kartlara çevrilebilir.
-2. Menüde benzer üç kapı ("İşlem Bul", "Prosedürler", "İşlemler"): isimleri netleştirme önerisi
-   ("Rehber", "Başvuru ve Dilekçe"). Prosedürler sayfası kalacak.
-3. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
-4. Tapu ve noter harita linkleri hâlâ genel Google araması.
-5. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
+1. Tapu kutusunda adres/telefon gösterilsin mi? (Umut'un kararı bekleniyor.) TKGM ham listesinde
+   veri var ama 40 müdürlük (Bingöl, Elazığ, Malatya, Tunceli) aynı telefonu paylaşıyor ve birkaç kayıtta
+   il/adres hatalı. Şu an kutuda müdürlük adı + TKGM'nin resmî listesi var.
+2. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
+3. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
-6. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
-7. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
-8. **Faz 4 (deploy) yalnızca Umut isteyince.**
+4. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
+5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
+6. Site genelinde Lighthouse (yerel, mobil) 90–92: kalan gecikme ortak CSS ve Font Awesome yazı tipinden
+   (155 KB). İstenirse ikon alt kümesi çıkarılabilir.
+7. **Faz 4 (deploy) yalnızca Umut isteyince.**

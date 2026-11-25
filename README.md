@@ -44,7 +44,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **163 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **181 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler

@@ -121,6 +121,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Sihirbaz adımları tarayıcı geçmişine işleniyor: geri/ileri tuşları sorular arasında gezer
 - [x] Ortak sayfa genişliği: kenar boşluğu ekranla artar (16→40 px), çok geniş ekranda içerik 1280 px'te durur; evlenme izni ikonu kalp oldu
 - [x] Yasal uyarı: onay penceresi kaldırıldı; işlem penceresinin başında sade, kalıcı bir şerit (24 Kasım 2026) (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
+- [x] (25 Kasım 2026) Dilekçe sayfası performansı: içerik JS hazırlanana kadar görünmez (CLS 0,75 → 0,02); önizleme yazı tipi 750 KB TTF → 44 KB WOFF2 alt kümesi (`npm run veri:font`), önce cihazdaki Times New Roman. Lighthouse mobil (yerel): performans 38–61 → 91, LCP 6,5 → 2,9 sn. Aynı ortamda ana sayfa 92, işlemler 90
 - [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
@@ -129,6 +130,10 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] **Yapay zekâ yönlendirme asistanı** → bir sonraki adımda konuşulacak (Faz 5)
 - [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
 - [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var
+- [x] **İşlemler kartları sıkılaştı (25 Kasım 2026):** telefonda yatay kart; 375 px'te 7 kartın yüksekliği 2728 → 1266 px
+- [x] **Menü isimleri (25 Kasım 2026):** "Prosedürler" → "Nasıl Yapılır?", "İşlemler" → "Başvuru ve Dilekçe" (dosya adları ve URL'ler aynı)
+- [x] **Tapu ve noter bağlantıları (25 Kasım 2026):** noter → TNB resmî "Noter Bul" sayfası; tapu → ilçenin tapu müdürlüğü + TKGM'nin resmî "Bağlı Müdürlükler" listesi (973 ilçe, `scripts/tapu-uret.mjs`, `tests/tapu.test.js`)
+- [ ] Tapu kutusunda adres/telefon gösterilsin mi? (karar Umut'ta) TKGM ham listesinde (`scripts/kaynak/tkgm-tapu-mudurlukleri.json`) 973 müdürlüğün hepsinde adres, telefon ve e-posta var, ancak: Bingöl, Elazığ, Malatya ve Tunceli'deki 40 müdürlük aynı telefonu ("(424) 2801204-2801205") paylaşıyor; Hekimhan ve Karlıova'nın ili "ELAZIĞ" girilmiş; Burdur/Kemer kaydının adresi ve e-postası Burdur merkezle aynı; 96 kaydın adresi yalnızca "Hükümet Konağı"
 - [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
 - [x] **Adliye eşlemesi (21 Kasım 2026):** 973 ilçenin hepsi HSK Adli Yargı Rehberi'ne (21.10.2026) göre bağlı olduğu faal adliyeye eşlendi; kapanmış/birleştirilmiş adliyelere giden harita linkleri kaldırıldı. Kaynak dosyalar `scripts/kaynak/`, üretici `scripts/adliye-uret.mjs`, test `tests/adliye.test.js`
 - [x] Dilekçede "Adliyemi bilmiyorum, ilçeme göre bul"; işlemler penceresinden gelince adliye alanı dolu gelir
