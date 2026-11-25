@@ -249,6 +249,19 @@ main {
   border-radius: inherit;
 }
 
+/* Prosedürler ("Nasıl Yapılır?"): geniş ekranda gövde metninin satır uzunluğu. Rahat okuma için bir satırda
+   45–75 karakter önerilir; 1440 px'te paragraflar 110 karaktere uzuyordu. Yalnızca metin bloklarının genişliği
+   sınırlanır (paragraf, liste maddesi, kutu); başlıklar, gri bölüm kutusu ve yan menü düzeni olduğu gibi kalır.
+   Telefonda metin zaten bu sınırdan dar olduğu için kural yalnızca md (768 px) ve üstünde uygulanır. */
+@media (min-width: 768px) {
+  .okuma-genisligi :is(p, li) {
+    max-width: 70ch;
+  }
+  .okuma-genisligi .prosedur-kutu {
+    max-width: calc(70ch + 2.25rem); /* metin + iç boşluk ve sol çizgi */
+  }
+}
+
 /* Prosedürler: okunan bölüm vurgusu */
 .bolum-aktif {
   font-weight: 600;

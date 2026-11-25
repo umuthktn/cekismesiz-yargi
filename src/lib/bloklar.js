@@ -38,7 +38,7 @@ export function prosedurBloklari(bloklar) {
         case 'adimlar':
           return adimlar(b.adimlar);
         case 'kutu':
-          return `<div class="bg-white border-l-4 border-bakir p-4 mt-4"><p class="font-semibold text-lacivert mb-1">${b.baslik}</p><p class="text-gray-700">${b.metin}</p></div>`;
+          return `<div class="prosedur-kutu bg-white border-l-4 border-bakir p-4 mt-4"><p class="font-semibold text-lacivert mb-1">${b.baslik}</p><p class="text-gray-700">${b.metin}</p></div>`;
         default:
           console.warn('Bilinmeyen blok tipi:', b.tip);
           return '';

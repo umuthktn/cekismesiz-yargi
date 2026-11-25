@@ -68,6 +68,15 @@ describe('build sırasında üretilen HTML', () => {
   it('menüde aktif sayfa işaretlenir', () => {
     expect(ustMenu('prosedurler')).toMatch(/href="prosedurler\.html" aria-current="page"/);
   });
+  it('"Nasıl Yapılır?" sayfasında gövde metni geniş ekranda ~70 karakterle sınırlı; telefonda kural yok', () => {
+    expect(readFileSync('prosedurler.html', 'utf8')).toMatch(/id="prosedur-icerik" class="okuma-genisligi/);
+    const css = readFileSync('src/styles/main.css', 'utf8');
+    const kural = css.match(/@media \(min-width: 768px\) \{\s*\.okuma-genisligi :is\(p, li\) \{\s*max-width: (\d+)ch;/);
+    expect(kural, 'kural md (768 px) medya sorgusunun içinde olmalı').not.toBeNull();
+    expect(Number(kural[1])).toBeLessThanOrEqual(72);
+    // Kutular da aynı genişlikte (bloklar.js → prosedur-kutu)
+    expect(prosedurIcerik(veri)).toContain('prosedur-kutu');
+  });
   it('mobil menü düğmesinin dokunma alanı 44×44 px; satır yüksekliğini değiştirmez', () => {
     const buton = ustMenu('index').match(/<button id="menu-toggle"[^>]*>/)[0];
     expect(buton).toMatch(/\bw-11\b/); // 2.75rem = 44 px
