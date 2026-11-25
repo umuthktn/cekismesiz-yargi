@@ -82,6 +82,17 @@ export function celiskiDenetle(alan, degerler) {
 }
 
 /**
+ * Alan şu anki seçimlere göre isteğe bağlı mı? "gerekliEger" koşulu sağlanınca (ör. tapu dilekçesinde
+ * "taşınmazın maliki olan kişinin mirasçısı" seçilince malik adı) isteğe bağlı alan zorunlu olur.
+ * Etiketteki "(isteğe bağlı)" ve aria-required buna göre güncellenir (src/pages/dilekce.js).
+ */
+export function istegeBagliMi(alan, degerler) {
+  if (!alan.istege) return false;
+  const g = alan.gerekliEger;
+  return !(g && degerler[g.alan] === g.deger);
+}
+
+/**
  * Alanlar arası tüm denetimler (alanın kendi değeri geçerliyse çalışır):
  *  - celiski: birlikte seçilemeyen seçenekler
  *  - oncesiOlamaz: bu tarih, başka bir tarih alanından önce olamaz (ör. ölümü öğrenme < ölüm tarihi)

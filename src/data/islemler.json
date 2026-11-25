@@ -928,7 +928,7 @@
             "id": "tapuMudurlugu",
             "etiket": "Davalı Tapu Müdürlüğü",
             "tip": "text",
-            "ipucu": "örn. Nilüfer Tapu Müdürlüğü",
+            "ipucu": "taşınmazın bulunduğu ilçenin tapu müdürlüğü; örn. Hayrat Tapu Müdürlüğü",
             "aciklama": "Davalı, davada karşı taraf olarak yazılan kişi veya kurumdur; bu davada taşınmazın kayıtlı olduğu tapu müdürlüğüdür. Kurumla bir anlaşmazlığınız yoktur; kurum usul gereği davalı olarak yazılır.",
             "nereden": "Taşınmazın bulunduğu ilçenin tapu müdürlüğüdür. Alanın altındaki yardımcıda taşınmazın ilini ve ilçesini seçerseniz ad, TKGM listesinden yazılır.",
             "ornek": "Hayrat Tapu Müdürlüğü"

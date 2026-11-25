@@ -1,6 +1,6 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { degerleriBicimle, dilekceModeli } from '../lib/dilekce-model.js';
-import { alanDenetle, alanlarArasiDenetle } from '../lib/dogrulama.js';
+import { alanDenetle, alanlarArasiDenetle, istegeBagliMi } from '../lib/dogrulama.js';
 import { kacis } from '../lib/metin.js';
 import { islemBul } from '../lib/veri.js';
 import fontNormalUrl from '../assets/fonts/LiberationSerif-Regular.ttf?url';
@@ -212,7 +212,7 @@ function alanHtml(a) {
   // İpucu, yazarken kaybolan placeholder yerine alanın altında kalıcı yardım metni olarak gösterilir
   const tanimlar = [`${a.id}-hata`, a.ipucu ? `${a.id}-ipucu` : ''].filter(Boolean).join(' ');
   const kisa = a.tip === 'tc' || a.tip === 'date';
-  const ortak = `id="${a.id}" name="${a.id}" class="form-alan${kisa ? ' sm:max-w-xs' : ''}" aria-describedby="${tanimlar}"${a.istege ? '' : ' aria-required="true"'}`;
+  const ortak = `id="${a.id}" name="${a.id}" class="form-alan${kisa ? ' sm:max-w-xs' : ''}" aria-describedby="${tanimlar}"${istegeBagliMi(a, {}) ? '' : ' aria-required="true"'}`;
   let girdi;
   if (a.tip === 'textarea') girdi = `<textarea ${ortak} rows="3"></textarea>`;
   else if (a.tip === 'date') girdi = `<input type="date" ${ortak}>`;
@@ -220,7 +220,8 @@ function alanHtml(a) {
     girdi = `<select ${ortak}><option value="">Seçiniz</option>${a.secenekler.map((s) => `<option>${kacis(s)}</option>`).join('')}</select>`;
   else if (a.tip === 'tc') girdi = `<input type="text" inputmode="numeric" maxlength="11" autocomplete="off" ${ortak}>`;
   else girdi = `<input type="text" ${ortak}>`;
-  const istege = a.istege ? ' <span class="font-normal text-gray-600">(isteğe bağlı)</span>' : '';
+  // Koşula bağlı zorunlu alanlarda (gerekliEger) bu ek, seçime göre gösterilir veya gizlenir (zorunluluguGuncelle)
+  const istege = a.istege ? ` <span id="${a.id}-ek" class="font-normal text-gray-600">(isteğe bağlı)</span>` : '';
   return `<div class="dk-alan">
     <label for="${a.id}" class="block font-medium text-gray-800">${a.etiket}${istege}</label>
     ${girdi}
@@ -366,6 +367,20 @@ function dilekceKur(islem) {
   adliyeBulKur();
   tapuBulKur();
   onizle();
+
+  // Seçime göre zorunlu olan alanlar (ör. tapu: mirasçı seçilince malik adı): etiketteki "(isteğe bağlı)" ve
+  // aria-required seçimle birlikte değişir
+  const kosullu = d.alanlar.filter((a) => a.istege && a.gerekliEger);
+  function zorunluluguGuncelle() {
+    const v = hamDegerler();
+    for (const a of kosullu) {
+      const istege = istegeBagliMi(a, v);
+      $(`${a.id}-ek`).hidden = !istege;
+      if (istege) $(a.id).removeAttribute('aria-required');
+      else $(a.id).setAttribute('aria-required', 'true');
+    }
+  }
+  if (kosullu.length) $('dilekce-form').addEventListener('change', zorunluluguGuncelle);
 
   // ---------- Doğrulama ----------
   function alanGoster(a, mesaj) {

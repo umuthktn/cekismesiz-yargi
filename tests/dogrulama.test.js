@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alanDenetle, alanlarArasiDenetle, ayEkle, celiskiDenetle, gelecekteMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
+import { alanDenetle, alanlarArasiDenetle, ayEkle, celiskiDenetle, gelecekteMi, istegeBagliMi, tcGecerliMi, yasHesapla } from '../src/lib/dogrulama.js';
 import veri from '../src/data/islemler.json';
 
 describe('tcGecerliMi', () => {
@@ -110,5 +110,26 @@ describe('gerekliEger (tapu: mirasçı başvurusu)', () => {
   });
   it('malik seçildiyse boş bırakılabilir', () => {
     expect(alanlarArasiDenetle(malik, alanlar, { sifat: 'taşınmazın maliki', malikAdSoyad: '' })).toBeNull();
+  });
+  it('etiketteki "(isteğe bağlı)" seçime göre: mirasçı seçiliyse yok, malik seçiliyse veya seçim yoksa var', () => {
+    expect(istegeBagliMi(malik, { sifat: 'taşınmazın maliki olan kişinin mirasçısı' })).toBe(false);
+    expect(istegeBagliMi(malik, { sifat: 'taşınmazın maliki' })).toBe(true);
+    expect(istegeBagliMi(malik, { sifat: '' })).toBe(true);
+    expect(istegeBagliMi(malik, {})).toBe(true);
+  });
+  it('zorunlu alan hiçbir seçimde isteğe bağlı görünmez', () => {
+    const tc = alanlar.find((a) => a.id === 'tcNo');
+    expect(istegeBagliMi(tc, {})).toBe(false);
+  });
+  it('koşula bağlı zorunlu her alan isteğe bağlı olarak tanımlı (etiket eki seçime göre değişebilsin)', () => {
+    for (const a of veri.islemler.flatMap((i) => i.dilekce.alanlar).filter((x) => x.gerekliEger)) expect(a.istege, a.id).toBe(true);
+  });
+});
+
+describe('tapu müdürlüğü ipucu', () => {
+  it('otomatik dolan değerle çelişen belirli bir örnek ad yerine genel ifade kullanır', () => {
+    const alan = veri.islemler.find((i) => i.id === 'tapu').dilekce.alanlar.find((a) => a.id === 'tapuMudurlugu');
+    expect(alan.ipucu).toMatch(/^taşınmazın bulunduğu ilçenin tapu müdürlüğü/);
+    expect(alan.ipucu).not.toMatch(/Nilüfer/);
   });
 });
