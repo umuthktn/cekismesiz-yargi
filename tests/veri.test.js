@@ -233,3 +233,48 @@ describe('İşlem penceresi', () => {
     }
   });
 });
+
+describe('"Dikkat edilmesi gerekenler" (sikHatalar)', () => {
+  it.each(veri.islemler.map((i) => [i.id, i]))('%s: 3–5 madde; her maddenin başlığı, açıklaması ve tanımlı bir dayanağı var', (_, i) => {
+    expect(i.sikHatalar.length).toBeGreaterThanOrEqual(3);
+    expect(i.sikHatalar.length).toBeLessThanOrEqual(5);
+    for (const m of i.sikHatalar) {
+      expect(m.baslik.trim().length, 'başlık').toBeGreaterThan(5);
+      expect(m.metin.trim().length, `${m.baslik}: açıklama`).toBeGreaterThan(20);
+      expect(m.dayanak.length, `${m.baslik}: dayanak`).toBeGreaterThan(0);
+      for (const d of m.dayanak) {
+        expect(veri.mevzuat[d.kanun], `${m.baslik}: ${d.kanun}`).toBeDefined();
+        expect(d.madde, m.baslik).toMatch(/^m\. \d+(\/[A-ZÇ])?$/);
+      }
+    }
+  });
+
+  it('dil yardımcı ve kaynaklı: suçlayıcı kalıp veya "uygulamada genelde" türü genelleme yok', () => {
+    for (const m of veri.islemler.flatMap((i) => i.sikHatalar)) {
+      expect(`${m.baslik} ${m.metin}`, m.baslik).not.toMatch(/sık yapılan hata|hata yapıyorsunuz|uygulamada|genelde|genellikle/i);
+    }
+  });
+
+  it('her mevzuat kaydının kısa adı ve resmî adresi var', () => {
+    for (const [k, m] of Object.entries(veri.mevzuat)) {
+      expect(m.kisa, k).toBeTruthy();
+      expect(m.url, k).toMatch(/^https:\/\/www\.mevzuat\.gov\.tr\/mevzuat\?MevzuatNo=\d+&MevzuatTur=\d&MevzuatTertip=5$/);
+    }
+  });
+
+  it('"Nasıl Yapılır?" sayfasında her işlem bölümünün sonunda, kaynaklardan önce kutu olarak görünür', () => {
+    const html = prosedurIcerik(veri);
+    for (const i of veri.islemler) {
+      const bolum = html.slice(html.indexOf(`<section id="${i.bolumId}"`));
+      const kutu = bolum.indexOf(`id="${i.bolumId}-dikkat"`);
+      expect(kutu, i.id).toBeGreaterThan(0);
+      expect(kutu, `${i.id}: kutu kaynaklardan önce`).toBeLessThan(bolum.indexOf('Kaynaklar'));
+      for (const m of i.sikHatalar) expect(bolum.slice(kutu)).toContain(m.baslik);
+    }
+  });
+
+  it('işlem penceresinde ilgili kutuya giden bağlantı var', () => {
+    expect(readFileSync('islemler.html', 'utf8')).toMatch(/id="dikkat-link"[^>]*>[\s\S]*Dikkat edilmesi gerekenler/);
+    expect(readFileSync('src/pages/islemler.js', 'utf8')).toContain("$('dikkat-link').href = `prosedurler.html#${seciliIslem.bolumId}-dikkat`");
+  });
+});

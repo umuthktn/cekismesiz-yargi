@@ -1,5 +1,5 @@
 // Veriden üretilen sayfa içerikleri. Saf fonksiyonlar: build sırasında HTML'e gömülür.
-import { kaynakListesi, prosedurBloklari } from '../lib/bloklar.js';
+import { dikkatKutusu, kaynakListesi, prosedurBloklari } from '../lib/bloklar.js';
 
 export function hizmetKartlari(veri) {
   // Kartın tamamı tıklanabilir: bağlantı başlıkta, ::after ile kartı kaplar (bkz. .kart-link)
@@ -37,7 +37,7 @@ export function islemKartlari(veri) {
 function bolumler(veri) {
   return [
     { id: 'genel-bilgi', baslik: veri.genel.baslik, kisa: 'Genel Bilgiler', bloklar: veri.genel.bloklar, kaynaklar: veri.genel.kaynaklar },
-    ...veri.islemler.map((i) => ({ id: i.bolumId, baslik: i.baslik, kisa: i.kisaBaslik, bloklar: i.prosedur.bloklar, kaynaklar: i.prosedur.kaynaklar, islem: i.id })),
+    ...veri.islemler.map((i) => ({ id: i.bolumId, baslik: i.baslik, kisa: i.kisaBaslik, bloklar: i.prosedur.bloklar, kaynaklar: i.prosedur.kaynaklar, islem: i.id, dikkat: i.sikHatalar })),
   ];
 }
 
@@ -54,6 +54,7 @@ export function prosedurIcerik(veri) {
     <h2 class="text-2xl font-bold text-lacivert mb-4">${b.baslik}</h2>
     <div class="bg-gray-100 rounded-lg shadow-md p-6">
       ${prosedurBloklari(b.bloklar)}
+      ${dikkatKutusu(b.dikkat, mevzuat, b.id)}
       ${
         b.islem
           ? `<div class="mt-6 flex flex-wrap gap-3">

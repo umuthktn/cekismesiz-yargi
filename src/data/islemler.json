@@ -3,23 +3,33 @@
   "mevzuat": {
     "TMK": {
       "ad": "4721 sayılı Türk Medeni Kanunu",
+      "kisa": "TMK",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5"
     },
     "HMK": {
       "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu",
+      "kisa": "HMK",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5"
     },
     "NK": {
       "ad": "1512 sayılı Noterlik Kanunu",
+      "kisa": "Noterlik Kanunu",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1512&MevzuatTur=1&MevzuatTertip=5"
     },
     "NHK": {
       "ad": "5490 sayılı Nüfus Hizmetleri Kanunu",
+      "kisa": "Nüfus Hizmetleri Kanunu",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5490&MevzuatTur=1&MevzuatTertip=5"
     },
     "AMK": {
       "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+      "kisa": "4787 sayılı Kanun",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "TST": {
+      "ad": "Tapu Sicili Tüzüğü (2013/5150)",
+      "kisa": "Tapu Sicili Tüzüğü",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20135150&MevzuatTur=2&MevzuatTertip=5"
     }
   },
   "genel": {
@@ -160,6 +170,46 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "Noter her durumda belge veremez",
+          "metin": "Belgenin verilmesi yargılama gerektiriyorsa, nüfus kayıtları yeterli değilse veya belgeyi yabancılar talep ediyorsa noter mirasçılık belgesi veremez. Bu durumlarda doğrudan sulh hukuk mahkemesine başvurun.",
+          "dayanak": [
+            {
+              "kanun": "NK",
+              "madde": "m. 71/B"
+            }
+          ]
+        },
+        {
+          "baslik": "Belgedeki mirasçıları kontrol edin",
+          "metin": "Belgede bir mirasçı eksik veya yanlış yazılmışsa belgenin geçersizliği her zaman ileri sürülebilir. Noterden alınan belgeye, menfaati zarar gören kişi sulh hukuk mahkemesinde itiraz edebilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 598"
+            },
+            {
+              "kanun": "NK",
+              "madde": "m. 71/C"
+            }
+          ]
+        },
+        {
+          "baslik": "Mirası reddetme süresini aklınızda tutun",
+          "metin": "Miras bırakanın borçları mallarından fazla olabilir. Yasal mirasçılar mirası kural olarak ölümü öğrendikleri tarihten başlayarak 3 ay içinde reddedebilir. Bu süre içinde reddedilmeyen miras kayıtsız şartsız kazanılmış olur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 606"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 610"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -404,6 +454,62 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "Üç aylık süreyi kaçırmayın",
+          "metin": "Yasal mirasçılar için 3 aylık ret süresi, mirasçı olduklarını daha sonra öğrendikleri ispat edilmedikçe, miras bırakanın ölümünü öğrendikleri tarihte başlar. Süre içinde reddetmeyen mirasçı mirası kayıtsız şartsız kazanmış olur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 606"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 610"
+            }
+          ]
+        },
+        {
+          "baslik": "Süre dolmadan tereke mallarını sahiplenmeyin",
+          "metin": "Ret süresi içinde tereke mallarını olağan yönetimin dışına çıkan biçimde kullanmak (örneğin satmak veya kendi malınız gibi kullanmak) ya da bu malları gizlemek, mirası reddetme hakkınızı ortadan kaldırabilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 610"
+            }
+          ]
+        },
+        {
+          "baslik": "Ret beyanını notere değil mahkemeye yapın",
+          "metin": "Mirasın reddi, sulh hukuk mahkemesine sözlü veya yazılı beyanla yapılır. Notere verilen bir beyan bunun yerine geçmez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 609"
+            }
+          ]
+        },
+        {
+          "baslik": "Ret şarta bağlanamaz",
+          "metin": "Reddin kayıtsız ve şartsız olması gerekir. Mirası bir şarta bağlayarak veya yalnızca bir kısmı için reddedemezsiniz.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 609"
+            }
+          ]
+        },
+        {
+          "baslik": "Süreyi önemli bir sebeple kaçırdıysanız",
+          "metin": "Önemli bir sebep varsa sulh hâkimi ret süresini uzatabilir veya yeni bir süre tanıyabilir. Bunun için de sulh hukuk mahkemesine başvurulur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 615"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -639,6 +745,42 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "Ad düzeltme ile ad değiştirmeyi karıştırmayın",
+          "metin": "Adınız, nüfus kaydının dayandığı belgede doğru yazılmış ama kayda yanlış geçmişse bu bir maddi hatadır; nüfus müdürlüğü kaydı dayanak belgeye göre düzeltir ve dava gerekmez. Doğru yazılmış adınızı değiştirmek istiyorsanız mahkemeye başvurmanız gerekir.",
+          "dayanak": [
+            {
+              "kanun": "NHK",
+              "madde": "m. 35"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 27"
+            }
+          ]
+        },
+        {
+          "baslik": "Haklı sebebi somut olarak açıklayın",
+          "metin": "Ad değişikliği kendiliğinden tanınan bir hak değildir; ancak haklı sebebe dayanılarak hâkimden istenebilir. Bu yüzden sebebinizi dilekçede somut olarak anlatın.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 27"
+            }
+          ]
+        },
+        {
+          "baslik": "Ad değişikliği ilan edilir",
+          "metin": "Kabul edilen ad değişikliği nüfus siciline kaydedilir ve Basın İlan Kurumunun ilan portalında ilan olunur. Ad değişmekle kişisel durumunuz değişmez. Değişiklikten zarar gören kişi, öğrendiği tarihten başlayarak bir yıl içinde dava açabilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 27"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -849,6 +991,38 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "Dava açmadan önce tapu müdürlüğüne başvurun",
+          "metin": "Tapudaki ad, soyad veya baba adı hatası kadastro çalışmasından kaynaklanıyorsa düzeltme için tapu müdürlüğüne başvurmak zorunludur. Müdürlük nüfus kaydını ve dayanak belgeleri inceleyerek kaydı düzeltebilir.",
+          "dayanak": [
+            {
+              "kanun": "TST",
+              "madde": "m. 75"
+            }
+          ]
+        },
+        {
+          "baslik": "Basit yazım hataları idari olarak düzeltilir",
+          "metin": "Tapuya belgelere aykırı yazılmış basit bir yazım hatasını müdürlük kendiliğinden düzeltir. Hata başka bir kurumun düzenlediği belgeden kaynaklanıyorsa, doğru durumu gösteren belgeyle müdürlüğe başvurabilirsiniz.",
+          "dayanak": [
+            {
+              "kanun": "TST",
+              "madde": "m. 74"
+            }
+          ]
+        },
+        {
+          "baslik": "Mülkiyet tartışması bu yolla çözülmez",
+          "metin": "Bu başvuru yalnızca kayıttaki kimlik bilgisini düzeltmek içindir. Taşınmazın kime ait olduğu konusunda bir uyuşmazlık varsa iş çekişmesiz yargı kapsamında değildir; ayrı bir dava gerekir.",
+          "dayanak": [
+            {
+              "kanun": "HMK",
+              "madde": "m. 382"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -1118,6 +1292,38 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "15 yaşını doldurmuş olmak gerekir",
+          "metin": "Ergin kılınma ancak 15 yaşını doldurmuş küçük için istenebilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 12"
+            }
+          ]
+        },
+        {
+          "baslik": "Küçüğün isteği ve velinin rızası birlikte gerekir",
+          "metin": "Ergin kılınma için küçüğün kendi isteği ve velisinin rızası birlikte aranır. Yalnızca velinin istemesi veya yalnızca küçüğün istemesi yetmez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 12"
+            }
+          ]
+        },
+        {
+          "baslik": "Evliyseniz ayrıca başvurmanız gerekmez",
+          "metin": "Evlenme kişiyi ergin kılar. Evli olan küçüğün ergin kılınmak için mahkemeye başvurmasına gerek yoktur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 11"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -1342,6 +1548,56 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "17 yaşında mahkeme izni gerekmez",
+          "metin": "17 yaşını doldurmuş küçük, yasal temsilcisinin izniyle evlenebilir; bunun için mahkemeye başvurmak gerekmez. Bu dilekçe yalnızca 16 yaşındakiler içindir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 124"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 126"
+            }
+          ]
+        },
+        {
+          "baslik": "16 yaşında velinin izni tek başına yetmez",
+          "metin": "Hâkim, 16 yaşını doldurmuş küçüğün evlenmesine ancak olağanüstü bir durumda ve pek önemli bir sebeple izin verebilir. Velinin izni bu şartların yerine geçmez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 124"
+            }
+          ]
+        },
+        {
+          "baslik": "16 yaşından küçükler için izin verilemez",
+          "metin": "16 yaşını doldurmamış bir kişinin evlenmesine mahkeme de izin veremez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 124"
+            }
+          ]
+        },
+        {
+          "baslik": "Başvuru aile mahkemesine yapılır",
+          "metin": "Evlenme izni aile hukukundan doğan bir iştir ve aile mahkemesinde görülür. Aile mahkemesi kurulamayan yerlerde Hâkimler ve Savcılar Kurulunun belirlediği asliye hukuk mahkemesi bakar.",
+          "dayanak": [
+            {
+              "kanun": "AMK",
+              "madde": "m. 2"
+            },
+            {
+              "kanun": "AMK",
+              "madde": "m. 4"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",
@@ -1563,6 +1819,38 @@
           }
         ]
       },
+      "sikHatalar": [
+        {
+          "baslik": "Bekleme süresi yalnızca kadın için vardır",
+          "metin": "300 günlük bekleme süresi yalnızca evliliği sona eren kadın için öngörülmüştür; erkek için böyle bir süre yoktur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 132"
+            }
+          ]
+        },
+        {
+          "baslik": "Doğum yaptıysanız süre kendiliğinden biter",
+          "metin": "Evlilik sona erdikten sonra doğum yaptıysanız bekleme süresi biter. Süreyi kaldırmak için ayrıca mahkemeye başvurmanız gerekmez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 132"
+            }
+          ]
+        },
+        {
+          "baslik": "Eski eşle yeniden evlenmede de karar gerekir",
+          "metin": "Boşandığınız kişiyle yeniden evlenmek istiyorsanız da süreyi mahkeme kaldırır. Bu durumda gebe olmadığınızı ayrıca göstermeniz kanunen şart değildir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 132"
+            }
+          ]
+        }
+      ],
       "basvuru": [
         {
           "tip": "p",

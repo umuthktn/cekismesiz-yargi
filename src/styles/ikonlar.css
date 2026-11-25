@@ -1,5 +1,5 @@
 /* OTOMATİK ÜRETİLDİ: npm run veri:ikon (scripts/ikon-uret.mjs). Elle düzenlemeyin.
- * Sitede kullanılan 44 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * Sitede kullanılan 45 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
  * Lisans: https://fontawesome.com/license/free (İkonlar: CC BY 4.0, Yazı tipi: SIL OFL 1.1, Kod: MIT). Telif: Fonticons, Inc.
  * Yazı tipi alt kümedir; "Font Awesome" ayrılmış yazı tipi adı olduğundan aile adı "Site Ikonlari" yapıldı (OFL madde 3).
  */
@@ -55,6 +55,7 @@
 .fa-calendar-xmark { --fa: "\f273"; }
 .fa-chevron-right { --fa: "\f054"; }
 .fa-circle-check { --fa: "\f058"; }
+.fa-circle-exclamation { --fa: "\f06a"; }
 .fa-circle-info { --fa: "\f05a"; }
 .fa-circle-question { --fa: "\f059"; }
 .fa-code { --fa: "\f121"; }

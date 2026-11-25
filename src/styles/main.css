@@ -274,6 +274,9 @@ main {
   .okuma-genisligi .prosedur-kutu {
     max-width: calc(70ch + 2.25rem); /* metin + iç boşluk ve sol çizgi */
   }
+  .okuma-genisligi .dikkat-kutusu {
+    max-width: calc(70ch + 2.5rem + 2px); /* metin + iç boşluk ve kenarlık */
+  }
 }
 
 /* Prosedürler: okunan bölüm vurgusu */

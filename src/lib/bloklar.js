@@ -47,6 +47,33 @@ export function prosedurBloklari(bloklar) {
     .join('');
 }
 
+/**
+ * "Dikkat edilmesi gerekenler" kutusu: işlemde sık karşılaşılan yanlışlar ve dayanakları (islemler.json →
+ * sikHatalar). Her maddenin dayanağı mevzuat listesindeki bir kanuna bağlıdır (test denetler).
+ * İşlem penceresindeki "Dikkat edilmesi gerekenler" bağlantısı bu kutuya (#<bolumId>-dikkat) gelir.
+ */
+export function dikkatKutusu(maddeler, mevzuat, bolumId) {
+  if (!maddeler?.length) return '';
+  const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
+  const dayanak = (d) =>
+    `<a href="${mevzuat[d.kanun].url}" target="_blank" rel="noopener noreferrer" title="${mevzuat[d.kanun].ad}" class="text-lacivert-600 underline hover:text-bakir-700">${mevzuat[d.kanun].kisa} ${d.madde}${yeniSekme}</a>`;
+  const ogeler = maddeler
+    .map(
+      (m) => `
+        <li>
+          <p class="font-semibold text-gray-900">${m.baslik}</p>
+          <p class="text-gray-700 mt-0.5">${m.metin}</p>
+          <p class="text-sm text-gray-600 mt-1">Dayanak: ${m.dayanak.map(dayanak).join(', ')}</p>
+        </li>`,
+    )
+    .join('');
+  return `
+    <aside id="${bolumId}-dikkat" class="dikkat-kutusu mt-8 scroll-mt-24 bg-white border border-bakir-300 rounded-lg p-5" aria-labelledby="${bolumId}-dikkat-baslik">
+      <h3 id="${bolumId}-dikkat-baslik" class="text-lg font-semibold text-lacivert flex items-center gap-2"><i class="fas fa-circle-exclamation text-bakir-700" aria-hidden="true"></i>Dikkat edilmesi gerekenler</h3>
+      <ul class="mt-3 space-y-4">${ogeler}</ul>
+    </aside>`;
+}
+
 /** Kaynak listesi ve son kontrol tarihi */
 export function kaynakListesi(kaynaklar, mevzuat, sonKontrol, bolum = '') {
   if (!kaynaklar?.length) return '';

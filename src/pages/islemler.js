@@ -69,6 +69,7 @@ function islemPenceresiAc() {
   const secim = seciliIslem.dilekce.formdaSecilecekler;
   $('dilekce-secimler').textContent = secim ? `Durumunuza uygun metin için formda ${secim} seçeceksiniz.` : '';
   $('prosedur-link').href = `prosedurler.html#${seciliIslem.bolumId}`;
+  $('dikkat-link').href = `prosedurler.html#${seciliIslem.bolumId}-dikkat`;
   ilSec.value = '';
   ilceSec.innerHTML = '<option value="">Önce il seçiniz</option>';
   ilceSec.disabled = true;
