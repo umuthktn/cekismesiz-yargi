@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import iller from '../src/data/il-ilce.json';
 import adliyeler from '../src/data/adliyeler.json';
-import { adliyeBul, haritaSorgusu, resmiSite } from '../src/lib/adliye.js';
+import veri from '../src/data/islemler.json';
+import { adliyeAdiDogrula, adliyeBul, haritaSorgusu, resmiSite } from '../src/lib/adliye.js';
+import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 import { uret } from '../scripts/adliye-uret.mjs';
 
 const bul = (ilAd, ilce) => {
@@ -70,5 +72,38 @@ describe('İlçe → bağlı adliye (HSK Adli Yargı Rehberi)', () => {
 
   it('bilinmeyen ilçe için null döner', () => {
     expect(adliyeBul(adliyeler, '61', 'Yok')).toBeNull();
+  });
+});
+
+describe('Adres çubuğundan gelen adliye adı (?adliye=) HSK listesinde doğrulanır', () => {
+  it('973 ilçenin bağlı olduğu her adliye adı kabul edilir ve listedeki yazılışıyla döner', () => {
+    for (const il of iller)
+      for (const ilce of il.ilceler) {
+        const { ad } = adliyeBul(adliyeler, il.plaka, ilce, il.ad);
+        expect(adliyeAdiDogrula(adliyeler, ad), `${il.ad}/${ilce}`).toBe(ad);
+      }
+  });
+
+  it('harf büyüklüğü ve fazla boşluk farklı olsa da listedeki yazılış döner', () => {
+    expect(adliyeAdiDogrula(adliyeler, '  istanbul   ANADOLU ')).toBe('İstanbul Anadolu');
+    expect(adliyeAdiDogrula(adliyeler, 'of')).toBe('Of');
+  });
+
+  it.each([
+    ['listede olmayan ad', 'Uydurma'],
+    ['ilçe adı, adliye değil (Hayrat Of Adliyesine bağlı)', 'Hayrat'],
+    ['"Adliyesi" ekli', 'Of Adliyesi'],
+    ['HTML', '<img src=x onerror=alert(1)>'],
+    ['çok uzun', 'A'.repeat(200)],
+    ['boş', ''],
+    ['eksik parametre', null],
+  ])('geçersiz değer reddedilir: %s', (_, deger) => {
+    expect(adliyeAdiDogrula(adliyeler, deger)).toBeNull();
+  });
+
+  it.each(veri.islemler.map((i) => [i.id, i]))('%s: işlem penceresindeki bağlantıdan gelen adliye doğrulanıp geri okunur', (_, i) => {
+    const ad = bul('İstanbul', 'Kadıköy').ad;
+    const gelen = new URL(dilekceBaglantisi(i, { adliye: ad }), 'https://ornek.test/').searchParams.get('adliye');
+    expect(adliyeAdiDogrula(adliyeler, gelen)).toBe('İstanbul Anadolu');
   });
 });

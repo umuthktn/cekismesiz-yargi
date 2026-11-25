@@ -25,7 +25,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (243 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (259 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -46,7 +46,8 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
-  `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`.
+  `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`. Dilekçe sayfası `?adliye=`
+  değerini bu listede doğrular (`adliyeAdiDogrula`); listede yoksa alana yazmaz.
 - `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün TKGM'deki adı
   (tamamı büyük harfse yalnızca harf büyüklüğü düzeltilir, `resmiAd`) ve adres/telefon/e-postası.
   Ham kaynak `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici

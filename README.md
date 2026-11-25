@@ -30,7 +30,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **İçerikte hata bildir:** Her bölümde, sayfa ve bölüm bilgisi hazır doldurulmuş bir e-posta taslağı veya GitHub issue'su açan bağlantı. JavaScript kapalıyken de e-posta bağlantısı olarak çalışır.
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
-- **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`scripts/adliye-uret.mjs`, `npm run veri:adliye`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar.
+- **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`scripts/adliye-uret.mjs`, `npm run veri:adliye`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar; adres çubuğundan gelen ad HSK listesinde yoksa alana yazılmaz.
 - **973 ilçe → tapu müdürlüğü:** Tapu işleminde ilçenin tapu müdürlüğü, adresi, telefonu, e-postası ve TKGM'nin o ili kapsayan resmî "Bağlı Müdürlükler" listesi gösterilir. TKGM listesinde kendi içinde çelişen alanlar (ör. 40 müdürlükte ortak telefon, hatalı e-posta) gösterilmez; yerine resmî listeye yönlendiren bir not çıkar. Dilekçedeki "Davalı Tapu Müdürlüğü" alanı, seçilen ilçeye göre müdürlüğün TKGM'deki adıyla dolar; adres çubuğundan gelen ad listede yoksa alana yazılmaz. Veri TKGM'nin 23 bölge müdürlüğü sayfasından alınır (`npm run veri:tapu`, indirmek için `node scripts/tapu-uret.mjs --indir`); 973 ilçenin her birinin listede tam bir karşılığı olduğu testle denetlenir. Noter için Türkiye Noterler Birliği'nin resmî *Noter Bul* sayfasına bağlanılır.
 - **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
 - **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
@@ -45,7 +45,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **243 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **259 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler

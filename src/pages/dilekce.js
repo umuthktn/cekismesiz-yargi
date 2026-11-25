@@ -120,9 +120,40 @@ function adliyeBulKur() {
     },
   });
   if (!yardimci) return;
-  // İşlemler sayfasından ?adliye=... ile gelindiyse alan dolu gelir
-  const gelen = new URLSearchParams(location.search).get('adliye');
-  if (gelen && gelen.length <= 40 && !$('adliye').value) yardimci.yaz(gelen, `${gelen} Adliyesi, Başvuru ve Dilekçe sayfasında seçtiğiniz ilçeye göre yazıldı.`);
+  // İşlemler sayfasından ?adliye=... ile gelindiyse: ad HSK listesinde gerçekten varsa alan dolu gelir
+  adrestenDoldur({
+    parametre: 'adliye',
+    alanId: 'adliye',
+    notId: 'ab-sonuc',
+    veriAl: () => Promise.all([import('../data/adliyeler.json'), import('../lib/adliye.js')]).then(([{ default: adliyeler }, m]) => ({ adliyeler, ...m })),
+    dogrula: (v, ad) => v.adliyeAdiDogrula(v.adliyeler, ad),
+    notMetni: (ad) => `${ad} Adliyesi, Başvuru ve Dilekçe sayfasında seçtiğiniz ilçeye göre yazıldı.`,
+    yaz: yardimci.yaz,
+  });
+}
+
+/**
+ * İşlemler sayfasından adres çubuğuyla gelen değeri (?adliye=, ?tapu=) resmî listede doğrular; listede varsa
+ * listedeki yazılışıyla alana yazar, yoksa hiçbir şey yazmaz. Doğrulama sürerken not için yer, görünmez bir
+ * taslak metinle ayrılır; böylece sonuç gelince form aşağı kaymaz.
+ */
+function adrestenDoldur({ parametre, alanId, notId, veriAl, dogrula, notMetni, yaz }) {
+  const gelen = new URLSearchParams(location.search).get(parametre);
+  if (!gelen || gelen.length > 80 || $(alanId).value) return;
+  const not = $(notId);
+  not.textContent = notMetni(gelen);
+  not.style.visibility = 'hidden';
+  veriAl()
+    .then((v) => {
+      const resmi = dogrula(v, gelen);
+      not.textContent = '';
+      if (resmi && !$(alanId).value) yaz(resmi, notMetni(resmi));
+    })
+    .catch((hata) => {
+      console.error(hata);
+      not.textContent = '';
+    })
+    .finally(() => (not.style.visibility = ''));
 }
 
 function tapuVerisiAl() {
@@ -144,19 +175,16 @@ function tapuBulKur() {
     },
   });
   if (!yardimci) return;
-  // İşlemler sayfasından ?tapu=... ile gelindiyse: ad TKGM listesinde gerçekten varsa alan dolu gelir.
-  // Not için yer önceden ayrılır; böylece doğrulama bitince form aşağı kaymaz.
-  const gelen = new URLSearchParams(location.search).get('tapu');
-  if (!gelen || $('tapuMudurlugu').value) return;
-  const not = $('tb-sonuc');
-  not.style.minHeight = '1rem';
-  tapuVerisiAl()
-    .then(({ tapu, tapuAdiDogrula }) => {
-      const resmi = tapuAdiDogrula(tapu, gelen);
-      if (resmi && !$('tapuMudurlugu').value) yardimci.yaz(resmi, TAPU_NOTU);
-    })
-    .catch((hata) => console.error(hata))
-    .finally(() => (not.style.minHeight = ''));
+  // İşlemler sayfasından ?tapu=... ile gelindiyse: ad TKGM listesinde gerçekten varsa alan dolu gelir
+  adrestenDoldur({
+    parametre: 'tapu',
+    alanId: 'tapuMudurlugu',
+    notId: 'tb-sonuc',
+    veriAl: tapuVerisiAl,
+    dogrula: (v, ad) => v.tapuAdiDogrula(v.tapu, ad),
+    notMetni: () => TAPU_NOTU,
+    yaz: yardimci.yaz,
+  });
 }
 /** "Bu alana ne yazmalıyım?": alanın ne olduğu, nereden bulunacağı ve örnek (kapalı başlar; metinler islemler.json'da) */
 function alanYardimiHtml(a) {

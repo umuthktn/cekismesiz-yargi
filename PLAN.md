@@ -133,7 +133,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **Tapu müdürlüğü otomatik doldurma:** işlem penceresi `&tapu=` ekler; dilekçe adı TKGM listesinde doğrular. Dilekçede "Tapu müdürlüğümü bilmiyorum, taşınmazın ilçesine göre bul" yardımcısı. Ad TKGM'deki addır (21 ad birden fazla ilde aynı, ör. Yenişehir; TKGM de il eklemeden yazıyor)
 - [x] İsim davasındaki nüfus müdürlüğü otomatik doldurulmuyor; yalnızca açıklama var
 - [x] İşlem penceresi: telefonda alt çubukta yalnızca düğme (375 px'te 173 → 65 px); tapu kutusunda e-posta yalnızca @ işaretinden bölünüyor
-- [x] Testler 195 → 243
+- [x] Adres çubuğundan gelen adliye adı da (`?adliye=`) HSK listesinde doğrulanıyor; listede yoksa alana yazılmıyor (Umut'un kararıyla)
+- [x] Testler 195 → 243 → 259
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi)
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
