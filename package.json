@@ -12,7 +12,8 @@
     "test": "vitest run",
     "veri:adliye": "node scripts/adliye-uret.mjs",
     "veri:font": "node scripts/font-uret.mjs",
-    "veri:tapu": "node scripts/tapu-uret.mjs"
+    "veri:tapu": "node scripts/tapu-uret.mjs",
+    "veri:ikon": "node scripts/ikon-uret.mjs"
   },
   "license": "MIT",
   "devDependencies": {

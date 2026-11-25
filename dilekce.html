@@ -30,12 +30,13 @@
                 <p class="text-sm mt-1">Dilekçe formu ve önizleme tarayıcınızda JavaScript ile hazırlanır. Lütfen JavaScript'i açıp sayfayı yenileyin. İşlemlerle ilgili bilgilere <a href="prosedurler.html" class="text-lacivert-600 underline">“Nasıl Yapılır?” sayfasından</a> JavaScript olmadan da ulaşabilirsiniz.</p>
             </div>
         </noscript>
-        <!-- İçerik (başlık, not, form) JS ile tek seferde hazırlanır; o zamana kadar görünmez ama yeri ayrılmıştır.
-             Böylece telefonda form sonradan aşağı kaymaz (CLS). Bkz. src/pages/dilekce.js -->
+        <!-- Başlık, not ve form kutusu (dk-hemen) ilk boyamada görünür: başlığı ve notu aşağıdaki satır içi betik,
+             sayfa çizilmeden yazar. Form, düğmeler ve önizleme JS ile kurulana kadar görünmez ama yeri ayrılmıştır;
+             böylece sonradan hiçbir şey aşağı kaymaz (CLS). Bkz. src/pages/dilekce.js, src/render/icerik.js → dilekceOnBilgi -->
         <div id="dilekce-kok" class="max-w-4xl mx-auto dk-hazirlaniyor">
             <!-- Başlık solda kendi sütununda kırılır, düğme sağda sabit kalır. (Önceki flex-wrap düzeninde Poppins
                  yüklenince başlık genişliyor, düğme alt satıra düşüyor ve masaüstünde form 60 px aşağı kayıyordu.) -->
-            <div class="no-print grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end mb-8">
+            <div class="dk-hemen no-print grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end mb-8">
                 <div>
                     <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>Başvuru ve Dilekçe sayfasına dön</a>
                     <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
@@ -44,9 +45,10 @@
                 <button id="bos-form" type="button" class="justify-self-start md:justify-self-end bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
             </div>
 
-            <div id="dilekce-not" class="no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
+            <div id="dilekce-not" class="dk-hemen no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
+            <!--@dilekceOnBilgi-->
 
-            <section class="no-print bg-white p-8 rounded-lg shadow-md mb-8" aria-labelledby="form-baslik">
+            <section class="dk-hemen no-print bg-white p-8 rounded-lg shadow-md mb-8" aria-labelledby="form-baslik">
                 <h2 id="form-baslik" class="text-xl font-semibold mb-1">Dilekçe Bilgileri</h2>
                 <p class="text-sm text-gray-600 mb-4"><i class="fas fa-lock mr-1" aria-hidden="true"></i>Girdiğiniz bilgiler yalnızca bu sayfada işlenir; hiçbir yere gönderilmez ve kaydedilmez. Sayfayı kapattığınızda silinir.</p>
                 <form id="dilekce-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate></form>

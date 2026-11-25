@@ -1,0 +1,89 @@
+/* OTOMATİK ÜRETİLDİ: npm run veri:ikon (scripts/ikon-uret.mjs). Elle düzenlemeyin.
+ * Sitede kullanılan 44 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * Lisans: https://fontawesome.com/license/free (İkonlar: CC BY 4.0, Yazı tipi: SIL OFL 1.1, Kod: MIT). Telif: Fonticons, Inc.
+ * Yazı tipi alt kümedir; "Font Awesome" ayrılmış yazı tipi adı olduğundan aile adı "Site Ikonlari" yapıldı (OFL madde 3).
+ */
+@font-face {
+  font-family: 'Site Ikonlari';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url('../assets/fonts/ikonlar/SiteIkonlari-Solid.woff2') format('woff2');
+}
+.fas,
+.fa-solid {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-family: 'Site Ikonlari';
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 900;
+  line-height: 1;
+  text-rendering: auto;
+}
+.fas::before,
+.fa-solid::before {
+  content: var(--fa);
+}
+.fa-spin {
+  animation-name: fa-spin;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes fa-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa-spin {
+    animation-delay: -1ms;
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}
+.fa-arrow-left { --fa: "\f060"; }
+.fa-arrow-right { --fa: "\f061"; }
+.fa-arrow-up { --fa: "\f062"; }
+.fa-balance-scale { --fa: "\f24e"; }
+.fa-ban { --fa: "\f05e"; }
+.fa-bars { --fa: "\f0c9"; }
+.fa-book { --fa: "\f02d"; }
+.fa-book-open { --fa: "\f518"; }
+.fa-bullseye { --fa: "\f140"; }
+.fa-calendar-xmark { --fa: "\f273"; }
+.fa-chevron-right { --fa: "\f054"; }
+.fa-circle-check { --fa: "\f058"; }
+.fa-circle-info { --fa: "\f05a"; }
+.fa-circle-question { --fa: "\f059"; }
+.fa-code { --fa: "\f121"; }
+.fa-code-branch { --fa: "\f126"; }
+.fa-compass { --fa: "\f14e"; }
+.fa-download { --fa: "\f019"; }
+.fa-envelope { --fa: "\f0e0"; }
+.fa-exclamation-triangle { --fa: "\f071"; }
+.fa-file-alt { --fa: "\f15c"; }
+.fa-file-circle-xmark { --fa: "\e5a1"; }
+.fa-file-pdf { --fa: "\f1c1"; }
+.fa-file-pen { --fa: "\f31c"; }
+.fa-flag { --fa: "\f024"; }
+.fa-heart { --fa: "\f004"; }
+.fa-home { --fa: "\f015"; }
+.fa-id-card { --fa: "\f2c2"; }
+.fa-info-circle { --fa: "\f05a"; }
+.fa-landmark { --fa: "\f66f"; }
+.fa-list-ul { --fa: "\f0ca"; }
+.fa-location-dot { --fa: "\f3c5"; }
+.fa-lock { --fa: "\f023"; }
+.fa-map-marker-alt { --fa: "\f3c5"; }
+.fa-print { --fa: "\f02f"; }
+.fa-rotate-left { --fa: "\f2ea"; }
+.fa-scale-balanced { --fa: "\f24e"; }
+.fa-scroll { --fa: "\f70e"; }
+.fa-spinner { --fa: "\f110"; }
+.fa-tasks { --fa: "\f0ae"; }
+.fa-times { --fa: "\f00d"; }
+.fa-universal-access { --fa: "\f29a"; }
+.fa-user-check { --fa: "\f4fc"; }
+.fa-user-shield { --fa: "\f505"; }

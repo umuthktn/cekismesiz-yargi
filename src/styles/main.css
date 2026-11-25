@@ -1,6 +1,6 @@
-/* Yalnızca kullanılan Font Awesome "solid" ikon seti */
-@import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
-@import '@fortawesome/fontawesome-free/css/solid.min.css';
+/* Font Awesome: yalnızca sitede kullanılan "solid" ikonların alt kümesi (4 KB yazı tipi + 3 KB CSS; tam set
+   158 KB + 57 KB idi). Üretici: npm run veri:ikon (scripts/ikon-uret.mjs). Yeni ikon ekleyince yeniden çalıştırın. */
+@import './ikonlar.css';
 /* Poppins: Türkçe karakterler latin-ext alt kümesinde */
 @import '@fontsource/poppins/latin-300.css';
 @import '@fontsource/poppins/latin-ext-300.css';
@@ -98,11 +98,15 @@
   }
 }
 
-/* Dilekçe sayfası: JS başlığı, notu ve formu kurana kadar içerik görünmez, ama ekran boyu yer ayrılır.
-   Hazır olunca sınıf kaldırılır ve her şey tek seferde görünür (sonradan kayma olmaz). */
+/* Dilekçe sayfası: JS formu kurana kadar içerik görünmez, ama ekran boyu yer ayrılır. Hazır olunca sınıf
+   kaldırılır ve form, düğmeler ve önizleme tek seferde görünür (sonradan kayma olmaz). Başlık, not ve form
+   kutusu (.dk-hemen) beklemez: satır içi betikle sayfa çizilmeden doldurulur ve ilk boyamada görünür. */
 .dk-hazirlaniyor {
   visibility: hidden;
   min-height: 100vh;
+}
+.dk-hazirlaniyor .dk-hemen {
+  visibility: visible;
 }
 
 /* ---------- Dilekçe önizlemesi: A4 kâğıt görünümü (PDF düzeninin aynısı) ---------- */

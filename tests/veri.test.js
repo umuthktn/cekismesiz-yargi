@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import iller from '../src/data/il-ilce.json';
 import veri from '../src/data/islemler.json';
 import { ustMenu } from '../src/render/kabuk.js';
-import { islemKartlari, prosedurIcerik } from '../src/render/icerik.js';
+import { dilekceOnBilgi, islemKartlari, prosedurIcerik } from '../src/render/icerik.js';
 import { sihirbazIlkSoru, soruHtml } from '../src/render/sihirbaz.js';
 import { readFileSync } from 'node:fs';
 import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
@@ -67,6 +67,21 @@ describe('build sırasında üretilen HTML', () => {
   });
   it('menüde aktif sayfa işaretlenir', () => {
     expect(ustMenu('prosedurler')).toMatch(/href="prosedurler\.html" aria-current="page"/);
+  });
+  it('dilekçe sayfasının başlığı ve notu, modül betiğini beklemeden satır içi betikle yazılır', () => {
+    const html = dilekceOnBilgi(veri);
+    expect(readFileSync('dilekce.html', 'utf8')).toContain('<!--@dilekceOnBilgi-->');
+    expect(html.startsWith('<script>') && html.endsWith('</script>')).toBe(true);
+    for (const i of veri.islemler) expect(html).toContain(JSON.stringify(i.dilekce.baslik));
+    // Bilinmeyen veya kötü niyetli ?tur= değeri (ör. __proto__) yazılmaz; metin HTML olarak yorumlanmaz
+    expect(html).toContain('Object.prototype.hasOwnProperty.call(b, tur)');
+    expect(html).not.toContain('innerHTML');
+    // Veride "<" geçse bile betik etiketi kapanmaz
+    const kopya = structuredClone(veri);
+    kopya.islemler[0].dilekce.not = 'x</script><!--y';
+    const kotu = dilekceOnBilgi(kopya);
+    expect(kotu.match(/<\/script>/g)).toHaveLength(1);
+    expect(kotu).not.toContain('<!--');
   });
   it('sihirbazın ilk sorusu build sırasında yardim.html sayfasına gömülür (footer kaymaz, JS kapalıyken de görünür)', () => {
     const { sorular, baslangic } = veri.sihirbaz;

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { altBilgi, hataBildir, ustMenu } from './src/render/kabuk.js';
 import { githubRepoUrl } from './src/data/site.js';
-import { hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
+import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
@@ -27,6 +27,7 @@ function parcaEkle() {
     prosedurMenu: () => prosedurMenu(veriOku()),
     prosedurIcerik: () => prosedurIcerik(veriOku()),
     sihirbazIlkSoru: () => sihirbazIlkSoru(veriOku()),
+    dilekceOnBilgi: () => dilekceOnBilgi(veriOku()),
   };
   return {
     name: 'parca-ekle',

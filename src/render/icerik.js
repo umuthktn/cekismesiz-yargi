@@ -81,3 +81,30 @@ export function prosedurIcerik(veri) {
   </section>`;
   return bolumler(veri).map(bolum).join('') + sss;
 }
+
+/**
+ * <!--@dilekceOnBilgi--> işareti (dilekce.html): dilekçenin başlığını ve notunu, sayfa çizilmeden önce yazan
+ * küçük satır içi betik. Dilekçe türü adres çubuğundaki ?tur= değerinden geldiği için build sırasında
+ * bilinemez; ama bu betik modül JavaScript'ini beklemeden, HTML okunurken çalışır. Böylece başlık ve not
+ * ilk boyamada görünür (telefonda LCP, JavaScript'in inmesini ve çalışmasını beklemez). Formun kendisi yine
+ * src/pages/dilekce.js'te kurulur. Metinler textContent ile yazılır; veri HTML olarak yorumlanmaz.
+ */
+export function dilekceOnBilgi(veri) {
+  const bilgiler = Object.fromEntries(veri.islemler.map((i) => [i.id, [i.dilekce.baslik, i.dilekce.not ?? '']]));
+  // </script> veya <!-- içeren bir metin betiği bozamasın
+  const json = JSON.stringify(bilgiler).replaceAll('<', '\\u003c');
+  return `<script>
+(function () {
+  var b = ${json};
+  var tur = new URLSearchParams(location.search).get('tur');
+  if (!tur || !Object.prototype.hasOwnProperty.call(b, tur)) return;
+  document.title = b[tur][0] + ' | Çekişmesiz Yargı Rehberi';
+  document.getElementById('dilekce-baslik').textContent = b[tur][0];
+  if (b[tur][1]) {
+    var not = document.getElementById('dilekce-not');
+    not.textContent = b[tur][1];
+    not.classList.remove('hidden');
+  }
+})();
+</script>`;
+}
