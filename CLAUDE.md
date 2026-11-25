@@ -25,7 +25,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (195 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (243 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -47,16 +47,25 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
   `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`.
-- `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün adres/telefon/e-postası.
+- `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün TKGM'deki adı
+  (tamamı büyük harfse yalnızca harf büyüklüğü düzeltilir, `resmiAd`) ve adres/telefon/e-postası.
   Ham kaynak `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici
   `scripts/tapu-uret.mjs`. Ham listede şüpheli görünen alanlar (ortak telefon, hatalı e-posta, yanlış il)
   veride `null` yazılır ve sitede gizlenir; kurallar `supheliAlanlar` fonksiyonunda. İşlemler sayfası bu
-  dosyayı yalnızca tapu işlemi açılınca yükler (~120 KB).
+  dosyayı yalnızca tapu işlemi açılınca yükler (~150 KB). Dilekçe sayfası `?tapu=` değerini bu listede
+  doğrular (`tapuAdiDogrula`); listede yoksa alana yazmaz.
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı).
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
   boş form). Dilekçeler HMK m. 119 düzeninde: başlık, taraflar, KONU, AÇIKLAMALAR, DELİLLER,
   HUKUKİ NEDENLER, SONUÇ VE İSTEM, tarih/imza, EKLER.
+  **Otomatik sığdırma:** tek sayfayı aşan dilekçe için `DUZENLER` sırayla denenir (alt sınır 11 pt,
+  14 pt satır aralığı, 2 cm kenar); hiçbiri sığmazsa normal düzenle çok sayfa ve sonuç–imza–ekler aynı
+  sayfada. `pdfDuzeni` PDF üretmeden sayfa sayısını verir (önizlemenin altındaki "PDF 2 sayfa olacak" bilgisi).
+- **Alan açıklamaları:** her dilekçe alanında `ipucu` (alanın altındaki tek satır) ve "Bu alana ne
+  yazmalıyım?" kutusu için `aciklama`, `nereden`, `ornek`. Yeni alan eklerken üçü de zorunlu (test kontrol eder).
+- **Otomatik doldurma:** `src/lib/dilekce-baglantisi.js` işlem penceresinden dilekçeye `?adliye=` ve
+  (tapu işleminde) `?tapu=` taşır; dilekçe sayfasında ilçeye göre bulan yardımcılar var.
 - **Doğrulama:** `src/lib/dogrulama.js` (T.C. no algoritması, yaş kuralları, süre uyarıları,
   alanlar arası çelişki/koşullu zorunluluk).
 - Diğer: `src/lib/adliye.js`, `bloklar.js`, `hata-bildir.js` (e-posta + GitHub issue), `odak.js`
@@ -65,7 +74,11 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 ## Kurallar (bozma)
 - **Doğruluk kritik.** Hukuki içerik kaynaklı olmalı (TMK, HMK, 4787, 5490, Noterlik Kanunu...).
   Emin olmadığın hukuki bilgiyi yazma; Umut'a sor ve avukat kontrolü öner.
-- **Adres uydurma.** Adliye bilgisi yalnızca HSK verisinden gelir.
+- **Adres uydurma.** Adliye bilgisi yalnızca HSK verisinden, tapu müdürlüğü bilgisi yalnızca TKGM verisinden gelir.
+- **Otomatik doldurma ilkesi:** Yalnızca resmî listeden kesin çıkarılabilen alanlar otomatik dolar (adliye,
+  tapu müdürlüğü). Kişisel bilgiler (ad, T.C. no, adres, tarihler, yakınlık, açıklamalar) asla otomatik
+  dolmaz. İsim davasındaki nüfus müdürlüğü de doldurulmaz (uygulama farklı olabiliyor; avukat kontrolünde).
+- e-Devlet hizmet adı yazacaksan turkiye.gov.tr'den doğrula; doğrulayamazsan yalnızca "e-Devlet" de.
 - **Gizlilik:** Dilekçe verisi (T.C. no dahil) yalnızca tarayıcıda işlenir; hiçbir yere gönderme,
   localStorage'a yazma.
 - **Erişilebilirlik:** WCAG AA kontrast, klavyeyle kullanım, görünür odak, `prefers-reduced-motion`.
@@ -80,8 +93,12 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 1. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
-3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
+3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, avukat kontrolü
+   (soru listesi PLAN.md → "Avukat kontrolü listesi": dilekçe metinleri, alan açıklamaları, isim davasında
+   davalı nüfus müdürlüğü, tapu davasında Hazine'nin de davalı olup olmadığı).
 4. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
 5. Site genelinde Lighthouse (yerel, mobil) 90–92: kalan gecikme ortak CSS ve Font Awesome yazı tipinden
    (155 KB). İstenirse ikon alt kümesi çıkarılabilir.
-6. **Faz 4 (deploy) yalnızca Umut isteyince.**
+6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları
+   14 pt (yaklaşık 5 mm) aralıklı. Elle doldurma zor gelirse boş formda alt sınır yükseltilebilir.
+7. **Faz 4 (deploy) yalnızca Umut isteyince.**

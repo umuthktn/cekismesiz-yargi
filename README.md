@@ -31,20 +31,21 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
 - **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`scripts/adliye-uret.mjs`, `npm run veri:adliye`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar.
-- **973 ilçe → tapu müdürlüğü:** Tapu işleminde ilçenin tapu müdürlüğü, adresi, telefonu, e-postası ve TKGM'nin o ili kapsayan resmî "Bağlı Müdürlükler" listesi gösterilir. TKGM listesinde kendi içinde çelişen alanlar (ör. 40 müdürlükte ortak telefon, hatalı e-posta) gösterilmez; yerine resmî listeye yönlendiren bir not çıkar. Veri TKGM'nin 23 bölge müdürlüğü sayfasından alınır (`npm run veri:tapu`, indirmek için `node scripts/tapu-uret.mjs --indir`); 973 ilçenin her birinin listede tam bir karşılığı olduğu testle denetlenir. Noter için Türkiye Noterler Birliği'nin resmî *Noter Bul* sayfasına bağlanılır.
+- **973 ilçe → tapu müdürlüğü:** Tapu işleminde ilçenin tapu müdürlüğü, adresi, telefonu, e-postası ve TKGM'nin o ili kapsayan resmî "Bağlı Müdürlükler" listesi gösterilir. TKGM listesinde kendi içinde çelişen alanlar (ör. 40 müdürlükte ortak telefon, hatalı e-posta) gösterilmez; yerine resmî listeye yönlendiren bir not çıkar. Dilekçedeki "Davalı Tapu Müdürlüğü" alanı, seçilen ilçeye göre müdürlüğün TKGM'deki adıyla dolar; adres çubuğundan gelen ad listede yoksa alana yazılmaz. Veri TKGM'nin 23 bölge müdürlüğü sayfasından alınır (`npm run veri:tapu`, indirmek için `node scripts/tapu-uret.mjs --indir`); 973 ilçenin her birinin listede tam bir karşılığı olduğu testle denetlenir. Noter için Türkiye Noterler Birliği'nin resmî *Noter Bul* sayfasına bağlanılır.
 - **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
 - **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
 - **Sayfa geçişleri:** View Transitions API ile yumuşak geçiş; desteklemeyen tarayıcılarda normal açılış.
 - **Resmî dilekçe düzeni:** Her işlemin kendine özel dilekçesi var ve HMK m. 119'daki unsurları içerir: mahkeme başlığı, taraflar (T.C. kimlik no ve adres), konu, numaralı açıklamalar, deliller, hukuki nedenler, sonuç ve istem, tarih, imza, ekler. Görevli mahkeme (sulh hukuk, asliye hukuk, aile) işleme göre seçilir.
-- **Gerçek PDF:** Dilekçe ekran görüntüsü olarak değil, [pdf-lib](https://pdf-lib.js.org/) ile vektör PDF olarak üretilir: A4, 2,5 cm kenar boşluğu, 12 punto, Times New Roman ölçülerinde Liberation Serif yazı tipi (Türkçe karakterler gömülü). Metin seçilebilir, sayfa bölünmesinde başlık ile içeriği ve imza bloğu birlikte tutulur.
+- **Gerçek PDF:** Dilekçe ekran görüntüsü olarak değil, [pdf-lib](https://pdf-lib.js.org/) ile vektör PDF olarak üretilir: A4, 2,5 cm kenar boşluğu, 12 punto, Times New Roman ölçülerinde Liberation Serif yazı tipi (Türkçe karakterler gömülü). Metin seçilebilir, sayfa bölünmesinde başlık ile içeriği ve imza bloğu birlikte tutulur. Tek sayfayı az farkla aşan dilekçe, satır aralığı ve boşluklar azaltılarak (gerekirse 11,5–11 punto, en az 2 cm kenar) tek sayfaya sığdırılır; sığmazsa sonuç, imza ve ekler son sayfada birlikte kalır.
 - **Doldurulabilir boş form:** Her işlem için Acrobat ve tarayıcıda doldurulabilen form alanlı PDF; koşullu satırlar için onay kutuları.
 - **Çelişki denetimi:** Birlikte seçilemeyecek seçenekler (ör. eş vefat ettiyse "eşle yeniden evlenme" sebebi) formda uyarılır.
-- **Performans:** PDF kütüphanesi ve yazı tipleri yalnızca PDF düğmelerine basıldığında yüklenir.
+- **Alan açıklamaları:** Dilekçedeki her alanın altında "Bu alana ne yazmalıyım?" kutusu: alanın ne olduğu (hukuki terimler sade dille), bilginin nereden bulunacağı (doğrulanmış e-Devlet hizmet adlarıyla) ve bir örnek.
+- **Performans:** PDF kütüphanesi ve yazı tipleri ilk açılışta yüklenmez; kullanıcı forma yazmaya başlayınca (PDF'in kaç sayfa olacağını hesaplamak için) arka planda iner.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
 ## Kalite
 
-- **195 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **243 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
 
 ## Teknolojiler

@@ -122,7 +122,26 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Ortak sayfa genişliği: kenar boşluğu ekranla artar (16→40 px), çok geniş ekranda içerik 1280 px'te durur; evlenme izni ikonu kalp oldu
 - [x] Yasal uyarı: onay penceresi kaldırıldı; işlem penceresinin başında sade, kalıcı bir şerit (24 Kasım 2026) (her işlemin dolu ve boş PDF'i metin olarak geri okunup denetleniyor)
 - [x] (25 Kasım 2026) Dilekçe sayfası performansı: içerik JS hazırlanana kadar görünmez (CLS 0,75 → 0,02); önizleme yazı tipi 750 KB TTF → 44 KB WOFF2 alt kümesi (`npm run veri:font`), önce cihazdaki Times New Roman. Lighthouse mobil (yerel): performans 38–61 → 91, LCP 6,5 → 2,9 sn. Aynı ortamda ana sayfa 92, işlemler 90
-- [ ] Dilekçe metinlerini bir avukata okutmak (öneri)
+- [ ] Dilekçe metinlerini bir avukata okutmak → aşağıdaki "Avukat kontrolü listesi"
+
+### ✅ Dilekçe: sığdırma, alan açıklamaları, otomatik doldurma (25 Kasım 2026)
+- [x] **PDF otomatik sığdırma:** önce normal düzen (12 pt, 18 pt satır, 2,5 cm kenar); tek sayfayı aşarsa sırayla sıkı düzenler (önce satır aralığı ve bölüm boşlukları, sonra 11,5 pt, en son kenar). Alt sınırlar 11 pt, 14 pt satır, 2 cm kenar. Hiçbiri sığmazsa normal düzenle çok sayfa; sonuç ve istem, imza ve ekler son sayfada birlikte
+  - Gerçekçi örneklerle (tests/dilekce-ornekleri.js) önce: dolu 1, 2, 2, 2, 2, 2, 2 sayfa; boş form 7 × 2 sayfa → sonra hepsi 1 sayfa
+  - En sıkı düzen normal sayfanın yaklaşık 1,5 katı metin alır; daha uzun dilekçe 2 sayfa olur
+  - Önizlemenin altında, PDF birden fazla sayfa olacaksa "Metin tek sayfaya sığmadığı için PDF 2 sayfa olacak." bilgisi (PDF motorunun kendi ölçümü; motor ve yazı tipleri forma yazmaya başlayınca arka planda iner)
+- [x] **Alan açıklamaları (yedi dilekçe, 62 alan):** her alanda `aciklama`, `nereden`, `ornek`; formda kapalı başlayan "Bu alana ne yazmalıyım?" kutusu. e-Devlet hizmet adları turkiye.gov.tr'den doğrulandı: Nüfus Kayıt Örneği Belgesi Sorgulama, Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama, Tapu Bilgileri Sorgulama, Tapu Bilgileri Sorgulama (Mirasçısı Olduğunuz Kişi Adına). e-Devlet'te yurt içi "ölüm belgesi" hizmeti bulunamadı; ölüm tarihi için yalnızca "ölüm belgesi / nüfus kayıt örneği" deniyor
+- [x] **Tapu müdürlüğü otomatik doldurma:** işlem penceresi `&tapu=` ekler; dilekçe adı TKGM listesinde doğrular. Dilekçede "Tapu müdürlüğümü bilmiyorum, taşınmazın ilçesine göre bul" yardımcısı. Ad TKGM'deki addır (21 ad birden fazla ilde aynı, ör. Yenişehir; TKGM de il eklemeden yazıyor)
+- [x] İsim davasındaki nüfus müdürlüğü otomatik doldurulmuyor; yalnızca açıklama var
+- [x] İşlem penceresi: telefonda alt çubukta yalnızca düğme (375 px'te 173 → 65 px); tapu kutusunda e-posta yalnızca @ işaretinden bölünüyor
+- [x] Testler 195 → 243
+
+### ⚖️ Avukat kontrolü listesi (yayın öncesi)
+- [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
+- [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
+- [ ] İsim davasında davalı olarak hangi nüfus müdürlüğünün yazılacağı (nüfus kaydının bulunduğu yer mi, davacının yerleşim yeri mi; uygulama farklı olabiliyor). Şu an alan boş geliyor, açıklama "adliyenin ön bürosuna sorun" diyor
+- [ ] Tapu davasında davalının yalnızca tapu müdürlüğü mü, yoksa Hazine ile birlikte mi gösterileceği
+- [ ] (Claude'un önerisi) Ergin kılınmada velayet anne ve babada birlikteyse ikisinin de rızası ve imzası gerekir mi? Dilekçede tek veli alanı var
+- [ ] (Claude'un önerisi) Evlenme izni dilekçesindeki "olağanüstü durum" örneğinin (birlikte yaşama ve beklenen çocuk) uygun olup olmadığı
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`
