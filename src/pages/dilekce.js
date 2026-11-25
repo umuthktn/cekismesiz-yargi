@@ -34,17 +34,17 @@ $('dilekce-kok').classList.remove('dk-hazirlaniyor');
 function yerBulHtml({ onek, ozet, ust = '', ilEtiket, ilceEtiket, gorunurEtiket = false }) {
   const secim = (id, etiket, ilk, kapali) => `
         <div>
-          ${gorunurEtiket ? `<label for="${id}" class="block text-xs text-gray-700">${etiket}</label>` : ''}
+          ${gorunurEtiket ? `<label for="${id}" class="block text-sm text-gray-700">${etiket}</label>` : ''}
           <select id="${id}" class="form-alan"${gorunurEtiket ? '' : ` aria-label="${etiket}"`}${kapali ? ' disabled' : ''}><option value="">${ilk}</option></select>
         </div>`;
   return `
-    <details id="${onek}-bul" class="mt-1 text-sm">
+    <details id="${onek}-bul" class="text-sm">
       <summary class="text-lacivert-600 underline cursor-pointer w-fit py-1">${ozet}</summary>
-      ${ust ? `<p class="mt-2 text-xs text-gray-700">${ust}</p>` : ''}
-      <div class="grid grid-cols-2 gap-2 mt-2">${secim(`${onek}-il`, ilEtiket, 'İl seçiniz', false)}${secim(`${onek}-ilce`, ilceEtiket, 'Önce il seçiniz', true)}
+      ${ust ? `<p class="mt-1 text-gray-700">${ust}</p>` : ''}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 mb-1">${secim(`${onek}-il`, ilEtiket, 'İl seçiniz', false)}${secim(`${onek}-ilce`, ilceEtiket, 'Önce il seçiniz', true)}
       </div>
     </details>
-    <p id="${onek}-sonuc" class="mt-1 text-xs text-green-800" aria-live="polite"></p>`;
+    <p id="${onek}-sonuc" class="text-sm text-green-800" aria-live="polite"></p>`;
 }
 
 // "Adliyemi bilmiyorum": il/ilçe seçince ilçenin bağlı olduğu adliyeyi (HSK Adli Yargı Rehberi) alana yazar
@@ -194,9 +194,9 @@ function alanYardimiHtml(a) {
   if (!a.aciklama) return '';
   const satir = (baslik, metin) => (metin ? `<p><span class="font-semibold text-gray-800">${baslik}:</span> ${kacis(metin)}</p>` : '');
   return `
-    <details class="alan-yardim mt-1 text-xs">
-      <summary class="text-lacivert-600 cursor-pointer w-fit py-1.5 hover:underline"><i class="fas fa-circle-question mr-1" aria-hidden="true"></i>Bu alana ne yazmalıyım?</summary>
-      <div class="mt-1 bg-lacivert-50 border-l-2 border-lacivert-200 rounded-r px-3 py-2 space-y-1 text-gray-700">
+    <details class="alan-yardim text-sm">
+      <summary class="text-lacivert-600 cursor-pointer w-fit py-1 hover:underline"><i class="fas fa-circle-question mr-1" aria-hidden="true"></i>Bu alana ne yazmalıyım?</summary>
+      <div class="mt-1 mb-1 bg-lacivert-50 border-l-2 border-lacivert-200 rounded-r px-3 py-2 space-y-1.5 text-gray-700">
         <p>${kacis(a.aciklama)}</p>
         ${satir('Nereden bulunur', a.nereden)}
         ${satir('Örnek', a.ornek)}
@@ -204,10 +204,15 @@ function alanYardimiHtml(a) {
     </details>`;
 }
 
+// Form düzeni (tek sütun, en fazla 640 px): her alanda sırasıyla etiket, giriş kutusu, hata, ipucu,
+// "Bu alana ne yazmalıyım?" ve varsa yardımcı ("Adliyemi bilmiyorum…"). Aralarındaki boşluk .dk-alan
+// kuralıyla tek yerden verilir (src/styles/main.css). Yazılar en az 14 px.
+// Kısa alanların (T.C. no, tarih) kutusu da kısadır: kutunun boyu beklenen yanıtın uzunluğunu gösterir.
 function alanHtml(a) {
   // İpucu, yazarken kaybolan placeholder yerine alanın altında kalıcı yardım metni olarak gösterilir
-  const tanimlar = [a.ipucu ? `${a.id}-ipucu` : '', `${a.id}-hata`].filter(Boolean).join(' ');
-  const ortak = `id="${a.id}" name="${a.id}" class="form-alan" aria-describedby="${tanimlar}"${a.istege ? '' : ' aria-required="true"'}`;
+  const tanimlar = [`${a.id}-hata`, a.ipucu ? `${a.id}-ipucu` : ''].filter(Boolean).join(' ');
+  const kisa = a.tip === 'tc' || a.tip === 'date';
+  const ortak = `id="${a.id}" name="${a.id}" class="form-alan${kisa ? ' sm:max-w-xs' : ''}" aria-describedby="${tanimlar}"${a.istege ? '' : ' aria-required="true"'}`;
   let girdi;
   if (a.tip === 'textarea') girdi = `<textarea ${ortak} rows="3"></textarea>`;
   else if (a.tip === 'date') girdi = `<input type="date" ${ortak}>`;
@@ -215,14 +220,15 @@ function alanHtml(a) {
     girdi = `<select ${ortak}><option value="">Seçiniz</option>${a.secenekler.map((s) => `<option>${kacis(s)}</option>`).join('')}</select>`;
   else if (a.tip === 'tc') girdi = `<input type="text" inputmode="numeric" maxlength="11" autocomplete="off" ${ortak}>`;
   else girdi = `<input type="text" ${ortak}>`;
-  const istege = a.istege ? ' <span class="font-normal text-gray-500">(isteğe bağlı)</span>' : '';
-  return `<div class="${a.genis ? 'md:col-span-2' : ''}">
-    <label for="${a.id}" class="block text-sm font-medium text-gray-700">${a.etiket}${istege}</label>${girdi}
-    ${a.ipucu ? `<p id="${a.id}-ipucu" class="mt-1 text-xs text-gray-600">${kacis(a.ipucu)}</p>` : ''}
+  const istege = a.istege ? ' <span class="font-normal text-gray-600">(isteğe bağlı)</span>' : '';
+  return `<div class="dk-alan">
+    <label for="${a.id}" class="block font-medium text-gray-800">${a.etiket}${istege}</label>
+    ${girdi}
+    <p id="${a.id}-hata" class="text-sm font-medium text-red-700 hidden"></p>
+    ${a.ipucu ? `<p id="${a.id}-ipucu" class="text-sm text-gray-600">${kacis(a.ipucu)}</p>` : ''}
     ${alanYardimiHtml(a)}
     ${a.id === 'adliye' ? adliyeBulHtml() : ''}
     ${a.id === 'tapuMudurlugu' ? tapuBulHtml() : ''}
-    <p id="${a.id}-hata" class="mt-1 text-sm text-red-700 hidden"></p>
   </div>`;
 }
 

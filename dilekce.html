@@ -48,10 +48,11 @@
             <div id="dilekce-not" class="dk-hemen no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>
             <!--@dilekceOnBilgi-->
 
-            <section class="dk-hemen no-print bg-white p-8 rounded-lg shadow-md mb-8" aria-labelledby="form-baslik">
+            <section class="dk-hemen no-print bg-white p-5 sm:p-8 rounded-lg shadow-md mb-8" aria-labelledby="form-baslik">
                 <h2 id="form-baslik" class="text-xl font-semibold mb-1">Dilekçe Bilgileri</h2>
                 <p class="text-sm text-gray-600 mb-4"><i class="fas fa-lock mr-1" aria-hidden="true"></i>Girdiğiniz bilgiler yalnızca bu sayfada işlenir; hiçbir yere gönderilmez ve kaydedilmez. Sayfayı kapattığınızda silinir.</p>
-                <form id="dilekce-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate></form>
+                <!-- Tek sütun, en fazla 640 px: alanlar ve yardım metinleri alt alta, göz tek çizgide aşağı iner -->
+                <form id="dilekce-form" class="grid grid-cols-1 gap-7 max-w-[40rem]" novalidate></form>
             </section>
 
             <div id="dilekce-ozet" class="no-print hidden bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-4 scroll-mt-24" role="alert" tabindex="-1"></div>

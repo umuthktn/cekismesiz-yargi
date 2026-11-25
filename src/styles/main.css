@@ -98,6 +98,20 @@
   }
 }
 
+/* Dilekçe formunda bir alanın parçaları (etiket, kutu, hata, ipucu, "Bu alana ne yazmalıyım?", yardımcı)
+   arasında tek tip boşluk: 6 px. Açılır kutuların <summary>'si kendi içinde 4 px dikey boşluk taşır
+   (dokunma alanı 28 px), bu yüzden onlardan önce 2 px bırakılır; görünen aralık yine 6 px olur.
+   Boş paragraf (henüz yazılmamış sonuç notu) yer kaplamaz (input ve textarea da :empty sayıldığı için yalnızca p). */
+.dk-alan > * + * {
+  margin-top: 0.375rem;
+}
+.dk-alan > details {
+  margin-top: 0.125rem;
+}
+.dk-alan > p:empty {
+  margin-top: 0;
+}
+
 /* Dilekçe sayfası: JS formu kurana kadar içerik görünmez, ama ekran boyu yer ayrılır. Hazır olunca sınıf
    kaldırılır ve form, düğmeler ve önizleme tek seferde görünür (sonradan kayma olmaz). Başlık, not ve form
    kutusu (.dk-hemen) beklemez: satır içi betikle sayfa çizilmeden doldurulur ve ilk boyamada görünür. */

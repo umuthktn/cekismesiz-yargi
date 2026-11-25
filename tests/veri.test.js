@@ -77,6 +77,17 @@ describe('build sırasında üretilen HTML', () => {
     // Kutular da aynı genişlikte (bloklar.js → prosedur-kutu)
     expect(prosedurIcerik(veri)).toContain('prosedur-kutu');
   });
+  it('dilekçe formu tek sütun (en fazla 640 px); alan parçaları arasında tek tip boşluk kuralı var', () => {
+    const form = readFileSync('dilekce.html', 'utf8').match(/<form id="dilekce-form"[^>]*>/)[0];
+    expect(form).toMatch(/grid-cols-1/);
+    expect(form).not.toMatch(/md:grid-cols-2/);
+    expect(form).toMatch(/max-w-\[40rem\]/);
+    const css = readFileSync('src/styles/main.css', 'utf8');
+    expect(css).toMatch(/\.dk-alan > \* \+ \* \{\s*margin-top: 0\.375rem;/);
+    // Yalnızca boş paragraf boşluksuz kalır (input ve textarea da :empty sayılır)
+    expect(css).toMatch(/\.dk-alan > p:empty/);
+    expect(readFileSync('src/pages/dilekce.js', 'utf8')).not.toMatch(/text-xs/); // 13 px altı yazı yok
+  });
   it('mobil menü düğmesinin dokunma alanı 44×44 px; satır yüksekliğini değiştirmez', () => {
     const buton = ustMenu('index').match(/<button id="menu-toggle"[^>]*>/)[0];
     expect(buton).toMatch(/\bw-11\b/); // 2.75rem = 44 px
