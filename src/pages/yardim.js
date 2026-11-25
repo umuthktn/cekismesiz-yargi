@@ -1,5 +1,6 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { islemBul, veri } from '../lib/veri.js';
+import { soruHtml } from '../render/sihirbaz.js';
 
 sayfaHazirla();
 
@@ -33,23 +34,12 @@ window.addEventListener('popstate', (olay) => {
   goster(ekranlar[adim]);
 });
 
-function soruGoster(id) {
+// İlk soru build sırasında HTML'e gömülü gelir (bkz. src/render/sihirbaz.js); sayfa açılışında yeniden çizilmez,
+// yalnızca düğmelerine davranış bağlanır. Sonraki sorular aynı fonksiyonla çizilir.
+function soruGoster(id, { cizili = false } = {}) {
   const s = sorular[id];
-  kap.innerHTML = `
-    <p class="text-sm text-gray-500 mb-2">Soru ${ekranlar.slice(0, adim + 1).filter((e) => e.tip === 'soru').length}</p>
-    <h2 id="sihirbaz-baslik" tabindex="-1" class="text-2xl font-semibold text-lacivert mb-6 focus:outline-none">${s.soru}</h2>
-    <div class="grid gap-3">
-      ${s.secenekler
-        .map(
-          (sec, i) => `
-        <button type="button" data-secenek="${i}" class="text-left w-full border-2 border-gray-200 rounded-lg p-4 hover:border-lacivert hover:bg-lacivert-50 transition flex items-center gap-3">
-          ${sec.ikon ? `<i class="fas ${sec.ikon} text-lacivert text-xl w-7 text-center" aria-hidden="true"></i>` : ''}
-          <span>${sec.metin}</span>
-        </button>`,
-        )
-        .join('')}
-    </div>
-    ${adim > 0 ? '<button type="button" data-geri class="mt-6 text-lacivert-600 hover:underline"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>Geri</button>' : ''}`;
+  const numara = ekranlar.slice(0, adim + 1).filter((e) => e.tip === 'soru').length;
+  if (!cizili) kap.innerHTML = soruHtml(s, { numara, geri: adim > 0 });
   kap.onclick = (e) => {
     if (e.target.closest('[data-geri]')) return geri();
     const b = e.target.closest('[data-secenek]');
@@ -120,4 +110,4 @@ function odakla() {
 
 // Sayfa yenilenince (geçmişte ileri bir adım kalmış olsa bile) sihirbaz ilk sorudan başlar
 history.replaceState({ sihirbazAdim: 0 }, '');
-goster(ekranlar[0]);
+soruGoster(baslangic, { cizili: Boolean(kap.querySelector('[data-secenek]')) });

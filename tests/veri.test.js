@@ -5,6 +5,8 @@ import iller from '../src/data/il-ilce.json';
 import veri from '../src/data/islemler.json';
 import { ustMenu } from '../src/render/kabuk.js';
 import { islemKartlari, prosedurIcerik } from '../src/render/icerik.js';
+import { sihirbazIlkSoru, soruHtml } from '../src/render/sihirbaz.js';
+import { readFileSync } from 'node:fs';
 import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 
 describe('islemler.json', () => {
@@ -65,6 +67,17 @@ describe('build sırasında üretilen HTML', () => {
   });
   it('menüde aktif sayfa işaretlenir', () => {
     expect(ustMenu('prosedurler')).toMatch(/href="prosedurler\.html" aria-current="page"/);
+  });
+  it('sihirbazın ilk sorusu build sırasında yardim.html sayfasına gömülür (footer kaymaz, JS kapalıyken de görünür)', () => {
+    const { sorular, baslangic } = veri.sihirbaz;
+    const html = sihirbazIlkSoru(veri);
+    expect(readFileSync('yardim.html', 'utf8')).toMatch(/<div id="sihirbaz"[^>]*>[\s\S]*<!--@sihirbazIlkSoru-->[\s\S]*<\/div>/);
+    expect(html).toContain(sorular[baslangic].soru);
+    expect(html).toContain('Soru 1');
+    expect(html.match(/data-secenek=/g)).toHaveLength(sorular[baslangic].secenekler.length);
+    expect(html).not.toContain('data-geri'); // ilk soruda "Geri" yok
+    // Sayfadaki JS sonraki soruları aynı fonksiyonla çizer: ilk soru gömülüyle birebir aynı
+    expect(soruHtml(sorular[baslangic], { numara: 1, geri: false })).toBe(html);
   });
 });
 

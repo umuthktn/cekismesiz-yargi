@@ -31,8 +31,11 @@
 
     <main id="icerik" class="py-12 px-4">
         <div class="max-w-2xl mx-auto">
+            <!-- İlk soru build sırasında gömülür (src/render/sihirbaz.js): sayfa açılırken sihirbazın yeri dolu gelir,
+                 alttaki footer kaymaz ve JavaScript kapalıyken de soru okunur. -->
             <div id="sihirbaz" class="bg-white rounded-lg shadow-md p-6 md:p-8" aria-live="polite">
-                <noscript><p>Bu yönlendirme aracı için JavaScript gerekir. Tüm işlemleri <a class="underline" href="prosedurler.html">“Nasıl Yapılır?” sayfasında</a> inceleyebilirsiniz.</p></noscript>
+                <noscript><p class="mb-4 bg-yellow-50 border-l-4 border-yellow-400 p-3 text-sm">Seçeneklerin çalışması için JavaScript gerekir. Tüm işlemleri <a class="underline" href="prosedurler.html">“Nasıl Yapılır?” sayfasında</a> inceleyebilirsiniz.</p></noscript>
+                <!--@sihirbazIlkSoru-->
             </div>
             <p class="text-sm text-gray-600 mt-4 text-center">Bu araç yalnızca yönlendirme yapar; hukuki tavsiye vermez. Cevaplarınız hiçbir yere kaydedilmez.</p>
         </div>

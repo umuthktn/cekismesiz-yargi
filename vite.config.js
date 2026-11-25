@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { altBilgi, hataBildir, ustMenu } from './src/render/kabuk.js';
 import { githubRepoUrl } from './src/data/site.js';
 import { hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
+import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
@@ -25,6 +26,7 @@ function parcaEkle() {
     islemKartlari: () => islemKartlari(veriOku()),
     prosedurMenu: () => prosedurMenu(veriOku()),
     prosedurIcerik: () => prosedurIcerik(veriOku()),
+    sihirbazIlkSoru: () => sihirbazIlkSoru(veriOku()),
   };
   return {
     name: 'parca-ekle',
