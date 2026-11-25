@@ -56,8 +56,9 @@
 
             <div id="dilekce-ozet" class="no-print hidden bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-4 scroll-mt-24" role="alert" tabindex="-1"></div>
 
-            <!-- İndirme ve yazdırma: form doldurulurken ekranın altında sabit kalır, formun sonuna gelince yerine oturur -->
-            <div id="dilekce-eylem" class="no-print sticky bottom-0 z-20 -mx-4 md:mx-0 mb-8 px-4 py-3 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] md:rounded-lg md:border md:shadow-md flex flex-wrap items-center justify-between gap-3">
+            <!-- İndirme ve yazdırma: form doldurulurken ekranın altında sabit kalır, formun sonuna gelince yerine oturur.
+                 "sticky" sınıfı, kullanıcı forma ilk kez girince eklenir (bkz. src/pages/dilekce.js). -->
+            <div id="dilekce-eylem" class="no-print bottom-0 z-20 -mx-4 md:mx-0 mb-8 px-4 py-3 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] md:rounded-lg md:border md:shadow-md flex flex-wrap items-center justify-between gap-3">
                 <p class="text-sm text-gray-700 hidden sm:block"><i class="fas fa-circle-check text-green-700 mr-1" aria-hidden="true"></i>Bilgileri doldurduktan sonra dilekçenizi indirin veya yazdırın.</p>
                 <div class="flex gap-2 w-full sm:w-auto">
                     <button id="yazdir" type="button" class="flex-1 sm:flex-none bg-bakir-700 text-white px-4 py-2.5 rounded hover:bg-bakir-800 transition duration-300"><i class="fas fa-print mr-2" aria-hidden="true"></i>Yazdır</button>

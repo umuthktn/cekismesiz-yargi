@@ -39,7 +39,7 @@ function yerBulHtml({ onek, ozet, ust = '', ilEtiket, ilceEtiket, gorunurEtiket 
         </div>`;
   return `
     <details id="${onek}-bul" class="mt-1 text-sm">
-      <summary class="text-lacivert-600 underline cursor-pointer w-fit">${ozet}</summary>
+      <summary class="text-lacivert-600 underline cursor-pointer w-fit py-1">${ozet}</summary>
       ${ust ? `<p class="mt-2 text-xs text-gray-700">${ust}</p>` : ''}
       <div class="grid grid-cols-2 gap-2 mt-2">${secim(`${onek}-il`, ilEtiket, 'İl seçiniz', false)}${secim(`${onek}-ilce`, ilceEtiket, 'Önce il seçiniz', true)}
       </div>
@@ -186,13 +186,16 @@ function tapuBulKur() {
     yaz: yardimci.yaz,
   });
 }
+// Dokunma alanı: <summary> öğeleri en az 24 px yüksekliğinde (dikey iç boşlukla; WCAG 2.5.8, Lighthouse target-size).
+// display: list-item kalır ki açılır kutunun ▶ işareti görünsün.
+
 /** "Bu alana ne yazmalıyım?": alanın ne olduğu, nereden bulunacağı ve örnek (kapalı başlar; metinler islemler.json'da) */
 function alanYardimiHtml(a) {
   if (!a.aciklama) return '';
   const satir = (baslik, metin) => (metin ? `<p><span class="font-semibold text-gray-800">${baslik}:</span> ${kacis(metin)}</p>` : '');
   return `
     <details class="alan-yardim mt-1 text-xs">
-      <summary class="text-lacivert-600 cursor-pointer w-fit hover:underline"><i class="fas fa-circle-question mr-1" aria-hidden="true"></i>Bu alana ne yazmalıyım?</summary>
+      <summary class="text-lacivert-600 cursor-pointer w-fit py-1.5 hover:underline"><i class="fas fa-circle-question mr-1" aria-hidden="true"></i>Bu alana ne yazmalıyım?</summary>
       <div class="mt-1 bg-lacivert-50 border-l-2 border-lacivert-200 rounded-r px-3 py-2 space-y-1 text-gray-700">
         <p>${kacis(a.aciklama)}</p>
         ${satir('Nereden bulunur', a.nereden)}
@@ -349,6 +352,10 @@ function dilekceKur(islem) {
     if (e.isTrusted) sayfaBilgisi(d, v);
   };
   $('dilekce-form').addEventListener('input', degisti);
+  // Alt düğme çubuğu, kullanıcı forma ilk kez girince ekranın altına yapışır. Sayfa açılırken yapışık olsaydı
+  // ekranın altındaki form alanını kısmen örterdi (dokunma alanı küçülür; Lighthouse target-size). Çubuk akıştaki
+  // yerini korur, yapışma yalnızca kaydırınca görünür; bu yüzden sınıfın eklenmesi sayfayı kaydırmaz.
+  $('dilekce-form').addEventListener('focusin', () => $('dilekce-eylem').classList.add('sticky'), { once: true });
   $('dilekce-form').addEventListener('change', degisti);
   adliyeBulKur();
   tapuBulKur();
