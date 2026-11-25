@@ -86,10 +86,31 @@ export function adliyeKutusu(a, kaynak) {
 }
 
 /**
+ * Seçilen ilçenin tapu müdürlüğü kutusu (TKGM "Bağlı Müdürlükler" listesine göre).
+ * Adres ve telefon burada yazılmaz; TKGM'nin resmî listesine bağlanılır (bkz. scripts/tapu-uret.mjs).
+ */
+export function tapuKutusu(t, kaynak) {
+  if (!t) return '';
+  const baglantiSinif = 'inline-block mt-1 mr-4 text-lacivert-600 underline hover:text-lacivert-900';
+  const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
+  return `
+    <div class="my-3 bg-white border border-gray-200 rounded-md p-3">
+      <p><strong>Başvuracağınız tapu müdürlüğü:</strong> ${kacis(t.ad)} <span class="text-gray-600">(${kacis(t.il)})</span></p>
+      <p class="text-sm text-gray-700 mt-1">Adresi, telefonu ve e-postası TKGM'nin resmî listesinde yer alır. Listede ilçenizin adını arayın.</p>
+      <p>
+        <a href="${kacis(t.liste)}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-landmark mr-1" aria-hidden="true"></i>Resmî liste: ${kacis(t.bolge)}${yeniSekme}</a>
+        <a href="${kacis(haritaLinki(`${t.ad} ${t.il}`))}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-map-marker-alt mr-1" aria-hidden="true"></i>Haritada ara${yeniSekme}</a>
+      </p>
+      <p class="text-xs text-gray-500 mt-1">Kaynak: ${kacis(kaynak?.ad ?? 'TKGM Bağlı Müdürlükler listesi')} (${kacis(kaynak?.tarih ?? '')}). Harita sonucu Google'a aittir; gitmeden önce adresi resmî listeden veya telefonla teyit edin.</p>
+    </div>`;
+}
+
+/**
  * İşlemler sayfasındaki "nereye başvurulur" blokları.
  * {yer}: seçilen "İlçe / İl"; {adliye}: ilçenin bağlı olduğu adliyenin adı (ör. "İstanbul Anadolu").
+ * tapu: { bilgi: tapuBul(...) sonucu, kaynak } (yalnızca "tapu" bloğu olan işlemlerde kullanılır)
  */
-export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null) {
+export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null, tapu = null) {
   const yerDoldur = (s) => s.replaceAll('{yer}', kacis(yer)).replaceAll('{adliye}', kacis(adliye?.ad ?? yer));
   return bloklar
     .map((b) => {
@@ -113,6 +134,8 @@ export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null) {
           return `<p class="mt-2 text-sm text-gray-600">${yerDoldur(b.html)}</p>`;
         case 'adliye':
           return adliyeKutusu(adliye, kaynak);
+        case 'tapu':
+          return tapuKutusu(tapu?.bilgi, tapu?.kaynak);
         default:
           console.warn('Bilinmeyen blok tipi:', b.tip);
           return '';

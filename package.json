@@ -11,7 +11,8 @@
     "veri:il-ilce": "node scripts/il-ilce-uret.mjs",
     "test": "vitest run",
     "veri:adliye": "node scripts/adliye-uret.mjs",
-    "veri:font": "node scripts/font-uret.mjs"
+    "veri:font": "node scripts/font-uret.mjs",
+    "veri:tapu": "node scripts/tapu-uret.mjs"
   },
   "license": "MIT",
   "devDependencies": {

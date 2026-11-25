@@ -169,12 +169,8 @@
           "tip": "baglantilar",
           "baglantilar": [
             {
-              "metin": "Yakındaki noterleri haritada ara",
-              "harita": "{yer} noter"
-            },
-            {
-              "metin": "Türkiye Noterler Birliği",
-              "url": "https://www.tnb.org.tr"
+              "metin": "Noter Bul: Türkiye Noterler Birliği'nin resmî noter arama sayfası (il seçerek arayın)",
+              "url": "https://portal.tnb.org.tr/Sayfalar/Noterbul.aspx"
             }
           ]
         },
@@ -778,13 +774,7 @@
           "html": "<strong>1. Adım – Tapu Müdürlüğü:</strong> Hata basitse ve tapudaki kişinin siz olduğunuz belgelerden açıkça anlaşılıyorsa, taşınmazın bağlı olduğu tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Önce buraya başvurun."
         },
         {
-          "tip": "baglantilar",
-          "baglantilar": [
-            {
-              "metin": "Tapu müdürlüğünü haritada ara",
-              "harita": "{yer} tapu müdürlüğü"
-            }
-          ]
+          "tip": "tapu"
         },
         {
           "tip": "p",

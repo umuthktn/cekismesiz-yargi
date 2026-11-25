@@ -29,6 +29,7 @@ npm test             # Vitest birim testleri (168 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
+npm run veri:tapu    # ilçe → tapu müdürlüğü verisini TKGM ham kaynağından üretir (--indir ile günceller)
 ```
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 
@@ -46,6 +47,9 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
   `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`.
+- `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ("Bağlı Müdürlükler" listesi). Ham kaynak
+  `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici `scripts/tapu-uret.mjs`.
+  Ham listedeki adres/telefonlar sitede gösterilmiyor (bazı kayıtlar hatalı, bkz. PLAN.md).
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı).
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
