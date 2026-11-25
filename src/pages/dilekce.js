@@ -143,6 +143,30 @@ async function fontlariYukle() {
   return fontlar;
 }
 
+/**
+ * Önizlemenin altında, PDF birden fazla sayfa olacaksa kısa bilgi gösterir. Karar PDF motorunun kendisinden
+ * gelir (pdfDuzeni: PDF'i üretmeden aynı dizgiyi ölçer); bu yüzden motor ve yazı tipleri kullanıcı forma
+ * yazmaya başlayınca arka planda iner (ilk açılışı etkilemez; PDF indirilirken yeniden indirilmez).
+ */
+let sayfaZamanlayici = null;
+let sayfaSirasi = 0;
+function sayfaBilgisi(d, degerler) {
+  clearTimeout(sayfaZamanlayici);
+  sayfaZamanlayici = setTimeout(async () => {
+    const sira = ++sayfaSirasi;
+    try {
+      const [{ pdfDuzeni }, f] = await Promise.all([import('../lib/pdf.js'), fontlariYukle()]);
+      const { sayfa } = await pdfDuzeni(dilekceModeli(d, degerler), { ...f, alanlar: d.alanlar, degerler });
+      if (sira !== sayfaSirasi) return; // bu arada yeni bir değişiklik olduysa eski sonucu yazma
+      const bilgi = $('pdf-sayfa-bilgi');
+      bilgi.innerHTML = sayfa > 1 ? `<i class="fas fa-circle-info text-lacivert-600 mr-1" aria-hidden="true"></i>Metin tek sayfaya sığmadığı için PDF ${sayfa} sayfa olacak.` : '';
+      bilgi.classList.toggle('hidden', sayfa < 2);
+    } catch (hata) {
+      console.error(hata); // bilgi gösterilemezse PDF üretimi yine çalışır
+    }
+  }, 500);
+}
+
 async function pdfUret(d, bosForm, degerler) {
   // PDF motoru yalnızca gerektiğinde yüklenir (ilk açılışı yavaşlatmaz)
   const [{ dilekcePdf }, f] = await Promise.all([import('../lib/pdf.js'), fontlariYukle()]);
@@ -194,9 +218,16 @@ function dilekceKur(islem) {
   function onizle() {
     const v = degerler();
     $('dilekce-onizleme').innerHTML = onizlemeHtml(dilekceModeli(d, v), v, etiketler);
+    return v;
   }
-  $('dilekce-form').addEventListener('input', onizle);
-  $('dilekce-form').addEventListener('change', onizle);
+  // Sayfa sayısı yalnızca kullanıcı forma bir şey yazınca hesaplanır; sayfa açılırken otomatik doldurulan
+  // alanlar (adliye, tapu müdürlüğü) PDF motorunu indirtmez
+  const degisti = (e) => {
+    const v = onizle();
+    if (e.isTrusted) sayfaBilgisi(d, v);
+  };
+  $('dilekce-form').addEventListener('input', degisti);
+  $('dilekce-form').addEventListener('change', degisti);
   adliyeBulKur();
   onizle();
 

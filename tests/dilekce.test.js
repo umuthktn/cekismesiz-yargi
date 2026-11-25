@@ -6,7 +6,8 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { describe, expect, it } from 'vitest';
 import veri from '../src/data/islemler.json';
 import { degerleriBicimle, dilekceModeli, parcala } from '../src/lib/dilekce-model.js';
-import { dilekcePdf } from '../src/lib/pdf.js';
+import { ALT_SINIR, DUZENLER, dilekcePdf, pdfDuzeni } from '../src/lib/pdf.js';
+import { gercekciOrnekler } from './dilekce-ornekleri.js';
 
 const fontNormal = readFileSync('src/assets/fonts/LiberationSerif-Regular.ttf');
 const fontKalin = readFileSync('src/assets/fonts/LiberationSerif-Bold.ttf');
@@ -28,13 +29,22 @@ function ornekDegerler(d) {
 async function pdfMetni(bayt) {
   const pdf = await getDocument({ data: new Uint8Array(bayt), useSystemFonts: false, disableFontFace: true }).promise;
   let metin = '';
+  const sayfalar = [];
+  const puntolar = []; // sayfa numarası dışındaki her metin parçasının yazı boyu
   for (let i = 1; i <= pdf.numPages; i++) {
     const sayfa = await pdf.getPage(i);
     const icerik = await sayfa.getTextContent();
-    metin += icerik.items.map((x) => x.str + (x.hasEOL ? '\n' : '')).join('') + '\n';
+    const s = icerik.items.map((x) => x.str + (x.hasEOL ? '\n' : '')).join('') + '\n';
+    sayfalar.push(s.replace(/[ \t]+/g, ' '));
+    metin += s;
+    for (const x of icerik.items) if (x.str.trim() && !/^Sayfa \d+ \/ \d+$/.test(x.str)) puntolar.push(Math.hypot(x.transform[0], x.transform[1]));
   }
-  return { metin: metin.replace(/[ \t]+/g, ' '), sayfa: pdf.numPages };
+  return { metin: metin.replace(/[ \t]+/g, ' '), sayfa: pdf.numPages, sayfalar, enKucukPunto: Math.min(...puntolar) };
 }
+
+const pdfUret = (d, degerler, bosForm = false) =>
+  dilekcePdf(dilekceModeli(d, bosForm ? {} : degerler, { bugun, bosForm }), { fontNormal, fontKalin, alanlar: d.alanlar, degerler, bosForm, baslik: d.baslik });
+const BOLUMLER = ['KONU', 'AÇIKLAMALAR', 'DELİLLER', 'HUKUKİ NEDENLER', 'SONUÇ VE İSTEM', 'EKLER'];
 
 describe('parcala', () => {
   it('şablonu metin ve alan parçalarına ayırır', () => {
@@ -78,7 +88,7 @@ describe.each(veri.islemler.map((i) => [i.id, i]))('%s dilekçe PDF', (_, islem)
     const { metin, sayfa } = await pdfMetni(bayt);
     expect(sayfa).toBeLessThanOrEqual(3);
     expect(metin).toContain(`ŞİŞLİ NÖBETÇİ ${d.mahkeme} MAHKEMESİ'NE`);
-    for (const bolum of ['KONU', 'AÇIKLAMALAR', 'DELİLLER', 'HUKUKİ NEDENLER', 'SONUÇ VE İSTEM', 'EKLER']) expect(metin, bolum).toContain(bolum);
+    for (const bolum of BOLUMLER) expect(metin, bolum).toContain(bolum);
     expect(metin).toContain(d.taraf);
     expect(metin).toContain('çğıöşü ÇĞİÖŞÜ');
     expect(metin).toContain('20.11.2026');
@@ -97,6 +107,59 @@ describe.each(veri.islemler.map((i) => [i.id, i]))('%s dilekçe PDF', (_, islem)
     // Türkçe karakter yazılabiliyor mu: alanı doldurup kaydet
     form.getTextField('adSoyad').setText('Çağrı Işıl Öğüt');
     expect(form.getTextField('adSoyad').getText()).toBe('Çağrı Işıl Öğüt');
+  });
+});
+
+describe('PDF otomatik sığdırma', () => {
+  it('hiçbir düzen alt sınırların altına inmez: yazı 11 pt, satır aralığı 14 pt, kenar 2 cm; ilk düzen normal düzendir', () => {
+    expect(DUZENLER[0]).toMatchObject({ punto: 12, satir: 18, bosluk: 1 });
+    expect(DUZENLER[0].kenar).toBeCloseTo(70.87, 1);
+    expect(ALT_SINIR).toMatchObject({ punto: 11, satir: 14 });
+    expect(ALT_SINIR.kenar).toBeCloseTo(56.69, 1);
+    for (const d of DUZENLER) {
+      expect(d.punto, d.ad).toBeGreaterThanOrEqual(ALT_SINIR.punto);
+      expect(d.satir, d.ad).toBeGreaterThanOrEqual(ALT_SINIR.satir);
+      expect(d.kenar, d.ad).toBeGreaterThanOrEqual(ALT_SINIR.kenar - 0.01);
+    }
+    // Sıkılaşma sırası: satır aralığı ve yazı boyu hiçbir adımda büyümez
+    for (let i = 1; i < DUZENLER.length; i++) {
+      expect(DUZENLER[i].satir).toBeLessThanOrEqual(DUZENLER[i - 1].satir);
+      expect(DUZENLER[i].punto).toBeLessThanOrEqual(DUZENLER[i - 1].punto);
+    }
+  });
+
+  describe.each(veri.islemler.map((i) => [i.id, i]))('%s', (id, islem) => {
+    const d = islem.dilekce;
+    it('gerçekçi uzunlukta bilgilerle doldurulan dilekçe tek sayfa; yazı 11 pt altına inmiyor', async () => {
+      const degerler = degerleriBicimle(d, gercekciOrnekler[id]);
+      const { sayfa, metin, enKucukPunto } = await pdfMetni(await pdfUret(d, degerler));
+      expect(sayfa).toBe(1);
+      for (const bolum of BOLUMLER) expect(metin, bolum).toContain(bolum);
+      expect(enKucukPunto).toBeGreaterThanOrEqual(11 - 0.01);
+      // Önizlemedeki sayfa bilgisi PDF ile aynı kararı verir
+      expect((await pdfDuzeni(dilekceModeli(d, degerler, { bugun }), { fontNormal, fontKalin, alanlar: d.alanlar, degerler })).sayfa).toBe(1);
+    });
+    it('boş form tek sayfa; yazı 11 pt altına inmiyor', async () => {
+      const { sayfa, enKucukPunto } = await pdfMetni(await pdfUret(d, {}, true));
+      expect(sayfa).toBe(1);
+      expect(enKucukPunto).toBeGreaterThanOrEqual(11 - 0.01);
+    });
+  });
+
+  it('çok uzun açıklamalı dilekçe normal düzenle iki sayfa; bütün bölümler var, sonuç-imza-ekler aynı sayfada', async () => {
+    const d = veri.islemler.find((i) => i.id === 'isim').dilekce;
+    const degerler = degerleriBicimle(d, { ...gercekciOrnekler.isim, hakliSebep: gercekciOrnekler.isim.hakliSebep.repeat(10) });
+    const bayt = await pdfUret(d, degerler);
+    const { sayfa, metin, sayfalar, enKucukPunto } = await pdfMetni(bayt);
+    expect(sayfa).toBe(2);
+    expect(metin).toContain('Sayfa 2 / 2');
+    for (const bolum of BOLUMLER) expect(metin, bolum).toContain(bolum);
+    // Çok sayfalıda normal düzen (12 pt) kullanılır
+    expect(enKucukPunto).toBeCloseTo(12, 1);
+    // Son sayfa yalnızca eklerden oluşmaz: sonuç ve istem, imza ve ekler birlikte
+    for (const parca of ['SONUÇ VE İSTEM', 'İmza', 'EKLER']) expect(sayfalar[1], parca).toContain(parca);
+    const duzen = await pdfDuzeni(dilekceModeli(d, degerler, { bugun }), { fontNormal, fontKalin, alanlar: d.alanlar, degerler });
+    expect(duzen).toMatchObject({ sayfa: 2, duzen: { ad: 'normal' } });
   });
 });
 
