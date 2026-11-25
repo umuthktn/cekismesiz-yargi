@@ -25,7 +25,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (181 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (195 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -47,9 +47,11 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
   `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`.
-- `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ("Bağlı Müdürlükler" listesi). Ham kaynak
-  `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici `scripts/tapu-uret.mjs`.
-  Ham listedeki adres/telefonlar sitede gösterilmiyor (bazı kayıtlar hatalı, bkz. PLAN.md).
+- `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün adres/telefon/e-postası.
+  Ham kaynak `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici
+  `scripts/tapu-uret.mjs`. Ham listede şüpheli görünen alanlar (ortak telefon, hatalı e-posta, yanlış il)
+  veride `null` yazılır ve sitede gizlenir; kurallar `supheliAlanlar` fonksiyonunda. İşlemler sayfası bu
+  dosyayı yalnızca tapu işlemi açılınca yükler (~120 KB).
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı).
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
@@ -75,14 +77,11 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
-1. Tapu kutusunda adres/telefon gösterilsin mi? (Umut'un kararı bekleniyor.) TKGM ham listesinde
-   veri var ama 40 müdürlük (Bingöl, Elazığ, Malatya, Tunceli) aynı telefonu paylaşıyor ve birkaç kayıtta
-   il/adres hatalı. Şu an kutuda müdürlük adı + TKGM'nin resmî listesi var.
-2. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
-3. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
+1. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
+2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
-4. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
-5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
-6. Site genelinde Lighthouse (yerel, mobil) 90–92: kalan gecikme ortak CSS ve Font Awesome yazı tipinden
+3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, dilekçelerin avukat kontrolü.
+4. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
+5. Site genelinde Lighthouse (yerel, mobil) 90–92: kalan gecikme ortak CSS ve Font Awesome yazı tipinden
    (155 KB). İstenirse ikon alt kümesi çıkarılabilir.
-7. **Faz 4 (deploy) yalnızca Umut isteyince.**
+6. **Faz 4 (deploy) yalnızca Umut isteyince.**

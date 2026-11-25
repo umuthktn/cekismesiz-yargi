@@ -133,7 +133,13 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **İşlemler kartları sıkılaştı (25 Kasım 2026):** telefonda yatay kart; 375 px'te 7 kartın yüksekliği 2728 → 1266 px
 - [x] **Menü isimleri (25 Kasım 2026):** "Prosedürler" → "Nasıl Yapılır?", "İşlemler" → "Başvuru ve Dilekçe" (dosya adları ve URL'ler aynı)
 - [x] **Tapu ve noter bağlantıları (25 Kasım 2026):** noter → TNB resmî "Noter Bul" sayfası; tapu → ilçenin tapu müdürlüğü + TKGM'nin resmî "Bağlı Müdürlükler" listesi (973 ilçe, `scripts/tapu-uret.mjs`, `tests/tapu.test.js`)
-- [ ] Tapu kutusunda adres/telefon gösterilsin mi? (karar Umut'ta) TKGM ham listesinde (`scripts/kaynak/tkgm-tapu-mudurlukleri.json`) 973 müdürlüğün hepsinde adres, telefon ve e-posta var, ancak: Bingöl, Elazığ, Malatya ve Tunceli'deki 40 müdürlük aynı telefonu ("(424) 2801204-2801205") paylaşıyor; Hekimhan ve Karlıova'nın ili "ELAZIĞ" girilmiş; Burdur/Kemer kaydının adresi ve e-postası Burdur merkezle aynı; 96 kaydın adresi yalnızca "Hükümet Konağı"
+- [x] **Tapu kutusunda adres/telefon/e-posta (25 Kasım 2026, Umut'un kararıyla: şüphelileri gizleyerek göster).** TKGM ham listesinde 973 müdürlüğün hepsinde adres, telefon ve e-posta var. Gizleme kuralları yalnızca listenin kendi içindeki çelişkilere bakar (`scripts/tapu-uret.mjs` → `supheliAlanlar`):
+  - Telefon: aynı numara farklı illerde veya 3+ kayıtta geçiyorsa (Bingöl, Elazığ, Malatya ve Tunceli'deki 40 müdürlükte ortak "(424) 2801204-2801205"); alan kodunu o ildeki başka hiçbir kayıt kullanmıyorsa (Tokat/Sulusaray'da Sivas kodu 346)
+  - E-posta: "…@tkgm.gov.tr" biçiminde değilse (hotmail/windowslive adresleri, sonuna "yazdır" eklenmiş, yarım veya Türkçe karakterli adresler) ya da iki kayıtta ortaksa (Burdur–Kemer, Çerkezköy–Kapaklı)
+  - Adres ve telefon: kaydın il alanı hatalıysa (Hekimhan ve Karlıova'da "ELAZIĞ")
+  - Sonuç: 973 müdürlükte 41 telefon, 16 e-posta, 2 adres gizlendi. Gizlenen alan varsa kutuda resmî listeye yönlendiren not çıkar
+  - Düzeltme: ilk raporda "Burdur/Kemer kaydının adresi de Burdur merkezle aynı" denmişti; yanlıştı, yalnızca e-postası aynı
+  - Aynı binadaki iki müdürlüğün ortak telefonu gizlenmez (Denizli: Merkezefendi–Pamukkale, Eskişehir: Odunpazarı–Tepebaşı). 96 kaydın adresi yalnızca "Hükümet Konağı"; TKGM'deki gibi gösteriliyor
 - [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
 - [x] **Adliye eşlemesi (21 Kasım 2026):** 973 ilçenin hepsi HSK Adli Yargı Rehberi'ne (21.10.2026) göre bağlı olduğu faal adliyeye eşlendi; kapanmış/birleştirilmiş adliyelere giden harita linkleri kaldırıldı. Kaynak dosyalar `scripts/kaynak/`, üretici `scripts/adliye-uret.mjs`, test `tests/adliye.test.js`
 - [x] Dilekçede "Adliyemi bilmiyorum, ilçeme göre bul"; işlemler penceresinden gelince adliye alanı dolu gelir

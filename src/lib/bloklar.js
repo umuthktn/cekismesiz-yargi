@@ -85,23 +85,37 @@ export function adliyeKutusu(a, kaynak) {
     </div>`;
 }
 
+const ALAN_ADI = { adres: 'adresi', telefon: 'telefonu', ePosta: 'e-postası' };
+
+/** ['adresi', 'telefonu', 'e-postası'] → "adresi, telefonu ve e-postası" */
+const veIleBagla = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} ve ${l.at(-1)}` : (l[0] ?? ''));
+
 /**
  * Seçilen ilçenin tapu müdürlüğü kutusu (TKGM "Bağlı Müdürlükler" listesine göre).
- * Adres ve telefon burada yazılmaz; TKGM'nin resmî listesine bağlanılır (bkz. scripts/tapu-uret.mjs).
+ * Ham listede şüpheli görünen alanlar gösterilmez; yerine resmî listeye yönlendiren bir not çıkar
+ * (kurallar: scripts/tapu-uret.mjs → supheliAlanlar).
  */
 export function tapuKutusu(t, kaynak) {
   if (!t) return '';
   const baglantiSinif = 'inline-block mt-1 mr-4 text-lacivert-600 underline hover:text-lacivert-900';
   const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
+  const satir = (etiket, deger) => (deger ? `<dt class="text-gray-600">${etiket}</dt><dd class="min-w-0 break-words">${deger}</dd>` : '');
+  const bilgiler = [
+    satir('Adres', t.adres && kacis(t.adres)),
+    satir('Telefon', t.telefon && kacis(t.telefon)),
+    satir('E-posta', t.ePosta && `<a href="mailto:${kacis(t.ePosta)}" class="text-lacivert-600 underline hover:text-lacivert-900">${kacis(t.ePosta)}</a>`),
+  ].join('');
+  const gizli = veIleBagla(t.gizlenen.map((a) => ALAN_ADI[a]));
   return `
     <div class="my-3 bg-white border border-gray-200 rounded-md p-3">
       <p><strong>Başvuracağınız tapu müdürlüğü:</strong> ${kacis(t.ad)} <span class="text-gray-600">(${kacis(t.il)})</span></p>
-      <p class="text-sm text-gray-700 mt-1">Adresi, telefonu ve e-postası TKGM'nin resmî listesinde yer alır. Listede ilçenizin adını arayın.</p>
+      ${bilgiler ? `<dl class="mt-2 text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">${bilgiler}</dl>` : ''}
+      ${gizli ? `<p class="text-sm text-gray-700 mt-2"><i class="fas fa-circle-info text-lacivert-600 mr-1" aria-hidden="true"></i>Bu müdürlüğün ${gizli} TKGM listesinde tutarsız göründüğü için burada gösterilmiyor. Güncel bilgiyi resmî listeden alın.</p>` : ''}
       <p>
         <a href="${kacis(t.liste)}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-landmark mr-1" aria-hidden="true"></i>Resmî liste: ${kacis(t.bolge)}${yeniSekme}</a>
         <a href="${kacis(haritaLinki(`${t.ad} ${t.il}`))}" target="_blank" rel="noopener noreferrer" class="${baglantiSinif}"><i class="fas fa-map-marker-alt mr-1" aria-hidden="true"></i>Haritada ara${yeniSekme}</a>
       </p>
-      <p class="text-xs text-gray-500 mt-1">Kaynak: ${kacis(kaynak?.ad ?? 'TKGM Bağlı Müdürlükler listesi')} (${kacis(kaynak?.tarih ?? '')}). Harita sonucu Google'a aittir; gitmeden önce adresi resmî listeden veya telefonla teyit edin.</p>
+      <p class="text-xs text-gray-500 mt-1">Kaynak: ${kacis(kaynak?.ad ?? 'TKGM Bağlı Müdürlükler listesi')} (${kacis(kaynak?.tarih ?? '')}). Bilgiler TKGM'nin yayımladığı gibidir; harita sonucu Google'a aittir. Gitmeden önce telefonla teyit edin.</p>
     </div>`;
 }
 

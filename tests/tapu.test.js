@@ -33,12 +33,12 @@ describe('İlçe → tapu müdürlüğü (TKGM Bağlı Müdürlükler listesi)',
     expect(uret().veri).toEqual(tapu);
   });
 
-  it('81 ilin her biri bir bölge müdürlüğüne bağlı', () => {
+  it('81 ilin her biri bir bölge müdürlüğüne, her ilçesi bir iletişim kaydına bağlı', () => {
     for (const il of iller) {
       const b = tapu.iller[il.plaka];
-      expect(b, il.ad).toBeTruthy();
-      expect(b[0], il.ad).toMatch(/Bölge Müdürlüğü$/);
-      expect(b[1], il.ad).toMatch(/^[a-z-]+-bm$/);
+      expect(b?.bolge[0], il.ad).toMatch(/Bölge Müdürlüğü$/);
+      expect(b.bolge[1], il.ad).toMatch(/^[a-z-]+-bm$/);
+      expect(Object.keys(b.ilceler).sort(), il.ad).toEqual([...il.ilceler].sort());
     }
   });
 
@@ -54,13 +54,62 @@ describe('İlçe → tapu müdürlüğü (TKGM Bağlı Müdürlükler listesi)',
     expect(t.ad).toBe(ad);
     expect(t.liste).toBe(`https://www.tkgm.gov.tr/${slug}/bagli-mudurlukler`);
   });
+});
 
-  it('kutu: müdürlük adı, resmî liste bağlantısı ve kaynak notu; adres/telefon yazılmaz', () => {
-    const html = tapuKutusu(bul('Ankara', 'Akyurt'), tapu.kaynak);
-    expect(html).toContain('Akyurt Tapu Müdürlüğü');
-    expect(html).toContain('href="https://www.tkgm.gov.tr/ankara-bm/bagli-mudurlukler"');
-    expect(html).toContain(`Kaynak: TKGM Bağlı Müdürlükler listesi (${tapu.kaynak.tarih})`);
-    expect(html).not.toMatch(/Tel|312 551/);
+describe('Tapu müdürlüğü iletişim bilgisi: şüpheli alanlar gizlenir', () => {
+  it('sorunsuz kayıt: adres, telefon ve e-posta TKGM listesindeki gibi', () => {
+    expect(bul('Ankara', 'Akyurt')).toMatchObject({ adres: 'Hükümet Konağı', telefon: '312 551 2756', ePosta: 'akyurt-tsm@tkgm.gov.tr', gizlenen: [] });
+  });
+
+  it.each([
+    ['Malatya', 'Akçadağ', ['telefon']], // 40 müdürlükte ortak "(424) 2801204-2801205"
+    ['Tunceli', 'Pertek', ['telefon']],
+    ['Malatya', 'Hekimhan', ['adres', 'telefon']], // TKGM'de il alanı "ELAZIĞ"
+    ['Bingöl', 'Karlıova', ['adres', 'telefon']],
+    ['Tokat', 'Sulusaray', ['telefon']], // alan kodu (346) Tokat'taki başka hiçbir kayıtta yok
+    ['Burdur', 'Kemer', ['ePosta']], // burdur-tsm@ iki kayıtta ortak
+    ['Burdur', 'Merkez', ['ePosta']],
+    ['Tekirdağ', 'Kapaklı', ['ePosta']], // cerkezkoy-tsm@ iki kayıtta ortak
+    ['Yozgat', 'Boğazlıyan', ['ePosta']], // sonuna "yazdır" eklenmiş
+    ['Konya', 'Bozkır', ['ePosta']], // tkgm.gov.tr dışı adres
+    ['Kahramanmaraş', 'Onikişubat', ['ePosta']], // Türkçe karakterli adres
+  ])('%s / %s: gizlenen %j', (il, ilce, gizlenen) => {
+    const t = bul(il, ilce);
+    expect(t.gizlenen).toEqual(gizlenen);
+    for (const a of gizlenen) expect(t[a]).toBeNull();
+  });
+
+  it('aynı binadaki iki müdürlüğün ortak telefonu gizlenmez (Denizli: Merkezefendi ve Pamukkale)', () => {
+    expect(bul('Denizli', 'Pamukkale').telefon).toBe('0258 280 1648');
+    expect(bul('Denizli', 'Merkezefendi').telefon).toBe('0258 280 1648');
+  });
+
+  it('gösterilen hiçbir telefon farklı illerde geçmiyor; gösterilen e-postalar biçimce doğru ve tekil', () => {
+    const telefonIlleri = new Map();
+    const epostalar = [];
+    for (const il of iller)
+      for (const [, telefon, ePosta] of Object.values(tapu.iller[il.plaka].ilceler)) {
+        if (telefon) telefonIlleri.set(telefon, new Set([...(telefonIlleri.get(telefon) ?? []), il.ad]));
+        if (ePosta) epostalar.push(ePosta);
+      }
+    for (const [telefon, iller_] of telefonIlleri) expect(iller_.size, telefon).toBe(1);
+    for (const e of epostalar) expect(e).toMatch(/^[a-z0-9._-]+@tkgm\.gov\.tr$/i);
+    expect(new Set(epostalar).size).toBe(epostalar.length);
+  });
+
+  it('kutu: bilgiler ve kaynak notu; gizlenen alan için resmî listeye yönlendiren not', () => {
+    const tam = tapuKutusu(bul('Ankara', 'Akyurt'), tapu.kaynak);
+    expect(tam).toContain('Akyurt Tapu Müdürlüğü');
+    expect(tam).toContain('312 551 2756');
+    expect(tam).toContain('href="mailto:akyurt-tsm@tkgm.gov.tr"');
+    expect(tam).toContain('href="https://www.tkgm.gov.tr/ankara-bm/bagli-mudurlukler"');
+    expect(tam).toContain(`Kaynak: TKGM Bağlı Müdürlükler listesi (${tapu.kaynak.tarih})`);
+    expect(tam).not.toContain('tutarsız');
+
+    const eksik = tapuKutusu(bul('Malatya', 'Hekimhan'), tapu.kaynak);
+    expect(eksik).toContain('Bu müdürlüğün adresi ve telefonu TKGM listesinde tutarsız göründüğü için');
+    expect(eksik).not.toContain('2801204');
+    expect(eksik).toContain('hekimhan-tsm@tkgm.gov.tr');
   });
 
   it('"tapu" bloğu yalnızca tapu bilgisi verilince kutu üretir', () => {

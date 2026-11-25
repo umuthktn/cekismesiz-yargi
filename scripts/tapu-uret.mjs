@@ -5,10 +5,9 @@
 // Bu sayfalar her müdürlüğün adını, ilini, adresini, telefonunu ve e-postasını yayımlar.
 // Ham liste olduğu gibi scripts/kaynak/tkgm-tapu-mudurlukleri.json dosyasında saklanır.
 //
-// Sitede gösterilen: ilçenin tapu müdürlüğünün adı ve ilin bağlı olduğu bölge müdürlüğünün resmî listesi
-// (o listede her müdürlüğün adresi, telefonu ve e-postası var).
-// Adres ve telefon şimdilik sitede gösterilmiyor: ham listede bazı kayıtlar hatalı (ör. Bingöl, Elazığ, Malatya
-// ve Tunceli'deki 40 müdürlük aynı telefonu paylaşıyor). Ayrıntı: PLAN.md.
+// Sitede gösterilen: ilçenin tapu müdürlüğü (ad, adres, telefon, e-posta) ve ilin bağlı olduğu bölge
+// müdürlüğünün resmî listesi. Ham listede bazı kayıtlar hatalı olduğu için şüpheli alanlar gizlenir
+// (bkz. supheliAlanlar). Kurallar yalnızca listenin kendi içindeki çelişkilere bakar; dışarıdan bilgi eklenmez.
 //
 // Kullanım:
 //   node scripts/tapu-uret.mjs --indir   TKGM'den güncel listeyi indirir → scripts/kaynak/tkgm-tapu-mudurlukleri.json
@@ -106,11 +105,52 @@ function adKoku(k) {
   return anahtar(parcalar.length > 1 ? parcalar.filter((p) => anahtar(p) !== anahtar(k.il)).join('/') : parcalar[0]);
 }
 
+const rakamlar = (t) => t.replace(/\D/g, '').replace(/^0+/, '');
+const EPOSTA = /^[a-z0-9._-]+@tkgm\.gov\.tr$/i;
+
+/**
+ * Şüpheli alanlar: Map(kayıt → Set('adres' | 'telefon' | 'ePosta')).
+ * eslesme: Map(kayıt → { il: eşlendiği ilin adı, ilDuzeltildi: TKGM'deki il alanı farklı mı })
+ *  - telefon: aynı numara farklı illerdeki kayıtlarda veya 3+ kayıtta geçiyor (ortak/yer tutucu numara)
+ *  - telefon: alan kodunu aynı ildeki başka hiçbir kayıt kullanmıyor ya da numara 10 haneden kısa
+ *  - ePosta: "…@tkgm.gov.tr" biçiminde değil ya da başka bir kayıtla aynı
+ *  - adres + telefon: kaydın il alanı hatalı girilmiş (ilçe başka ile ait)
+ *  - boş alan da gösterilmez
+ */
+export function supheliAlanlar(kayitlar, eslesme) {
+  const supheli = new Map(kayitlar.map((k) => [k, new Set()]));
+  const isaretle = (k, ...alanlar) => alanlar.forEach((a) => supheli.get(k).add(a));
+  const grupla = (anahtarFn) => {
+    const g = new Map();
+    for (const k of kayitlar) g.set(anahtarFn(k), [...(g.get(anahtarFn(k)) ?? []), k]);
+    return g;
+  };
+  const ilAdi = (k) => eslesme.get(k)?.il ?? k.il;
+
+  for (const grup of grupla((k) => rakamlar(k.telefon)).values()) {
+    if (grup.length >= 3 || new Set(grup.map(ilAdi)).size > 1) grup.forEach((k) => isaretle(k, 'telefon'));
+  }
+  const ilKodlari = grupla((k) => `${ilAdi(k)}|${rakamlar(k.telefon).slice(0, 3)}`);
+  for (const k of kayitlar) {
+    const t = rakamlar(k.telefon);
+    if (t.length < 10 || ilKodlari.get(`${ilAdi(k)}|${t.slice(0, 3)}`).length < 2) isaretle(k, 'telefon');
+  }
+  for (const grup of grupla((k) => k.ePosta.toLowerCase()).values()) {
+    if (grup.length > 1) grup.forEach((k) => isaretle(k, 'ePosta'));
+  }
+  for (const k of kayitlar) {
+    if (!EPOSTA.test(k.ePosta)) isaretle(k, 'ePosta');
+    if (eslesme.get(k)?.ilDuzeltildi) isaretle(k, 'adres', 'telefon');
+    for (const alan of ['adres', 'telefon', 'ePosta']) if (!k[alan]) isaretle(k, alan);
+  }
+  return supheli;
+}
+
 /**
  * Ham kaynaktaki tapu müdürlüklerini il-ilçe listesindeki ilçelere eşler.
  * Her ilçenin TKGM listesinde tam olarak bir tapu müdürlüğü olmalı; yoksa "eslesmeyen" listesine düşer.
- * Sonuç (sitede kullanılan): her il için bağlı olduğu bölge müdürlüğü → [ad, sayfa kısa adı].
- * İlçenin müdürlüğü sitede "{İlçe} Tapu Müdürlüğü" olarak gösterilir (Merkez ilçede il adıyla).
+ * Sonuç: iller[plaka] = { bolge: [bölge müdürlüğü adı, sayfa kısa adı], ilceler: { İlçe: [adres, telefon, ePosta] } }
+ * Şüpheli alanlar null yazılır. İlçenin müdürlüğü sitede "{İlçe} Tapu Müdürlüğü" olarak gösterilir.
  */
 export function uret() {
   const ham = JSON.parse(readFileSync(resolve(kok, HAM), 'utf8'));
@@ -121,11 +161,12 @@ export function uret() {
     const a = `${anahtar(k.il)}|${adKoku(k)}`;
     dizin.set(a, [...(dizin.get(a) ?? []), k]);
   }
-  const kullanilan = new Set();
+  const eslesme = new Map(); // kayıt → { il, ilDuzeltildi }
+  const ilceKaydi = []; // [plaka, ilçe, kayıt]
   const eslesmeyen = [];
-  const sonuc = {};
+  const bolgeler = {};
   for (const { plaka, ad: ilAd, ilceler } of iller) {
-    const bolgeler = new Map();
+    const ildeki = new Map();
     for (const ilceAd of ilceler) {
       const [aranIl, aranAd] = ESANLAM[`${ilAd}/${ilceAd}`] ?? [ilAd, ilceAd === 'Merkez' ? ilAd : ilceAd];
       const bulunan = dizin.get(`${anahtar(aranIl)}|${anahtar(aranAd)}`) ?? [];
@@ -134,23 +175,39 @@ export function uret() {
         continue;
       }
       const k = bulunan[0];
-      kullanilan.add(k);
-      const slug = new URL(k.sayfa).pathname.split('/')[1];
-      bolgeler.set(slug, k.bolge);
+      eslesme.set(k, { il: ilAd, ilDuzeltildi: anahtar(k.il) !== anahtar(ilAd) });
+      ilceKaydi.push([plaka, ilceAd, k]);
+      ildeki.set(new URL(k.sayfa).pathname.split('/')[1], k.bolge);
     }
-    if (bolgeler.size !== 1) eslesmeyen.push(`${ilAd}: ${bolgeler.size} bölge müdürlüğü`);
-    const [[slug, bolge] = []] = bolgeler;
-    sonuc[plaka] = [bolge, slug];
+    if (ildeki.size !== 1) eslesmeyen.push(`${ilAd}: ${ildeki.size} bölge müdürlüğü`);
+    const [[slug, bolge] = []] = ildeki;
+    bolgeler[plaka] = [bolge, slug];
   }
-  const artan = ham.kayitlar.filter((k) => !kullanilan.has(k)).map((k) => `${k.il}/${k.ad}`);
+
+  const supheli = supheliAlanlar(ham.kayitlar, eslesme);
+  const sonuc = Object.fromEntries(Object.entries(bolgeler).map(([plaka, bolge]) => [plaka, { bolge, ilceler: {} }]));
+  const gizlenen = { adres: 0, telefon: 0, ePosta: 0 };
+  for (const [plaka, ilce, k] of ilceKaydi) {
+    const s = supheli.get(k);
+    s.forEach((a) => gizlenen[a]++);
+    sonuc[plaka].ilceler[ilce] = ['adres', 'telefon', 'ePosta'].map((a) => (s.has(a) ? null : k[a]));
+  }
+  const artan = ham.kayitlar.filter((k) => !eslesme.has(k)).map((k) => `${k.il}/${k.ad}`);
   const { url, tarih } = ham.kaynak;
-  return { veri: { kaynak: { ad: 'TKGM Bağlı Müdürlükler listesi', url, tarih }, iller: sonuc }, eslesmeyen, artan, kayitSayisi: ham.kayitlar.length, ilceSayisi: kullanilan.size };
+  return {
+    veri: { kaynak: { ad: 'TKGM Bağlı Müdürlükler listesi', url, tarih }, iller: sonuc },
+    eslesmeyen,
+    artan,
+    gizlenen,
+    kayitSayisi: ham.kayitlar.length,
+    ilceSayisi: eslesme.size,
+  };
 }
 
 if (process.argv[1]?.endsWith('tapu-uret.mjs')) {
   if (process.argv.includes('--indir')) await indir();
   else {
-    const { veri, eslesmeyen, artan, kayitSayisi, ilceSayisi } = uret();
+    const { veri, eslesmeyen, artan, gizlenen, kayitSayisi, ilceSayisi } = uret();
     if (eslesmeyen.length || artan.length) {
       if (eslesmeyen.length) console.error(`Eşleşmeyenler:\n${eslesmeyen.join('\n')}`);
       if (artan.length) console.error(`Hiçbir ilçeye eşlenmeyen müdürlükler:\n${artan.join('\n')}`);
@@ -158,5 +215,6 @@ if (process.argv[1]?.endsWith('tapu-uret.mjs')) {
     }
     writeFileSync(resolve(kok, 'src/data/tapu-mudurlukleri.json'), JSON.stringify(veri) + '\n');
     console.log(`Ham kayıt: ${kayitSayisi}, eşlenen ilçe: ${ilceSayisi}, il: ${Object.keys(veri.iller).length}`);
+    console.log(`Şüpheli olduğu için gizlenen: ${gizlenen.adres} adres, ${gizlenen.telefon} telefon, ${gizlenen.ePosta} e-posta`);
   }
 }
