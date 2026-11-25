@@ -4,7 +4,7 @@ import iller from '../src/data/il-ilce.json';
 import tapu from '../src/data/tapu-mudurlukleri.json';
 import veri from '../src/data/islemler.json';
 import { tapuAdiDogrula, tapuBul } from '../src/lib/tapu.js';
-import { basvuruBloklari, tapuKutusu } from '../src/lib/bloklar.js';
+import { basvuruBloklari, ePostaHtml, tapuKutusu } from '../src/lib/bloklar.js';
 import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 import { degerleriBicimle, dilekceModeli } from '../src/lib/dilekce-model.js';
 import { dilekcePdf } from '../src/lib/pdf.js';
@@ -119,6 +119,13 @@ describe('Tapu müdürlüğü iletişim bilgisi: şüpheli alanlar gizlenir', ()
     expect(eksik).toContain('Bu müdürlüğün adresi ve telefonu TKGM listesinde tutarsız göründüğü için');
     expect(eksik).not.toContain('2801204');
     expect(eksik).toContain('hekimhan-tsm@tkgm.gov.tr');
+  });
+
+  it('e-posta dar ekranda kelimenin ortasından bölünmez: yalnızca @ işaretinden bölünebilir', () => {
+    expect(ePostaHtml('hayrat-tsm@tkgm.gov.tr')).toBe('<span class="whitespace-nowrap">hayrat-tsm</span><wbr><span class="whitespace-nowrap">@tkgm.gov.tr</span>');
+    const kutu = tapuKutusu(bul('Trabzon', 'Hayrat'), tapu.kaynak);
+    expect(kutu).toContain('href="mailto:hayrat-tsm@tkgm.gov.tr"');
+    expect(kutu.match(/<dd[^>]*>(?:(?!<\/dd>).)*mailto:/s)[0]).not.toContain('break-words');
   });
 
   it('"tapu" bloğu yalnızca tapu bilgisi verilince kutu üretir', () => {

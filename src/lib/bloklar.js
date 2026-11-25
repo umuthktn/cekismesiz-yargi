@@ -91,6 +91,16 @@ const ALAN_ADI = { adres: 'adresi', telefon: 'telefonu', ePosta: 'e-postası' };
 const veIleBagla = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} ve ${l.at(-1)}` : (l[0] ?? ''));
 
 /**
+ * E-posta adresi dar ekranda kelimenin ortasından ("hayrat-" / "tsm@...") bölünmesin: adres ya tek satırda kalır
+ * ya da yalnızca @ işaretinden bölünür (@ ve alan adı alt satıra geçer).
+ */
+export function ePostaHtml(ePosta) {
+  const i = ePosta.lastIndexOf('@');
+  if (i < 1) return `<span class="whitespace-nowrap">${kacis(ePosta)}</span>`;
+  return `<span class="whitespace-nowrap">${kacis(ePosta.slice(0, i))}</span><wbr><span class="whitespace-nowrap">${kacis(ePosta.slice(i))}</span>`;
+}
+
+/**
  * Seçilen ilçenin tapu müdürlüğü kutusu (TKGM "Bağlı Müdürlükler" listesine göre).
  * Ham listede şüpheli görünen alanlar gösterilmez; yerine resmî listeye yönlendiren bir not çıkar
  * (kurallar: scripts/tapu-uret.mjs → supheliAlanlar).
@@ -99,11 +109,11 @@ export function tapuKutusu(t, kaynak) {
   if (!t) return '';
   const baglantiSinif = 'inline-block mt-1 mr-4 text-lacivert-600 underline hover:text-lacivert-900';
   const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
-  const satir = (etiket, deger) => (deger ? `<dt class="text-gray-600">${etiket}</dt><dd class="min-w-0 break-words">${deger}</dd>` : '');
+  const satir = (etiket, deger, sinif = 'break-words') => (deger ? `<dt class="text-gray-600">${etiket}</dt><dd class="min-w-0 ${sinif}">${deger}</dd>` : '');
   const bilgiler = [
     satir('Adres', t.adres && kacis(t.adres)),
     satir('Telefon', t.telefon && kacis(t.telefon)),
-    satir('E-posta', t.ePosta && `<a href="mailto:${kacis(t.ePosta)}" class="text-lacivert-600 underline hover:text-lacivert-900">${kacis(t.ePosta)}</a>`),
+    satir('E-posta', t.ePosta && `<a href="mailto:${kacis(t.ePosta)}" class="text-lacivert-600 underline hover:text-lacivert-900">${ePostaHtml(t.ePosta)}</a>`, ''),
   ].join('');
   const gizli = veIleBagla(t.gizlenen.map((a) => ALAN_ADI[a]));
   return `
