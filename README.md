@@ -39,21 +39,24 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - **Gerçek PDF:** Dilekçe ekran görüntüsü olarak değil, [pdf-lib](https://pdf-lib.js.org/) ile vektör PDF olarak üretilir: A4, 2,5 cm kenar boşluğu, 12 punto, Times New Roman ölçülerinde Liberation Serif yazı tipi (Türkçe karakterler gömülü). Metin seçilebilir, sayfa bölünmesinde başlık ile içeriği ve imza bloğu birlikte tutulur. Tek sayfayı az farkla aşan dilekçe, satır aralığı ve boşluklar azaltılarak (gerekirse 11,5–11 punto, en az 2 cm kenar) tek sayfaya sığdırılır; sığmazsa sonuç, imza ve ekler son sayfada birlikte kalır.
 - **Doldurulabilir boş form:** Her işlem için Acrobat ve tarayıcıda doldurulabilen form alanlı PDF; koşullu satırlar için onay kutuları.
 - **Çelişki denetimi:** Birlikte seçilemeyecek seçenekler (ör. eş vefat ettiyse "eşle yeniden evlenme" sebebi) formda uyarılır.
-- **Alan açıklamaları:** Dilekçedeki her alanın altında "Bu alana ne yazmalıyım?" kutusu: alanın ne olduğu (hukuki terimler sade dille), bilginin nereden bulunacağı (doğrulanmış e-Devlet hizmet adlarıyla) ve bir örnek.
-- **Performans:** PDF kütüphanesi ve yazı tipleri ilk açılışta yüklenmez; kullanıcı forma yazmaya başlayınca (PDF'in kaç sayfa olacağını hesaplamak için) arka planda iner.
+- **Alan açıklamaları:** Dilekçedeki her alanın altında "Bu alana ne yazmalıyım?" kutusu: alanın ne olduğu (hukuki terimler sade dille), bilginin nereden bulunacağı (doğrulanmış e-Devlet hizmet adlarıyla) ve bir örnek. Form tek sütun; yardım metinleri en az 14 px, dokunma alanları en az 24 px.
+- **Dikkat edilmesi gerekenler:** Her işlemin "Nasıl Yapılır?" bölümünün sonunda, o işlemde sık karşılaşılan yanlışları anlatan 3–5 madde (ör. mirasın reddinde 3 aylık süre, ret beyanının notere değil mahkemeye yapılması). Her maddenin dayanağı bir kanun maddesine bağlıdır ve mevzuat.gov.tr'ye bağlanır; dayanaksız madde testten geçmez.
+- **Performans:** PDF kütüphanesi ve yazı tipleri ilk açılışta yüklenmez; kullanıcı forma yazmaya başlayınca (PDF'in kaç sayfa olacağını hesaplamak için) arka planda iner. Font Awesome'ın yalnızca kullanılan 45 ikonu yüklenir (158 KB yerine 4 KB; `npm run veri:ikon`). Poppins gelene kadar ölçüsü ona uydurulmuş Arial kullanılır, bu yüzden yazı tipi değişince sayfa kaymaz. Dilekçe başlığı ve notu ilk boyamada görünür; İşlem Bul'un ilk sorusu HTML'e gömülüdür.
+- **Gizliliğe saygılı istatistik (kapalı):** İstenirse GoatCounter ile çerezsiz sayım açılabilir (`src/data/site.js`). Yalnızca sayfa yolu ve işlem kimlikli olaylar (ör. "pdf-indir:veraset") gider. Form değerleri, il/ilçe ve adres çubuğundaki adliye/tapu adı gitmez. "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz. Varsayılan olarak kapalıdır; hiçbir istek gitmez.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
 ## Kalite
 
-- **259 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikonlar ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
-- **Lighthouse (mobil):** Erişilebilirlik 100 · En İyi Uygulamalar 100 · SEO 100 · Performans 89–93 (yerel sunucuda)
+- **323 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler
 
 - [Vite](https://vite.dev/) (çok sayfalı yapı)
 - [Tailwind CSS](https://tailwindcss.com/) v3
 - Vanilla JavaScript (ES modülleri)
-- [pdf-lib](https://pdf-lib.js.org/) + @pdf-lib/fontkit (PDF), Font Awesome, Poppins (@fontsource)
+- [pdf-lib](https://pdf-lib.js.org/) + @pdf-lib/fontkit (PDF), Poppins (@fontsource)
+- Font Awesome Free 6 (ikonlar CC BY 4.0, yazı tipi SIL OFL 1.1): yalnızca kullanılan ikonların alt kümesi (`scripts/ikon-uret.mjs`). Lisanstaki ayrılmış ad kuralı gereği alt kümenin adı "Site Ikonlari"dir.
 - [Liberation Serif](https://github.com/liberationfonts/liberation-fonts) yazı tipi (SIL Open Font License 1.1, `src/assets/fonts/`). PDF tam TTF dosyalarını kullanır. Ekrandaki önizleme önce cihazdaki Times New Roman'ı dener, yoksa `npm run veri:font` ile üretilen hafif WOFF2 alt kümesini (`src/assets/fonts/onizleme/`, iki dosya toplam ~44 KB) indirir. Lisanstaki ayrılmış ad kuralı gereği alt kümenin iç adı "Dilekce Serif Onizleme"dir.
 
 ## Kurulum
@@ -78,7 +81,7 @@ npm test          # birim testleri
 ├── hakkimizda.html         # Hakkımızda
 ├── dilekce.html            # dilekçe hazırlayıcı (?tur=<işlem>)
 ├── public/images/          # statik görseller
-├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
+├── scripts/                # veri üreticileri: il-ilçe, adliye, tapu, önizleme yazı tipi, ikon alt kümesi (npm run veri:*)
 ├── tests/                  # Vitest birim testleri
 └── src/
     ├── components/layout.js  # ortak menü ve footer
@@ -89,13 +92,14 @@ npm test          # birim testleri
     │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
     │   ├── dilekce-model.js  # dilekçe şablonunu bölümlere ayırır (HTML önizleme ve PDF aynı modeli kullanır)
     │   ├── dogrulama.js      # T.C. no, yaş, tarih ve çelişki kontrolleri
+    │   ├── istatistik.js     # gizliliğe saygılı ziyaretçi istatistiği (varsayılan kapalı)
     │   ├── metin.js          # HTML kaçışı, Türkçe büyük harf, şablon doldurma
     │   ├── odak.js           # pencerelerde odak hapsi
     │   ├── pdf.js            # pdf-lib ile dizgi: satır kırma, sayfa bölme, form alanları
     │   └── veri.js
     ├── render/               # build sırasında HTML'e gömülen menü, footer ve içerik
     ├── pages/                # her sayfanın kendi modülü (davranış)
-    └── styles/main.css
+    └── styles/               # main.css (Tailwind) ve ikonlar.css (üretilen ikon alt kümesi)
 ```
 
 ## Veri kaynakları

@@ -136,6 +136,21 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Adres çubuğundan gelen adliye adı da (`?adliye=`) HSK listesinde doğrulanıyor; listede yoksa alana yazılmıyor (Umut'un kararıyla)
 - [x] Testler 195 → 243 → 259
 
+### ✅ Performans, erişilebilirlik, form düzeni, "Dikkat" kutuları, istatistik altyapısı (26 Kasım 2026)
+Ölçüm: `npm run build` + `npm run preview`, `npx lighthouse` (mobil ve `--preset=desktop`), yerel makinede.
+- [x] **İş 1: Dilekçe sayfası masaüstünde kaymıyor.** Neden: Poppins gelince uzun başlık genişliyor, "Boş Form" düğmesi alt satıra düşüyor, form 60 px aşağı kayıyordu. Başlık + düğme ızgaraya alındı; Poppins gelene kadar ölçüsü Poppins'e uydurulmuş Arial ("Poppins Yedek", size-adjust). Masaüstü CLS 0,27 → 0,014, performans 86 → 100 (yedi dilekçede CLS en fazla 0,028)
+- [x] **İş 2: İşlem Bul.** Sihirbazın ilk sorusu build sırasında HTML'e gömülü (`src/render/sihirbaz.js`); JS kapalıyken de görünür. Masaüstü CLS 0,141 → 0,002, performans 94 → 100
+- [x] **İş 3: Dilekçe sayfası telefonda.** LCP öğesi `#dilekce-not` (notu olmayan işlemde başlık veya gizlilik satırı); JS'i (içerik gizliydi) ve yazı tiplerini bekliyordu (Font Awesome 158 KB, Lighthouse ilk boyamadan önce inen yazı tipini engelleyici sayıyor). Font Awesome yerine 45 ikonluk alt küme (4 KB yazı tipi + 3 KB CSS, `npm run veri:ikon`); başlık ve not satır içi betikle ilk boyamada. Mobil LCP 2,87 → 1,36–1,67 sn, performans 91 → 99–100. Diğer sayfalarda mobil FCP 2,7 → 1,4–1,8 sn
+- [x] **İş 4:** Mobil menü düğmesi 18×28 → 44×44 px (ikon yerinde, menü yüksekliği aynı)
+- [x] **İş 5:** "Bu alana ne yazmalıyım?" ve "…bilmiyorum" bağlantıları 28 px; alt düğme çubuğu kullanıcı forma girince yapışıyor (açılışta form alanını örtüyordu). Mobil erişilebilirlik dört dilekçede 96 → 100, yedisinde 100
+- [x] **İş 6:** "Nasıl Yapılır?" gövde metni geniş ekranda 70ch. 1440 px'te en uzun satır 110 → 75 karakter (ortanca 99 → 67). İçerik değişmedi
+- [x] **İş 7:** Dilekçe formu tek sütun (en fazla 640 px); kısa alanların (T.C. no, tarih) kutusu kısa. Yardım metinleri 12 → 14 px (13 px altı yazı 69 → 0); sıra etiket–kutu–hata–ipucu–yardım, aralar 6 px, alanlar arası 28 px
+- [x] **İş 8:** Tapu: "(isteğe bağlı)" eki seçime göre (mirasçı seçilince kalkar, aria-required eklenir); tapu müdürlüğü ipucu genel ifade
+- [x] **İş 9: "Dikkat edilmesi gerekenler"** (yedi işlem, 24 madde, `islemler.json` → `sikHatalar`): her madde mevzuat.gov.tr'deki güncel metinle karşılaştırılan bir dayanağa bağlı. Mevzuata Tapu Sicili Tüzüğü eklendi. "Nasıl Yapılır?" bölümlerinin sonunda kutu, işlem penceresinde bağlantı
+- [x] **İş 10: Ziyaretçi istatistiği altyapısı (KAPALI).** GoatCounter; `src/data/site.js` → `istatistik` boşken hiçbir istek yok. Açılınca yalnızca sayfa yolu (+ ?tur/?islem) ve işlem kimlikli olaylar gider; DNT/GPC açıksa hiç sayım yok. Hakkımızda'daki açıklama istatistik açılınca build sırasında eklenir
+  - Yapılacak (Umut): GoatCounter hesabı aç, site kodunu `site.js`'e yaz. Yayından sonra panelde bir sayımın göründüğünü kontrol et (istek tam adres yerine yalnızca site kökünü Referer olarak gönderiyor)
+- [x] Testler 259 → 323
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi)
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
@@ -143,6 +158,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] Tapu davasında davalının yalnızca tapu müdürlüğü mü, yoksa Hazine ile birlikte mi gösterileceği
 - [ ] (Claude'un önerisi) Ergin kılınmada velayet anne ve babada birlikteyse ikisinin de rızası ve imzası gerekir mi? Dilekçede tek veli alanı var
 - [ ] (Claude'un önerisi) Evlenme izni dilekçesindeki "olağanüstü durum" örneğinin (birlikte yaşama ve beklenen çocuk) uygun olup olmadığı
+- [ ] "Dikkat edilmesi gerekenler" maddeleri (24 madde, `islemler.json` → `sikHatalar`); özellikle tapu maddeleri (Tapu Sicili Tüzüğü m. 75/1 yalnızca kadastrodan kaynaklanan ad/soyad/baba adı hatalarını kapsıyor; m. 74/4'te ilgililerin yazılı oluru alınamazsa 659 sayılı KHK'ya göre işlem yapılacağı yazıyor, mahkeme kararından söz etmiyor)
+- [ ] (Claude'un önerisi, eklenmedi) Mirasın reddinde "reddettiğiniz pay çocuklarınıza geçer" uyarısı: TMK m. 611'e göre pay, reddeden önceden ölmüş gibi geçer; ama en yakın yasal mirasçıların tamamı reddederse miras iflas hükümlerine göre tasfiye edilir (m. 612). İki maddenin birlikte nasıl yazılacağından emin olmadığım için madde eklemedim
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`

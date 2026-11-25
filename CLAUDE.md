@@ -25,12 +25,14 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (259 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (323 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
 npm run veri:tapu    # ilçe → tapu müdürlüğü verisini TKGM ham kaynağından üretir (--indir ile günceller)
+npm run veri:ikon    # kullanılan Font Awesome ikonlarının alt kümesini üretir (yeni ikon ekleyince çalıştır)
 ```
+Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 
 ## Teknik yapı
@@ -40,9 +42,18 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   `dilekce.html?tur=<id>`. Dosya adları ve URL'ler eski hâliyle kalıyor; yalnızca görünen adlar değişti.
 - **Build sırasında HTML üretimi:** `vite.config.js` içindeki `parcaEkle` eklentisi
   `<!--@menu:aktif-->`, `<!--@footer-->`, `<!--@islemKartlari-->`, `<!--@prosedurIcerik-->`,
-  `<!--@hataBildir:sayfa-->`, `<!--@repoUrl-->` gibi işaretleri `src/render/*.js` çıktısıyla değiştirir.
+  `<!--@hataBildir:sayfa-->`, `<!--@repoUrl-->`, `<!--@sihirbazIlkSoru-->` (İşlem Bul'un ilk sorusu),
+  `<!--@dilekceOnBilgi-->` (dilekçe başlığı ve notunu ilk boyamadan önce yazan satır içi betik),
+  `<!--@istatistikNotu-->` gibi işaretleri `src/render/*.js` çıktısıyla değiştirir.
+- **Performans ve kayma (CLS):** Dilekçe sayfasında başlık, not ve form kutusu (`dk-hemen`) ilk boyamada görünür;
+  form, düğmeler ve önizleme JS kurulana kadar `visibility: hidden` ile yer ayırır. Poppins gelene kadar ölçüsü
+  ona uydurulmuş Arial kullanılır ("Poppins Yedek", `main.css`). Font Awesome'ın yalnızca kullanılan ikonları
+  yüklenir (`src/styles/ikonlar.css` + 4 KB WOFF2, üretici `scripts/ikon-uret.mjs`; aile adı "Site Ikonlari",
+  çünkü "Font Awesome" OFL'de ayrılmış ad). Sayfa sonradan JS ile çizilecekse yerini baştan ayır veya HTML'e göm.
 - **Tüm içerik veride:** `src/data/islemler.json` (prosedür metinleri, başvuru blokları, belgeler,
-  dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları). Yeni işlem eklemek çoğunlukla JSON işidir.
+  dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları, her işlemin "Dikkat edilmesi gerekenler"
+  maddeleri `sikHatalar`). Yeni işlem eklemek çoğunlukla JSON işidir. `sikHatalar` maddesinin dayanağı
+  `mevzuat` listesindeki bir kanuna bağlı olmalı (test denetler); mevzuat kaydında `ad`, `kisa`, `url` var.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
@@ -55,7 +66,10 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   veride `null` yazılır ve sitede gizlenir; kurallar `supheliAlanlar` fonksiyonunda. İşlemler sayfası bu
   dosyayı yalnızca tapu işlemi açılınca yükler (~150 KB). Dilekçe sayfası `?tapu=` değerini bu listede
   doğrular (`tapuAdiDogrula`); listede yoksa alana yazmaz.
-- `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı).
+- `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı) ve ziyaretçi istatistiği
+  ayarı `istatistik` (varsayılan `{ saglayici: null, kimlik: null }` = KAPALI). Gönderim `src/lib/istatistik.js`:
+  GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem) ve işlem kimlikli olaylar
+  (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`). DNT/GPC açıksa sayım yok.
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
   boş form). Dilekçeler HMK m. 119 düzeninde: başlık, taraflar, KONU, AÇIKLAMALAR, DELİLLER,
@@ -87,7 +101,12 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - Türkçe büyük harf için `toLocaleUpperCase('tr-TR')` (İstanbul → İSTANBUL, i → İ).
 - Renkler: `lacivert` (#1E3A8A) ana renk, `bakir` (#B38B6D) vurgu. Bakır yalnızca dekoratif;
   beyaz yazılı butonlarda `bakir-700`.
-- Yeni Font Awesome ikonu kullanırsan yalnızca "solid" setten seç (ikon testi kontrol eder).
+- Yeni Font Awesome ikonu kullanırsan yalnızca "solid" setten seç ve `npm run veri:ikon` çalıştır
+  (ikon testi, kullanılan her ikonun alt kümede olduğunu kontrol eder).
+- **İstatistik:** olay adına yalnızca işlem/bilgi kimliği girer (`olay('pdf-indir', islem.id)`). Form değeri,
+  il/ilçe, adliye/tapu adı asla gönderilmez (test kontrol eder). İstatistiği Umut açar; kendin açma.
+- Dilekçe formu tek sütun; alan parçaları arasındaki boşluk `.dk-alan` kuralından gelir. 13 px altı yazı kullanma
+  (`text-xs` dilekçe sayfasında yok; test kontrol eder). Dokunma alanları en az 24 px.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
@@ -95,11 +114,10 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
 3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, avukat kontrolü
-   (soru listesi PLAN.md → "Avukat kontrolü listesi": dilekçe metinleri, alan açıklamaları, isim davasında
-   davalı nüfus müdürlüğü, tapu davasında Hazine'nin de davalı olup olmadığı).
-4. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
-5. Site genelinde Lighthouse (yerel, mobil) 90–92: kalan gecikme ortak CSS ve Font Awesome yazı tipinden
-   (155 KB). İstenirse ikon alt kümesi çıkarılabilir.
+   (soru listesi PLAN.md → "Avukat kontrolü listesi": dilekçe metinleri, alan açıklamaları, "Dikkat edilmesi
+   gerekenler" maddeleri, isim davasında davalı nüfus müdürlüğü, tapu davasında Hazine'nin de davalı olup olmadığı).
+4. Ziyaretçi istatistiği: Umut GoatCounter hesabı açıp site kodunu `src/data/site.js`'e yazacak (altyapı hazır, kapalı).
+5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
 6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları
    14 pt (yaklaşık 5 mm) aralıklı. Elle doldurma zor gelirse boş formda alt sınır yükseltilebilir.
 7. **Faz 4 (deploy) yalnızca Umut isteyince.**
