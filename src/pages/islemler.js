@@ -8,6 +8,7 @@ import adliyeVerisi from '../data/adliyeler.json';
 import { adliyeBul } from '../lib/adliye.js';
 import { tapuBul } from '../lib/tapu.js';
 import { dilekceBaglantisi } from '../lib/dilekce-baglantisi.js';
+import { olay } from '../lib/istatistik.js';
 
 sayfaHazirla();
 
@@ -75,6 +76,7 @@ function islemPenceresiAc() {
   ilceSec.disabled = true;
   $('basvuru-bilgisi').classList.add('hidden');
   modalAc('islem-modal', ilSec);
+  olay('islem-ac', seciliIslem.id);
 }
 $('islem-kapat').addEventListener('click', () => modalKapat('islem-modal'));
 // Karartılmış arka plana tıklanınca pencereyi kapat

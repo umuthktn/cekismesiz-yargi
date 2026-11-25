@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { altBilgi, hataBildir, ustMenu } from './src/render/kabuk.js';
+import { altBilgi, hataBildir, istatistikNotu, ustMenu } from './src/render/kabuk.js';
 import { githubRepoUrl } from './src/data/site.js';
 import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
@@ -22,6 +22,7 @@ function parcaEkle() {
     footer: () => altBilgi(),
     hataBildir: (sayfa) => hataBildir(sayfa),
     repoUrl: () => githubRepoUrl,
+    istatistikNotu: () => istatistikNotu(),
     hizmetKartlari: () => hizmetKartlari(veriOku()),
     islemKartlari: () => islemKartlari(veriOku()),
     prosedurMenu: () => prosedurMenu(veriOku()),

@@ -1,5 +1,6 @@
-import { githubRepoUrl } from '../data/site.js';
+import { githubRepoUrl, istatistik } from '../data/site.js';
 import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
+import { ayarGecerli } from '../lib/istatistik.js';
 
 // Ortak menü ve footer HTML'i. Saf fonksiyonlar (DOM kullanmaz): build sırasında Vite eklentisi
 // tarafından HTML'e gömülür, böylece sayfa JavaScript beklemeden hazır gelir.
@@ -80,4 +81,19 @@ const SAYFA_ADI = { ...Object.fromEntries(MENU.map((m) => [m.id, m.metin])), dil
 /** <!--@hataBildir:sayfa--> işareti: sayfanın içine gömülen "İçerikte hata bildir" bağlantısı */
 export function hataBildir(sayfa) {
   return hataBildirBaglantisi({ sayfa: SAYFA_ADI[sayfa] ?? '', sinif: 'text-lacivert-600 underline hover:text-bakir-700' });
+}
+
+/**
+ * <!--@istatistikNotu--> işareti (Hakkımızda → Gizlilik): ziyaretçi istatistiği açıksa ne sayıldığını anlatan not.
+ * İstatistik kapalıyken (src/data/site.js, varsayılan) boş döner; sayfada hiçbir şey görünmez.
+ */
+export function istatistikNotu(ayar = istatistik) {
+  if (!ayarGecerli(ayar)) return '';
+  return `
+                        <div class="text-gray-700 text-sm mt-4 space-y-2">
+                            <p><strong>Ziyaretçi istatistiği:</strong> Sitenin nasıl kullanıldığını görmek için GoatCounter ile kimliksiz sayım yapıyoruz. Çerez kullanılmaz; tarayıcınızda hiçbir şey saklanmaz.</p>
+                            <p><strong>Sayılanlar:</strong> hangi sayfanın açıldığı, hangi işlemin penceresinin açıldığı, hangi işlemin PDF'inin veya boş formunun indirildiği ve İşlem Bul aracının hangi sonuçla bittiği.</p>
+                            <p><strong>Sayılmayanlar:</strong> dilekçeye yazdığınız hiçbir bilgi, seçtiğiniz il ve ilçe, adliye ve tapu müdürlüğü adı.</p>
+                            <p>Tarayıcınızda "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz.</p>
+                        </div>`;
 }

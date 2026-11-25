@@ -1,6 +1,7 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { islemBul, veri } from '../lib/veri.js';
 import { soruHtml } from '../render/sihirbaz.js';
+import { olay } from '../lib/istatistik.js';
 
 sayfaHazirla();
 
@@ -22,6 +23,9 @@ function ilerle(e) {
   adim += 1;
   history.pushState({ sihirbazAdim: adim }, '');
   goster(e);
+  // İstatistik (kapalıysa hiçbir şey yapmaz): yalnızca sihirbazın hangi sonuçla bittiği, kimliğiyle
+  if (e.tip === 'islem') olay('sihirbaz-sonuc', e.id);
+  else if (e.tip === 'bilgi') olay('sihirbaz-bilgi', e.id);
 }
 const geri = () => history.back();
 // "Baştan başla": geçmişte ilk soruya kadar geri gidilir (tarayıcının geri tuşuyla tutarlı kalır)

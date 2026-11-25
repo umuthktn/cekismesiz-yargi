@@ -2,6 +2,7 @@ import { sayfaHazirla } from '../components/layout.js';
 import { degerleriBicimle, dilekceModeli } from '../lib/dilekce-model.js';
 import { alanDenetle, alanlarArasiDenetle, istegeBagliMi } from '../lib/dogrulama.js';
 import { kacis } from '../lib/metin.js';
+import { olay } from '../lib/istatistik.js';
 import { islemBul } from '../lib/veri.js';
 import fontNormalUrl from '../assets/fonts/LiberationSerif-Regular.ttf?url';
 import fontKalinUrl from '../assets/fonts/LiberationSerif-Bold.ttf?url';
@@ -438,11 +439,19 @@ function dilekceKur(islem) {
 
   $('pdf-indir').addEventListener('click', (e) => {
     const buton = e.currentTarget;
-    kontrolluCalistir('PDF indir', () => mesgulIken(buton, async () => indir(await pdfUret(d, false, degerler()), `${islem.id}-dilekce.pdf`)));
+    kontrolluCalistir('PDF indir', () =>
+      mesgulIken(buton, async () => {
+        indir(await pdfUret(d, false, degerler()), `${islem.id}-dilekce.pdf`);
+        olay('pdf-indir', islem.id); // istatistik: yalnızca işlem kimliği; form değerleri gönderilmez
+      }),
+    );
   });
   $('bos-form').addEventListener('click', (e) => {
     const buton = e.currentTarget;
-    mesgulIken(buton, async () => indir(await pdfUret(d, true, {}), `${islem.id}-dilekce-bos-form.pdf`));
+    mesgulIken(buton, async () => {
+      indir(await pdfUret(d, true, {}), `${islem.id}-dilekce-bos-form.pdf`);
+      olay('bos-form-indir', islem.id);
+    });
   });
   // Yazdır: PDF'in kendisi yeni sekmede açılır ve tarayıcının PDF görüntüleyicisinden yazdırılır;
   // böylece kâğıda birebir aynı belge çıkar. Sekme, açılır pencere engeline takılmamak için tıklama anında açılır.
