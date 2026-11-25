@@ -30,7 +30,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // 'Poppins Yedek': Poppins gelene kadar ölçüsü ona uydurulmuş Arial (bkz. src/styles/main.css)
+        sans: ['Poppins', 'Poppins Yedek', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },

@@ -33,13 +33,15 @@
         <!-- İçerik (başlık, not, form) JS ile tek seferde hazırlanır; o zamana kadar görünmez ama yeri ayrılmıştır.
              Böylece telefonda form sonradan aşağı kaymaz (CLS). Bkz. src/pages/dilekce.js -->
         <div id="dilekce-kok" class="max-w-4xl mx-auto dk-hazirlaniyor">
-            <div class="no-print flex flex-wrap gap-4 justify-between items-center mb-8">
+            <!-- Başlık solda kendi sütununda kırılır, düğme sağda sabit kalır. (Önceki flex-wrap düzeninde Poppins
+                 yüklenince başlık genişliyor, düğme alt satıra düşüyor ve masaüstünde form 60 px aşağı kayıyordu.) -->
+            <div class="no-print grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end mb-8">
                 <div>
                     <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>Başvuru ve Dilekçe sayfasına dön</a>
                     <h1 id="dilekce-baslik" class="text-2xl font-bold mt-1">Dilekçe Hazırla</h1>
                 </div>
                 <!-- Boş form, siteye bilgi girmeden elle doldurmak isteyenler içindir; bu yüzden en üstte durur -->
-                <button id="bos-form" type="button" class="bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
+                <button id="bos-form" type="button" class="justify-self-start md:justify-self-end bg-white border border-lacivert text-lacivert px-4 py-2 rounded hover:bg-lacivert-50 transition duration-300" title="Bilgisayarda doldurulabilen veya çıktı alınıp elle doldurulabilen boş dilekçe"><i class="fas fa-file-pen mr-2" aria-hidden="true"></i>Boş Form (Doldurulabilir PDF)</button>
             </div>
 
             <div id="dilekce-not" class="no-print hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 text-sm"></div>

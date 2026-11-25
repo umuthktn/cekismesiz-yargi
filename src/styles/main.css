@@ -13,6 +13,47 @@
 @import '@fontsource/poppins/latin-700.css';
 @import '@fontsource/poppins/latin-ext-700.css';
 
+/* Poppins yüklenene kadar kullanılan yedek yazı tipi: cihazdaki Arial, Poppins'in genişliğine ve satır
+   ölçülerine göre ölçeklenir. Böylece Poppins gelince satırlar aynı yerden kırılır ve sayfa kaymaz (CLS).
+   Oranlar tarayıcıda Türkçe örnek metinle ölçüldü (Poppins genişliği / Arial genişliği); 600 ve 700 için
+   Arial Bold kullanılır. Ascent/descent: Poppins 1050/350/100 (em 1000), size-adjust'a bölünerek. */
+@font-face {
+  font-family: 'Poppins Yedek';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 400;
+  size-adjust: 109.83%;
+  ascent-override: 95.6%;
+  descent-override: 31.87%;
+  line-gap-override: 9.1%;
+}
+@font-face {
+  font-family: 'Poppins Yedek';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 300 500;
+  size-adjust: 111.79%;
+  ascent-override: 93.93%;
+  descent-override: 31.31%;
+  line-gap-override: 8.95%;
+}
+@font-face {
+  font-family: 'Poppins Yedek';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600;
+  size-adjust: 105.94%;
+  ascent-override: 99.11%;
+  descent-override: 33.04%;
+  line-gap-override: 9.44%;
+}
+@font-face {
+  font-family: 'Poppins Yedek';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700 900;
+  size-adjust: 107.45%;
+  ascent-override: 97.72%;
+  descent-override: 32.57%;
+  line-gap-override: 9.31%;
+}
+
 /* Dilekçe önizlemesinin yazı tipi. PDF tam Liberation Serif TTF'lerini kullanır (src/lib/pdf.js);
    önizleme için önce cihazdaki Times New Roman denenir (Liberation Serif onunla ölçü uyumludur,
    satırlar aynı yerden kırılır), yoksa Liberation Serif'in hafif WOFF2 alt kümesi indirilir.
