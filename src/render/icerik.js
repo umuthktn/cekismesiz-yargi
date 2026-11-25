@@ -15,16 +15,19 @@ export function hizmetKartlari(veri) {
   return veri.islemler.map((i) => kart(i.ikon, i.kisaBaslik, i.ozet, `prosedurler.html#${i.bolumId}`)).join('');
 }
 
+// Ana sayfadaki kartlarla aynı görsel dil (bakır üst çizgi, gölge). Telefonda yatay ve sıkı:
+// solda küçük ikon, yanında başlık, özet ve düğme. Geniş ekranda dikey kart, düğme en altta.
+// Düğmeler gerçek <button>; data-islem niteliği src/pages/islemler.js'teki pencere açma mantığına bağlı.
 export function islemKartlari(veri) {
   return veri.islemler
     .map(
       (i) => `
-    <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      <div class="h-40 bg-lacivert-50 border-b-4 border-bakir flex items-center justify-center p-6"><i class="fas ${i.ikon} text-lacivert text-5xl" aria-hidden="true"></i></div>
-      <div class="p-6 flex flex-col flex-1">
-        <h2 class="text-xl font-semibold text-lacivert mb-3">${i.kisaBaslik}</h2>
-        <p class="text-gray-600 mb-4 flex-1">${i.ozet}</p>
-        <button type="button" data-islem="${i.id}" class="block w-full bg-lacivert hover:bg-lacivert-800 text-white text-center py-2 rounded-md transition duration-300">İşleme Başla</button>
+    <article class="bg-white border-t-4 border-bakir rounded-lg shadow-md p-4 md:p-6 hover:shadow-xl transition-shadow duration-300 flex gap-4 md:flex-col">
+      <div class="shrink-0 w-11 h-11 md:w-14 md:h-14 rounded-full bg-lacivert-50 flex items-center justify-center"><i class="fas ${i.ikon} text-lacivert text-xl md:text-2xl" aria-hidden="true"></i></div>
+      <div class="flex flex-col flex-1 min-w-0">
+        <h2 class="text-lg md:text-xl font-semibold text-lacivert leading-snug mb-1 md:mb-2">${i.kisaBaslik}</h2>
+        <p class="text-gray-600 text-sm md:text-base mb-3 md:mb-5">${i.ozet}</p>
+        <button type="button" data-islem="${i.id}" class="mt-auto self-start md:self-stretch bg-lacivert hover:bg-lacivert-800 text-white text-sm md:text-base font-medium px-4 py-2 rounded-md transition duration-300">İşleme Başla<i class="fas fa-arrow-right ml-2" aria-hidden="true"></i></button>
       </div>
     </article>`,
     )
