@@ -28,6 +28,7 @@ npm run build        # dist/ üretir
 npm test             # Vitest birim testleri (168 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
+npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
 ```
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 

@@ -52,7 +52,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 - [Tailwind CSS](https://tailwindcss.com/) v3
 - Vanilla JavaScript (ES modülleri)
 - [pdf-lib](https://pdf-lib.js.org/) + @pdf-lib/fontkit (PDF), Font Awesome, Poppins (@fontsource)
-- [Liberation Serif](https://github.com/liberationfonts/liberation-fonts) yazı tipi (SIL Open Font License 1.1, `src/assets/fonts/`)
+- [Liberation Serif](https://github.com/liberationfonts/liberation-fonts) yazı tipi (SIL Open Font License 1.1, `src/assets/fonts/`). PDF tam TTF dosyalarını kullanır. Ekrandaki önizleme önce cihazdaki Times New Roman'ı dener, yoksa `npm run veri:font` ile üretilen hafif WOFF2 alt kümesini (`src/assets/fonts/onizleme/`, iki dosya toplam ~44 KB) indirir. Lisanstaki ayrılmış ad kuralı gereği alt kümenin iç adı "Dilekce Serif Onizleme"dir.
 
 ## Kurulum
 
