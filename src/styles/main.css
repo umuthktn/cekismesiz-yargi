@@ -52,6 +52,13 @@
   }
 }
 
+/* Dilekçe sayfası: JS başlığı, notu ve formu kurana kadar içerik görünmez, ama ekran boyu yer ayrılır.
+   Hazır olunca sınıf kaldırılır ve her şey tek seferde görünür (sonradan kayma olmaz). */
+.dk-hazirlaniyor {
+  visibility: hidden;
+  min-height: 100vh;
+}
+
 /* ---------- Dilekçe önizlemesi: A4 kâğıt görünümü (PDF düzeninin aynısı) ---------- */
 .dk-kagit {
   background: white;

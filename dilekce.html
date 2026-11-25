@@ -17,12 +17,22 @@
     <meta property="og:description" content="Bilgilerinizi girerek örnek dilekçenizi hazırlayın, yazdırın veya PDF olarak indirin. Bilgileriniz tarayıcınızdan çıkmaz.">
     <meta property="og:image" content="/og-gorsel.png">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- JavaScript kapalıysa form hiç kurulmaz: boş alan yerine yalnızca uyarı görünür -->
+    <noscript><style>#dilekce-kok { display: none; }</style></noscript>
 </head>
 <body class="bg-gray-50 font-sans">
     <!--@menu:islemler-->
 
     <main id="icerik" class="py-10 px-4">
-        <div class="max-w-4xl mx-auto">
+        <noscript>
+            <div class="max-w-4xl mx-auto bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                <p class="font-semibold">Bu sayfa JavaScript gerektirir.</p>
+                <p class="text-sm mt-1">Dilekçe formu ve önizleme tarayıcınızda JavaScript ile hazırlanır. Lütfen JavaScript'i açıp sayfayı yenileyin. İşlemlerle ilgili bilgilere <a href="prosedurler.html" class="text-lacivert-600 underline">prosedürler sayfasından</a> JavaScript olmadan da ulaşabilirsiniz.</p>
+            </div>
+        </noscript>
+        <!-- İçerik (başlık, not, form) JS ile tek seferde hazırlanır; o zamana kadar görünmez ama yeri ayrılmıştır.
+             Böylece telefonda form sonradan aşağı kaymaz (CLS). Bkz. src/pages/dilekce.js -->
+        <div id="dilekce-kok" class="max-w-4xl mx-auto dk-hazirlaniyor">
             <div class="no-print flex flex-wrap gap-4 justify-between items-center mb-8">
                 <div>
                     <a href="islemler.html" class="text-lacivert-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i>İşlemlere dön</a>

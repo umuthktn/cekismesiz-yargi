@@ -17,8 +17,14 @@ if (!islem) {
   $('dilekce-onizleme').closest('section').remove();
   document.querySelectorAll('#dilekce-eylem, #bos-form').forEach((b) => b.remove());
 } else {
-  dilekceKur(islem);
+  try {
+    dilekceKur(islem);
+  } catch (hata) {
+    console.error(hata);
+  }
 }
+// İçerik hazır: tek seferde görünür (bkz. .dk-hazirlaniyor). Kurulumda hata olsa bile sayfa boş kalmaz.
+$('dilekce-kok').classList.remove('dk-hazirlaniyor');
 
 // ---------- Form alanları ----------
 // "Adliyemi bilmiyorum": il/ilçe seçince ilçenin bağlı olduğu adliyeyi (HSK Adli Yargı Rehberi) alana yazar
