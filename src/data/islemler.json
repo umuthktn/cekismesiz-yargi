@@ -222,44 +222,68 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "miras bırakanın son yerleşim yerinin veya sizin yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "miras bırakanın son yerleşim yerinin veya sizin yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: miras bırakanın (vefat eden kişinin) son yerleşim yerinin ya da sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında miras bırakanın son oturduğu ilçeyi veya kendi ilçenizi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Mirasçılık belgesini isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "muteveffaAdSoyad",
             "etiket": "Miras Bırakanın Ad Soyadı",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Mehmet Ali Yılmaz"
           },
           {
             "id": "muteveffaTcNo",
             "etiket": "Miras Bırakanın T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar.",
+            "nereden": "Vefat edenin kimlik kartında, ölüm belgesinde veya nüfus kayıt örneğinde yazar.",
+            "ornek": "Vefat edenin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "olumTarihi",
             "etiket": "Ölüm Tarihi",
-            "tip": "date"
+            "tip": "date",
+            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün.",
+            "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
+            "ornek": "14 Ağustos 2026"
           },
           {
             "id": "mirasciSifati",
             "etiket": "Miras Bırakana Yakınlığınız",
             "tip": "text",
-            "ipucu": "örn. oğlu, kızı, eşi, kardeşi"
+            "ipucu": "örn. oğlu, kızı, eşi, kardeşi",
+            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “miras bırakanın … olup” diye yazılır.",
+            "nereden": "Nüfus kayıt örneğinde kişiler arasındaki yakınlık yazar.",
+            "ornek": "oğlu, kızı, eşi, kardeşi, torunu"
           },
           {
             "id": "digerMirascilar",
@@ -267,7 +291,10 @@
             "tip": "textarea",
             "genis": true,
             "istege": true,
-            "ipucu": "Ad soyad ve yakınlıkları; ör. Ayşe Yılmaz (eşi), Mehmet Yılmaz (oğlu)"
+            "ipucu": "Ad soyad ve yakınlıkları; ör. Ayşe Yılmaz (eşi), Mehmet Yılmaz (oğlu)",
+            "aciklama": "Sizin dışınızda bildiğiniz mirasçıların adları ve vefat edenle yakınlıkları. Bildiklerinizi yazmanız yeterlidir; dilekçede nüfus kayıtlarının mahkemece getirtilmesi de istenir.",
+            "nereden": "Aile bireylerinin adları ve yakınlıkları nüfus kayıt örneğinde yazar.",
+            "ornek": "Fatma Yılmaz (eşi), Ahmet Yılmaz (oğlu), Zeynep Kaya (kızı)"
           }
         ],
         "konu": "Miras bırakanın mirasçılarını ve miras paylarını gösterir mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
@@ -414,39 +441,60 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "miras bırakanın son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "miras bırakanın son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: miras bırakanın (vefat eden kişinin) son yerleşim yerinin, yani sürekli oturduğu yerin bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında miras bırakanın son oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Mirası reddeden kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "muteveffaAdSoyad",
             "etiket": "Miras Bırakanın Ad Soyadı",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Mehmet Ali Yılmaz"
           },
           {
             "id": "muteveffaTcNo",
             "etiket": "Miras Bırakanın T.C. Kimlik No",
             "tip": "tc",
-            "istege": true
+            "istege": true,
+            "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar. Bilmiyorsanız boş bırakabilirsiniz; bu satır dilekçeden çıkar.",
+            "nereden": "Vefat edenin kimlik kartında, ölüm belgesinde veya nüfus kayıt örneğinde yazar.",
+            "ornek": "Vefat edenin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "olumTarihi",
             "etiket": "Ölüm Tarihi",
-            "tip": "date"
+            "tip": "date",
+            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün.",
+            "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
+            "ornek": "14 Ağustos 2026"
           },
           {
             "id": "ogrenmeTarihi",
@@ -459,13 +507,19 @@
             "oncesiOlamaz": {
               "alan": "olumTarihi",
               "mesaj": "Ölümü öğrendiğiniz tarih, ölüm tarihinden önce olamaz."
-            }
+            },
+            "aciklama": "Vefatı ilk öğrendiğiniz gün. Yasal mirasçılar için mirası reddetme süresi (3 ay) bu tarihten başlar.",
+            "nereden": "Bir belgede yazmaz; ölümü ne zaman öğrendiğinizi kendiniz bilirsiniz. Ölüm günü öğrendiyseniz ölüm tarihini yazın.",
+            "ornek": "15 Ağustos 2026 (vefattan bir gün sonra haber aldıysanız)"
           },
           {
             "id": "mirasciSifati",
             "etiket": "Miras Bırakana Yakınlığınız",
             "tip": "text",
-            "ipucu": "örn. oğlu, kızı, eşi, kardeşi"
+            "ipucu": "örn. oğlu, kızı, eşi, kardeşi",
+            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “miras bırakanın … olup” diye yazılır.",
+            "nereden": "Nüfus kayıt örneğinde kişiler arasındaki yakınlık yazar.",
+            "ornek": "oğlu, kızı, eşi, kardeşi, torunu"
           }
         ],
         "konu": "Mirasın kayıtsız ve şartsız reddi beyanıdır.",
@@ -622,51 +676,78 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ ASLİYE HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında oturduğunuz ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Davayı açan kişinin, yani sizin adınız ve soyadınız. Dilekçede “DAVACI” başlığı altında yazılır.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "nufusMudurlugu",
             "etiket": "Davalı Nüfus Müdürlüğü",
             "tip": "text",
-            "ipucu": "örn. Kadıköy İlçe Nüfus Müdürlüğü"
+            "ipucu": "örn. Kadıköy İlçe Nüfus Müdürlüğü",
+            "aciklama": "Davalı, davada karşı taraf olarak yazılan kişi veya kurumdur; ad değiştirme davasında bu, nüfus kayıtlarını tutan nüfus müdürlüğüdür. Kurumla bir anlaşmazlığınız yoktur; kurum usul gereği davalı olarak yazılır.",
+            "nereden": "Hangi nüfus müdürlüğünün yazılacağı konusunda uygulama farklı olabiliyor. Emin değilseniz dilekçeyi vereceğiniz adliyenin ön bürosuna sorun.",
+            "ornek": "Kadıköy İlçe Nüfus Müdürlüğü"
           },
           {
             "id": "dogumTarihi",
             "etiket": "Doğum Tarihi",
-            "tip": "date"
+            "tip": "date",
+            "aciklama": "Doğduğunuz gün.",
+            "nereden": "T.C. kimlik kartınızda yazar.",
+            "ornek": "12 Nisan 1998"
           },
           {
             "id": "mevcutAd",
             "etiket": "Nüfustaki Mevcut Adınız",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Şu anda nüfusta kayıtlı olan adınız. Yalnızca adınızı yazın, soyadınızı yazmayın; iki adınız varsa ikisini de yazın.",
+            "nereden": "T.C. kimlik kartınızdaki “Adı” satırında yazar.",
+            "ornek": "Fadime"
           },
           {
             "id": "yeniAd",
             "etiket": "İstediğiniz Yeni Ad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Nüfusa yazılmasını istediğiniz yeni ad. Dilekçede mevcut adınızın bu adla değiştirilmesi istenir.",
+            "nereden": "Kendi seçiminizdir; çevrenizde uzun süredir kullandığınız bir ad varsa onu yazın.",
+            "ornek": "Defne"
           },
           {
             "id": "hakliSebep",
             "etiket": "Adınızı Değiştirmek İstemenizin Sebebi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "örn. Uzun yıllardır çevremde bu adla tanınıyorum; okul ve iş yerimde bu adı kullanıyorum."
+            "ipucu": "örn. Uzun yıllardır çevremde bu adla tanınıyorum; okul ve iş yerimde bu adı kullanıyorum.",
+            "aciklama": "Adınızı neden değiştirmek istediğiniz. Kanun ad değişikliğini “haklı sebep” varsa kabul eder; hâkim sebebin yeterli olup olmadığına bakar, bu yüzden durumunuzu somut olarak anlatın.",
+            "nereden": "Kendiniz yazarsınız. Bu adı kullandığınızı gösteren okul veya iş yeri belgeleri varsa dilekçeye ekleyebilirsiniz.",
+            "ornek": "Çocukluğumdan beri ailem ve çevrem beni “Defne” adıyla tanıyor; okulda ve iş yerimde bu adı kullanıyorum. İki ayrı ad kullanmak resmî işlemlerde sürekli karışıklığa yol açıyor."
           }
         ],
         "konu": "Nüfus kaydındaki adın değiştirilmesi talebidir (Türk Medeni Kanunu m. 27).",
@@ -813,29 +894,44 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "taşınmazın bulunduğu ilçenin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "taşınmazın bulunduğu ilçenin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: taşınmazın (tapudaki evin, arsanın veya tarlanın) bulunduğu ilçenin bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında taşınmazın bulunduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Davayı açan kişinin, yani sizin adınız ve soyadınız. Dilekçede “DAVACI” başlığı altında yazılır; mirasçı olarak başvursanız da davacı sizsiniz.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "tapuMudurlugu",
             "etiket": "Davalı Tapu Müdürlüğü",
             "tip": "text",
-            "ipucu": "örn. Nilüfer Tapu Müdürlüğü"
+            "ipucu": "örn. Nilüfer Tapu Müdürlüğü",
+            "aciklama": "Davalı, davada karşı taraf olarak yazılan kişi veya kurumdur; bu davada taşınmazın kayıtlı olduğu tapu müdürlüğüdür. Kurumla bir anlaşmazlığınız yoktur; kurum usul gereği davalı olarak yazılır.",
+            "nereden": "Taşınmazın bulunduğu ilçenin tapu müdürlüğüdür. Alanın altındaki yardımcıda taşınmazın ilini ve ilçesini seçerseniz ad, TKGM listesinden yazılır.",
+            "ornek": "Hayrat Tapu Müdürlüğü"
           },
           {
             "id": "sifat",
@@ -844,7 +940,10 @@
             "secenekler": [
               "taşınmazın maliki",
               "taşınmazın maliki olan kişinin mirasçısı"
-            ]
+            ],
+            "aciklama": "Taşınmazla bağınız. Malik, tapuda taşınmazın sahibi olarak adı yazan kişidir; tapudaki kişi vefat ettiyse onun mirasçısı olarak başvurursunuz.",
+            "nereden": "Tapu senedinde “malik” olarak kimin adı yazıyorsa ona göre seçin.",
+            "ornek": "Tapu vefat eden babanız adına kayıtlıysa “taşınmazın maliki olan kişinin mirasçısı”"
           },
           {
             "id": "malikAdSoyad",
@@ -852,6 +951,9 @@
             "tip": "text",
             "istege": true,
             "ipucu": "mirasçı olarak başvuruyorsanız zorunlu: miras bırakanın adı soyadı",
+            "aciklama": "Tapuda taşınmazın sahibi (malik) olarak yazan kişinin adı ve soyadı; mirasçı olarak başvuruyorsanız bu kişi vefat eden yakınınızdır. Tapuda nasıl yazıyorsa öyle yazın; hatalı kısmı aşağıdaki alanlarda açıklayacaksınız.",
+            "nereden": "Tapu senedinde yazar. e-Devlet’teki “Tapu Bilgileri Sorgulama (Mirasçısı Olduğunuz Kişi Adına)” hizmetinde de görebilirsiniz.",
+            "ornek": "Hasan Hüseyin Yılmaz",
             "gerekliEger": {
               "alan": "sifat",
               "deger": "taşınmazın maliki olan kişinin mirasçısı",
@@ -863,21 +965,30 @@
             "etiket": "Taşınmaz Bilgileri",
             "tip": "text",
             "genis": true,
-            "ipucu": "il, ilçe, mahalle, ada ve parsel; ör. Bursa ili Nilüfer ilçesi Görükle mahallesi 123 ada 4 parsel"
+            "ipucu": "il, ilçe, mahalle, ada ve parsel; ör. Bursa ili Nilüfer ilçesi Görükle mahallesi 123 ada 4 parsel",
+            "aciklama": "Taşınmazı tapudan tanıtan bilgiler: il, ilçe, mahalle veya köy, ada ve parsel numarası. Ada, birbirine komşu parsellerin oluşturduğu bloğun numarasıdır; parsel ise o bloktaki tek bir taşınmazın numarasıdır.",
+            "nereden": "Tapu senedinde yazar. e-Devlet’teki “Tapu Bilgileri Sorgulama” hizmetinde de görebilirsiniz.",
+            "ornek": "Bursa ili Nilüfer ilçesi Görükle Mahallesi 1234 ada 5 parsel"
           },
           {
             "id": "hataliBilgi",
             "etiket": "Tapudaki Hatalı Bilgi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "ör. Tapuda malikin baba adı \"Mehmet\" olarak yazılmıştır."
+            "ipucu": "ör. Tapuda malikin baba adı \"Mehmet\" olarak yazılmıştır.",
+            "aciklama": "Tapuda yanlış yazılmış olan kimlik bilgisi. Yalnızca hatalı kısmı açıkça yazın: ad, soyad, baba adı, ana adı veya doğum yılı gibi.",
+            "nereden": "Tapu senedinde veya tapu müdürlüğünden alacağınız tapu kaydı örneğinde yazar.",
+            "ornek": "Tapuda “Baba adı: Hasan” yazıyor (nüfusta “Hüseyin”)."
           },
           {
             "id": "dogruBilgi",
             "etiket": "Nüfus Kaydındaki Doğru Bilgi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "ör. Nüfus kaydında baba adı \"Ali\" olarak kayıtlıdır."
+            "ipucu": "ör. Nüfus kaydında baba adı \"Ali\" olarak kayıtlıdır.",
+            "aciklama": "Aynı bilginin nüfus kaydındaki doğru hâli. Mahkeme, tapudaki kişiyle nüfustaki kişinin aynı olduğunu bu iki kaydı karşılaştırarak inceler.",
+            "nereden": "Nüfus kayıt örneğinde yazar. e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Nüfusta “Baba adı: Hüseyin” yazıyor (tapuda “Hasan”)."
           }
         ],
         "konu": "Tapu kaydındaki kimlik bilgilerinin nüfus kaydına uygun olarak düzeltilmesi talebidir.",
@@ -1044,23 +1155,35 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında oturduğunuz ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Ergin kılınmak isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "dogumTarihi",
@@ -1071,24 +1194,36 @@
               "ustSinir": 18,
               "altMesaj": "Ergin kılınma için 15 yaşın doldurulmuş olması gerekir (TMK m. 12).",
               "ustMesaj": "18 yaşını doldurmuş kişi zaten ergindir; ergin kılınma başvurusu gerekmez."
-            }
+            },
+            "aciklama": "Doğduğunuz gün. Ergin kılınma için 15 yaşını doldurmuş olmanız gerekir (TMK m. 12).",
+            "nereden": "T.C. kimlik kartınızda yazar.",
+            "ornek": "5 Mart 2010"
           },
           {
             "id": "veliAdSoyad",
             "etiket": "Velinin Ad Soyadı",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Veli, 18 yaşından küçük kişinin velayetini taşıyan, yani onun adına karar veren anne veya babadır. Dilekçede velinin ergin kılınmanıza rıza gösterdiği (onay verdiği) yazılır ve veli dilekçeyi sizinle birlikte imzalar.",
+            "nereden": "Kimlik kartında yazdığı gibi yazın.",
+            "ornek": "Fatma Yılmaz (anneniz)"
           },
           {
             "id": "veliTcNo",
             "etiket": "Velinin T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Velinin 11 haneli T.C. kimlik numarası.",
+            "nereden": "Velinin T.C. kimlik kartının ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "gerekce",
             "etiket": "Ergin Kılınmak İstemenizin Sebebi",
             "tip": "textarea",
             "genis": true,
-            "ipucu": "ör. Kendi işimi kurmak ve sözleşmeleri kendi adıma yapabilmek istiyorum."
+            "ipucu": "ör. Kendi işimi kurmak ve sözleşmeleri kendi adıma yapabilmek istiyorum.",
+            "aciklama": "Ergin, 18 yaşını doldurmuş ve hukuki işlemlerini tek başına yapabilen kişidir; burada 18 yaşını beklemeden ergin sayılmak istemenizin sebebini yazarsınız. Mahkeme, ergin kılınmanın sizin yararınıza olup olmadığını bu sebebe bakarak da değerlendirir.",
+            "nereden": "Kendiniz yazarsınız. Sebebi gösteren bir belge varsa (iş yeri kira sözleşmesi taslağı gibi) dilekçeye ekleyin.",
+            "ornek": "Kendi işimi kurmak ve sözleşmeleri kendi adıma imzalayabilmek istiyorum."
           }
         ],
         "konu": "Türk Medeni Kanunu m. 12 uyarınca ergin kılınma talebidir.",
@@ -1241,23 +1376,35 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ AİLE MAHKEMESİ'NE” diye yazılır; aile mahkemesi olmayan yerde dosyaya asliye hukuk mahkemesi bakar.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında oturduğunuz ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Evlenmek isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "dogumTarihi",
@@ -1268,28 +1415,43 @@
               "ustSinir": 17,
               "altMesaj": "16 yaşını doldurmamış kişinin evlenmesine hiçbir şekilde izin verilemez (TMK m. 124).",
               "ustMesaj": "17 yaşını doldurmuş kişi için mahkeme izni gerekmez; yasal temsilcinin izni yeterlidir (TMK m. 126). 18 yaşından sonra izin gerekmez."
-            }
+            },
+            "aciklama": "Doğduğunuz gün. Bu başvuru yalnızca 16 yaşını doldurmuş, 17 yaşını doldurmamış kişiler içindir (TMK m. 124).",
+            "nereden": "T.C. kimlik kartınızda yazar.",
+            "ornek": "10 Ocak 2010"
           },
           {
             "id": "evlenilecekKisi",
             "etiket": "Evlenmek İstediğiniz Kişinin Ad Soyadı",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Evlenmek istediğiniz kişinin adı ve soyadı. Dilekçede bu kişiyle evlenmenize izin verilmesi istenir.",
+            "nereden": "Kimlik kartında yazdığı gibi yazın.",
+            "ornek": "Mert Can Demir"
           },
           {
             "id": "veliAdSoyad",
             "etiket": "Yasal Temsilcinin (Veli veya Vasi) Ad Soyadı",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Yasal temsilci, sizin adınıza hukuki işlem yapmaya yetkili kişidir: anne-babanız (veli) ya da mahkemenin atadığı vasi. Mahkeme mümkün olduğunca bu kişiyi de dinler.",
+            "nereden": "Kimlik kartında yazdığı gibi yazın.",
+            "ornek": "Fatma Yılmaz (anneniz)"
           },
           {
             "id": "veliTcNo",
             "etiket": "Yasal Temsilcinin T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Yasal temsilcinin 11 haneli T.C. kimlik numarası.",
+            "nereden": "Yasal temsilcinin T.C. kimlik kartının ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "olaganustuSebep",
             "etiket": "Olağanüstü Durum ve Pek Önemli Sebep",
             "tip": "textarea",
-            "genis": true
+            "genis": true,
+            "aciklama": "Kanun, 16 yaşındaki kişinin evlenmesine yalnızca olağanüstü bir durum ve pek önemli bir sebep varsa izin verir (TMK m. 124). Mahkeme bu şartı sıkı değerlendirir; durumunuzu somut olarak anlatın ve belgelerini ekleyin.",
+            "nereden": "Kendiniz yazarsınız. Durumu gösteren belgeleri (rapor, resmî yazı gibi) dilekçeye ekleyin.",
+            "ornek": "Evlenmek istediğim kişiyle birlikte yaşıyoruz ve bir çocuğumuz olacak; durumu gösteren doktor raporu ektedir."
           }
         ],
         "konu": "Türk Medeni Kanunu m. 124/2 uyarınca evlenmeye izin verilmesi talebidir.",
@@ -1441,23 +1603,35 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu"
+            "ipucu": "yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ AİLE MAHKEMESİ'NE” diye yazılır; aile mahkemesi olmayan yerde dosyaya asliye hukuk mahkemesi bakar.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında oturduğunuz ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
             "id": "adSoyad",
             "etiket": "Ad Soyad",
-            "tip": "text"
+            "tip": "text",
+            "aciklama": "Bekleme süresinin kaldırılmasını isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
           },
           {
             "id": "tcNo",
             "etiket": "T.C. Kimlik No",
-            "tip": "tc"
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
           },
           {
             "id": "adres",
             "etiket": "Adres",
             "tip": "text",
-            "genis": true
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
           },
           {
             "id": "sonaErme",
@@ -1466,13 +1640,19 @@
             "secenekler": [
               "boşanma",
               "eşin vefatı"
-            ]
+            ],
+            "aciklama": "Önceki evliliğinizin nasıl bittiği: mahkeme kararıyla boşanma ya da eşinizin vefatı.",
+            "nereden": "Nüfus kayıt örneğinizde medeni hâliniz yazar.",
+            "ornek": "boşanma"
           },
           {
             "id": "sonaErmeTarihi",
             "etiket": "Evliliğin Sona Erdiği Tarih",
             "tip": "date",
             "ipucu": "boşanmada kararın kesinleştiği tarih",
+            "aciklama": "Evliliğin bittiği gün; 300 günlük bekleme süresi (iddet müddeti) bu tarihten başlar. Boşanmada bu, kararın kesinleştiği, yani artık itiraz edilemez hâle geldiği tarihtir.",
+            "nereden": "Boşanmada, kesinleşme şerhli boşanma kararında (kararın üzerindeki “kesinleşmiştir” notunda) yazar. Vefatta ölüm belgesinde yazar.",
+            "ornek": "1 Eylül 2026",
             "sureDoldu": {
               "gun": 300,
               "mesaj": "Evliliğin sona ermesinin üzerinden 300 gün geçmiş görünüyor. Bekleme süresi dolduğu için mahkemeye başvurmanıza gerek yoktur (TMK m. 132)."
@@ -1483,7 +1663,10 @@
             "etiket": "Boşanma Kararını Veren Mahkeme ve Dosya No",
             "tip": "text",
             "istege": true,
-            "ipucu": "ör. Trabzon 2. Aile Mahkemesi 2026/123 Esas, 2026/456 Karar"
+            "ipucu": "ör. Trabzon 2. Aile Mahkemesi 2026/123 Esas, 2026/456 Karar",
+            "aciklama": "Boşanma kararını veren mahkemenin adı ile dosyanın esas ve karar numaraları. Esas numarası dava açılınca, karar numarası karar verilince dosyaya verilen numaradır.",
+            "nereden": "Boşanma kararının ilk sayfasında yazar.",
+            "ornek": "Trabzon 2. Aile Mahkemesi 2026/123 Esas, 2026/456 Karar"
           },
           {
             "id": "kaldirmaSebebi",
@@ -1499,7 +1682,10 @@
               "deger": "eşin vefatı",
               "secenek": "evliliği sona eren eşimle yeniden evlenmek istemem",
               "mesaj": "Evlilik eşin vefatıyla sona erdiyse \"yeniden evlenme\" sebebi kullanılamaz; sağlık raporu seçeneğini seçin."
-            }
+            },
+            "aciklama": "Bekleme süresinin neden kaldırılmasını istediğiniz: önceki evlilikten gebe olmadığınızın sağlık raporuyla anlaşılması ya da boşandığınız eşle yeniden evlenmek istemeniz. Eşiniz vefat ettiyse yalnızca sağlık raporu seçeneği geçerlidir.",
+            "nereden": "Gebe olmadığınızı gösteren raporu kadın hastalıkları ve doğum uzmanından alırsınız. Eski eşinizle evlenecekseniz rapor gerekmez.",
+            "ornek": "gebe olmadığımın sağlık raporuyla anlaşılması"
           }
         ],
         "konu": "Türk Medeni Kanunu m. 132 uyarınca bekleme süresinin kaldırılması talebidir.",

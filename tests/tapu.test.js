@@ -2,9 +2,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import iller from '../src/data/il-ilce.json';
 import tapu from '../src/data/tapu-mudurlukleri.json';
-import { tapuBul } from '../src/lib/tapu.js';
+import veri from '../src/data/islemler.json';
+import { tapuAdiDogrula, tapuBul } from '../src/lib/tapu.js';
 import { basvuruBloklari, tapuKutusu } from '../src/lib/bloklar.js';
-import { uret } from '../scripts/tapu-uret.mjs';
+import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { degerleriBicimle, dilekceModeli } from '../src/lib/dilekce-model.js';
+import { dilekcePdf } from '../src/lib/pdf.js';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { resmiAd, uret } from '../scripts/tapu-uret.mjs';
+import { gercekciOrnekler } from './dilekce-ornekleri.js';
 
 const ham = JSON.parse(readFileSync('scripts/kaynak/tkgm-tapu-mudurlukleri.json', 'utf8'));
 const bul = (ilAd, ilce) => {
@@ -45,10 +51,13 @@ describe('İlçe → tapu müdürlüğü (TKGM Bağlı Müdürlükler listesi)',
   it.each([
     ['Ankara', 'Akyurt', 'Akyurt Tapu Müdürlüğü', 'ankara-bm'],
     ['Bolu', 'Merkez', 'Bolu Tapu Müdürlüğü', 'ankara-bm'],
+    ['Trabzon', 'Hayrat', 'Hayrat Tapu Müdürlüğü', 'trabzon-bm'],
     ['Malatya', 'Hekimhan', 'Hekimhan Tapu Müdürlüğü', 'elazig-bm'],
-    ['Burdur', 'Kemer', 'Kemer Tapu Müdürlüğü', 'antalya-bm'],
-    ['Antalya', 'Kemer', 'Kemer Tapu Müdürlüğü', 'antalya-bm'],
-    ['Zonguldak', 'Ereğli', 'Ereğli Tapu Müdürlüğü', 'kastamonu-bm'],
+    // Aynı adlı iki ilçe: TKGM adları il ile ayırır, bu ayrım korunur
+    ['Burdur', 'Kemer', 'Burdur/Kemer Tapu Müdürlüğü', 'antalya-bm'],
+    ['Antalya', 'Kemer', 'Kemer/Antalya Tapu Müdürlüğü', 'antalya-bm'],
+    ['Zonguldak', 'Ereğli', 'Kdz. Ereğli Tapu Müdürlüğü', 'kastamonu-bm'],
+    ['Konya', 'Ereğli', 'Ereğli Tapu Müdürlüğü', 'konya-bm'],
   ])('%s / %s → %s (%s)', (il, ilce, ad, slug) => {
     const t = bul(il, ilce);
     expect(t.ad).toBe(ad);
@@ -88,7 +97,7 @@ describe('Tapu müdürlüğü iletişim bilgisi: şüpheli alanlar gizlenir', ()
     const telefonIlleri = new Map();
     const epostalar = [];
     for (const il of iller)
-      for (const [, telefon, ePosta] of Object.values(tapu.iller[il.plaka].ilceler)) {
+      for (const [, , telefon, ePosta] of Object.values(tapu.iller[il.plaka].ilceler)) {
         if (telefon) telefonIlleri.set(telefon, new Set([...(telefonIlleri.get(telefon) ?? []), il.ad]));
         if (ePosta) epostalar.push(ePosta);
       }
@@ -115,5 +124,75 @@ describe('Tapu müdürlüğü iletişim bilgisi: şüpheli alanlar gizlenir', ()
   it('"tapu" bloğu yalnızca tapu bilgisi verilince kutu üretir', () => {
     expect(basvuruBloklari([{ tip: 'tapu' }], 'Akyurt / Ankara')).toBe('');
     expect(basvuruBloklari([{ tip: 'tapu' }], 'Akyurt / Ankara', null, null, { bilgi: bul('Ankara', 'Akyurt'), kaynak: tapu.kaynak })).toContain('Akyurt Tapu Müdürlüğü');
+  });
+});
+
+describe('Tapu müdürlüğü adı: TKGM listesindeki ad, otomatik doldurma', () => {
+  const { eslesmeler } = uret();
+
+  it('973 ilçenin her birinde bulunan ad, TKGM listesindeki adla aynı (yalnızca BÜYÜK harfle yazılmışsa harf büyüklüğü düzeltilir)', () => {
+    expect(eslesmeler).toHaveLength(973);
+    const buyuk = (s) => s.toLocaleUpperCase('tr-TR');
+    for (const { plaka, ilce, tkgmAdi } of eslesmeler) {
+      const il = iller.find((x) => x.plaka === plaka);
+      const { ad } = tapuBul(tapu, plaka, ilce, il.ad);
+      expect(buyuk(ad), `${il.ad}/${ilce}`).toBe(buyuk(tkgmAdi.trim()));
+      // TKGM'de karışık harfle yazılmış adlar hiç değişmeden kullanılır
+      if (tkgmAdi !== buyuk(tkgmAdi)) expect(ad, `${il.ad}/${ilce}`).toBe(tkgmAdi.trim());
+      expect(ad).toMatch(/ Tapu Müdürlüğü$/);
+      // Adres çubuğundan gelen bu ad kabul edilir
+      expect(tapuAdiDogrula(tapu, ad)).toBe(ad);
+    }
+  });
+
+  it('harf büyüklüğü düzeltmesi Türkçe kurala uyar', () => {
+    expect(resmiAd('HAYRAT TAPU MÜDÜRLÜĞÜ')).toBe('Hayrat Tapu Müdürlüğü');
+    expect(resmiAd('İMAMOĞLU TAPU MÜDÜRLÜĞÜ')).toBe('İmamoğlu Tapu Müdürlüğü');
+    expect(resmiAd('KDZ. EREĞLİ TAPU MÜDÜRLÜĞÜ')).toBe('Kdz. Ereğli Tapu Müdürlüğü');
+    expect(resmiAd('BURDUR/KEMER TAPU MÜDÜRLÜĞÜ')).toBe('Burdur/Kemer Tapu Müdürlüğü');
+    expect(resmiAd('Çamlıdere Tapu Müdürlüğü')).toBe('Çamlıdere Tapu Müdürlüğü');
+  });
+
+  it.each([
+    ['listede olmayan ad', 'Uydurma Tapu Müdürlüğü'],
+    ['ilçe adı tek başına', 'Hayrat'],
+    ['HTML', '<img src=x onerror=alert(1)> Tapu Müdürlüğü'],
+    ['çok uzun', 'A'.repeat(200)],
+    ['boş', ''],
+    ['eksik parametre', null],
+  ])('adres çubuğundan gelen geçersiz değer reddedilir: %s', (_, deger) => {
+    expect(tapuAdiDogrula(tapu, deger)).toBeNull();
+  });
+
+  it('harf büyüklüğü ve fazla boşluk farklı olsa da listedeki yazılış döner', () => {
+    expect(tapuAdiDogrula(tapu, '  hayrat   TAPU müdürlüğü ')).toBe('Hayrat Tapu Müdürlüğü');
+  });
+
+  it('işlem penceresindeki bağlantı tapu müdürlüğünü yalnızca tapu dilekçesine ekler; değer dilekçede doğrulanıp geri okunur', () => {
+    const tapuIslemi = veri.islemler.find((i) => i.id === 'tapu');
+    const ad = bul('Trabzon', 'Hayrat').ad;
+    const adres = new URL(dilekceBaglantisi(tapuIslemi, { adliye: 'Of', tapu: ad }), 'https://ornek.test/');
+    expect(adres.pathname).toBe('/dilekce.html');
+    expect(adres.searchParams.get('tur')).toBe('tapu');
+    expect(adres.searchParams.get('adliye')).toBe('Of');
+    expect(tapuAdiDogrula(tapu, adres.searchParams.get('tapu'))).toBe('Hayrat Tapu Müdürlüğü');
+    for (const i of veri.islemler.filter((x) => x.id !== 'tapu')) {
+      expect(new URL(dilekceBaglantisi(i, { adliye: 'Of', tapu: ad }), 'https://ornek.test/').searchParams.has('tapu'), i.id).toBe(false);
+    }
+  });
+
+  it("tapu dilekçesinin PDF'inde DAVALI satırında TKGM'deki müdürlük adı yazar", async () => {
+    const d = veri.islemler.find((i) => i.id === 'tapu').dilekce;
+    const degerler = degerleriBicimle(d, { ...gercekciOrnekler.tapu, tapuMudurlugu: bul('Antalya', 'Kemer').ad });
+    const bayt = await dilekcePdf(dilekceModeli(d, degerler, { bugun: new Date(2026, 10, 20) }), {
+      fontNormal: readFileSync('src/assets/fonts/LiberationSerif-Regular.ttf'),
+      fontKalin: readFileSync('src/assets/fonts/LiberationSerif-Bold.ttf'),
+      alanlar: d.alanlar,
+      degerler,
+    });
+    const pdf = await getDocument({ data: new Uint8Array(bayt), useSystemFonts: false, disableFontFace: true }).promise;
+    const icerik = await (await pdf.getPage(1)).getTextContent();
+    const metin = icerik.items.map((x) => x.str + (x.hasEOL ? '\n' : '')).join('').replace(/[ \t]+/g, ' ');
+    expect(metin).toMatch(/DAVALI\s*:\s*Kemer\/Antalya Tapu Müdürlüğü/);
   });
 });

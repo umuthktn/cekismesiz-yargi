@@ -27,60 +27,152 @@ if (!islem) {
 $('dilekce-kok').classList.remove('dk-hazirlaniyor');
 
 // ---------- Form alanları ----------
-// "Adliyemi bilmiyorum": il/ilçe seçince ilçenin bağlı olduğu adliyeyi (HSK Adli Yargı Rehberi) alana yazar
-// (fonksiyon bildirimi: sayfa kurulumu modülün başında çalıştığı için hoisting gerekir)
-function adliyeBulHtml() {
+// Resmî listeden otomatik doldurma. İlke: yalnızca resmî veriden kesin çıkarılabilen alanlar dolar
+// (adliye: HSK Adli Yargı Rehberi, tapu müdürlüğü: TKGM listesi). Kişisel bilgiler hiçbir zaman otomatik dolmaz.
+// Her iki alanın altında, il/ilçe seçince adı alana yazan bir yardımcı vardır; alan elle değiştirilebilir.
+// (fonksiyon bildirimleri: sayfa kurulumu modülün başında çalıştığı için hoisting gerekir)
+function yerBulHtml({ onek, ozet, ust = '', ilEtiket, ilceEtiket, gorunurEtiket = false }) {
+  const secim = (id, etiket, ilk, kapali) => `
+        <div>
+          ${gorunurEtiket ? `<label for="${id}" class="block text-xs text-gray-700">${etiket}</label>` : ''}
+          <select id="${id}" class="form-alan"${gorunurEtiket ? '' : ` aria-label="${etiket}"`}${kapali ? ' disabled' : ''}><option value="">${ilk}</option></select>
+        </div>`;
   return `
-    <details id="adliye-bul" class="mt-1 text-sm">
-      <summary class="text-lacivert-600 underline cursor-pointer w-fit">Adliyemi bilmiyorum, ilçeme göre bul</summary>
-      <div class="grid grid-cols-2 gap-2 mt-2">
-        <select id="ab-il" class="form-alan" aria-label="İl"><option value="">İl seçiniz</option></select>
-        <select id="ab-ilce" class="form-alan" aria-label="İlçe" disabled><option value="">Önce il seçiniz</option></select>
+    <details id="${onek}-bul" class="mt-1 text-sm">
+      <summary class="text-lacivert-600 underline cursor-pointer w-fit">${ozet}</summary>
+      ${ust ? `<p class="mt-2 text-xs text-gray-700">${ust}</p>` : ''}
+      <div class="grid grid-cols-2 gap-2 mt-2">${secim(`${onek}-il`, ilEtiket, 'İl seçiniz', false)}${secim(`${onek}-ilce`, ilceEtiket, 'Önce il seçiniz', true)}
       </div>
     </details>
-    <p id="ab-sonuc" class="mt-1 text-xs text-green-800" aria-live="polite"></p>`;
+    <p id="${onek}-sonuc" class="mt-1 text-xs text-green-800" aria-live="polite"></p>`;
 }
 
-async function adliyeBulKur() {
-  const kutu = $('adliye-bul');
-  if (!kutu) return;
-  const yaz = (ad, aciklama) => {
-    $('adliye').value = ad;
-    $('adliye').dispatchEvent(new Event('input', { bubbles: true }));
-    $('ab-sonuc').textContent = aciklama;
-  };
-  // İşlemler sayfasından ?adliye=... ile gelindiyse alan dolu gelir
-  const gelen = new URLSearchParams(location.search).get('adliye');
-  if (gelen && gelen.length <= 40 && !$('adliye').value) yaz(gelen, `${gelen} Adliyesi, Başvuru ve Dilekçe sayfasında seçtiğiniz ilçeye göre yazıldı.`);
+// "Adliyemi bilmiyorum": il/ilçe seçince ilçenin bağlı olduğu adliyeyi (HSK Adli Yargı Rehberi) alana yazar
+function adliyeBulHtml() {
+  return yerBulHtml({ onek: 'ab', ozet: 'Adliyemi bilmiyorum, ilçeme göre bul', ilEtiket: 'İl', ilceEtiket: 'İlçe' });
+}
 
-  $('adliye').addEventListener('input', (e) => {
-    if (e.isTrusted) $('ab-sonuc').textContent = ''; // elle değiştirilince eski açıklama kalkar
+// "Tapu müdürlüğümü bilmiyorum": taşınmazın ilçesine göre TKGM listesindeki müdürlük adını alana yazar
+function tapuBulHtml() {
+  return yerBulHtml({
+    onek: 'tb',
+    ozet: 'Tapu müdürlüğümü bilmiyorum, taşınmazın ilçesine göre bul',
+    ust: 'Taşınmazın (evin, arsanın veya tarlanın) bulunduğu il ve ilçeyi seçin. Sizin oturduğunuz yer değil, taşınmazın bulunduğu yer önemlidir.',
+    ilEtiket: 'Taşınmazın bulunduğu il',
+    ilceEtiket: 'Taşınmazın bulunduğu ilçe',
+    gorunurEtiket: true,
+  });
+}
+
+/**
+ * Yardımcının davranışı: alanı doldurur ve altına not yazar; alan elle değiştirilince not kalkar.
+ * veriYukle: yardımcı ilk açıldığında gereken veriyi yükler; bul(veri, il, ilce) → { deger, not } | null
+ */
+function yerBulKur({ onek, alanId, veriYukle, bul }) {
+  const kutu = $(`${onek}-bul`);
+  if (!kutu) return null;
+  const alan = $(alanId);
+  const yaz = (deger, not) => {
+    alan.value = deger;
+    alan.dispatchEvent(new Event('input', { bubbles: true }));
+    $(`${onek}-sonuc`).textContent = not;
+  };
+  alan.addEventListener('input', (e) => {
+    if (e.isTrusted) $(`${onek}-sonuc`).textContent = ''; // elle değiştirilince eski açıklama kalkar
   });
 
   let veri;
   kutu.addEventListener('toggle', async () => {
     if (!kutu.open || veri) return;
-    const [{ default: iller }, { default: adliyeler }, { adliyeBul }] = await Promise.all([
-      import('../data/il-ilce.json'),
-      import('../data/adliyeler.json'),
-      import('../lib/adliye.js'),
-    ]);
-    veri = { iller, adliyeler, adliyeBul };
-    $('ab-il').insertAdjacentHTML('beforeend', iller.map((il) => `<option value="${il.plaka}">${il.ad}</option>`).join(''));
+    veri = await veriYukle();
+    $(`${onek}-il`).insertAdjacentHTML('beforeend', veri.iller.map((il) => `<option value="${il.plaka}">${il.ad}</option>`).join(''));
   });
-  $('ab-il').addEventListener('change', (e) => {
+  $(`${onek}-il`).addEventListener('change', (e) => {
     const il = veri?.iller.find((x) => x.plaka === e.target.value);
-    $('ab-ilce').innerHTML = il ? '<option value="">İlçe seçiniz</option>' + il.ilceler.map((ad) => `<option>${ad}</option>`).join('') : '<option value="">Önce il seçiniz</option>';
-    $('ab-ilce').disabled = !il;
+    $(`${onek}-ilce`).innerHTML = il ? '<option value="">İlçe seçiniz</option>' + il.ilceler.map((ad) => `<option>${ad}</option>`).join('') : '<option value="">Önce il seçiniz</option>';
+    $(`${onek}-ilce`).disabled = !il;
   });
-  $('ab-ilce').addEventListener('change', (e) => {
-    const il = veri?.iller.find((x) => x.plaka === $('ab-il').value);
-    const a = il && veri.adliyeBul(veri.adliyeler, il.plaka, e.target.value, il.ad);
-    if (!a) return;
-    yaz(a.ad, a.kendi ? `${a.ad} Adliyesi yazıldı.` : `${a.ad} Adliyesi yazıldı: ${a.ilce} ilçesi bu adliyenin yargı çevresindedir.`);
+  $(`${onek}-ilce`).addEventListener('change', (e) => {
+    const il = veri?.iller.find((x) => x.plaka === $(`${onek}-il`).value);
+    const sonuc = il && bul(veri, il, e.target.value);
+    if (!sonuc) return;
+    yaz(sonuc.deger, sonuc.not);
     kutu.open = false;
   });
+  return { yaz };
 }
+
+function adliyeBulKur() {
+  const yardimci = yerBulKur({
+    onek: 'ab',
+    alanId: 'adliye',
+    veriYukle: async () => {
+      const [{ default: iller }, { default: adliyeler }, { adliyeBul }] = await Promise.all([
+        import('../data/il-ilce.json'),
+        import('../data/adliyeler.json'),
+        import('../lib/adliye.js'),
+      ]);
+      return { iller, adliyeler, adliyeBul };
+    },
+    bul: (v, il, ilce) => {
+      const a = v.adliyeBul(v.adliyeler, il.plaka, ilce, il.ad);
+      return a && { deger: a.ad, not: a.kendi ? `${a.ad} Adliyesi yazıldı.` : `${a.ad} Adliyesi yazıldı: ${a.ilce} ilçesi bu adliyenin yargı çevresindedir.` };
+    },
+  });
+  if (!yardimci) return;
+  // İşlemler sayfasından ?adliye=... ile gelindiyse alan dolu gelir
+  const gelen = new URLSearchParams(location.search).get('adliye');
+  if (gelen && gelen.length <= 40 && !$('adliye').value) yardimci.yaz(gelen, `${gelen} Adliyesi, Başvuru ve Dilekçe sayfasında seçtiğiniz ilçeye göre yazıldı.`);
+}
+
+function tapuVerisiAl() {
+  return Promise.all([import('../data/tapu-mudurlukleri.json'), import('../lib/tapu.js')]).then(([{ default: tapu }, modul]) => ({ tapu, ...modul }));
+}
+
+function tapuBulKur() {
+  const TAPU_NOTU = 'Seçtiğiniz ilçeye göre TKGM listesinden dolduruldu. Taşınmaz başka bir ilçedeyse değiştirin.';
+  const yardimci = yerBulKur({
+    onek: 'tb',
+    alanId: 'tapuMudurlugu',
+    veriYukle: async () => {
+      const [{ default: iller }, t] = await Promise.all([import('../data/il-ilce.json'), tapuVerisiAl()]);
+      return { iller, ...t };
+    },
+    bul: (v, il, ilce) => {
+      const t = v.tapuBul(v.tapu, il.plaka, ilce, il.ad);
+      return t && { deger: t.ad, not: TAPU_NOTU };
+    },
+  });
+  if (!yardimci) return;
+  // İşlemler sayfasından ?tapu=... ile gelindiyse: ad TKGM listesinde gerçekten varsa alan dolu gelir.
+  // Not için yer önceden ayrılır; böylece doğrulama bitince form aşağı kaymaz.
+  const gelen = new URLSearchParams(location.search).get('tapu');
+  if (!gelen || $('tapuMudurlugu').value) return;
+  const not = $('tb-sonuc');
+  not.style.minHeight = '1rem';
+  tapuVerisiAl()
+    .then(({ tapu, tapuAdiDogrula }) => {
+      const resmi = tapuAdiDogrula(tapu, gelen);
+      if (resmi && !$('tapuMudurlugu').value) yardimci.yaz(resmi, TAPU_NOTU);
+    })
+    .catch((hata) => console.error(hata))
+    .finally(() => (not.style.minHeight = ''));
+}
+/** "Bu alana ne yazmalıyım?": alanın ne olduğu, nereden bulunacağı ve örnek (kapalı başlar; metinler islemler.json'da) */
+function alanYardimiHtml(a) {
+  if (!a.aciklama) return '';
+  const satir = (baslik, metin) => (metin ? `<p><span class="font-semibold text-gray-800">${baslik}:</span> ${kacis(metin)}</p>` : '');
+  return `
+    <details class="alan-yardim mt-1 text-xs">
+      <summary class="text-lacivert-600 cursor-pointer w-fit hover:underline"><i class="fas fa-circle-question mr-1" aria-hidden="true"></i>Bu alana ne yazmalıyım?</summary>
+      <div class="mt-1 bg-lacivert-50 border-l-2 border-lacivert-200 rounded-r px-3 py-2 space-y-1 text-gray-700">
+        <p>${kacis(a.aciklama)}</p>
+        ${satir('Nereden bulunur', a.nereden)}
+        ${satir('Örnek', a.ornek)}
+      </div>
+    </details>`;
+}
+
 function alanHtml(a) {
   // İpucu, yazarken kaybolan placeholder yerine alanın altında kalıcı yardım metni olarak gösterilir
   const tanimlar = [a.ipucu ? `${a.id}-ipucu` : '', `${a.id}-hata`].filter(Boolean).join(' ');
@@ -96,7 +188,9 @@ function alanHtml(a) {
   return `<div class="${a.genis ? 'md:col-span-2' : ''}">
     <label for="${a.id}" class="block text-sm font-medium text-gray-700">${a.etiket}${istege}</label>${girdi}
     ${a.ipucu ? `<p id="${a.id}-ipucu" class="mt-1 text-xs text-gray-600">${kacis(a.ipucu)}</p>` : ''}
+    ${alanYardimiHtml(a)}
     ${a.id === 'adliye' ? adliyeBulHtml() : ''}
+    ${a.id === 'tapuMudurlugu' ? tapuBulHtml() : ''}
     <p id="${a.id}-hata" class="mt-1 text-sm text-red-700 hidden"></p>
   </div>`;
 }
@@ -229,6 +323,7 @@ function dilekceKur(islem) {
   $('dilekce-form').addEventListener('input', degisti);
   $('dilekce-form').addEventListener('change', degisti);
   adliyeBulKur();
+  tapuBulKur();
   onizle();
 
   // ---------- Doğrulama ----------

@@ -5,6 +5,7 @@ import iller from '../src/data/il-ilce.json';
 import veri from '../src/data/islemler.json';
 import { ustMenu } from '../src/render/kabuk.js';
 import { islemKartlari, prosedurIcerik } from '../src/render/icerik.js';
+import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 
 describe('islemler.json', () => {
   it.each(veri.islemler.map((i) => [i.id, i]))('%s işleminde gerekli alanlar var', (_, i) => {
@@ -81,6 +82,44 @@ describe('dilekçe alanları', () => {
       expect(tipler.has(a.tip), `${a.id}: ${a.tip}`).toBe(true);
       if (a.tip === 'secim') expect(a.secenekler?.length).toBeGreaterThan(1);
     }
+  });
+});
+
+describe('dilekçe alanlarının açıklamaları ("Bu alana ne yazmalıyım?")', () => {
+  it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s: her alanın açıklaması, nereden bulunacağı ve örneği dolu', (_, d) => {
+    for (const a of d.alanlar) {
+      for (const k of ['aciklama', 'nereden', 'ornek']) {
+        expect(typeof a[k], `${a.id}.${k}`).toBe('string');
+        expect(a[k].trim().length, `${a.id}.${k}`).toBeGreaterThan(3);
+      }
+    }
+  });
+
+  it('"Davalı" geçen her alanın açıklaması karşı tarafla anlaşmazlık olmadığını ve kurumun usul gereği yazıldığını söyler', () => {
+    const davali = veri.islemler.flatMap((i) => i.dilekce.alanlar.filter((a) => /davalı/i.test(`${a.etiket} ${a.aciklama}`)));
+    expect(davali.map((a) => a.id).sort()).toEqual(['nufusMudurlugu', 'tapuMudurlugu']);
+    for (const a of davali) {
+      expect(a.aciklama, a.id).toMatch(/anlaşmazlığınız yoktur/);
+      expect(a.aciklama, a.id).toMatch(/usul gereği/);
+    }
+  });
+});
+
+describe('otomatik doldurma: yalnızca resmî listeden kesin çıkan alanlar', () => {
+  const adres = (i, secim) => new URL(dilekceBaglantisi(i, secim), 'https://ornek.test/').searchParams;
+
+  it.each(veri.islemler.map((i) => [i.id, i]))('%s: adliye alanı var ve işlem penceresindeki bağlantı adliyeyi taşıyor', (id, i) => {
+    expect(i.dilekce.alanlar.some((a) => a.id === 'adliye')).toBe(true);
+    const p = adres(i, { adliye: 'İstanbul Anadolu' });
+    expect(p.get('tur')).toBe(id);
+    expect(p.get('adliye')).toBe('İstanbul Anadolu');
+    // İlçe seçilmeden açılan bağlantı alan doldurmaz
+    expect([...adres(i).keys()]).toEqual(['tur']);
+  });
+
+  it('isim davasındaki davalı nüfus müdürlüğü otomatik doldurulmaz; bağlantıya kişisel bilgi girmez', () => {
+    const isim = veri.islemler.find((i) => i.id === 'isim');
+    expect([...adres(isim, { adliye: 'Of', tapu: 'Hayrat Tapu Müdürlüğü' }).keys()].sort()).toEqual(['adliye', 'tur']);
   });
 });
 

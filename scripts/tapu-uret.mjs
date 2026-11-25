@@ -5,7 +5,7 @@
 // Bu sayfalar her müdürlüğün adını, ilini, adresini, telefonunu ve e-postasını yayımlar.
 // Ham liste olduğu gibi scripts/kaynak/tkgm-tapu-mudurlukleri.json dosyasında saklanır.
 //
-// Sitede gösterilen: ilçenin tapu müdürlüğü (ad, adres, telefon, e-posta) ve ilin bağlı olduğu bölge
+// Sitede gösterilen: ilçenin tapu müdürlüğü (TKGM'deki adı, adres, telefon, e-posta) ve ilin bağlı olduğu bölge
 // müdürlüğünün resmî listesi. Ham listede bazı kayıtlar hatalı olduğu için şüpheli alanlar gizlenir
 // (bkz. supheliAlanlar). Kurallar yalnızca listenin kendi içindeki çelişkilere bakar; dışarıdan bilgi eklenmez.
 //
@@ -105,6 +105,17 @@ function adKoku(k) {
   return anahtar(parcalar.length > 1 ? parcalar.filter((p) => anahtar(p) !== anahtar(k.il)).join('/') : parcalar[0]);
 }
 
+/**
+ * Müdürlüğün sitede ve dilekçede kullanılan adı: TKGM listesindeki ad, kendimiz türetmeden. Listede adın tamamı
+ * BÜYÜK harfle yazılmışsa yalnızca harf büyüklüğü düzeltilir ("HAYRAT TAPU MÜDÜRLÜĞÜ" → "Hayrat Tapu Müdürlüğü",
+ * "BURDUR/KEMER TAPU MÜDÜRLÜĞÜ" → "Burdur/Kemer Tapu Müdürlüğü"); karışık yazılmış adlar olduğu gibi kalır.
+ */
+export function resmiAd(ad) {
+  const s = ad.trim().replace(/\s+/g, ' ');
+  if (s !== s.toLocaleUpperCase('tr-TR')) return s;
+  return s.toLocaleLowerCase('tr-TR').replace(/(^|[\s/])(\p{L})/gu, (_, once, harf) => once + harf.toLocaleUpperCase('tr-TR'));
+}
+
 const rakamlar = (t) => t.replace(/\D/g, '').replace(/^0+/, '');
 const EPOSTA = /^[a-z0-9._-]+@tkgm\.gov\.tr$/i;
 
@@ -149,8 +160,8 @@ export function supheliAlanlar(kayitlar, eslesme) {
 /**
  * Ham kaynaktaki tapu müdürlüklerini il-ilçe listesindeki ilçelere eşler.
  * Her ilçenin TKGM listesinde tam olarak bir tapu müdürlüğü olmalı; yoksa "eslesmeyen" listesine düşer.
- * Sonuç: iller[plaka] = { bolge: [bölge müdürlüğü adı, sayfa kısa adı], ilceler: { İlçe: [adres, telefon, ePosta] } }
- * Şüpheli alanlar null yazılır. İlçenin müdürlüğü sitede "{İlçe} Tapu Müdürlüğü" olarak gösterilir.
+ * Sonuç: iller[plaka] = { bolge: [bölge müdürlüğü adı, sayfa kısa adı], ilceler: { İlçe: [ad, adres, telefon, ePosta] } }
+ * ad: TKGM listesindeki müdürlük adı (resmiAd); şüpheli iletişim alanları null yazılır.
  */
 export function uret() {
   const ham = JSON.parse(readFileSync(resolve(kok, HAM), 'utf8'));
@@ -190,7 +201,7 @@ export function uret() {
   for (const [plaka, ilce, k] of ilceKaydi) {
     const s = supheli.get(k);
     s.forEach((a) => gizlenen[a]++);
-    sonuc[plaka].ilceler[ilce] = ['adres', 'telefon', 'ePosta'].map((a) => (s.has(a) ? null : k[a]));
+    sonuc[plaka].ilceler[ilce] = [resmiAd(k.ad), ...['adres', 'telefon', 'ePosta'].map((a) => (s.has(a) ? null : k[a]))];
   }
   const artan = ham.kayitlar.filter((k) => !eslesme.has(k)).map((k) => `${k.il}/${k.ad}`);
   const { url, tarih } = ham.kaynak;
@@ -199,6 +210,8 @@ export function uret() {
     eslesmeyen,
     artan,
     gizlenen,
+    // Her ilçenin eşlendiği ham kayıttaki ad (testler, sitedeki adın TKGM'dekiyle aynı olduğunu bununla denetler)
+    eslesmeler: ilceKaydi.map(([plaka, ilce, k]) => ({ plaka, ilce, tkgmAdi: k.ad })),
     kayitSayisi: ham.kayitlar.length,
     ilceSayisi: eslesme.size,
   };
