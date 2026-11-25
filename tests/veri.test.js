@@ -68,6 +68,13 @@ describe('build sırasında üretilen HTML', () => {
   it('menüde aktif sayfa işaretlenir', () => {
     expect(ustMenu('prosedurler')).toMatch(/href="prosedurler\.html" aria-current="page"/);
   });
+  it('mobil menü düğmesinin dokunma alanı 44×44 px; satır yüksekliğini değiştirmez', () => {
+    const buton = ustMenu('index').match(/<button id="menu-toggle"[^>]*>/)[0];
+    expect(buton).toMatch(/\bw-11\b/); // 2.75rem = 44 px
+    expect(buton).toMatch(/\bh-11\b/);
+    expect(buton).toMatch(/-my-1\b/); // 44 − 2×4 = 36 px: logonun yüksekliği
+    expect(buton).toMatch(/aria-label="Menüyü aç"/);
+  });
   it('dilekçe sayfasının başlığı ve notu, modül betiğini beklemeden satır içi betikle yazılır', () => {
     const html = dilekceOnBilgi(veri);
     expect(readFileSync('dilekce.html', 'utf8')).toContain('<!--@dilekceOnBilgi-->');

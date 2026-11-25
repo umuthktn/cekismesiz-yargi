@@ -22,6 +22,8 @@ export function ustMenu(aktif) {
     return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium hover:text-bakir-200 ${secili ? 'border-l-4 border-white' : 'hover:border-l-4 hover:border-white'} pl-2 transition-all duration-300 flex items-center"><i class="fas ${m.ikon} mr-2" aria-hidden="true"></i>${m.metin}</a>`;
   }).join('');
 
+  // Mobil menü düğmesinin dokunma alanı 44×44 px (WCAG 2.5.5). Görünen ikon eski yerinde kalsın diye düğme sağdan
+  // 13 px, satır yüksekliği değişmesin diye üstten ve alttan 4 px taşar (logonun yüksekliği 36 px).
   return `
   <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-lacivert focus:font-semibold focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">İçeriğe geç</a>
   <nav class="no-print bg-lacivert text-white shadow-lg sticky top-0 z-50" aria-label="Ana menü">
@@ -31,7 +33,7 @@ export function ustMenu(aktif) {
           <i class="fas fa-balance-scale text-3xl md:text-2xl lg:text-3xl text-bakir" aria-hidden="true"></i>
           <span class="text-xl md:text-base lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>
         </a>
-        <button id="menu-toggle" type="button" class="md:hidden text-white hover:text-bakir-200 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü aç">
+        <button id="menu-toggle" type="button" class="md:hidden w-11 h-11 -my-1 -mr-[13px] inline-flex items-center justify-center rounded-md text-white hover:text-bakir-200 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü aç">
           <i class="fas fa-bars text-xl" aria-hidden="true"></i>
         </button>
         <div class="hidden md:flex md:space-x-3 lg:space-x-5 xl:space-x-10">${masaustu}</div>
