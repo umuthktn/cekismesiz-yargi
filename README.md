@@ -69,8 +69,12 @@ npm test          # birim testleri
 ## Proje yapısı
 
 ```
-├── index.html, yardim.html, prosedurler.html, islemler.html, hakkimizda.html
-├── dilekce.html
+├── index.html              # Ana Sayfa
+├── yardim.html             # İşlem Bul (yönlendirme sihirbazı)
+├── prosedurler.html        # Nasıl Yapılır? (işlem adımları, kaynaklar, SSS)
+├── islemler.html           # Başvuru ve Dilekçe (il/ilçeye göre başvuru yeri, belgeler)
+├── hakkimizda.html         # Hakkımızda
+├── dilekce.html            # dilekçe hazırlayıcı (?tur=<işlem>)
 ├── public/images/          # statik görseller
 ├── scripts/il-ilce-uret.mjs  # il-ilçe verisini üretir (npm run veri:il-ilce)
 ├── tests/                  # Vitest birim testleri

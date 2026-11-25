@@ -1714,7 +1714,7 @@
           {
             "metin": "Emin değilim",
             "islem": "mirasin-reddi",
-            "not": "Sürenin hangi tarihten başladığını prosedür açıklamasında anlattık. Vakit kaybetmeden okuyun."
+            "not": "Sürenin hangi tarihten başladığını “Nasıl Yapılır?” sayfasında anlattık. Vakit kaybetmeden okuyun."
           },
           {
             "metin": "Evet, 3 ay geçti",
@@ -1794,7 +1794,7 @@
     "bilgiler": {
       "kapsam-disi": {
         "baslik": "Bu konu sitemizin kapsamında değil",
-        "metin": "Bu rehber şimdilik yalnızca aşağıdaki çekişmesiz yargı işlerini kapsıyor. Durumunuz bunlardan biri değilse bir avukata veya baroların adli yardım bürolarına başvurmanızı öneririz. Tüm işlemleri <a href=\"prosedurler.html\" class=\"underline\">prosedürler sayfasında</a> görebilirsiniz.",
+        "metin": "Bu rehber şimdilik yalnızca aşağıdaki çekişmesiz yargı işlerini kapsıyor. Durumunuz bunlardan biri değilse bir avukata veya baroların adli yardım bürolarına başvurmanızı öneririz. Tüm işlemleri <a href=\"prosedurler.html\" class=\"underline\">“Nasıl Yapılır?” sayfasında</a> görebilirsiniz.",
         "islemListesi": true
       },
       "sure-gecti": {

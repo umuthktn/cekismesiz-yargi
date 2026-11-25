@@ -62,7 +62,7 @@ export function kaynakListesi(kaynaklar, mevzuat, sonKontrol, bolum = '') {
       <ul class="list-disc pl-5 space-y-1">${ogeler}</ul>
       <div class="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1">
         <p>Son kontrol: ${sonKontrol}</p>
-        <p>${hataBildirBaglantisi({ sayfa: 'Prosedürler', bolum, sinif: 'text-lacivert-600 underline hover:text-bakir-700' })}</p>
+        <p>${hataBildirBaglantisi({ sayfa: 'Nasıl Yapılır?', bolum, sinif: 'text-lacivert-600 underline hover:text-bakir-700' })}</p>
       </div>
     </div>`;
 }

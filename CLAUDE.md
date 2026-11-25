@@ -34,8 +34,9 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 
 ## Teknik yapı
 - **Vite 8** çok sayfalı site, **Tailwind CSS v3**, vanilla JS (ES modülleri). Framework yok.
-- Sayfalar: `index.html`, `yardim.html` (İşlem Bul sihirbazı), `prosedurler.html`, `islemler.html`,
-  `hakkimizda.html`, `dilekce.html?tur=<id>`.
+- Sayfalar (menüdeki adıyla): `index.html` (Ana Sayfa), `yardim.html` (İşlem Bul sihirbazı),
+  `prosedurler.html` (Nasıl Yapılır?), `islemler.html` (Başvuru ve Dilekçe), `hakkimizda.html`,
+  `dilekce.html?tur=<id>`. Dosya adları ve URL'ler eski hâliyle kalıyor; yalnızca görünen adlar değişti.
 - **Build sırasında HTML üretimi:** `vite.config.js` içindeki `parcaEkle` eklentisi
   `<!--@menu:aktif-->`, `<!--@footer-->`, `<!--@islemKartlari-->`, `<!--@prosedurIcerik-->`,
   `<!--@hataBildir:sayfa-->`, `<!--@repoUrl-->` gibi işaretleri `src/render/*.js` çıktısıyla değiştirir.

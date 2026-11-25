@@ -13,7 +13,7 @@ const islem = islemBul(new URLSearchParams(location.search).get('tur'));
 
 if (!islem) {
   $('dilekce-baslik').textContent = 'Dilekçe bulunamadı';
-  $('dilekce-form').outerHTML = '<p>Bu adreste bir dilekçe yok. Lütfen <a class="text-lacivert-600 underline" href="islemler.html">işlemler sayfasından</a> bir işlem seçin.</p>';
+  $('dilekce-form').outerHTML = '<p>Bu adreste bir dilekçe yok. Lütfen <a class="text-lacivert-600 underline" href="islemler.html">Başvuru ve Dilekçe sayfasından</a> bir işlem seçin.</p>';
   $('dilekce-onizleme').closest('section').remove();
   document.querySelectorAll('#dilekce-eylem, #bos-form').forEach((b) => b.remove());
 } else {
@@ -51,7 +51,7 @@ async function adliyeBulKur() {
   };
   // İşlemler sayfasından ?adliye=... ile gelindiyse alan dolu gelir
   const gelen = new URLSearchParams(location.search).get('adliye');
-  if (gelen && gelen.length <= 40 && !$('adliye').value) yaz(gelen, `${gelen} Adliyesi, işlemler sayfasında seçtiğiniz ilçeye göre yazıldı.`);
+  if (gelen && gelen.length <= 40 && !$('adliye').value) yaz(gelen, `${gelen} Adliyesi, Başvuru ve Dilekçe sayfasında seçtiğiniz ilçeye göre yazıldı.`);
 
   $('adliye').addEventListener('input', (e) => {
     if (e.isTrusted) $('ab-sonuc').textContent = ''; // elle değiştirilince eski açıklama kalkar

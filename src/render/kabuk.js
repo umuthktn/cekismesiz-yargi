@@ -7,15 +7,15 @@ import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
 const MENU = [
   { id: 'index', href: 'index.html', ikon: 'fa-home', metin: 'Ana Sayfa' },
   { id: 'yardim', href: 'yardim.html', ikon: 'fa-compass', metin: 'İşlem Bul' },
-  { id: 'prosedurler', href: 'prosedurler.html', ikon: 'fa-tasks', metin: 'Prosedürler' },
-  { id: 'islemler', href: 'islemler.html', ikon: 'fa-file-alt', metin: 'İşlemler' },
+  { id: 'prosedurler', href: 'prosedurler.html', ikon: 'fa-tasks', metin: 'Nasıl Yapılır?' },
+  { id: 'islemler', href: 'islemler.html', ikon: 'fa-file-alt', metin: 'Başvuru ve Dilekçe' },
   { id: 'hakkimizda', href: 'hakkimizda.html', ikon: 'fa-info-circle', metin: 'Hakkımızda' },
 ];
 
 export function ustMenu(aktif) {
   const masaustu = MENU.map((m) => {
     const secili = m.id === aktif;
-    return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium hover:text-bakir-200 ${secili ? 'border-b-2 border-white' : 'hover:border-b-2 hover:border-white'} transition-all duration-300 flex items-center whitespace-nowrap"><i class="fas ${m.ikon} mr-2 hidden xl:inline-block" aria-hidden="true"></i>${m.metin}</a>`;
+    return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium text-sm lg:text-base hover:text-bakir-200 ${secili ? 'border-b-2 border-white' : 'hover:border-b-2 hover:border-white'} transition-all duration-300 flex items-center whitespace-nowrap"><i class="fas ${m.ikon} mr-2 hidden xl:inline-block" aria-hidden="true"></i>${m.metin}</a>`;
   }).join('');
   const mobil = MENU.map((m) => {
     const secili = m.id === aktif;
@@ -28,13 +28,13 @@ export function ustMenu(aktif) {
     <div class="container">
       <div class="flex justify-between items-center py-4">
         <a href="index.html" class="flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
-          <i class="fas fa-balance-scale text-3xl text-bakir" aria-hidden="true"></i>
-          <span class="text-xl lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>
+          <i class="fas fa-balance-scale text-3xl md:text-2xl lg:text-3xl text-bakir" aria-hidden="true"></i>
+          <span class="text-xl md:text-base lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>
         </a>
         <button id="menu-toggle" type="button" class="md:hidden text-white hover:text-bakir-200 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü aç">
           <i class="fas fa-bars text-xl" aria-hidden="true"></i>
         </button>
-        <div class="hidden md:flex md:space-x-5 xl:space-x-10">${masaustu}</div>
+        <div class="hidden md:flex md:space-x-3 lg:space-x-5 xl:space-x-10">${masaustu}</div>
       </div>
     </div>
     <div id="mobile-menu" class="md:hidden hidden bg-lacivert-900/95 backdrop-blur-sm">
