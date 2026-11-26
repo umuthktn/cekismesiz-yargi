@@ -49,6 +49,12 @@ function parcaEkle() {
 
 export default defineConfig({
   plugins: [parcaEkle()],
+  // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
+  // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
+  // geliştirme sunucusunun (npm run dev) ayarı değişmez.
+  preview: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   build: {
     // PDF motoru (pdf-lib + fontkit, ~1,3 MB) yalnızca PDF oluşturulurken dinamik olarak yüklenir; sayfa açılışını etkilemez.
     chunkSizeWarningLimit: 1400,
