@@ -1,5 +1,5 @@
 /* OTOMATİK ÜRETİLDİ: npm run veri:ikon (scripts/ikon-uret.mjs). Elle düzenlemeyin.
- * Sitede kullanılan 47 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * Sitede kullanılan 48 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
  * Lisans: https://fontawesome.com/license/free (İkonlar: CC BY 4.0, Yazı tipi: SIL OFL 1.1, Kod: MIT). Telif: Fonticons, Inc.
  * Yazı tipi alt kümedir; "Font Awesome" ayrılmış yazı tipi adı olduğundan aile adı "Site Ikonlari" yapıldı (OFL madde 3).
  */
@@ -63,6 +63,7 @@
 .fa-compass { --fa: "\f14e"; }
 .fa-download { --fa: "\f019"; }
 .fa-envelope { --fa: "\f0e0"; }
+.fa-envelope-open-text { --fa: "\f658"; }
 .fa-exclamation-triangle { --fa: "\f071"; }
 .fa-file-alt { --fa: "\f15c"; }
 .fa-file-circle-xmark { --fa: "\e5a1"; }

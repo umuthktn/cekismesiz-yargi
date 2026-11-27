@@ -158,6 +158,11 @@
             "tip": "kutu",
             "baslik": "Belgeden sonra",
             "metin": "Mirasçılık belgesi alındıktan sonra veraset ve intikal vergisi beyannamesi ile tapu, banka veya araç devri gibi intikal işlemleri ayrıca yapılır. Bunlar belgenin alınması için ön şart değildir."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Vasiyetname varsa",
+            "metin": "Vasiyetnameyle mirasçı atanmışsa veya vasiyet yapılmışsa, lehine tasarrufta bulunulan kişiye atanmış mirasçı veya vasiyet alacaklısı olduğunu gösteren belge, mirasçılara veya diğer vasiyet alacaklılarına bildirimden başlayarak bir ay içinde itiraz edilmezse sulh mahkemesince verilir (TMK m. 598). Vasiyetnamenin önce sulh hâkimine teslim edilip açılması gerekir: <a href=\"#vasiyetnamenin-acilmasi\" class=\"text-lacivert-600 underline\">Vasiyetnamenin Açılması</a>."
           }
         ],
         "kaynaklar": [
@@ -3445,6 +3450,447 @@
         ]
       },
       "yerSecimi": "Kaybolan kişinin Türkiye’deki son yerleşim yerini seçin. Kişi Türkiye’de hiç yerleşmemişse nüfusa kayıtlı olduğu yeri, o da yoksa anasının veya babasının nüfusa kayıtlı olduğu yeri seçin."
+    },
+    {
+      "id": "vasiyetname",
+      "bolumId": "vasiyetnamenin-acilmasi",
+      "baslik": "Vasiyetnamenin Açılması",
+      "kisaBaslik": "Vasiyetnamenin Açılması",
+      "ikon": "fa-envelope-open-text",
+      "ozet": "Vefat eden yakınınızın vasiyetnamesini sulh hâkimine teslim etme ve açılıp mirasçılara okunmasını sağlama.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Mirasbırakanın (vefat eden kişinin) ölümünden sonra ele geçen vasiyetnamesi, geçerli olup olmadığına bakılmaksızın hemen sulh hâkimine teslim edilir (TMK m. 595). Sulh hâkimi vasiyetnameyi tesliminden başlayarak bir ay içinde açar ve ilgililere okur (TMK m. 596)."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Neden çekişmesiz yargı işi?",
+            "metin": "Bu iş HMK m. 382/2’deki listede adıyla geçmez; liste yalnızca vasiyetnamenin düzenlenmesini ve saklanmasını sayar (HMK m. 382/2-c-1). Ancak kanun açma görevini sulh hâkimine verir (TMK m. 595, 596) ve ortada bir uyuşmazlık yoktur; bu yüzden HMK m. 382/1’deki ölçütlere göre çekişmesiz yargı işidir."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Vasiyetname türleri"
+          },
+          {
+            "tip": "p",
+            "html": "Vasiyet, resmî şekilde, mirasbırakanın el yazısıyla ya da sözlü olarak yapılabilir (TMK m. 531)."
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "<strong>Resmî vasiyetname:</strong> İki tanığın katılmasıyla resmî memur tarafından düzenlenir; resmî memur sulh hâkimi, noter veya kanunla yetkili kılınan başka bir görevli olabilir (TMK m. 532).",
+              "<strong>El yazılı vasiyetname:</strong> Yapıldığı yıl, ay ve gün gösterilerek başından sonuna kadar mirasbırakanın el yazısıyla yazılır ve imzalanır. Saklanmak üzere notere, sulh hâkimine veya yetkili memura bırakılabilir (TMK m. 538).",
+              "<strong>Sözlü vasiyet:</strong> Yakın ölüm tehlikesi, ulaşımın kesilmesi, hastalık, savaş gibi olağanüstü durumlarda mirasbırakan son arzularını iki tanığa anlatır (TMK m. 539). Tanıklar bunu yazıp vakit geçirmeden bir sulh veya asliye mahkemesine verir (TMK m. 540). Mirasbırakan için sonradan başka şekilde vasiyetname yapma olanağı doğarsa, bu tarihten bir ay sonra sözlü vasiyet hükümden düşer (TMK m. 541)."
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Kimler başvurabilir?"
+          },
+          {
+            "tip": "p",
+            "html": "Vasiyetnameyi düzenleyen veya saklayan görevli (örneğin noter), mirasbırakanın isteğiyle saklayan, başka bir şekilde ele geçiren ya da ölenin eşyası arasında bulan kişi, ölümü öğrenir öğrenmez vasiyetnameyi sulh hâkimine teslim etmekle yükümlüdür; aksi hâlde doğacak zarardan sorumludur (TMK m. 595). Bilinen mirasçılar ve diğer ilgililer, açılma sırasında dilerlerse hazır bulunmak üzere çağrılır (TMK m. 596)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi mahkeme?"
+          },
+          {
+            "tip": "p",
+            "html": "Vasiyetname, mirasbırakanın yerleşim yeri <strong>sulh hâkimi</strong> tarafından açılır (TMK m. 596). Miras da mirasbırakanın yerleşim yerinde açılır (TMK m. 576)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Adımlar"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Teslim",
+                "aciklama": "Vasiyetname, geçerli olup olmadığına bakılmaksızın hemen sulh hâkimine teslim edilir (TMK m. 595)."
+              },
+              {
+                "baslik": "İnceleme ve koruma önlemleri",
+                "aciklama": "Sulh hâkimi teslim edilen vasiyetnameyi derhâl inceler ve gerekli koruma önlemlerini alır. Olanak varsa ilgilileri dinleyerek terekenin (mirasın) yasal mirasçılara geçici olarak teslimine veya resmen yönetilmesine karar verir (TMK m. 595)."
+              },
+              {
+                "baslik": "Açılma ve okuma",
+                "aciklama": "Vasiyetname, tesliminden başlayarak bir ay içinde açılır ve ilgililere okunur. Bilinen mirasçılar ve diğer ilgililer, dilerlerse hazır bulunmak üzere çağrılır (TMK m. 596)."
+              },
+              {
+                "baslik": "Tebliğ",
+                "aciklama": "Mirasta hak sahibi olanların her birine, vasiyetnamenin kendilerine ilişkin kısımlarının onaylı bir örneği tebliğ edilir; gideri terekeye aittir. Nerede olduğu bilinmeyenlere ilanla tebliğ yapılır (TMK m. 597)."
+              },
+              {
+                "baslik": "Atanmış mirasçı veya vasiyet alacaklısı belgesi",
+                "aciklama": "Mirasçılar veya diğer vasiyet alacaklıları, kendilerine bildirimden başlayarak bir ay içinde itiraz etmezse, lehine tasarrufta bulunulan kişiye sulh mahkemesince atanmış mirasçı veya vasiyet alacaklısı olduğunu gösteren bir belge verilir (TMK m. 598)."
+              }
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Süreler"
+          },
+          {
+            "tip": "p",
+            "html": "Vasiyetname tesliminden başlayarak bir ay içinde açılır. Mirasbırakanın sonradan ortaya çıkan vasiyetnameleri için de aynı işlemler yapılır (TMK m. 596). Atanmış mirasçı veya vasiyet alacaklısı belgesi için itiraz süresi, bildirimden başlayarak bir aydır (TMK m. 598)."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Mirasçılık belgesiyle ilişkisi",
+            "metin": "Vasiyetnameyle mirasçı atanmışsa veya vasiyet yapılmışsa, lehine tasarrufta bulunulan kişiye atanmış mirasçı veya vasiyet alacaklısı olduğunu gösteren belge, bildirimden başlayarak bir ay içinde itiraz edilmezse verilir (TMK m. 598). Yasal mirasçıların mirasçılık belgesi için <a href=\"#veraset\" class=\"text-lacivert-600 underline\">Veraset İlamı</a> bölümüne bakın."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Bu sayfanın kapsamı dışında kalanlar"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "<strong>Vasiyetnamenin iptali davası:</strong> Çekişmeli bir davadır. İptal davası açma hakkı, davacının tasarrufu, iptal sebebini ve hak sahibi olduğunu öğrendiği tarihten başlayarak bir yıl; her hâlde vasiyetnamenin açılma tarihinden başlayarak iyiniyetli davalılara karşı on, iyiniyetli olmayan davalılara karşı yirmi yıl geçmekle düşer (TMK m. 559). Dava, mirasbırakanın yerleşim yeri mahkemesinde görülür (TMK m. 576).",
+              "<strong>Tenkis davası:</strong> Saklı paylarının karşılığını alamayan mirasçıların açtığı davadır (TMK m. 560); bu dava da mirasbırakanın yerleşim yeri mahkemesinde görülür (TMK m. 576).",
+              "Vasiyetnamenin düzenlenmesi ve saklanmak üzere bırakılması (HMK m. 382/2-c-1)"
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 531–532"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 538–541"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 559–560"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 576"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 595–598"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "sikHatalar": [
+        {
+          "baslik": "Geçersiz görünse bile teslim edin",
+          "metin": "Ölümden sonra ele geçen vasiyetname, geçerli olup olmadığına bakılmaksızın hemen sulh hâkimine teslim edilmelidir. Geçerliliğine kendiniz karar vermeyin.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 595"
+            }
+          ]
+        },
+        {
+          "baslik": "Teslimi geciktirmeyin",
+          "metin": "Vasiyetnameyi saklayan, ele geçiren veya ölenin eşyası arasında bulan kişi, ölümü öğrenir öğrenmez teslim etmekle yükümlüdür; aksi hâlde bu yüzden doğacak zarardan sorumludur.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 595"
+            }
+          ]
+        },
+        {
+          "baslik": "Açılma, vasiyetnamenin geçerli olduğunu göstermez",
+          "metin": "Vasiyetname geçerli olup olmadığına bakılmaksızın açılır ve okunur. Geçersiz olduğunu düşünen kişi bunu ayrı bir iptal davasıyla ileri sürer; bu davanın süreleri kanunda yazılıdır.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 596"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 559"
+            }
+          ]
+        },
+        {
+          "baslik": "İtiraz süresi bir aydır",
+          "metin": "Mirasçılar veya diğer vasiyet alacaklıları, bildirimden başlayarak bir ay içinde itiraz etmezse, lehine tasarrufta bulunulan kişiye atanmış mirasçı veya vasiyet alacaklısı olduğunu gösteren belge verilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 598"
+            }
+          ]
+        },
+        {
+          "baslik": "Sonradan bulunan vasiyetname de teslim edilir",
+          "metin": "Mirasbırakanın sonradan ortaya çıkan vasiyetnameleri için de teslim, açılma ve okuma işlemleri aynen yapılır.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 596"
+            }
+          ]
+        }
+      ],
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>vefat eden kişinin son yerleşim yeri</strong> olmalıdır (TMK m. 576, 596)."
+        },
+        {
+          "tip": "adliye"
+        },
+        {
+          "tip": "uyari",
+          "html": "Vasiyetname, geçerli olup olmadığına bakılmaksızın hemen sulh hâkimine teslim edilmelidir (TMK m. 595)."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Vasiyetnamenin açılması talep dilekçesi",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Kimlik belgeniz",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Vasiyetnamenin aslı (mahkemeye teslim edilir; elinizdeyse)",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Ölüm belgesi veya vefat eden kişinin nüfus kayıt örneği",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Bilinen mirasçıların ad, soyad ve adresleri",
+          "grup": "Mirasçılar için"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Vasiyetnamenin Açılması ve Okunması Talebi",
+        "mahkeme": "SULH HUKUK",
+        "taraf": "TALEP EDEN",
+        "not": "Vasiyetnamenin aslı mahkemeye teslim edilir; kanun, vasiyetnamenin geçerli olup olmadığına bakılmaksızın teslimi zorunlu tutar (TMK m. 595). Dilekçe, vefat eden kişinin son yerleşim yerindeki sulh hukuk mahkemesine verilir.",
+        "formdaSecilecekler": "sıfatınızı, vasiyetnamenin türünü ve şu an nerede olduğunu",
+        "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "vefat eden kişinin son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: vefat eden kişinin son yerleşim yerinin bağlı olduğu adliye (TMK m. 576, 596). Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında vefat eden kişinin son oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
+          },
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text",
+            "aciklama": "Vasiyetnameyi teslim eden veya açılmasını isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
+          },
+          {
+            "id": "sifat",
+            "etiket": "Sıfatınız",
+            "tip": "secim",
+            "secenekler": [
+              "mirasçı",
+              "vasiyetnameyi bulan veya saklayan kişi",
+              "diğer ilgili"
+            ],
+            "aciklama": "Vasiyetnameyle ilginiz. Vasiyetnameyi saklayan, ele geçiren veya ölenin eşyası arasında bulan kişi, onu teslim etmekle yükümlüdür (TMK m. 595); mirasçılar ve diğer ilgililer açılmaya çağrılır (TMK m. 596).",
+            "nereden": "Durumunuza uyanı seçin. Hem mirasçıysanız hem de vasiyetnameyi siz bulduysanız “mirasçı” seçebilirsiniz.",
+            "ornek": "Babasının evinde vasiyetname bulan çocuk için “mirasçı”"
+          },
+          {
+            "id": "tur",
+            "etiket": "Vasiyetnamenin Türü",
+            "tip": "secim",
+            "secenekler": [
+              "el yazılı",
+              "resmî (noterde veya sulh hâkiminde düzenlenmiş)",
+              "bilmiyorum"
+            ],
+            "aciklama": "Vasiyetname resmî şekilde, mirasbırakanın el yazısıyla ya da sözlü olarak yapılabilir (TMK m. 531). Resmî vasiyetnameyi noter veya sulh hâkimi gibi resmî memur düzenler (TMK m. 532); el yazılı vasiyetname baştan sona mirasbırakanın el yazısıyla yazılır ve imzalanır (TMK m. 538). Emin değilseniz “bilmiyorum” seçin.",
+            "nereden": "Vasiyetnameyi kimin düzenlediğini biliyorsanız ona göre seçin; emin değilseniz “bilmiyorum” seçin.",
+            "ornek": "el yazılı"
+          },
+          {
+            "id": "nerede",
+            "etiket": "Vasiyetname Şu An Nerede?",
+            "tip": "secim",
+            "secenekler": [
+              "bende",
+              "noterde",
+              "başka bir kişide"
+            ],
+            "aciklama": "Vasiyetnamenin aslının şu an kimde olduğu. Vasiyetname sizdeyse aslını dilekçeyle birlikte teslim edersiniz. Noterde veya başka birinde saklanıyorsa, saklayan görevli veya kişi de teslim etmekle yükümlüdür (TMK m. 595).",
+            "nereden": "Vasiyetnamenin aslının nerede olduğunu biliyorsanız ona göre seçin; bulunduğu yeri ayrıntısıyla aşağıdaki alana yazın.",
+            "ornek": "bende"
+          },
+          {
+            "id": "muteveffaAdSoyad",
+            "etiket": "Miras Bırakanın Ad Soyadı",
+            "tip": "text",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Mehmet Ali Yılmaz"
+          },
+          {
+            "id": "muteveffaTcNo",
+            "etiket": "Miras Bırakanın T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar.",
+            "nereden": "Vefat edenin kimlik kartında, ölüm belgesinde veya nüfus kayıt örneğinde yazar.",
+            "ornek": "Vefat edenin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "olumTarihi",
+            "etiket": "Ölüm Tarihi",
+            "tip": "date",
+            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün. İleri bir tarih olamaz.",
+            "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
+            "ornek": "14 Ağustos 2026"
+          },
+          {
+            "id": "sonYerlesim",
+            "etiket": "Miras Bırakanın Son Yerleşim Yeri",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Vefat eden kişinin en son sürekli oturduğu yerin adresi. Vasiyetnameyi bu yerin sulh hâkimi açar (TMK m. 596).",
+            "nereden": "Vefat eden kişinin son oturduğu adresi bildiğiniz kadarıyla yazın.",
+            "ornek": "Cumhuriyet Mahallesi Atatürk Caddesi No: 5 Daire: 2 Of / Trabzon"
+          },
+          {
+            "id": "bulunus",
+            "etiket": "Vasiyetnamenin Bulunduğu Yer ve Nasıl Ele Geçtiği",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "vasiyetnameyi nerede, ne zaman ve nasıl bulduğunuzu veya kimde saklandığını yazın",
+            "aciklama": "Vasiyetnamenin şu an nerede olduğu ve nasıl ele geçtiği. Noterde saklanıyorsa noterliğin adını, başka bir kişideyse o kişinin adını yazın.",
+            "nereden": "Kendi bilginize dayanarak yazın.",
+            "ornek": "Babamın vefatından sonra evindeki çalışma masasının çekmecesinde kapalı bir zarf içinde buldum."
+          },
+          {
+            "id": "mirascilar",
+            "etiket": "Bilinen Mirasçılar",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "her satıra bir kişi: ad soyad, yakınlığı ve adresi",
+            "aciklama": "Bildiğiniz mirasçılar ve adresleri. Mahkeme bilinen mirasçıları ve diğer ilgilileri, açılma sırasında dilerlerse hazır bulunmak üzere çağırır (TMK m. 596). Her kişiyi ayrı satıra yazın; dilekçede de alt alta görünür.",
+            "nereden": "Aile bireylerinin adları ve yakınlıkları nüfus kayıt örneğinde yazar; adreslerini kendi bilginize göre yazın.",
+            "ornek": "Fatma Yılmaz (eşi), Caferağa Mahallesi No: 12 Kadıköy / İstanbul\nAhmet Yılmaz (oğlu), Bahçelievler Mahallesi No: 4 Çankaya / Ankara"
+          }
+        ],
+        "konu": "Vasiyetnamenin açılması ve ilgililere okunması talebidir.",
+        "aciklamalar": [
+          "Miras bırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir. Son yerleşim yeri {sonYerlesim} olup mahkemenizin yargı çevresindedir.",
+          "Talep eden, vasiyetname ile ilgili olarak {sifat} sıfatıyla başvurmaktadır.",
+          {
+            "metin": "Miras bırakanın el yazılı vasiyetnamesi bulunmaktadır.",
+            "kosul": {
+              "alan": "tur",
+              "deger": "el yazılı"
+            }
+          },
+          {
+            "metin": "Miras bırakanın resmî vasiyetnamesi bulunmaktadır.",
+            "kosul": {
+              "alan": "tur",
+              "deger": "resmî (noterde veya sulh hâkiminde düzenlenmiş)"
+            }
+          },
+          {
+            "metin": "Miras bırakanın vasiyetnamesi bulunmaktadır; türü talep edence bilinmemektedir.",
+            "kosul": {
+              "alan": "tur",
+              "deger": "bilmiyorum"
+            }
+          },
+          {
+            "metin": "Vasiyetnamenin aslı talep edendedir ve dilekçe ile birlikte mahkemenize teslim edilmektedir (TMK m. 595).",
+            "kosul": {
+              "alan": "nerede",
+              "deger": "bende"
+            }
+          },
+          {
+            "metin": "Vasiyetname noterlikte saklanmaktadır; saklayan görevli de vasiyetnameyi teslimle yükümlüdür (TMK m. 595).",
+            "kosul": {
+              "alan": "nerede",
+              "deger": "noterde"
+            }
+          },
+          {
+            "metin": "Vasiyetname başka bir kişinin elindedir; bu kişi de vasiyetnameyi teslimle yükümlüdür (TMK m. 595).",
+            "kosul": {
+              "alan": "nerede",
+              "deger": "başka bir kişide"
+            }
+          },
+          "Vasiyetnamenin bulunduğu yer ve nasıl ele geçtiği: {bulunus}",
+          "Bilinen mirasçılar: {mirascilar}"
+        ],
+        "deliller": [
+          "Vasiyetname",
+          "Nüfus kayıtları ve ölüm kaydı",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 576, 595–598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Miras bırakan {muteveffaAdSoyad} isimli kişinin vasiyetnamesinin açılarak ilgililere okunmasına (TMK m. 596),",
+          "Bilinen mirasçılar ve diğer ilgililerin açılma sırasında hazır bulunmak üzere çağrılmasına (TMK m. 596),",
+          "Vasiyetnamenin hak sahiplerine ilişkin kısımlarının onaylı örneklerinin tebliğine (TMK m. 597) karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          {
+            "metin": "Vasiyetnamenin aslı (teslim edilmek üzere)",
+            "kosul": {
+              "alan": "nerede",
+              "deger": "bende"
+            }
+          },
+          "Ölüm belgesi veya nüfus kayıt örneği",
+          "Kimlik belgesi fotokopisi"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
+      },
+      "yerSecimi": "Vefat eden kişinin son yerleşim yerini seçin."
     }
   ],
   "sss": [
@@ -3527,6 +3973,10 @@
           {
             "metin": "Tapuda vefat eden kişinin adı veya kimlik bilgileri yanlış yazılmış",
             "islem": "tapu"
+          },
+          {
+            "metin": "Vefat eden yakınımın vasiyetnamesi var veya vasiyetname buldum",
+            "islem": "vasiyetname"
           },
           {
             "metin": "Aradığım konu burada yok",

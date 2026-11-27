@@ -242,3 +242,43 @@ describe('gaiplik kararı', () => {
     expect(yazi).toContain('GAİP');
   });
 });
+
+describe('vasiyetnamenin açılması', () => {
+  const islem = islemBul('vasiyetname');
+  const d = islem.dilekce;
+  const ornek = gercekciOrnekler.vasiyetname;
+
+  it('ölüm tarihi ileride olamaz', () => {
+    expect(sorunlar(d, ornek)).toEqual({});
+    expect(sorunlar(d, { ...ornek, olumTarihi: '2026-12-01' }).olumTarihi).toMatch(/ileri bir tarih olamaz/);
+  });
+
+  it('vasiyetname talep edendeyse aslı teslim edilir ve ek olarak yazılır; noterdeyse yazılmaz', () => {
+    const bende = metin(dilekceModeli(d, degerleriBicimle(d, ornek), { bugun }));
+    expect(bende).toContain('dilekçe ile birlikte mahkemenize teslim edilmektedir');
+    expect(bende).toContain('Vasiyetnamenin aslı (teslim edilmek üzere)');
+    const noterde = metin(dilekceModeli(d, degerleriBicimle(d, { ...ornek, nerede: 'noterde' }), { bugun }));
+    expect(noterde).toContain('noterlikte saklanmaktadır');
+    expect(noterde).not.toContain('Vasiyetnamenin aslı (teslim edilmek üzere)');
+  });
+
+  it('notta teslimin geçerliliğe bakılmaksızın zorunlu olduğu yazar (TMK m. 595)', () => {
+    expect(d.not).toMatch(/geçerli olup olmadığına bakılmaksızın/);
+    expect(d.not).toMatch(/TMK m\. 595/);
+  });
+
+  it('bilinen mirasçılar birden çok satır olarak yazılır ve PDF tek sayfa kalır', async () => {
+    const bes = [1, 2, 3, 4, 5].map((n) => `Mirasçı ${n} Yılmazoğlu (çocuğu), Caferağa Mahallesi Moda Caddesi No: ${n} Kadıköy / İstanbul`).join('\n');
+    const { sayfa, yazi } = await sayfaSayisi(d, { ...ornek, mirascilar: bes, bulunus: `${ornek.bulunus} `.repeat(2).trim() });
+    expect(sayfa).toBe(1);
+    for (const n of [1, 3, 5]) expect(yazi).toContain(`Mirasçı ${n} Yılmazoğlu`);
+  });
+
+  it('veraset ve vasiyetname bölümleri birbirine bağlanır', () => {
+    const veraset = islemBul('veraset');
+    const html = (i) => JSON.stringify(i.prosedur.bloklar);
+    expect(html(veraset)).toContain(`href=\\"#${islem.bolumId}\\"`);
+    expect(html(islem)).toContain(`href=\\"#${veraset.bolumId}\\"`);
+    expect(JSON.stringify(veraset.prosedur.bloklar)).toMatch(/TMK m\. 598/);
+  });
+});

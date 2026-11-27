@@ -108,4 +108,17 @@ export const gercekciOrnekler = {
       'Babam 15 Mart 2019 tarihinde çalışmak için yurt dışına gitti. Gittiği ilk ay telefonla görüştük; o tarihten beri kendisinden hiçbir haber alınamadı. Gittiği ülkenin makamlarına ve konsolosluğa yaptığımız başvurulardan da sonuç çıkmadı.',
     taniklar: 'Ali Kaya, Merkez Mahallesi No: 3 Of / Trabzon; Veli Demir, Çarşı Mahallesi No: 8 Of / Trabzon',
   },
+  vasiyetname: {
+    ...ortak,
+    sifat: 'mirasçı',
+    tur: 'el yazılı',
+    nerede: 'bende',
+    muteveffaAdSoyad: 'Mehmet Ali Yılmazoğlu',
+    muteveffaTcNo: '10000000078',
+    olumTarihi: '2026-08-14',
+    sonYerlesim: 'Caferağa Mahallesi Moda Caddesi No: 112 Daire: 7 Kadıköy / İstanbul',
+    bulunus: 'Babamın vefatından sonra evindeki çalışma masasının çekmecesinde kapalı bir zarf içinde buldum. Zarfın üzerinde babamın el yazısıyla “vasiyetnamemdir” yazıyor.',
+    mirascilar:
+      'Fatma Yılmazoğlu (eşi), Caferağa Mahallesi Moda Caddesi No: 112 Daire: 7 Kadıköy / İstanbul\nAhmet Yılmazoğlu (oğlu), Bahçelievler Mahallesi 7. Cadde No: 4 Çankaya / Ankara\nZeynep Kaya (kızı), Alsancak Mahallesi 1453. Sokak No: 9 Konak / İzmir',
+  },
 };
