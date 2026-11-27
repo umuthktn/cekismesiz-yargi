@@ -2558,6 +2558,490 @@
         ]
       },
       "yerSecimi": "Vasi atanacak kişinin yerleşim yerini seçin."
+    },
+    {
+      "id": "kiymetli-evrak",
+      "bolumId": "kiymetli-evrak-iptali",
+      "baslik": "Kıymetli Evrak (Çek / Senet) İptali",
+      "kisaBaslik": "Çek / Senet İptali",
+      "ikon": "fa-money-check",
+      "ozet": "Kaybolan veya çalınan çek, bono (senet) ya da poliçenin ödenmesini durdurma ve iptal ettirme.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Kıymetli evrak, içerdiği hakkın senetten ayrı olarak ileri sürülemediği ve başkasına devredilemediği senettir (TTK m. 645); çek, bono (senet) ve poliçe bu türdendir. Kıymetli evrak kaybolursa (zayi olursa) mahkeme iptaline karar verebilir (TTK m. 651). İptal kararından sonra hak sahibi hakkını senetsiz ileri sürebilir veya yeni bir senet düzenlenmesini isteyebilir (TTK m. 652)."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Bu sayfa hangi senetler için?",
+            "metin": "Yalnızca kaybolan veya çalınan <strong>çek, bono (senet) ve poliçe</strong> için. Hisse senedi, tahvil ve nama veya hamile yazılı diğer senetlerin iptali bu sayfanın kapsamı dışındadır."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Kimler başvurabilir?"
+          },
+          {
+            "tip": "p",
+            "html": "Senedin kaybolduğu veya kaybın ortaya çıktığı anda senet üzerinde hak sahibi olan kişi iptal isteyebilir (TTK m. 651). Senet iradesi dışında elinden çıkan kişi, senedin ödenmesinin yasaklanmasını (ödemeden men) da isteyebilir (TTK m. 757)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi mahkeme?"
+          },
+          {
+            "tip": "p",
+            "html": "Kıymetli evrakın iptali çekişmesiz yargı işidir (HMK m. 382/2-e-6). Ticari nitelikte bir iş olduğu için görevli mahkeme, sitedeki diğer işlemlerden farklı olarak <strong>asliye ticaret mahkemesidir</strong> (TTK m. 4, 5). Asliye ticaret mahkemesi bulunmayan yargı çevresinde, ticari davada görev kuralına dayanılmamış olması görevsizlik kararı verilmesini gerektirmez; asliye hukuk mahkemesi davaya devam eder (TTK m. 5/4). Başvuru, ödeme yerindeki veya hamilin (senedi elinde bulunduran kişinin) yerleşim yerindeki mahkemeye yapılır (TTK m. 757)."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Bono ve çekte hangi kurallar uygulanır?",
+            "metin": "İptal kuralları kanunda poliçe için yazılmıştır. Bonoya TTK m. 778 ile, çeke TTK m. 818 ile uygulanır. Çekte yalnızca m. 757–763 ile m. 764’ün birinci fıkrası uygulanır; m. 764’ün ikinci fıkrası ve teminata ilişkin m. 765 çeke uygulanmaz."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Adımlar"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Ödeme yasağı",
+                "aciklama": "Senet iradesi dışında elinden çıkan kişi, mahkemeden senedin ödenmesinin yasaklanmasını ister. Mahkeme, ödemeyi yasaklayan kararında muhataba, vade gelince bedeli tevdi etmeye (bir yere yatırmaya) izin verir ve tevdi yerini gösterir (TTK m. 757)."
+              },
+              {
+                "baslik": "Senedi eline geçiren biliniyorsa",
+                "aciklama": "Mahkeme, dilekçe sahibine iade davası açması için uygun bir süre verir; dava bu sürede açılmazsa ödeme yasağını kaldırır (TTK m. 758). İade davası bu sayfanın kapsamı dışındadır."
+              },
+              {
+                "baslik": "Senedi eline geçiren bilinmiyorsa: iptal istemi",
+                "aciklama": "İptal isteyen kişi, senedin elindeyken kaybolduğunu inandırıcı biçimde gösteren delilleri sunmak ve senedin bir suretini vermek ya da esas içeriğini bildirmekle yükümlüdür (TTK m. 759)."
+              },
+              {
+                "baslik": "İlanla çağrı",
+                "aciklama": "Mahkeme açıklamaları inandırıcı bulursa, senedi eline geçireni ilanla, senedi belirli bir sürede getirmeye çağırır; getirmezse senedin iptal edileceğini bildirir (TTK m. 760). Süre en az üç ay, en çok bir yıldır (TTK m. 761). İlan, Türkiye Ticaret Sicili Gazetesi’nde üç defa yapılır (TTK m. 762, 35)."
+              },
+              {
+                "baslik": "Senet getirilirse",
+                "aciklama": "Mahkeme, iade davası açması için dilekçe sahibine uygun bir süre verir. Dava bu sürede açılmazsa senedi sunan kişiye geri verir ve ödeme yasağını kaldırır (TTK m. 763)."
+              },
+              {
+                "baslik": "İptal kararı",
+                "aciklama": "Senet verilen süre içinde getirilmezse iptaline karar verilir (TTK m. 764). Hak sahibi hakkını senetsiz ileri sürebilir veya yeni bir senet düzenlenmesini isteyebilir (TTK m. 652)."
+              }
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Süreler"
+          },
+          {
+            "tip": "p",
+            "html": "Senedi getirme süresi en az üç ay, en çok bir yıldır. Süre, vadesi gelmiş senetlerde ilk ilan gününden, vadesi gelmemiş senetlerde vadenin gelmesinden itibaren işler. Vadesi gelmiş senette zamanaşımı üç ay geçmeden dolacaksa mahkeme üç aylık süreyle bağlı değildir (TTK m. 761)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Bu sayfanın kapsamı dışında kalanlar"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Hisse senedi, tahvil ve nama veya hamile yazılı diğer senetlerin iptali",
+              "Senedi eline geçiren kişi biliniyorsa açılacak iade davası (TTK m. 758, 763)"
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TTK",
+            "madde": "m. 4–5"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 35"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 645"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 671"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 651–652"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 757–765"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 776"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 778"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 780"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 782"
+          },
+          {
+            "kanun": "TTK",
+            "madde": "m. 818"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "sikHatalar": [
+        {
+          "baslik": "Başvuru asliye ticaret mahkemesine yapılır",
+          "metin": "Bu iş ticari nitelikte bir çekişmesiz yargı işidir; görevli mahkeme sulh hukuk değil, asliye ticaret mahkemesidir.",
+          "dayanak": [
+            {
+              "kanun": "TTK",
+              "madde": "m. 4"
+            },
+            {
+              "kanun": "TTK",
+              "madde": "m. 5"
+            }
+          ]
+        },
+        {
+          "baslik": "Ödeme yasağını da isteyin",
+          "metin": "Senet elinizden iradeniz dışında çıktıysa, iptalin yanında senedin ödenmesinin yasaklanmasını da isteyebilirsiniz. Dilekçe bu iki talebi birlikte içerir.",
+          "dayanak": [
+            {
+              "kanun": "TTK",
+              "madde": "m. 757"
+            }
+          ]
+        },
+        {
+          "baslik": "Senedin elinizdeyken kaybolduğunu gösterin",
+          "metin": "İptal isteyen kişi, senedin elindeyken kaybolduğunu inandırıcı biçimde gösteren delilleri sunmak ve senedin bir suretini vermek ya da esas içeriğini bildirmekle yükümlüdür.",
+          "dayanak": [
+            {
+              "kanun": "TTK",
+              "madde": "m. 759"
+            }
+          ]
+        },
+        {
+          "baslik": "Senedi kimin aldığı biliniyorsa yol farklıdır",
+          "metin": "Senedi eline geçiren kişi biliniyorsa mahkeme, iptal yerine iade davası açmanız için süre verir; dava bu sürede açılmazsa ödeme yasağı kalkar.",
+          "dayanak": [
+            {
+              "kanun": "TTK",
+              "madde": "m. 758"
+            }
+          ]
+        },
+        {
+          "baslik": "İptal kararı hemen çıkmaz",
+          "metin": "Mahkeme, senedi getirmesi için ilanla çağrı yapar. Süre en az üç ay, en çok bir yıldır ve ilan Türkiye Ticaret Sicili Gazetesi’nde üç defa yapılır.",
+          "dayanak": [
+            {
+              "kanun": "TTK",
+              "madde": "m. 760"
+            },
+            {
+              "kanun": "TTK",
+              "madde": "m. 761"
+            },
+            {
+              "kanun": "TTK",
+              "madde": "m. 762"
+            }
+          ]
+        }
+      ],
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> Asliye ticaret mahkemesi (TTK m. 4, 5). Ödeme yerindeki veya sizin yerleşim yerinizdeki mahkemeye başvurulur (TTK m. 757). Bu işlemde adliye otomatik bulunmaz."
+        },
+        {
+          "tip": "uyari",
+          "html": "Başvuru, ödeme yerindeki veya sizin yerleşim yerinizdeki asliye ticaret mahkemesine yapılır. Oturduğunuz ilçenin adliyesinde asliye ticaret mahkemesi olmayabilir; yargı çevresi başka bir adliyeye bağlı olabilir. Başvurmadan önce adliyenin ön bürosundan teyit edin."
+        },
+        {
+          "tip": "baglantilar",
+          "baglantilar": [
+            {
+              "metin": "HSK Adli Yargı Rehberi<span class=\"sr-only\"> (yeni sekmede açılır)</span>",
+              "url": "https://www.hsk.gov.tr/adli-ve-idari-yargi-listesi"
+            }
+          ]
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Ödemeden men ve iptal dilekçesi",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Kimlik belgeniz",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Senedin fotokopisi veya sureti (varsa); yoksa senedin esas içeriğini dilekçede bildirin (TTK m. 759)",
+          "grup": "Senetle ilgili"
+        },
+        {
+          "metin": "Senedin elinizdeyken kaybolduğunu gösteren deliller; örneğin çalındıysa şikâyet tutanağı",
+          "grup": "Senetle ilgili"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Kıymetli Evrakın Ödemeden Men'i ve İptali Talebi",
+        "mahkeme": "ASLİYE TİCARET",
+        "taraf": "TALEP EDEN",
+        "not": "Bu dilekçe, senedi eline geçiren kişinin bilinmediği durumlar içindir (TTK m. 759). Görevli mahkeme asliye ticaret mahkemesidir (TTK m. 4, 5). Oturduğunuz ilçenin adliyesinde asliye ticaret mahkemesi olmayabilir; başvurmadan önce adliyenin ön bürosundan teyit edin.",
+        "formdaSecilecekler": "senedin türünü (çek, bono veya poliçe), senetle ilişkinizi ve senedin elinizden nasıl çıktığını",
+        "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "asliye ticaret mahkemesi bulunan adliye; yoksa asliye hukuk mahkemesi. Ön bürodan teyit edin",
+            "aciklama": "Dilekçeyi vereceğiniz adliye. Bu iş ticari nitelikte bir çekişmesiz yargı işi olduğu için görevli mahkeme asliye ticaret mahkemesidir (TTK m. 4, 5); ödeme yerindeki veya sizin yerleşim yerinizdeki mahkemeye başvurulur (TTK m. 757). Başlıkta “… NÖBETÇİ ASLİYE TİCARET MAHKEMESİ'NE” diye yazılır.",
+            "nereden": "Bu işlemde adliye otomatik bulunmaz, çünkü sitedeki HSK listesi asliye ticaret mahkemelerinin yargı çevresini içermiyor. Adliyenin ön bürosundan veya HSK Adli Yargı Rehberi’nden teyit edin.",
+            "ornek": "Adliyenin adı; örn. “İstanbul Anadolu”"
+          },
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text",
+            "aciklama": "Senet üzerinde hak sahibi olan kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
+          },
+          {
+            "id": "senetTuru",
+            "etiket": "Senedin Türü",
+            "tip": "secim",
+            "secenekler": [
+              "çek",
+              "bono (senet)",
+              "poliçe"
+            ],
+            "aciklama": "Kaybolan veya çalınan senedin türü. Çek, belirli bir bedelin ödenmesi için bankaya verilen kayıtsız ve şartsız havaledir (TTK m. 780, 782). Bono (halk arasında senet), düzenleyenin belirli bir bedeli kayıtsız ve şartsız ödeme vaadidir (TTK m. 776). Poliçe, düzenleyenin muhataba belirli bir bedeli ödemesi için verdiği kayıtsız ve şartsız havaledir (TTK m. 671).",
+            "nereden": "Senedin metninde “çek”, “bono” (veya “emre yazılı senet”) ya da “poliçe” kelimesi yazar (TTK m. 671, 776, 780).",
+            "ornek": "Kaybolan bir çek için “çek”"
+          },
+          {
+            "id": "iliski",
+            "etiket": "Senetle İlişkiniz",
+            "tip": "secim",
+            "secenekler": [
+              "lehtar",
+              "hamil"
+            ],
+            "aciklama": "Lehtar, senedin adına düzenlendiği kişidir. Hamil, senedi ciro (senedin arkasına yazılan devir beyanı) yoluyla veya başka bir şekilde elinde bulunduran kişidir. Senedin kaybolduğu anda senet üzerinde hak sahibi olan kişi iptal isteyebilir (TTK m. 651).",
+            "nereden": "Senet adınıza düzenlendiyse “lehtar”; size ciro edildiyse “hamil” seçin.",
+            "ornek": "lehtar"
+          },
+          {
+            "id": "kaybolmaSekli",
+            "etiket": "Senet Elinizden Nasıl Çıktı?",
+            "tip": "secim",
+            "secenekler": [
+              "kayboldu",
+              "çalındı",
+              "başka bir sebeple elimden çıktı"
+            ],
+            "aciklama": "Senedin elinizden iradeniz dışında nasıl çıktığı. Ödeme yasağını, senedi iradesi dışında elinden çıkan kişi isteyebilir (TTK m. 757).",
+            "nereden": "Durumunuza uyanı seçin; ayrıntıyı aşağıdaki anlatım alanına yazın.",
+            "ornek": "çalındı"
+          },
+          {
+            "id": "seriNo",
+            "etiket": "Çek veya Senet Numarası",
+            "tip": "text",
+            "ipucu": "çekte bankanın verdiği seri numarası; bono veya poliçede numara yoksa “yok” yazın",
+            "aciklama": "Senedin üzerindeki numara. Mahkeme hangi senedin iptal edileceğini bu bilgilerle belirler.",
+            "nereden": "Çekte seri numarası banka tarafından verilir ve çek yaprağında yazar (TTK m. 780); elinizde fotokopi varsa oradan bakın.",
+            "ornek": "0012345"
+          },
+          {
+            "id": "duzenlemeTarihi",
+            "etiket": "Düzenleme Tarihi",
+            "tip": "date",
+            "gizleEger": {
+              "alan": "senetTuru",
+              "deger": "çek"
+            },
+            "aciklama": "Bono veya poliçenin düzenlendiği (yazıldığı) gün. Çekte bu alan sorulmaz; çekin tarihi aşağıdaki alana yazılır.",
+            "nereden": "Senedin üzerinde “düzenleme tarihi” olarak yazar.",
+            "ornek": "10 Mart 2026"
+          },
+          {
+            "id": "vadeTarihi",
+            "etiket": "Vade Tarihi (çekte keşide tarihi)",
+            "tip": "date",
+            "ileriOlabilir": true,
+            "oncesiOlamaz": {
+              "alan": "duzenlemeTarihi",
+              "mesaj": "Vade tarihi, düzenleme tarihinden önce olamaz."
+            },
+            "aciklama": "Bono ve poliçede senedin ödeneceği gün (vade). Çekte çekin üzerinde yazan tarih (keşide tarihi). Bu tarih ileride olabilir.",
+            "nereden": "Senedin üzerinde yazar.",
+            "ornek": "10 Ocak 2027"
+          },
+          {
+            "id": "tutar",
+            "etiket": "Tutar ve Para Birimi",
+            "tip": "text",
+            "ipucu": "örn. 25.000,00 TL",
+            "aciklama": "Senette yazan bedel ve para birimi.",
+            "nereden": "Senedin üzerinde rakamla ve yazıyla yazar.",
+            "ornek": "25.000,00 TL"
+          },
+          {
+            "id": "kesideci",
+            "etiket": "Düzenleyen (Keşideci)",
+            "tip": "text",
+            "aciklama": "Senedi düzenleyen ve imzalayan kişi veya şirket. Çekte buna keşideci denir.",
+            "nereden": "Senedin üzerinde düzenleyenin adı ve imzası bulunur.",
+            "ornek": "Demir İnşaat Ltd. Şti."
+          },
+          {
+            "id": "lehtar",
+            "etiket": "Lehtar",
+            "tip": "text",
+            "aciklama": "Senedin adına düzenlendiği kişi; senet sizin adınıza düzenlendiyse sizsiniz.",
+            "nereden": "Senedin üzerinde “… emrine” veya “lehtar” olarak yazar.",
+            "ornek": "Ayşe Nur Yılmaz"
+          },
+          {
+            "id": "muhatap",
+            "etiket": "Muhatap (çekte banka ve şube)",
+            "tip": "text",
+            "gizleEger": {
+              "alan": "senetTuru",
+              "deger": "bono (senet)"
+            },
+            "aciklama": "Ödemeyi yapacak olan. Çekte çekin üzerindeki banka ve şubedir; poliçede ödeme emrini alan kişidir. Bonoda muhatap olmadığı için bu alan sorulmaz.",
+            "nereden": "Çek yaprağının üzerinde banka ve şube adı basılıdır.",
+            "ornek": "Örnek Bankası Kadıköy Şubesi"
+          },
+          {
+            "id": "odemeYeri",
+            "etiket": "Ödeme Yeri",
+            "tip": "text",
+            "aciklama": "Senedin ödeneceği yer. Başvuru, ödeme yerindeki veya sizin yerleşim yerinizdeki mahkemeye yapılır (TTK m. 757).",
+            "nereden": "Senedin üzerinde ödeme yeri yazar (TTK m. 671, 776, 780).",
+            "ornek": "İstanbul"
+          },
+          {
+            "id": "kaybolmaTarihi",
+            "etiket": "Senedin Elinizden Çıktığı Tarih",
+            "tip": "date",
+            "aciklama": "Senedin kaybolduğu, çalındığı veya kaybın fark edildiği gün. İleri bir tarih olamaz.",
+            "nereden": "Olayın tarihini yazın; çalındıysa şikâyet tutanağında da yazar.",
+            "ornek": "3 Kasım 2026"
+          },
+          {
+            "id": "olay",
+            "etiket": "Olayın Kısa Anlatımı",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "senedin nerede ve nasıl kaybolduğunu veya çalındığını birkaç cümleyle anlatın",
+            "aciklama": "Senedin elinizdeyken nasıl kaybolduğu veya çalındığı. Mahkeme, senedin sizin elinizdeyken kaybolduğunu inandırıcı bulmalıdır (TTK m. 759).",
+            "nereden": "Kendi bilginize ve varsa belgelere (örneğin şikâyet tutanağı) dayanarak yazın.",
+            "ornek": "Çek, iş yerimdeki çantamda dururken 3 Kasım 2026 günü çanta ile birlikte çalındı. Aynı gün karakola başvurdum."
+          }
+        ],
+        "konu": "Kıymetli evrakın ödemeden men'i (ödeme yasağı) ve iptali talebidir.",
+        "aciklamalar": [
+          "Talep eden, aşağıda bilgileri verilen {senetTuru} üzerinde {iliski} sıfatıyla hak sahibidir.",
+          {
+            "metin": "Çek bilgileri: numarası {seriNo}, keşide tarihi {vadeTarihi}, tutarı {tutar}, keşidecisi {kesideci}, lehtarı {lehtar}, muhatap banka ve şubesi {muhatap}, ödeme yeri {odemeYeri}.",
+            "kosul": {
+              "alan": "senetTuru",
+              "deger": "çek"
+            }
+          },
+          {
+            "metin": "Senet bilgileri: numarası {seriNo}, düzenleme tarihi {duzenlemeTarihi}, vade tarihi {vadeTarihi}, tutarı {tutar}, düzenleyeni {kesideci}, lehtarı {lehtar}, ödeme yeri {odemeYeri}.",
+            "kosul": {
+              "alan": "senetTuru",
+              "degerler": [
+                "bono (senet)",
+                "poliçe"
+              ]
+            }
+          },
+          {
+            "metin": "Poliçenin muhatabı: {muhatap}.",
+            "kosul": {
+              "alan": "senetTuru",
+              "deger": "poliçe"
+            }
+          },
+          "Senet, talep edenin elindeyken {kaybolmaTarihi} tarihinde iradesi dışında elinden çıkmıştır ({kaybolmaSekli}).",
+          "Olayın açıklaması: {olay}",
+          "Senedi eline geçiren kişi bilinmemektedir.",
+          "Ödeme yeri veya talep edenin yerleşim yeri mahkemenizin yargı çevresindedir."
+        ],
+        "deliller": [
+          "Senedin fotokopisi veya sureti (varsa)",
+          "Senedin elden çıktığını gösteren belgeler (örneğin çalındıysa şikâyet tutanağı)",
+          "Tanık beyanları",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "6102 sayılı Türk Ticaret Kanunu m. 4, 5, 651, 652, 757–764, 778 (bono), 818 (çek); 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          "Senedin ödenmesinin yasaklanmasına (ödemeden men'ine) (TTK m. 757),",
+          "Senedi eline geçirenin, senedi mahkemeye getirmesi için ilanla çağrılmasına (TTK m. 760–762),",
+          "Senet verilen süre içinde getirilmezse iptaline karar verilmesini saygılarımla arz ve talep ederim (TTK m. 759, 764)."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Senedin fotokopisi veya sureti (varsa)",
+          "Senedin elden çıktığını gösteren belgeler (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
+      },
+      "yerSecimi": "Ödeme yerini veya kendi yerleşim yerinizi seçin.",
+      "adliyeOtomatik": false
     }
   ],
   "sss": [
@@ -2606,7 +3090,7 @@
             "ikon": "fa-scroll"
           },
           {
-            "metin": "Adım veya kimlik bilgilerim",
+            "metin": "Adım, kimlik bilgilerim, tapu kaydım veya çek ve senetlerim",
             "sonraki": "kimlik",
             "ikon": "fa-id-card"
           },
@@ -2679,6 +3163,10 @@
           {
             "metin": "Tapudaki bilgilerim nüfus kaydımla uyuşmuyor",
             "islem": "tapu"
+          },
+          {
+            "metin": "Çekim veya senedim kayboldu ya da çalındı",
+            "islem": "kiymetli-evrak"
           },
           {
             "metin": "Aradığım konu burada yok",

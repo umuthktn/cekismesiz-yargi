@@ -7,7 +7,7 @@ import { ustMenu } from '../src/render/kabuk.js';
 import { dilekceOnBilgi, islemKartlari, prosedurIcerik } from '../src/render/icerik.js';
 import { sihirbazIlkSoru, soruHtml } from '../src/render/sihirbaz.js';
 import { readFileSync } from 'node:fs';
-import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { adliyeOtomatikMi, dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 import { kosulDegerleri } from '../src/lib/kosul.js';
 
 describe('islemler.json', () => {
@@ -175,11 +175,11 @@ describe('dilekçe alanlarının açıklamaları ("Bu alana ne yazmalıyım?")',
 describe('otomatik doldurma: yalnızca resmî listeden kesin çıkan alanlar', () => {
   const adres = (i, secim) => new URL(dilekceBaglantisi(i, secim), 'https://ornek.test/').searchParams;
 
-  it.each(veri.islemler.map((i) => [i.id, i]))('%s: adliye alanı var ve işlem penceresindeki bağlantı adliyeyi taşıyor', (id, i) => {
+  it.each(veri.islemler.map((i) => [i.id, i]))('%s: adliye alanı var; işlem penceresindeki bağlantı adliyeyi (otomatikse) taşıyor', (id, i) => {
     expect(i.dilekce.alanlar.some((a) => a.id === 'adliye')).toBe(true);
     const p = adres(i, { adliye: 'İstanbul Anadolu' });
     expect(p.get('tur')).toBe(id);
-    expect(p.get('adliye')).toBe('İstanbul Anadolu');
+    expect(p.get('adliye')).toBe(adliyeOtomatikMi(i) ? 'İstanbul Anadolu' : null);
     // İlçe seçilmeden açılan bağlantı alan doldurmaz
     expect([...adres(i).keys()]).toEqual(['tur']);
   });
@@ -240,6 +240,13 @@ describe('İşlem penceresi', () => {
   });
   it('mahkemeye başvurulan her işlem adliye kutusunu gösterir; başvuru metinlerinde ilçe adı mahkeme adı gibi kullanılmaz', () => {
     for (const i of veri.islemler) {
+      // Adliyesi otomatik bulunmayan işlemde (kıymetli evrak) adliye kutusu yerine uyarı ve HSK bağlantısı var
+      if (!adliyeOtomatikMi(i)) {
+        expect(i.basvuru.some((b) => b.tip === 'adliye'), i.id).toBe(false);
+        expect(i.basvuru.find((b) => b.tip === 'uyari')?.html, i.id).toMatch(/ön bürosundan teyit edin/);
+        expect(i.basvuru.find((b) => b.tip === 'baglantilar')?.baglantilar[0].url).toBe('https://www.hsk.gov.tr/adli-ve-idari-yargi-listesi');
+        continue;
+      }
       expect(i.basvuru.some((b) => b.tip === 'adliye'), i.id).toBe(true);
       expect(JSON.stringify(i.basvuru), i.id).not.toMatch(/\{yer\} (Sulh|Asliye|Aile|sulh|asliye|aile)/);
     }

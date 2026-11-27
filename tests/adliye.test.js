@@ -3,7 +3,7 @@ import iller from '../src/data/il-ilce.json';
 import adliyeler from '../src/data/adliyeler.json';
 import veri from '../src/data/islemler.json';
 import { adliyeAdiDogrula, adliyeBul, haritaSorgusu, resmiSite } from '../src/lib/adliye.js';
-import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { adliyeOtomatikMi, dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 import { uret } from '../scripts/adliye-uret.mjs';
 
 const bul = (ilAd, ilce) => {
@@ -101,7 +101,8 @@ describe('Adres çubuğundan gelen adliye adı (?adliye=) HSK listesinde doğrul
     expect(adliyeAdiDogrula(adliyeler, deger)).toBeNull();
   });
 
-  it.each(veri.islemler.map((i) => [i.id, i]))('%s: işlem penceresindeki bağlantıdan gelen adliye doğrulanıp geri okunur', (_, i) => {
+  // Adliyesi otomatik bulunmayan işlem (kıymetli evrak) adliyeyi adreste taşımaz; bkz. tests/yeni-islemler.test.js
+  it.each(veri.islemler.filter(adliyeOtomatikMi).map((i) => [i.id, i]))('%s: işlem penceresindeki bağlantıdan gelen adliye doğrulanıp geri okunur', (_, i) => {
     const ad = bul('İstanbul', 'Kadıköy').ad;
     const gelen = new URL(dilekceBaglantisi(i, { adliye: ad }), 'https://ornek.test/').searchParams.get('adliye');
     expect(adliyeAdiDogrula(adliyeler, gelen)).toBe('İstanbul Anadolu');

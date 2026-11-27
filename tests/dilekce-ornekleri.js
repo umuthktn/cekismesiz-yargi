@@ -79,4 +79,20 @@ export const gercekciOrnekler = {
     vasiTcNo: '10000000146',
     vasiYakinlik: 'kızı',
   },
+  'kiymetli-evrak': {
+    ...ortak,
+    senetTuru: 'çek',
+    iliski: 'lehtar',
+    kaybolmaSekli: 'çalındı',
+    seriNo: '0012345',
+    vadeTarihi: '2027-01-10',
+    tutar: '125.000,00 TL',
+    kesideci: 'Demir Yapı İnşaat Taahhüt Sanayi ve Ticaret Limited Şirketi',
+    lehtar: 'Ayşe Nur Yılmazoğlu',
+    muhatap: 'Örnek Bankası A.Ş. Kadıköy Şubesi',
+    odemeYeri: 'Kadıköy / İstanbul',
+    kaybolmaTarihi: '2026-11-03',
+    olay:
+      'Çek, iş yerimdeki çantamda dururken 3 Kasım 2026 günü çanta ile birlikte çalındı. Aynı gün karakola başvurarak şikâyetçi oldum. Çantada kimlik kartım ve banka kartlarım da vardı.',
+  },
 };

@@ -2,6 +2,7 @@ import { sayfaHazirla } from '../components/layout.js';
 import { degerleriBicimle, dilekceModeli } from '../lib/dilekce-model.js';
 import { alanDenetle, alanlarArasiDenetle, enAzGecmisDenetle, istegeBagliMi } from '../lib/dogrulama.js';
 import { alanGizliMi, gorunurDegerler } from '../lib/kosul.js';
+import { adliyeOtomatikMi } from '../lib/dilekce-baglantisi.js';
 import { kacis } from '../lib/metin.js';
 import { olay } from '../lib/istatistik.js';
 import { islemBul } from '../lib/veri.js';
@@ -105,6 +106,7 @@ function yerBulKur({ onek, alanId, veriYukle, bul }) {
 }
 
 function adliyeBulKur() {
+  if (!adliyeOtomatikMi(islem)) return; // yardımcı yok; adres çubuğundaki ?adliye= de yok sayılır
   const yardimci = yerBulKur({
     onek: 'ab',
     alanId: 'adliye',
@@ -231,7 +233,7 @@ function alanHtml(a) {
     <p id="${a.id}-hata" class="text-sm font-medium text-red-700 hidden"></p>
     ${a.ipucu ? `<p id="${a.id}-ipucu" class="text-sm text-gray-600">${kacis(a.ipucu)}</p>` : ''}
     ${alanYardimiHtml(a)}
-    ${a.id === 'adliye' && islem.adliyeOtomatik !== false ? adliyeBulHtml() : ''}
+    ${a.id === 'adliye' && adliyeOtomatikMi(islem) ? adliyeBulHtml() : ''}
     ${a.id === 'tapuMudurlugu' ? tapuBulHtml() : ''}
   </div>`;
 }

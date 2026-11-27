@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import veri from '../src/data/islemler.json';
 import { degerleriBicimle, dilekceModeli } from '../src/lib/dilekce-model.js';
 import { alanDenetle, alanlarArasiDenetle, enAzGecmisDenetle, istegeBagliMi, yilEkle } from '../src/lib/dogrulama.js';
-import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { adliyeOtomatikMi, dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
 import { alanGizliMi, gorunurDegerler, kosulSaglaniyor } from '../src/lib/kosul.js';
 import { dilekcePdf } from '../src/lib/pdf.js';
 import { gercekciOrnekler } from './dilekce-ornekleri.js';
@@ -146,5 +146,56 @@ describe('vesayet (vasi atanması)', () => {
     const { sayfa, yazi } = await sayfaSayisi(d, uzun);
     expect(sayfa).toBe(1);
     expect(yazi).toContain('VESAYET İSTENEN');
+  });
+});
+
+describe('kıymetli evrak (çek / senet) iptali', () => {
+  const islem = islemBul('kiymetli-evrak');
+  const d = islem.dilekce;
+  const ornek = gercekciOrnekler['kiymetli-evrak'];
+  const [CEK, BONO, POLICE] = alan(d, 'senetTuru').secenekler;
+
+  it('adliye otomatik bulunmaz: bağlantı adliyeyi taşımaz, sayfa yardımcıyı ve ?adliye= değerini kullanmaz', () => {
+    expect(adliyeOtomatikMi(islem)).toBe(false);
+    expect(veri.islemler.filter((i) => !adliyeOtomatikMi(i)).map((i) => i.id)).toEqual(['kiymetli-evrak']);
+    expect(dilekceBaglantisi(islem, { adliye: 'İstanbul Anadolu' })).toBe('dilekce.html?tur=kiymetli-evrak');
+    // Dilekçe sayfası: yardımcı ancak adliye otomatikse çizilir; adres çubuğundan doldurma da aynı kontrolden geçer
+    const sayfa = readFileSync('src/pages/dilekce.js', 'utf8');
+    expect(sayfa).toContain("a.id === 'adliye' && adliyeOtomatikMi(islem) ? adliyeBulHtml() : ''");
+    expect(sayfa).toMatch(/function adliyeBulKur\(\) \{\s*if \(!adliyeOtomatikMi\(islem\)\) return;/);
+  });
+
+  it('başlık asliye ticaret mahkemesine; talep ödeme yasağı ve iptali birlikte içerir', () => {
+    const m = metin(dilekceModeli(d, degerleriBicimle(d, ornek), { bugun }));
+    expect(d.mahkeme).toBe('ASLİYE TİCARET');
+    expect(m).toContain("Senedin ödenmesinin yasaklanmasına (ödemeden men'ine) (TTK m. 757)");
+    expect(m).toContain('iptaline karar verilmesini');
+    expect(m).toContain('Senedi eline geçiren kişi bilinmemektedir.');
+  });
+
+  it('çekte düzenleme tarihi, bonoda muhatap sorulmaz; poliçede ikisi de sorulur', () => {
+    expect(alanGizliMi(alan(d, 'duzenlemeTarihi'), { senetTuru: CEK })).toBe(true);
+    expect(alanGizliMi(alan(d, 'muhatap'), { senetTuru: BONO })).toBe(true);
+    expect(alanGizliMi(alan(d, 'duzenlemeTarihi'), { senetTuru: POLICE })).toBe(false);
+    expect(alanGizliMi(alan(d, 'muhatap'), { senetTuru: POLICE })).toBe(false);
+    expect(sorunlar(d, { ...ornek, senetTuru: CEK, duzenlemeTarihi: '' })).toEqual({});
+    const bono = { ...ornek, senetTuru: BONO, duzenlemeTarihi: '2026-03-10', muhatap: 'unutulmuş değer' };
+    expect(sorunlar(d, bono)).toEqual({});
+    const m = metin(dilekceModeli(d, degerleriBicimle(d, gorunurDegerler(d.alanlar, bono)), { bugun }));
+    expect(m).toContain('Senet bilgileri:');
+    expect(m).not.toContain('unutulmuş değer');
+    expect(m).not.toContain('Çek bilgileri:');
+  });
+
+  it('vade (çekte keşide) tarihi ileride olabilir ama düzenleme tarihinden önce olamaz; kaybolma tarihi ileride olamaz', () => {
+    expect(sorunlar(d, { ...ornek, vadeTarihi: '2027-06-01' }).vadeTarihi).toBeUndefined();
+    expect(sorunlar(d, { ...ornek, senetTuru: BONO, duzenlemeTarihi: '2026-03-10', vadeTarihi: '2026-03-01' }).vadeTarihi).toMatch(/düzenleme tarihinden önce olamaz/);
+    expect(sorunlar(d, { ...ornek, kaybolmaTarihi: '2026-12-01' }).kaybolmaTarihi).toMatch(/ileri bir tarih olamaz/);
+  });
+
+  it('uzun anlatımla da tek sayfa', async () => {
+    const { sayfa, yazi } = await sayfaSayisi(d, { ...ornek, olay: `${ornek.olay} `.repeat(2).trim() });
+    expect(sayfa).toBe(1);
+    expect(yazi).toContain("ASLİYE TİCARET MAHKEMESİ'NE");
   });
 });

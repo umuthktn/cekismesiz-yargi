@@ -7,12 +7,17 @@
  * @param adliye  ilçenin bağlı olduğu adliyenin adı (ör. "İstanbul Anadolu")
  * @param tapu    ilçenin tapu müdürlüğünün TKGM'deki adı (ör. "Hayrat Tapu Müdürlüğü")
  */
+/**
+ * Bu işlemde adliye otomatik bulunur mu? Varsayılan evet. "adliyeOtomatik": false olan işlemde (kıymetli evrak:
+ * görevli asliye ticaret mahkemesinin yargı çevresi HSK listemizde yok) dilekçede "Adliyemi bilmiyorum"
+ * yardımcısı gösterilmez, işlem penceresinden adliye taşınmaz ve adres çubuğundaki ?adliye= yok sayılır.
+ */
+export const adliyeOtomatikMi = (islem) => islem?.adliyeOtomatik !== false;
+
 export function dilekceBaglantisi(islem, { adliye = null, tapu = null } = {}) {
   const alanlar = new Set(islem.dilekce.alanlar.map((a) => a.id));
   const p = new URLSearchParams({ tur: islem.id });
-  // adliyeOtomatik: false olan işlemde (ör. kıymetli evrak: asliye ticaret mahkemesinin yargı çevresi HSK
-  // listemizde yok) adliye adresle taşınmaz
-  if (adliye && alanlar.has('adliye') && islem.adliyeOtomatik !== false) p.set('adliye', adliye);
+  if (adliye && alanlar.has('adliye') && adliyeOtomatikMi(islem)) p.set('adliye', adliye);
   if (tapu && alanlar.has('tapuMudurlugu')) p.set('tapu', tapu);
   return `dilekce.html?${p}`;
 }
