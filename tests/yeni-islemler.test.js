@@ -203,6 +203,14 @@ describe('kıymetli evrak (çek / senet) iptali', () => {
     expect(sayfa).toMatch(/function adliyeBulKur\(\) \{\s*if \(!adliyeOtomatikMi\(islem\)\) return;/);
   });
 
+  it('"Hangi mahkeme?" paragrafı TTK m. 5/4\'ü sade ve ihtiyatlı anlatır, ön büroya teyidi söyler', () => {
+    const bloklar = islem.prosedur.bloklar;
+    const html = bloklar[bloklar.findIndex((b) => b.metin === 'Hangi mahkeme?') + 1].html;
+    expect(html).toContain('Kanun, asliye ticaret mahkemesi bulunmayan yerlerde ticari davalara asliye hukuk mahkemesinin bakacağını söyler (TTK m. 5/4).');
+    expect(html).toContain('Çek ve senet iptalinde başvurunuzu hangi mahkemeye yapacağınızı adliyenin ön bürosundan teyit edin.');
+    expect(html).not.toContain('görevsizlik kararı');
+  });
+
   it('başlık asliye ticaret mahkemesine; talep ödeme yasağı ve iptali birlikte içerir', () => {
     const m = metin(dilekceModeli(d, degerleriBicimle(d, ornek), { bugun }));
     expect(d.mahkeme).toBe('ASLİYE TİCARET');
