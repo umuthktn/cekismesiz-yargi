@@ -199,3 +199,46 @@ describe('kıymetli evrak (çek / senet) iptali', () => {
     expect(yazi).toContain("ASLİYE TİCARET MAHKEMESİ'NE");
   });
 });
+
+describe('gaiplik kararı', () => {
+  const d = islemBul('gaiplik').dilekce;
+  const ornek = gercekciOrnekler.gaiplik;
+  const [TEHLIKE, HABER] = alan(d, 'durum').secenekler;
+  const tarih = alan(d, 'olayTarihi');
+
+  it('ölüm tehlikesinde en az 1 yıl, son haberde en az 5 yıl geçmiş olmalı (TMK m. 33)', () => {
+    expect(sorunlar(d, { ...ornek, durum: TEHLIKE, olayTarihi: '2026-06-01' }).olayTarihi).toMatch(/bir yıl geçmemiş/);
+    expect(sorunlar(d, { ...ornek, durum: TEHLIKE, olayTarihi: '2025-11-20' }).olayTarihi).toBeUndefined();
+    expect(sorunlar(d, { ...ornek, durum: HABER, olayTarihi: '2023-01-01' }).olayTarihi).toMatch(/beş yıl geçmemiş/);
+    expect(sorunlar(d, { ...ornek, durum: HABER, olayTarihi: '2021-11-20' }).olayTarihi).toBeUndefined();
+  });
+
+  it('süre dolmamışsa sorun engelleyicidir: PDF ve yazdırma için "yine de" seçeneği çıkmaz', () => {
+    const v = { ...ornek, durum: HABER, olayTarihi: '2024-05-01' };
+    expect(enAzGecmisDenetle(tarih, v, bugun)).toMatch(/beş yıl/);
+    // Sayfa, engelleyici sorunu enAzGecmisDenetle ile ayırır ve "Yine de" düğmesini çizmez
+    const sayfa = readFileSync('src/pages/dilekce.js', 'utf8');
+    expect(sayfa).toContain('const engel = liste.some(({ a }) => enAzGecmisDenetle(a, v));');
+    expect(sayfa).toMatch(/\$\{engel \? '' : `<button type="button" data-ozet="devam"/);
+  });
+
+  it('talep eden ile kaybolan kişi aynı T.C. numarasını taşıyamaz', () => {
+    expect(sorunlar(d, { ...ornek, gaipTcNo: ornek.tcNo }).gaipTcNo).toMatch(/aynı olamaz/);
+  });
+
+  it('dilekçe seçilen duruma göre yazılır; gaip taraf olarak yer alır; tanık yoksa satırı düşer', () => {
+    const haber = metin(dilekceModeli(d, degerleriBicimle(d, ornek), { bugun }));
+    expect(haber).toContain('en son ');
+    expect(haber).not.toContain('ölüm tehlikesi içinde kaybolmuştur');
+    expect(dilekceModeli(d, degerleriBicimle(d, ornek), { bugun }).taraflar.map((t) => t.etiket)).toEqual(['TALEP EDEN', 'GAİP']);
+    const tehlike = metin(dilekceModeli(d, degerleriBicimle(d, { ...ornek, durum: TEHLIKE, taniklar: '' }), { bugun }));
+    expect(tehlike).toContain('ölüm tehlikesi içinde kaybolmuştur');
+    expect(tehlike).not.toContain('tanıklar:');
+  });
+
+  it('uzun anlatımla da tek sayfa', async () => {
+    const { sayfa, yazi } = await sayfaSayisi(d, { ...ornek, olay: `${ornek.olay} `.repeat(2).trim() });
+    expect(sayfa).toBe(1);
+    expect(yazi).toContain('GAİP');
+  });
+});

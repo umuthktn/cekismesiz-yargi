@@ -95,4 +95,17 @@ export const gercekciOrnekler = {
     olay:
       'Çek, iş yerimdeki çantamda dururken 3 Kasım 2026 günü çanta ile birlikte çalındı. Aynı gün karakola başvurarak şikâyetçi oldum. Çantada kimlik kartım ve banka kartlarım da vardı.',
   },
+  gaiplik: {
+    ...ortak,
+    yakinlik: 'kızı',
+    durum: 'uzun süredir kendisinden haber alınamıyor',
+    gaipAdSoyad: 'Hasan Hüseyin Yılmazoğlu',
+    gaipTcNo: '10000000078',
+    gaipBabaAdi: 'Mehmet',
+    gaipSonYerlesim: 'Cumhuriyet Mahallesi Atatürk Caddesi No: 5 Daire: 2 Of / Trabzon',
+    olayTarihi: '2019-03-15',
+    olay:
+      'Babam 15 Mart 2019 tarihinde çalışmak için yurt dışına gitti. Gittiği ilk ay telefonla görüştük; o tarihten beri kendisinden hiçbir haber alınamadı. Gittiği ülkenin makamlarına ve konsolosluğa yaptığımız başvurulardan da sonuç çıkmadı.',
+    taniklar: 'Ali Kaya, Merkez Mahallesi No: 3 Of / Trabzon; Veli Demir, Çarşı Mahallesi No: 8 Of / Trabzon',
+  },
 };

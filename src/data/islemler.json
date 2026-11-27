@@ -3042,6 +3042,409 @@
       },
       "yerSecimi": "Ödeme yerini veya kendi yerleşim yerinizi seçin.",
       "adliyeOtomatik": false
+    },
+    {
+      "id": "gaiplik",
+      "bolumId": "gaiplik-karari",
+      "baslik": "Gaiplik Kararı",
+      "kisaBaslik": "Gaiplik Kararı",
+      "ikon": "fa-person-circle-question",
+      "ozet": "Ölüm tehlikesi içinde kaybolan veya uzun süredir haber alınamayan bir yakınınız için mahkemeden gaiplik kararı isteme.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Gaiplik kararı, ölüm tehlikesi içinde kaybolan veya uzun zamandan beri kendisinden haber alınamayan bir kişinin ölümü hakkında kuvvetli olasılık varsa mahkemenin verdiği karardır (TMK m. 32). Karar verilince ölüme bağlı haklar, kişinin ölümü ispatlanmış gibi kullanılır (TMK m. 35)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi şartlar aranır?"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Kişi ölüm tehlikesi içinde kaybolmuş veya uzun zamandan beri kendisinden haber alınamıyor olmalı ve ölümü hakkında kuvvetli olasılık bulunmalıdır (TMK m. 32).",
+              "Ölüm tehlikesinin üzerinden en az <strong>bir yıl</strong> veya son haber tarihinin üzerinden en az <strong>beş yıl</strong> geçmiş olmalıdır (TMK m. 33)."
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Kimler başvurabilir?"
+          },
+          {
+            "tip": "p",
+            "html": "Hakları bu kişinin ölümüne bağlı olanlar başvurabilir (TMK m. 32); yani kişinin ölümüyle bir hak kazanacak olanlar, örneğin mirasçıları."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi mahkeme?"
+          },
+          {
+            "tip": "p",
+            "html": "Gaiplik kararı çekişmesiz yargı işidir (HMK m. 382/2-a-4); görevli mahkeme <strong>sulh hukuk mahkemesidir</strong> (HMK m. 383). Yetkili mahkeme, kişinin Türkiye’deki son yerleşim yeri mahkemesidir. Kişi Türkiye’de hiç yerleşmemişse nüfus sicilinde kayıtlı olduğu yer, böyle bir kayıt da yoksa anasının veya babasının kayıtlı bulunduğu yer mahkemesi yetkilidir (TMK m. 32)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Adımlar"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dilekçe ile başvuru",
+                "aciklama": "Kaybolan kişinin bilgileri, ölüm tehlikesinin veya son haberin tarihi ve olayın anlatımı dilekçeye yazılır."
+              },
+              {
+                "baslik": "İlanla çağrı",
+                "aciklama": "Mahkeme, kişi hakkında bilgisi olanları belirli bir sürede bilgi vermeleri için usulüne göre yapılan ilanla çağırır. Bu süre, ilk ilanın yapıldığı günden başlayarak en az altı aydır (TMK m. 33)."
+              },
+              {
+                "baslik": "İstemin düşmesi",
+                "aciklama": "Kişi ilan süresi dolmadan ortaya çıkar veya kendisinden haber alınırsa ya da öldüğü tarih tespit edilirse gaiplik istemi düşer (TMK m. 34)."
+              },
+              {
+                "baslik": "Gaiplik kararı",
+                "aciklama": "İlandan sonuç alınamazsa mahkeme gaipliğe karar verir. Karar, ölüm tehlikesinin gerçekleştiği veya son haberin alındığı günden başlayarak hüküm doğurur (TMK m. 35). Gaiplik kararı, hâkimin bildirmesi üzerine ölüm kütüğüne kaydedilir (TMK m. 45)."
+              }
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Süreler"
+          },
+          {
+            "tip": "p",
+            "html": "Başvuru için ölüm tehlikesinin üzerinden en az bir yıl veya son haber tarihinin üzerinden en az beş yıl geçmiş olmalıdır. Başvurudan sonraki ilan süresi, ilk ilandan başlayarak en az altı aydır (TMK m. 33)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Bu sayfanın kapsamı dışında kalanlar"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "<strong>Ölüm karinesi:</strong> Bir kişi ölümüne kesin gözle bakılmayı gerektiren durumlar içinde kaybolursa, cesedi bulunamamış olsa bile ölmüş sayılır (TMK m. 31). Bu durumda ölü kaydı mahkeme kararıyla değil, o yerin en büyük mülki amirinin emriyle düşülür (TMK m. 44). Böyle kaydı düşülen kişinin sağ olduğunun tespiti ise ayrı bir çekişmesiz yargı işidir (HMK m. 382/2-a-3).",
+              "Sağ olup olmadığı bilinmeyen bir kişinin malvarlığı veya miras payı uzun süre resmen yönetildiğinde Hazinenin istemi üzerine verilen gaiplik kararı (TMK m. 588)",
+              "Gaiplik nedeniyle evliliğin feshi (HMK m. 382/2-b-2; TMK m. 131)"
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 31–35"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 44–45"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 131"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 588"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382–383"
+          }
+        ]
+      },
+      "sikHatalar": [
+        {
+          "baslik": "Süre dolmadan başvurulamaz",
+          "metin": "Gaiplik kararı istenebilmesi için ölüm tehlikesinin üzerinden en az bir yıl veya son haber tarihinin üzerinden en az beş yıl geçmiş olmalıdır.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 33"
+            }
+          ]
+        },
+        {
+          "baslik": "Ölüm karinesi ile gaipliği karıştırmayın",
+          "metin": "Kişi ölümüne kesin gözle bakılmayı gerektiren bir olayda kaybolduysa gaiplik kararı gerekmez; ölü kaydı o yerin en büyük mülki amirinin emriyle düşülür.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 31"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 44"
+            }
+          ]
+        },
+        {
+          "baslik": "İlan süresi en az altı aydır",
+          "metin": "Başvurudan sonra mahkeme, kişi hakkında bilgisi olanları ilanla çağırır. Bu süre ilk ilandan başlayarak en az altı aydır; karar bu süreden önce verilmez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 33"
+            },
+            {
+              "kanun": "TMK",
+              "madde": "m. 35"
+            }
+          ]
+        },
+        {
+          "baslik": "Kişi ortaya çıkarsa istem düşer",
+          "metin": "Kişi ilan süresi dolmadan ortaya çıkar veya kendisinden haber alınırsa ya da öldüğü tarih tespit edilirse gaiplik istemi düşer.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 34"
+            }
+          ]
+        },
+        {
+          "baslik": "Gaiplik kararı evliliği kendiliğinden bitirmez",
+          "metin": "Gaipliğine karar verilen kişinin eşi, mahkemece evliliğin feshine karar verilmedikçe yeniden evlenemez. Eş, evliliğin feshini gaiplik başvurusuyla birlikte veya ayrı bir davayla isteyebilir.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 131"
+            }
+          ]
+        }
+      ],
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, kaybolan kişinin <strong>Türkiye’deki son yerleşim yeri</strong> olmalıdır. Kişi Türkiye’de hiç yerleşmemişse nüfus sicilinde kayıtlı olduğu yer, o da yoksa anasının veya babasının kayıtlı olduğu yer esas alınır (TMK m. 32)."
+        },
+        {
+          "tip": "adliye"
+        },
+        {
+          "tip": "uyari",
+          "html": "Başvuru için ölüm tehlikesinin üzerinden en az 1 yıl veya son haber tarihinin üzerinden en az 5 yıl geçmiş olmalıdır (TMK m. 33)."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Gaiplik kararı talep dilekçesi",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Kimlik belgeniz",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Kaybolan kişinin nüfus kayıt örneği",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
+          "grup": "Başvuru için"
+        },
+        {
+          "metin": "Kaybolma olayını veya son haberi gösteren belgeler (varsa)",
+          "grup": "Olayla ilgili"
+        },
+        {
+          "metin": "Kişi hakkında bilgisi olan tanıkların adları ve adresleri (varsa)",
+          "grup": "Olayla ilgili"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Gaiplik Kararı Verilmesi Talebi",
+        "mahkeme": "SULH HUKUK",
+        "taraf": "TALEP EDEN",
+        "not": "Gaiplik kararı istenebilmesi için ölüm tehlikesinin üzerinden en az 1 yıl veya son haber tarihinin üzerinden en az 5 yıl geçmiş olmalıdır (TMK m. 33). Süre dolmadıysa bu dilekçe hazırlanamaz.",
+        "formdaSecilecekler": "kişinin ölüm tehlikesi içinde mi kaybolduğunu yoksa uzun süredir mi kendisinden haber alınamadığını",
+        "ekTaraf": {
+          "etiket": "GAİP",
+          "sablon": "{gaipAdSoyad}, T.C. Kimlik No: {gaipTcNo}, Baba Adı: {gaipBabaAdi}"
+        },
+        "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "kaybolan kişinin Türkiye’deki son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: kaybolan kişinin Türkiye’deki son yerleşim yerinin bağlı olduğu adliye. Kişi Türkiye’de hiç yerleşmemişse nüfus sicilinde kayıtlı olduğu yer, o da yoksa anasının veya babasının kayıtlı olduğu yer esas alınır (TMK m. 32). Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında kişinin son oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
+          },
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text",
+            "aciklama": "Gaiplik kararını isteyen kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
+          },
+          {
+            "id": "yakinlik",
+            "etiket": "Kaybolan Kişiyle Yakınlığınız",
+            "tip": "text",
+            "ipucu": "örn. eşi, oğlu, kızı, kardeşi",
+            "aciklama": "Kaybolan kişiyle aranızdaki bağ. Gaiplik kararını, hakları bu kişinin ölümüne bağlı olanlar isteyebilir (TMK m. 32); yani kişinin ölümüyle bir hak kazanacak olanlar, örneğin mirasçıları. Yakınlığınız, başvurmakta neden hakkınız olduğunu gösterir.",
+            "nereden": "Kaybolan kişiyle akrabalık bağınızı yazın; nüfus kayıt örneğinde de görünür.",
+            "ornek": "oğlu"
+          },
+          {
+            "id": "durum",
+            "etiket": "Kişi Nasıl Kayboldu?",
+            "tip": "secim",
+            "secenekler": [
+              "ölüm tehlikesi içinde kayboldu",
+              "uzun süredir kendisinden haber alınamıyor"
+            ],
+            "aciklama": "Gaiplik iki durumda istenebilir: kişi ölüm tehlikesi içinde kaybolmuşsa veya uzun zamandan beri kendisinden haber alınamıyorsa (TMK m. 32). Seçiminize göre gereken süre değişir: ölüm tehlikesinde en az bir yıl, son haberden itibaren en az beş yıl (TMK m. 33).",
+            "nereden": "Kişinin kaybolduğu olaya göre seçin.",
+            "ornek": "Bir deniz kazasından sonra kendisinden haber alınamayan kişi için “ölüm tehlikesi içinde kayboldu”"
+          },
+          {
+            "id": "gaipAdSoyad",
+            "etiket": "Kaybolan Kişinin Ad Soyadı",
+            "tip": "text",
+            "aciklama": "Gaipliğine karar verilmesini istediğiniz kişinin adı ve soyadı. Dilekçede “GAİP” başlığı altında yazılır.",
+            "nereden": "Kimlik kartında veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Hasan Yılmaz"
+          },
+          {
+            "id": "gaipTcNo",
+            "etiket": "Kaybolan Kişinin T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Kaybolan kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar. Sizin numaranızla aynı olamaz.",
+            "nereden": "Kişinin kimlik kartında veya nüfus kayıt örneğinde yazar.",
+            "ornek": "Kişinin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "gaipBabaAdi",
+            "etiket": "Kaybolan Kişinin Baba Adı",
+            "tip": "text",
+            "aciklama": "Kaybolan kişinin babasının adı. Aynı adı taşıyan kişilerle karışmaması için yazılır.",
+            "nereden": "Nüfus kayıt örneğinde yazar.",
+            "ornek": "Mehmet"
+          },
+          {
+            "id": "gaipSonYerlesim",
+            "etiket": "Kaybolan Kişinin Son Yerleşim Yeri",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Kişinin Türkiye’de en son sürekli oturduğu yerin adresi. Yetkili mahkeme bu yere göre belirlenir (TMK m. 32).",
+            "nereden": "Kişinin son oturduğu adresi bildiğiniz kadarıyla yazın.",
+            "ornek": "Cumhuriyet Mahallesi Atatürk Caddesi No: 5 Daire: 2 Of / Trabzon"
+          },
+          {
+            "id": "olayTarihi",
+            "etiket": "Ölüm Tehlikesi Tarihi veya Son Haber Tarihi",
+            "tip": "date",
+            "enAzGecmis": [
+              {
+                "kosul": {
+                  "alan": "durum",
+                  "deger": "ölüm tehlikesi içinde kayboldu"
+                },
+                "yil": 1,
+                "mesaj": "Ölüm tehlikesinin üzerinden henüz bir yıl geçmemiş. Gaiplik kararı için en az bir yıl geçmiş olmalıdır (TMK m. 33)."
+              },
+              {
+                "kosul": {
+                  "alan": "durum",
+                  "deger": "uzun süredir kendisinden haber alınamıyor"
+                },
+                "yil": 5,
+                "mesaj": "Son haber tarihinin üzerinden henüz beş yıl geçmemiş. Gaiplik kararı için en az beş yıl geçmiş olmalıdır (TMK m. 33)."
+              }
+            ],
+            "aciklama": "Ölüm tehlikesi içinde kaybolduysa olayın tarihi; uzun süredir haber alınamıyorsa kişiden en son haber alınan tarih. Gaiplik kararı bu tarihten başlayarak hüküm doğurur (TMK m. 35). Gereken süre dolmadıysa dilekçe hazırlanmaz.",
+            "nereden": "Olayın tarihini veya son haberin tarihini yazın; varsa olayla ilgili resmî kayıtlarda da yazar.",
+            "ornek": "15 Mart 2019"
+          },
+          {
+            "id": "olay",
+            "etiket": "Olayın Kısa Anlatımı",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "kişinin nasıl kaybolduğunu ve o tarihten beri neler yapıldığını birkaç cümleyle anlatın",
+            "aciklama": "Kişinin nasıl kaybolduğu veya kendisinden neden haber alınamadığı. Mahkeme, kişinin ölümü hakkında kuvvetli olasılık bulunup bulunmadığını bu anlatım ve deliller üzerinden değerlendirir (TMK m. 32).",
+            "nereden": "Kendi bilginize ve varsa resmî kayıtlara dayanarak yazın.",
+            "ornek": "Babam 15 Mart 2019’da çalışmak için yurt dışına gitti. Gittiği ilk ay telefonla görüştük; o tarihten beri kendisinden hiçbir haber alınamadı."
+          },
+          {
+            "id": "taniklar",
+            "etiket": "Bilgi Sahibi Tanıklar",
+            "tip": "textarea",
+            "genis": true,
+            "istege": true,
+            "ipucu": "ad soyad ve adres; her kişiyi ayrı satıra yazın",
+            "aciklama": "Kaybolan kişi veya olay hakkında bilgisi olan kişiler. Mahkeme gerekirse onları dinleyebilir. Boş bırakırsanız bu satır dilekçeden çıkar.",
+            "nereden": "Kişiyi son gören veya olayı bilen yakınlarınızı, komşularınızı ya da iş arkadaşlarını yazabilirsiniz.",
+            "ornek": "Ali Kaya, Merkez Mahallesi No: 3 Of / Trabzon"
+          }
+        ],
+        "konu": "Gaiplik kararı verilmesi talebidir.",
+        "aciklamalar": [
+          "Talep eden, gaipliği istenen kişinin {yakinlik} olup hakları bu kişinin ölümüne bağlı olanlardandır.",
+          "Gaipliği istenen kişinin Türkiye’deki son yerleşim yeri {gaipSonYerlesim} olup mahkemenizin yargı çevresindedir.",
+          {
+            "metin": "Gaipliği istenen kişi {olayTarihi} tarihinde ölüm tehlikesi içinde kaybolmuştur; bu tarihin üzerinden en az bir yıl geçmiştir (TMK m. 33).",
+            "kosul": {
+              "alan": "durum",
+              "deger": "ölüm tehlikesi içinde kayboldu"
+            }
+          },
+          {
+            "metin": "Gaipliği istenen kişiden en son {olayTarihi} tarihinde haber alınmıştır; son haber tarihinin üzerinden en az beş yıl geçmiştir (TMK m. 33).",
+            "kosul": {
+              "alan": "durum",
+              "deger": "uzun süredir kendisinden haber alınamıyor"
+            }
+          },
+          "Olayın açıklaması: {olay}",
+          "Bu durumda gaipliği istenen kişinin ölümü hakkında kuvvetli olasılık bulunmaktadır (TMK m. 32).",
+          "Gaipliği istenen kişi hakkında bilgisi bulunan tanıklar: {taniklar}"
+        ],
+        "deliller": [
+          "Nüfus kayıtları",
+          "Olayla ilgili resmî kayıtlar (varsa)",
+          "Tanık beyanları",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 32–35, 45; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382, 383.",
+        "sonuc": [
+          "Gaipliği istenen kişi hakkında bilgisi bulunanların ilanla çağrılmasına (TMK m. 33),",
+          "İlandan sonuç alınamazsa {gaipAdSoyad} isimli kişinin gaipliğine karar verilmesine (TMK m. 35),",
+          "Kararın ölüm kütüğüne kaydedilmek üzere bildirilmesine karar verilmesini saygılarımla arz ve talep ederim (TMK m. 45)."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Nüfus kayıt örneği",
+          "Olayla ilgili belgeler (varsa)"
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
+      },
+      "yerSecimi": "Kaybolan kişinin Türkiye’deki son yerleşim yerini seçin. Kişi Türkiye’de hiç yerleşmemişse nüfusa kayıtlı olduğu yeri, o da yoksa anasının veya babasının nüfusa kayıtlı olduğu yeri seçin."
     }
   ],
   "sss": [
@@ -3199,8 +3602,33 @@
         "soru": "Durumunuz hangisi?",
         "secenekler": [
           {
+            "metin": "Uzun süredir haber alınamayan veya kaybolan bir yakınım var",
+            "sonraki": "gaiplik-sure"
+          },
+          {
             "metin": "Kendi işlerini yönetemeyen bir yakınım veya kendim için vasi atanması",
             "islem": "vesayet"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "gaiplik-sure": {
+        "soru": "Yakınınız nasıl kayboldu ve üzerinden ne kadar zaman geçti?",
+        "secenekler": [
+          {
+            "metin": "Ölüm tehlikesi içinde kayboldu (kaza, afet gibi) ve üzerinden en az 1 yıl geçti",
+            "islem": "gaiplik"
+          },
+          {
+            "metin": "Uzun süredir kendisinden haber alınamıyor ve son haberin üzerinden en az 5 yıl geçti",
+            "islem": "gaiplik"
+          },
+          {
+            "metin": "Bu süreler henüz dolmadı",
+            "bilgi": "gaiplik-sure-dolmadi"
           },
           {
             "metin": "Aradığım konu burada yok",
@@ -3269,6 +3697,11 @@
         "baslik": "Ergin kılınma için yaş yeterli değil",
         "metin": "Mahkeme kararıyla ergin kılınabilmek için 15 yaşın doldurulmuş olması gerekir (TMK m. 12).",
         "islem": "ergin"
+      },
+      "gaiplik-sure-dolmadi": {
+        "baslik": "Süre henüz dolmamış",
+        "metin": "Gaiplik kararı istenebilmesi için ölüm tehlikesinin üzerinden en az bir yıl veya son haber tarihinin üzerinden en az beş yıl geçmiş olmalıdır (TMK m. 33). Süre dolduğunda başvurabilirsiniz.",
+        "islem": "gaiplik"
       }
     }
   }
