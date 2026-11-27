@@ -223,11 +223,29 @@ describe('yönlendirme sihirbazı', () => {
     expect([...ulasilanIslem].sort()).toEqual([...islemler].sort());
   });
 
-  it('hiçbir ekranda dörtten fazla konu seçeneği yok ("Aradığım konu burada yok" hariç)', () => {
+  it('ara sorularda dörtten fazla konu seçeneği yok ("Aradığım konu burada yok" hariç; ana ekran bu kurala tabi değil)', () => {
     for (const [id, s] of Object.entries(sorular)) {
+      if (id === baslangic) continue;
       const konular = s.secenekler.filter((x) => x.bilgi !== 'kapsam-disi');
       expect(konular.length, id).toBeLessThanOrEqual(4);
     }
+  });
+
+  it('ana ekran: beş konu ve "Aradığım konu burada yok"; çek/senet doğrudan kıymetli evrak işlemine gider', () => {
+    expect(sorular[baslangic].secenekler.map((x) => x.metin)).toEqual([
+      'Vefat eden bir yakınımla ilgili (miras)',
+      'Adım, kimlik bilgilerim veya tapu kaydım',
+      'Evlilik veya 18 yaşından küçüklerin işlemleri',
+      'Kaybolan bir yakınım var veya vasi atanması gerekiyor',
+      'Çekim, senedim veya poliçem kayboldu ya da çalındı',
+      'Aradığım konu burada yok',
+    ]);
+    expect(sorular[baslangic].secenekler[4].islem).toBe('kiymetli-evrak');
+    // "kimlik" sorusunda çek/senet seçeneği artık yok
+    expect(sorular.kimlik.secenekler.some((x) => x.islem === 'kiymetli-evrak')).toBe(false);
+    // Build sırasında gömülen ilk soru da altı seçenek içerir
+    expect(sihirbazIlkSoru(veri).match(/data-secenek=/g)).toHaveLength(6);
+    expect(sihirbazIlkSoru(veri)).toContain('Çekim, senedim veya poliçem kayboldu ya da çalındı');
   });
 
   it('yeni işlemlere istenen seçeneklerle ulaşılır', () => {
@@ -235,7 +253,7 @@ describe('yönlendirme sihirbazı', () => {
     const bul = (metin) => tum.find((x) => x.metin === metin);
     expect(bul('Vefat eden yakınımın vasiyetnamesi var veya vasiyetname buldum')?.islem).toBe('vasiyetname');
     expect(bul('Kendi işlerini yönetemeyen bir yakınım veya kendim için vasi atanması')?.islem).toBe('vesayet');
-    expect(bul('Çekim veya senedim kayboldu ya da çalındı')?.islem).toBe('kiymetli-evrak');
+    expect(bul('Çekim, senedim veya poliçem kayboldu ya da çalındı')?.islem).toBe('kiymetli-evrak');
     const gaiplik = bul('Uzun süredir haber alınamayan veya kaybolan bir yakınım var');
     expect(sorular[gaiplik.sonraki].secenekler.some((x) => x.islem === 'gaiplik')).toBe(true);
   });

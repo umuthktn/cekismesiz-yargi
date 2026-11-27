@@ -3939,7 +3939,7 @@
             "ikon": "fa-scroll"
           },
           {
-            "metin": "Adım, kimlik bilgilerim, tapu kaydım veya çek ve senetlerim",
+            "metin": "Adım, kimlik bilgilerim veya tapu kaydım",
             "sonraki": "kimlik",
             "ikon": "fa-id-card"
           },
@@ -3952,6 +3952,11 @@
             "metin": "Kaybolan bir yakınım var veya vasi atanması gerekiyor",
             "sonraki": "yakin",
             "ikon": "fa-user-shield"
+          },
+          {
+            "metin": "Çekim, senedim veya poliçem kayboldu ya da çalındı",
+            "islem": "kiymetli-evrak",
+            "ikon": "fa-money-check"
           },
           {
             "metin": "Aradığım konu burada yok",
@@ -4016,10 +4021,6 @@
           {
             "metin": "Tapudaki bilgilerim nüfus kaydımla uyuşmuyor",
             "islem": "tapu"
-          },
-          {
-            "metin": "Çekim veya senedim kayboldu ya da çalındı",
-            "islem": "kiymetli-evrak"
           },
           {
             "metin": "Aradığım konu burada yok",
