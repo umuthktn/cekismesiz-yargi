@@ -1,11 +1,13 @@
 import { sayfaHazirla } from '../components/layout.js';
-import { islemBul, veri } from '../lib/veri.js';
+// Yalnızca sihirbaz ağacı ve işlemlerin kısa bilgileri (build sırasında islemler.json'dan üretilir; vite.config.js)
+import veri from 'virtual:sihirbaz-verisi';
 import { soruHtml } from '../render/sihirbaz.js';
 import { olay } from '../lib/istatistik.js';
 
 sayfaHazirla();
 
 const { sorular, bilgiler, baslangic } = veri.sihirbaz;
+const islemBul = (id) => veri.islemler.find((i) => i.id === id);
 const kap = document.getElementById('sihirbaz');
 
 // Sihirbazın adımları tarayıcı geçmişine işlenir: hem sayfadaki "Geri" düğmesi hem de tarayıcının

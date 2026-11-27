@@ -47,8 +47,29 @@ function parcaEkle() {
   };
 }
 
+/**
+ * İşlem Bul sayfasının ihtiyacı olan küçük veri: sihirbaz ağacı ve işlemlerin kısa bilgileri. Tek kaynak yine
+ * islemler.json'dur; ama sayfa dilekçe şablonları ve prosedür metinleriyle birlikte bütün veriyi (~150 KB)
+ * indirmesin diye build sırasında yalnızca gereken kısmı içeren bir modül üretilir.
+ */
+function sihirbazVerisi() {
+  const ad = 'virtual:sihirbaz-verisi';
+  const dosya = resolve(import.meta.dirname, 'src/data/islemler.json');
+  return {
+    name: 'sihirbaz-verisi',
+    resolveId: (id) => (id === ad ? `\0${ad}` : null),
+    load(id) {
+      if (id !== `\0${ad}`) return null;
+      this.addWatchFile(dosya); // geliştirme sırasında islemler.json değişince yeniden üretilir
+      const v = veriOku();
+      const islemler = v.islemler.map(({ id: kimlik, bolumId, kisaBaslik, ozet, ikon }) => ({ id: kimlik, bolumId, kisaBaslik, ozet, ikon }));
+      return `export default ${JSON.stringify({ sihirbaz: v.sihirbaz, islemler })};`;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [parcaEkle()],
+  plugins: [parcaEkle(), sihirbazVerisi()],
   // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
   // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
   // geliştirme sunucusunun (npm run dev) ayarı değişmez.
