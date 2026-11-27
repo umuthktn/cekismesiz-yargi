@@ -49,6 +49,9 @@ describe('koşullar (src/lib/kosul.js)', () => {
     expect(kosulSaglaniyor({ alan: 'a', dolu: true }, { a: ' Ali ' })).toBe(true);
     expect(kosulSaglaniyor({ alan: 'a', dolu: true }, { a: '  ' })).toBe(false);
     expect(kosulSaglaniyor(undefined, {})).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', bos: true }, { a: '' })).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', bos: true }, {})).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', bos: true }, { a: 'x' })).toBe(false);
   });
   it('gizli alanın değeri boşaltılır', () => {
     const alanlar = [{ id: 's' }, { id: 'k', gizleEger: { alan: 's', deger: 'ben' } }];
@@ -102,7 +105,7 @@ describe('vesayet (vasi atanması)', () => {
   it('başkası için başvuruda vesayet istenen kişi taraf olarak yazılır, kişi bilgileri zorunlu', () => {
     const m = dilekceModeli(d, degerleriBicimle(d, ornek), { bugun });
     expect(m.taraflar.map((t) => t.etiket)).toEqual(['TALEP EDEN', 'VESAYET İSTENEN']);
-    expect(metin(m)).toContain('vesayet altına alınmasına (ergin ise kısıtlanmasına)');
+    expect(metin(m)).toContain('isimli kişinin kısıtlanmasına ve kendisine vasi atanmasına');
     expect(sorunlar(d, { ...ornek, kisiAdSoyad: '', kisiTcNo: '' })).toMatchObject({ kisiAdSoyad: expect.any(String), kisiTcNo: expect.any(String) });
   });
 
@@ -134,6 +137,41 @@ describe('vesayet (vasi atanması)', () => {
     const yarim = { ...ornek, vasiTcNo: '', vasiYakinlik: '' };
     expect(istegeBagliMi(alan(d, 'vasiTcNo'), yarim)).toBe(false);
     expect(sorunlar(d, yarim)).toMatchObject({ vasiTcNo: expect.stringMatching(/T\.C\./), vasiYakinlik: expect.any(String) });
+  });
+
+  // KONU ve SONUÇ VE İSTEM seçilen sebebe göre; genel parantezler yalnızca sebep seçilmemişken (ve boş formda)
+  const yazi = (o) => o.parcalar.map((p) => p.metin ?? `{${p.alan}}`).join('');
+  const konuSonuc = (m) => ({
+    konu: m.bolumler.find((b) => b.etiket === 'KONU').ogeler.map(yazi),
+    sonuc: m.bolumler.find((b) => b.devam).ogeler.map(yazi),
+  });
+
+  it.each([
+    ['m. 404 (küçük)', 0, 'Velâyet altında bulunmayan küçüğün vesayet altına alınması ve kendisine vasi atanması talebidir.', '{kisiAdSoyad} isimli küçüğün vesayet altına alınmasına ve kendisine vasi atanmasına,'],
+    ['m. 405', 1, 'Kısıtlama ve vasi atanması talebidir.', '{kisiAdSoyad} isimli kişinin kısıtlanmasına ve kendisine vasi atanmasına,'],
+    ['m. 406', 2, 'Kısıtlama ve vasi atanması talebidir.', '{kisiAdSoyad} isimli kişinin kısıtlanmasına ve kendisine vasi atanmasına,'],
+    ['m. 407', 3, 'Kısıtlama ve vasi atanması talebidir.', '{kisiAdSoyad} isimli kişinin kısıtlanmasına ve kendisine vasi atanmasına,'],
+    ['m. 408 (kendi isteği)', 4, 'Talep edenin kendi isteğiyle kısıtlanması ve kendisine vasi atanması talebidir.', 'Talep edenin kendi isteğiyle kısıtlanmasına ve kendisine vasi atanmasına,'],
+  ])('sebep %s: KONU ve SONUÇ yalnızca o sebebin metni; genel parantez yok', (_, sira, konu, sonuc) => {
+    const sebep = alan(d, 'sebep').secenekler[sira];
+    const m = dilekceModeli(d, gorunurDegerler(d.alanlar, { ...ornek, sebep }), { bugun });
+    const { konu: k, sonuc: s } = konuSonuc(m);
+    expect(k).toEqual([konu]);
+    expect(s[0]).toBe(sonuc);
+    expect(s).toHaveLength(2); // ve "Gerekli görülmesi hâlinde ... arz ve talep ederim."
+    expect(metin(m)).not.toMatch(/ergin için kısıtlama|ergin ise kısıtlanmasına/);
+  });
+
+  it('sebep seçilmemişse ve boş formda genel metin yazılır; sebebe özel satırlar ve seçim kutuları yok', () => {
+    for (const m of [dilekceModeli(d, { ...ornek, sebep: '' }, { bugun }), dilekceModeli(d, {}, { bosForm: true })]) {
+      const { konu, sonuc } = konuSonuc(m);
+      expect(konu).toEqual(['Vesayet altına alma (ergin için kısıtlama) ve vasi atanması talebidir.']);
+      expect(sonuc[0]).toBe('{kisiAdSoyad} isimli kişinin vesayet altına alınmasına (ergin ise kısıtlanmasına) ve kendisine vasi atanmasına,');
+      expect(sonuc).toHaveLength(2);
+    }
+    const bos = dilekceModeli(d, {}, { bosForm: true });
+    const ogeler = [...bos.bolumler.find((b) => b.etiket === 'KONU').ogeler, ...bos.bolumler.find((b) => b.devam).ogeler];
+    expect(ogeler.some((o) => o.secim)).toBe(false);
   });
 
   it('akıl hastalığı sebebinde sağlık kurulu raporu delil ve ek olarak yazılır; küçükte yazılmaz', () => {

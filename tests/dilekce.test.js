@@ -102,7 +102,8 @@ describe.each(veri.islemler.map((i) => [i.id, i]))('%s dilekçe PDF', (_, islem)
     const adlar = new Set(form.getFields().map((f) => f.getName()));
     for (const a of d.alanlar.filter((x) => x.tip !== 'secim')) expect(adlar.has(a.id), a.id).toBe(true);
     expect(adlar.has('tarih')).toBe(true);
-    const kosullu = [...[].concat(d.konu), ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter((s) => typeof s !== 'string').length;
+    // Seçim kutusu: koşullu satırlar; boş formda yazılmayanlar (bosFormda: false) ve genel metin ({ bos: true }) hariç
+    const kosullu = [...[].concat(d.konu), ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter((s) => typeof s !== 'string' && s.bosFormda !== false && !s.kosul.bos).length;
     expect(form.getFields().filter((f) => f.constructor.name === 'PDFCheckBox').length).toBe(kosullu);
     // Türkçe karakter yazılabiliyor mu: alanı doldurup kaydet
     form.getTextField('adSoyad').setText('Çağrı Işıl Öğüt');

@@ -39,9 +39,12 @@ export function dilekceModeli(d, degerler = {}, { bosForm = false, bugun = new D
   function oge(satir) {
     const metin = typeof satir === 'string' ? satir : satir.metin;
     const kosul = typeof satir === 'string' ? null : satir.kosul;
+    // bosFormda: false → boş formda yazılmaz; yerine seçim yapılmamış hâlin genel metni ({ bos: true }) yazılır
+    if (bosForm && typeof satir !== 'string' && satir.bosFormda === false) return null;
     if (kosul && !bosForm && !kosulSaglaniyor(kosul, degerler)) return null;
     if (!bosForm && alanlarIn(metin).some((k) => istege.has(k) && !degerler[k])) return null;
-    return { parcalar: parcala(metin), ...(kosul && bosForm ? { secim: kosul } : {}) };
+    // Genel metin boş formda düz metindir; diğer koşullu satırlar boş formda seçim kutusuyla gelir
+    return { parcalar: parcala(metin), ...(kosul && bosForm && !kosul.bos ? { secim: kosul } : {}) };
   }
   const ogeler = (liste) => (liste ?? []).map(oge).filter(Boolean);
 

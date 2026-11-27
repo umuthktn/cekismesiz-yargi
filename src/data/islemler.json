@@ -2490,7 +2490,43 @@
             "ornek": "oğlu"
           }
         ],
-        "konu": "Vesayet altına alma (ergin için kısıtlama) ve vasi atanması talebidir.",
+        "konu": [
+          {
+            "metin": "Vesayet altına alma (ergin için kısıtlama) ve vasi atanması talebidir.",
+            "kosul": {
+              "alan": "sebep",
+              "bos": true
+            }
+          },
+          {
+            "metin": "Velâyet altında bulunmayan küçüğün vesayet altına alınması ve kendisine vasi atanması talebidir.",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "velâyet altında olmayan küçük (TMK m. 404)"
+            },
+            "bosFormda": false
+          },
+          {
+            "metin": "Kısıtlama ve vasi atanması talebidir.",
+            "kosul": {
+              "alan": "sebep",
+              "degerler": [
+                "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
+                "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
+                "ceza infaz kurumunda bulunma (TMK m. 407)"
+              ]
+            },
+            "bosFormda": false
+          },
+          {
+            "metin": "Talep edenin kendi isteğiyle kısıtlanması ve kendisine vasi atanması talebidir.",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            },
+            "bosFormda": false
+          }
+        ],
         "aciklamalar": [
           "Başvuru sebebi: {sebep}.",
           {
@@ -2527,20 +2563,36 @@
             "metin": "{kisiAdSoyad} isimli kişinin vesayet altına alınmasına (ergin ise kısıtlanmasına) ve kendisine vasi atanmasına,",
             "kosul": {
               "alan": "sebep",
+              "bos": true
+            }
+          },
+          {
+            "metin": "{kisiAdSoyad} isimli küçüğün vesayet altına alınmasına ve kendisine vasi atanmasına,",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "velâyet altında olmayan küçük (TMK m. 404)"
+            },
+            "bosFormda": false
+          },
+          {
+            "metin": "{kisiAdSoyad} isimli kişinin kısıtlanmasına ve kendisine vasi atanmasına,",
+            "kosul": {
+              "alan": "sebep",
               "degerler": [
-                "velâyet altında olmayan küçük (TMK m. 404)",
                 "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
                 "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
                 "ceza infaz kurumunda bulunma (TMK m. 407)"
               ]
-            }
+            },
+            "bosFormda": false
           },
           {
             "metin": "Talep edenin kendi isteğiyle kısıtlanmasına ve kendisine vasi atanmasına,",
             "kosul": {
               "alan": "sebep",
               "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
-            }
+            },
+            "bosFormda": false
           },
           "Gerekli görülmesi hâlinde vasi atanıncaya kadar geçici önlemler alınmasına karar verilmesini saygılarımla arz ve talep ederim."
         ],
