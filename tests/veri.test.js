@@ -8,6 +8,7 @@ import { dilekceOnBilgi, islemKartlari, prosedurIcerik } from '../src/render/ice
 import { sihirbazIlkSoru, soruHtml } from '../src/render/sihirbaz.js';
 import { readFileSync } from 'node:fs';
 import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { kosulDegerleri } from '../src/lib/kosul.js';
 
 describe('islemler.json', () => {
   it.each(veri.islemler.map((i) => [i.id, i]))('%s işleminde gerekli alanlar var', (_, i) => {
@@ -22,15 +23,26 @@ describe('islemler.json', () => {
 
   it.each(veri.islemler.map((i) => [i.id, i.dilekce]))('%s dilekçesindeki her {alan} ve koşul formda tanımlı', (_, d) => {
     const alanlar = new Map(d.alanlar.map((a) => [a.id, a]));
-    const satirlar = [d.konu, d.davali, d.ekTaraf?.sablon, d.hukukiNedenler, ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter(Boolean);
+    // Seçime bağlı koşulun alanı bir seçim alanı, değerleri de o alanın seçenekleri olmalı
+    const kosulGecerli = (k, yer) => {
+      const a = alanlar.get(k.alan);
+      expect(a, `${yer}: ${k.alan} tanımsız`).toBeDefined();
+      if (k.dolu) return;
+      expect(a.tip, `${yer}: ${k.alan}`).toBe('secim');
+      for (const deger of kosulDegerleri(k)) expect(a.secenekler, yer).toContain(deger);
+    };
+    const satirlar = [...[].concat(d.konu), d.davali, d.ekTaraf?.sablon, d.hukukiNedenler, ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter(Boolean);
     for (const s of satirlar) {
       const metin = typeof s === 'string' ? s : s.metin;
       for (const [, k] of metin.matchAll(/\{(\w+)\}/g)) expect(alanlar.has(k), `{${k}} tanımsız`).toBe(true);
-      if (typeof s !== 'string') {
-        const a = alanlar.get(s.kosul.alan);
-        expect(a?.tip, s.kosul.alan).toBe('secim');
-        expect(a.secenekler).toContain(s.kosul.deger);
-      }
+      if (typeof s !== 'string') kosulGecerli(s.kosul, metin);
+    }
+    if (d.ekTaraf?.kosul) kosulGecerli(d.ekTaraf.kosul, 'ekTaraf');
+    for (const a of d.alanlar) {
+      if (a.gerekliEger) kosulGecerli(a.gerekliEger, `${a.id}.gerekliEger`);
+      if (a.gizleEger) kosulGecerli(a.gizleEger, `${a.id}.gizleEger`);
+      for (const k of [].concat(a.enAzGecmis ?? [])) if (k.kosul) kosulGecerli(k.kosul, `${a.id}.enAzGecmis`);
+      if (a.oncesiOlamaz) expect(alanlar.get(a.oncesiOlamaz.alan)?.tip, `${a.id}.oncesiOlamaz`).toBe('date');
     }
     for (const i of d.imzalar) expect(alanlar.has(i.alan), i.alan).toBe(true);
     expect(alanlar.has('adliye') && alanlar.has('adSoyad') && alanlar.has('tcNo') && alanlar.has('adres')).toBe(true);

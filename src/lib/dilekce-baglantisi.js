@@ -10,7 +10,9 @@
 export function dilekceBaglantisi(islem, { adliye = null, tapu = null } = {}) {
   const alanlar = new Set(islem.dilekce.alanlar.map((a) => a.id));
   const p = new URLSearchParams({ tur: islem.id });
-  if (adliye && alanlar.has('adliye')) p.set('adliye', adliye);
+  // adliyeOtomatik: false olan işlemde (ör. kıymetli evrak: asliye ticaret mahkemesinin yargı çevresi HSK
+  // listemizde yok) adliye adresle taşınmaz
+  if (adliye && alanlar.has('adliye') && islem.adliyeOtomatik !== false) p.set('adliye', adliye);
   if (tapu && alanlar.has('tapuMudurlugu')) p.set('tapu', tapu);
   return `dilekce.html?${p}`;
 }

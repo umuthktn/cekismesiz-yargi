@@ -2084,6 +2084,480 @@
         "formdaSecilecekler": "evliliğinizin boşanmayla mı yoksa eşin vefatıyla mı sona erdiğini ve kaldırma sebebini"
       },
       "yerSecimi": "Kendi yerleşim yerinizi seçin."
+    },
+    {
+      "id": "vesayet",
+      "bolumId": "vasi-atanmasi",
+      "baslik": "Vasi Atanması (Kısıtlama)",
+      "kisaBaslik": "Vasi Atanması",
+      "ikon": "fa-user-shield",
+      "ozet": "Kendi işlerini yönetemeyen bir kişi veya velâyet altında olmayan bir küçük için mahkemeden vasi atanmasını isteme.",
+      "prosedur": {
+        "bloklar": [
+          {
+            "tip": "p",
+            "html": "Vasi, vesayet altındaki kişinin kişiliğini ve malvarlığını korumakla ve onu hukuki işlemlerde temsil etmekle görevli kişidir (TMK m. 403). Ergin (18 yaşını doldurmuş) bir kişi için verilen bu karara <strong>kısıtlama</strong> denir. Ayırt etme gücüne sahip ve kısıtlı olmayan her erginin fiil ehliyeti (hukuki işlemlerini tek başına yapabilme ehliyeti) vardır (TMK m. 10); kısıtlanan kişiyi ise hukuki işlemlerde vasi temsil eder. Velâyet (ana babanın çocuk üzerindeki hak ve sorumlulukları) altında bulunmayan küçüklere de vasi atanır (TMK m. 404)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi sebeplerle vasi atanır?"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "<strong>Küçük:</strong> Velâyet altında bulunmayan her küçük vesayet altına alınır (TMK m. 404).",
+              "<strong>Akıl hastalığı veya akıl zayıflığı:</strong> Bu sebeple işlerini göremeyen, korunması ve bakımı için sürekli yardıma ihtiyacı olan ya da başkalarının güvenliğini tehlikeye sokan ergin kısıtlanır (TMK m. 405).",
+              "<strong>Savurganlık, bağımlılık, kötü yaşama tarzı, kötü yönetim:</strong> Bu sebeplerle kendisini veya ailesini darlık ya da yoksulluğa düşürme tehlikesine yol açan, bu yüzden sürekli korunmaya ve bakıma muhtaç olan ya da başkalarının güvenliğini tehdit eden ergin kısıtlanır (TMK m. 406).",
+              "<strong>Ceza infaz kurumunda bulunma:</strong> Kesinleşmiş hapis cezası nedeniyle ceza infaz kurumunda bulunan ergin, isteği üzerine kısıtlanır veya kendisine kayyım atanır (TMK m. 407).",
+              "<strong>Kendi isteği:</strong> Yaşlılığı, engelliliği, deneyimsizliği veya ağır hastalığı sebebiyle işlerini gerektiği gibi yönetemediğini ispat eden ergin, kendi kısıtlanmasını isteyebilir (TMK m. 408)."
+            ]
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Hapis cezasıyla ilgili kural 2024’te değişti",
+            "metin": "Kesinleşmiş hapis cezası nedeniyle ceza infaz kurumunda bulunan ergin, isteği üzerine kısıtlanır veya kendisine kayyım atanır. Toplam beş yıl veya daha fazla hapis cezası için ceza infaz kurumunda bulunan ergin, isteği olmasa da kişiliğinin veya malvarlığının korunması için gerekli görülürse kısıtlanabilir. Mahkeme karar vermeden önce hükümlüyü dinler (TMK m. 407, 2/3/2024 tarihli 7499 sayılı Kanunla değişik)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Kimler başvurabilir?"
+          },
+          {
+            "tip": "p",
+            "html": "Kanun, kısıtlamayı kimlerin isteyebileceğini tek tek saymaz. Kişi kendi kısıtlanmasını isteyebilir (TMK m. 408); ceza infaz kurumundaki ergin kendi isteğiyle kısıtlanabilir (TMK m. 407). Nüfus memurları, idari makamlar, noterler ve mahkemeler, vesayeti gerektiren bir durumu öğrendiklerinde bunu hemen vesayet makamına bildirmek zorundadır (TMK m. 404, 405). Vesayet makamı, durumu öğrenince gecikmeksizin vasi atamakla yükümlüdür (TMK m. 419). Durumu bilen bir yakın da bu bilgiyi dilekçeyle mahkemeye iletebilir."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Hangi mahkeme?"
+          },
+          {
+            "tip": "p",
+            "html": "Vesayet işleri çekişmesiz yargı işidir (HMK m. 382/2-b-19). Vesayet makamı <strong>sulh hukuk mahkemesi</strong>, denetim makamı asliye hukuk mahkemesidir (TMK m. 397). Başvuru, vesayet altına alınacak kişinin yerleşim yerindeki sulh hukuk mahkemesine yapılır (TMK m. 411)."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Adımlar"
+          },
+          {
+            "tip": "adimlar",
+            "adimlar": [
+              {
+                "baslik": "Dilekçe ile başvuru",
+                "aciklama": "Vesayet altına alınacak kişinin bilgileri, başvuru sebebi ve varsa vasi olarak önerdiğiniz kişi dilekçeye yazılır. Nüfus kayıt örneği ve varsa sağlık kurulu raporu eklenir."
+              },
+              {
+                "baslik": "Dinleme ve sağlık kurulu raporu",
+                "aciklama": "Savurganlık, bağımlılık, kötü yaşama tarzı, kötü yönetim veya kişinin kendi isteği sebebiyle kısıtlamada kişi dinlenmeden karar verilemez. Akıl hastalığı veya akıl zayıflığı sebebiyle kısıtlamaya ancak resmî sağlık kurulu raporu üzerine karar verilir. Elinizde rapor varsa dilekçeye ekleyin; yoksa raporun nasıl alınacağını mahkeme belirler (TMK m. 409)."
+              },
+              {
+                "baslik": "Gerekirse geçici önlem",
+                "aciklama": "Vesayet işleri zorunlu kıldığında mahkeme, vasi atanmadan önce de gerekli önlemleri alabilir; örneğin kısıtlanması istenen kişinin fiil ehliyetini geçici olarak kaldırıp ona bir temsilci atayabilir (TMK m. 420)."
+              },
+              {
+                "baslik": "Karar ve vasinin atanması",
+                "aciklama": "Mahkeme, bu görevi yapabilecek yetenekte bir ergini vasi olarak atar (TMK m. 413). Haklı sebepler engel olmadıkça vesayet altına alınacak kişinin eşi veya yakın hısımlarından biri ya da kişinin kendisinin veya ana babasının gösterdiği kişi atanır (TMK m. 414, 415). Kısıtlama kararı kesinleşince kısıtlının yerleşim yerinde ve nüfusa kayıtlı olduğu yerde ilan edilir (TMK m. 410)."
+              },
+              {
+                "baslik": "Atamadan sonra",
+                "aciklama": "Atama kararı kesinleşince vasi ile mahkemenin görevlendireceği bir kişi, yönetilecek malvarlığının defterini tutar (TMK m. 438)."
+              }
+            ]
+          },
+          {
+            "tip": "baslik",
+            "metin": "Ne kadar sürer?"
+          },
+          {
+            "tip": "p",
+            "html": "Kanun, kısıtlama ve vasi atanması için bir karar süresi öngörmez. Vesayet makamı vasi atamayı geciktirmemekle yükümlüdür (TMK m. 419)."
+          },
+          {
+            "tip": "kutu",
+            "baslik": "Ergin çocuğu için başvuran ana baba",
+            "metin": "Kısıtlanan ergin çocuklar kural olarak vesayet altına alınmaz, velâyet altında bırakılır (TMK m. 419). Yani mahkeme ayrıca bir vasi atamak yerine çocuğu ana babasının velâyetinde bırakabilir."
+          },
+          {
+            "tip": "baslik",
+            "metin": "Bu sayfanın kapsamı dışında kalanlar"
+          },
+          {
+            "tip": "liste",
+            "maddeler": [
+              "Koruma amacıyla özgürlüğün kısıtlanması, yani kişinin tedavi veya bakım için bir kuruma yerleştirilmesi (TMK m. 432 ve devamı)",
+              "Kayyım atanması: belirli bir işi görmek veya bir malvarlığını yönetmek için atanan temsilci (TMK m. 403, 426 ve devamı)",
+              "Vasinin görevleri ve vesayet makamının izin vermesi gereken işlemler (TMK m. 438 ve devamı)",
+              "Vesayet kararına itiraz ve kanun yolları"
+            ]
+          }
+        ],
+        "kaynaklar": [
+          {
+            "kanun": "TMK",
+            "madde": "m. 10"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 397"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 403–415"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 419–420"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 426"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 432"
+          },
+          {
+            "kanun": "TMK",
+            "madde": "m. 438"
+          },
+          {
+            "kanun": "HMK",
+            "madde": "m. 382"
+          }
+        ]
+      },
+      "sikHatalar": [
+        {
+          "baslik": "Başvuruyu kişinin yerleşim yerine yapın",
+          "metin": "Başvuru, sizin oturduğunuz yere değil, vesayet altına alınacak kişinin yerleşim yerindeki sulh hukuk mahkemesine yapılır.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 411"
+            }
+          ]
+        },
+        {
+          "baslik": "Hapis cezasıyla ilgili eski kural geçerli değil",
+          "metin": "Ceza infaz kurumundaki ergin kendi isteğiyle kısıtlanır veya kendisine kayyım atanır. Toplam beş yıl veya daha fazla hapis cezasında, isteği olmasa da gerekli görülürse kısıtlanabilir. Bu kural 2024’te değişti.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 407"
+            }
+          ]
+        },
+        {
+          "baslik": "Akıl hastalığında sağlık kurulu raporu gerekir",
+          "metin": "Akıl hastalığı veya akıl zayıflığı sebebiyle kısıtlamaya ancak resmî sağlık kurulu raporu üzerine karar verilir. Elinizde rapor varsa dilekçeye ekleyin; yoksa raporun nasıl alınacağını mahkeme belirler.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 409"
+            }
+          ]
+        },
+        {
+          "baslik": "Kişi dinlenmeden kısıtlanamaz",
+          "metin": "Savurganlık, bağımlılık, kötü yaşama tarzı, kötü yönetim veya kişinin kendi isteği sebebiyle kısıtlamada mahkeme, kişiyi dinlemeden karar veremez.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 409"
+            }
+          ]
+        },
+        {
+          "baslik": "Ergin çocuk kural olarak velâyette kalır",
+          "metin": "Ana baba ergin çocuğu için başvuruyorsa, kısıtlanan ergin çocuklar kural olarak vesayet altına alınmaz, velâyet altında bırakılır.",
+          "dayanak": [
+            {
+              "kanun": "TMK",
+              "madde": "m. 419"
+            }
+          ]
+        }
+      ],
+      "basvuru": [
+        {
+          "tip": "p",
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi (vesayet makamı). Seçtiğiniz il ve ilçe, <strong>vasi atanacak kişinin yerleşim yeri</strong> olmalıdır (TMK m. 411)."
+        },
+        {
+          "tip": "adliye"
+        },
+        {
+          "tip": "uyari",
+          "html": "Akıl hastalığı veya akıl zayıflığı sebebiyle başvuruyorsanız: elinizde resmî sağlık kurulu raporu varsa dilekçeye ekleyin; yoksa raporun nasıl alınacağını mahkeme belirler (TMK m. 409)."
+        }
+      ],
+      "belgeler": [
+        {
+          "metin": "Kısıtlama ve vasi atanması dilekçesi",
+          "grup": "Her durumda"
+        },
+        {
+          "metin": "Kimlik belgeniz",
+          "grup": "Her durumda"
+        },
+        {
+          "metin": "Vesayet altına alınacak kişinin nüfus kayıt örneği",
+          "grup": "Her durumda"
+        },
+        {
+          "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
+          "grup": "Her durumda"
+        },
+        {
+          "metin": "Resmî sağlık kurulu raporu (varsa; yoksa raporun nasıl alınacağını mahkeme belirler)",
+          "grup": "Akıl hastalığı veya akıl zayıflığı sebebiyle"
+        },
+        {
+          "metin": "Vasi olarak önerdiğiniz kişinin kimlik bilgileri",
+          "grup": "Vasi önerecekseniz"
+        }
+      ],
+      "dilekce": {
+        "baslik": "Kısıtlama ve Vasi Atanması Talebi",
+        "mahkeme": "SULH HUKUK",
+        "taraf": "TALEP EDEN",
+        "not": "Dilekçe, vesayet altına alınacak kişinin yerleşim yerindeki sulh hukuk mahkemesine verilir. Akıl hastalığı veya akıl zayıflığı sebebiyle başvuruyorsanız: elinizde resmî sağlık kurulu raporu varsa dilekçeye ekleyin; yoksa raporun nasıl alınacağını mahkeme belirler (TMK m. 409).",
+        "formdaSecilecekler": "başvuru sebebini (küçük, akıl hastalığı veya akıl zayıflığı, savurganlık ve benzeri sebepler, ceza infaz kurumunda bulunma ya da kendi isteğiniz)",
+        "ekTaraf": {
+          "etiket": "VESAYET İSTENEN",
+          "sablon": "{kisiAdSoyad}, T.C. Kimlik No: {kisiTcNo}, Adres: {kisiAdres}",
+          "kosul": {
+            "alan": "sebep",
+            "degerler": [
+              "velâyet altında olmayan küçük (TMK m. 404)",
+              "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
+              "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
+              "ceza infaz kurumunda bulunma (TMK m. 407)"
+            ]
+          }
+        },
+        "alanlar": [
+          {
+            "id": "adliye",
+            "etiket": "Başvurulacak Adliye",
+            "tip": "text",
+            "ipucu": "vesayet altına alınacak kişinin yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: vesayet altına alınacak kişinin yerleşim yerinin (sürekli oturduğu yerin) bağlı olduğu adliye (TMK m. 411). Kendi kısıtlanmanızı istiyorsanız kendi yerleşim yerinizin adliyesidir. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında kişinin oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
+          },
+          {
+            "id": "adSoyad",
+            "etiket": "Ad Soyad",
+            "tip": "text",
+            "aciklama": "Başvuruyu yapan kişinin, yani sizin adınız ve soyadınız. Dilekçede “TALEP EDEN” başlığı altında yazılır; talep eden, mahkemeden bir karar isteyen kişidir.",
+            "nereden": "T.C. kimlik kartınızda yazdığı gibi yazın.",
+            "ornek": "Ayşe Nur Yılmaz"
+          },
+          {
+            "id": "tcNo",
+            "etiket": "T.C. Kimlik No",
+            "tip": "tc",
+            "aciklama": "Sizin 11 haneli T.C. kimlik numaranız.",
+            "nereden": "T.C. kimlik kartınızın ön yüzünde yazar.",
+            "ornek": "Kimlik kartının ön yüzündeki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "adres",
+            "etiket": "Adres",
+            "tip": "text",
+            "genis": true,
+            "aciklama": "Açık adresiniz: mahalle, cadde veya sokak, bina ve daire numarası, ilçe ve il. Dilekçede adınızın altında yer alır.",
+            "nereden": "Kayıtlı adresinizi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görebilirsiniz.",
+            "ornek": "Caferağa Mahallesi Moda Caddesi No: 12 Daire: 3 Kadıköy / İstanbul"
+          },
+          {
+            "id": "sebep",
+            "etiket": "Başvuru Sebebi",
+            "tip": "secim",
+            "secenekler": [
+              "velâyet altında olmayan küçük (TMK m. 404)",
+              "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
+              "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
+              "ceza infaz kurumunda bulunma (TMK m. 407)",
+              "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            ],
+            "aciklama": "Vasi atanmasını hangi sebeple istediğiniz. Kanun beş sebep sayar; dilekçenin metni seçtiğiniz sebebe göre yazılır. Kendi kısıtlanmanızı istiyorsanız son seçeneği seçin; o zaman vesayet altına alınacak kişi sizsinizdir ve onun bilgileri ayrıca sorulmaz.",
+            "nereden": "Durumunuza en uygun olanı seçin. Sebepler “Nasıl Yapılır?” sayfasındaki “Vasi Atanması” bölümünde kanun maddeleriyle anlatılır.",
+            "ornek": "Bir yakını için başvuran kişi, o yakının durumuna uyan sebebi seçer; kendisi için başvuran kişi son seçeneği seçer."
+          },
+          {
+            "id": "yakinlik",
+            "etiket": "Vesayet Altına Alınacak Kişiyle Yakınlığınız",
+            "tip": "text",
+            "ipucu": "örn. oğlu, kızı, eşi, kardeşi, amcası",
+            "gizleEger": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            },
+            "aciklama": "Vesayet altına alınacak kişiyle aranızdaki bağ. Durumu mahkemeye neden bildirdiğinizi gösterir. Haklı sebepler engel olmadıkça mahkeme, kişinin eşini veya yakın hısımlarından birini vasi olarak öncelikle atar (TMK m. 414).",
+            "nereden": "Kişiyle aranızdaki akrabalık bağını yazın; nüfus kayıt örneğinde de görünür.",
+            "ornek": "oğlu"
+          },
+          {
+            "id": "kisiAdSoyad",
+            "etiket": "Vesayet Altına Alınacak Kişinin Ad Soyadı",
+            "tip": "text",
+            "gizleEger": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            },
+            "aciklama": "Kendisine vasi atanmasını istediğiniz kişinin adı ve soyadı. Dilekçede “VESAYET İSTENEN” başlığı altında yazılır.",
+            "nereden": "Kimlik kartında veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
+            "ornek": "Fatma Yılmaz"
+          },
+          {
+            "id": "kisiTcNo",
+            "etiket": "Vesayet Altına Alınacak Kişinin T.C. Kimlik No",
+            "tip": "tc",
+            "gizleEger": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            },
+            "aciklama": "Vesayet altına alınacak kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar. Sizin numaranızla aynı olamaz.",
+            "nereden": "Kişinin kimlik kartında veya nüfus kayıt örneğinde yazar.",
+            "ornek": "Kişinin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "kisiAdres",
+            "etiket": "Vesayet Altına Alınacak Kişinin Adresi",
+            "tip": "text",
+            "genis": true,
+            "gizleEger": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            },
+            "aciklama": "Kişinin sürekli oturduğu yerin açık adresi. Yetkili mahkeme bu yerleşim yerine göre belirlenir (TMK m. 411).",
+            "nereden": "Kişinin kayıtlı adresi e-Devlet’teki “Yerleşim Yeri (İkametgâh) ve Diğer Adres Belgesi Sorgulama” hizmetinde görünür.",
+            "ornek": "Cumhuriyet Mahallesi Atatürk Caddesi No: 5 Daire: 2 Of / Trabzon"
+          },
+          {
+            "id": "sebepAciklama",
+            "etiket": "Durumun Kısa Açıklaması",
+            "tip": "textarea",
+            "genis": true,
+            "ipucu": "kişinin işlerini neden yönetemediğini birkaç cümleyle anlatın",
+            "aciklama": "Seçtiğiniz sebebin bu kişide nasıl ortaya çıktığı. Örneğin hastalığın ne zamandan beri sürdüğü, kişinin hangi işleri yapamadığı veya malvarlığının nasıl tehlikeye girdiği. Mahkeme bu açıklamayı, dinleme ve varsa rapor ile birlikte değerlendirir.",
+            "nereden": "Kendi gözlemlerinize ve elinizdeki belgelere (doktor raporu, hastane kayıtları gibi) dayanarak yazın.",
+            "ornek": "Annem iki yıldır ağır bir hastalık nedeniyle tedavi görüyor. Son bir yılda banka işlemlerini ve faturalarını takip edemez hâle geldi; kendi başına dışarı çıkamıyor."
+          },
+          {
+            "id": "vasiAdSoyad",
+            "etiket": "Vasi Olarak Önerdiğiniz Kişinin Ad Soyadı",
+            "tip": "text",
+            "istege": true,
+            "aciklama": "Vasi olarak atanmasını istediğiniz kişi. Kendinizi de önerebilirsiniz. Haklı sebepler engel olmadıkça, vesayet altına alınacak kişinin ya da ana veya babasının gösterdiği kişi vasi olarak atanır (TMK m. 415). Boş bırakırsanız vasiyi mahkeme seçer ve bu satır dilekçeden çıkar.",
+            "nereden": "Önerdiğiniz kişinin kimlik kartında yazdığı gibi yazın.",
+            "ornek": "Ahmet Yılmaz"
+          },
+          {
+            "id": "vasiTcNo",
+            "etiket": "Önerilen Vasinin T.C. Kimlik No",
+            "tip": "tc",
+            "istege": true,
+            "ayniOlabilir": [
+              "tcNo"
+            ],
+            "gerekliEger": {
+              "alan": "vasiAdSoyad",
+              "dolu": true,
+              "mesaj": "Vasi olarak bir kişi önerdiyseniz onun T.C. kimlik numarasını da yazın."
+            },
+            "aciklama": "Önerdiğiniz vasinin 11 haneli T.C. kimlik numarası. Kendinizi önerdiyseniz kendi numaranızı yazın. Vasi önermediyseniz boş bırakın.",
+            "nereden": "Önerdiğiniz kişinin kimlik kartının ön yüzünde yazar.",
+            "ornek": "Önerilen kişinin kimlik kartındaki “T.C. Kimlik No” satırında yazan 11 rakam"
+          },
+          {
+            "id": "vasiYakinlik",
+            "etiket": "Önerilen Vasinin Vesayet Altına Alınacak Kişiye Yakınlığı",
+            "tip": "text",
+            "istege": true,
+            "gerekliEger": {
+              "alan": "vasiAdSoyad",
+              "dolu": true,
+              "mesaj": "Vasi olarak bir kişi önerdiyseniz onun vesayet altına alınacak kişiye yakınlığını da yazın."
+            },
+            "aciklama": "Önerdiğiniz kişinin, vesayet altına alınacak kişiyle bağı. Kendi kısıtlanmanızı istiyorsanız size yakınlığı. Haklı sebepler engel olmadıkça eş ve yakın hısımlar öncelikle atanır (TMK m. 414).",
+            "nereden": "Akrabalık bağını yazın; akraba değilse nasıl tanıdığınızı kısaca belirtin.",
+            "ornek": "oğlu"
+          }
+        ],
+        "konu": "Vesayet altına alma (ergin için kısıtlama) ve vasi atanması talebidir.",
+        "aciklamalar": [
+          "Başvuru sebebi: {sebep}.",
+          {
+            "metin": "Talep eden, vesayet altına alınması istenen kişinin {yakinlik} olup durumu mahkemenize bildirmektedir.",
+            "kosul": {
+              "alan": "sebep",
+              "degerler": [
+                "velâyet altında olmayan küçük (TMK m. 404)",
+                "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
+                "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
+                "ceza infaz kurumunda bulunma (TMK m. 407)"
+              ]
+            }
+          },
+          "Durumun açıklaması: {sebepAciklama}",
+          "Vesayet altına alınması istenen kişinin yerleşim yeri mahkemenizin yargı çevresindedir.",
+          "Vasi olarak şu kişinin atanması önerilmektedir: {vasiAdSoyad}, T.C. Kimlik No: {vasiTcNo}, vesayet altına alınacak kişiye yakınlığı: {vasiYakinlik}."
+        ],
+        "deliller": [
+          "Nüfus kayıtları",
+          {
+            "metin": "Resmî sağlık kurulu raporu",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "akıl hastalığı veya akıl zayıflığı (TMK m. 405)"
+            }
+          },
+          "Tanık beyanları",
+          "Her türlü yasal delil"
+        ],
+        "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 403–415, 419, 420; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
+        "sonuc": [
+          {
+            "metin": "{kisiAdSoyad} isimli kişinin vesayet altına alınmasına (ergin ise kısıtlanmasına) ve kendisine vasi atanmasına,",
+            "kosul": {
+              "alan": "sebep",
+              "degerler": [
+                "velâyet altında olmayan küçük (TMK m. 404)",
+                "akıl hastalığı veya akıl zayıflığı (TMK m. 405)",
+                "savurganlık, bağımlılık, kötü yaşama tarzı veya kötü yönetim (TMK m. 406)",
+                "ceza infaz kurumunda bulunma (TMK m. 407)"
+              ]
+            }
+          },
+          {
+            "metin": "Talep edenin kendi isteğiyle kısıtlanmasına ve kendisine vasi atanmasına,",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "kendi isteğim (yaşlılık, engellilik, deneyimsizlik veya ağır hastalık; TMK m. 408)"
+            }
+          },
+          "Gerekli görülmesi hâlinde vasi atanıncaya kadar geçici önlemler alınmasına karar verilmesini saygılarımla arz ve talep ederim."
+        ],
+        "ekler": [
+          "Kimlik belgesi fotokopisi",
+          "Nüfus kayıt örneği",
+          {
+            "metin": "Resmî sağlık kurulu raporu (varsa)",
+            "kosul": {
+              "alan": "sebep",
+              "deger": "akıl hastalığı veya akıl zayıflığı (TMK m. 405)"
+            }
+          }
+        ],
+        "imzalar": [
+          {
+            "etiket": "Talep Eden",
+            "alan": "adSoyad"
+          }
+        ]
+      },
+      "yerSecimi": "Vasi atanacak kişinin yerleşim yerini seçin."
     }
   ],
   "sss": [
@@ -2137,14 +2611,14 @@
             "ikon": "fa-id-card"
           },
           {
-            "metin": "Evlilik",
+            "metin": "Evlilik veya 18 yaşından küçüklerin işlemleri",
             "sonraki": "evlilik",
             "ikon": "fa-heart"
           },
           {
-            "metin": "18 yaşından küçüğüm, hukuki işlemlerimi kendim yapmak istiyorum",
-            "sonraki": "ergin-yas",
-            "ikon": "fa-user-check"
+            "metin": "Kaybolan bir yakınım var veya vasi atanması gerekiyor",
+            "sonraki": "yakin",
+            "ikon": "fa-user-shield"
           },
           {
             "metin": "Aradığım konu burada yok",
@@ -2222,6 +2696,23 @@
           {
             "metin": "18 yaşından küçüğüm ve evlenmek istiyorum",
             "sonraki": "evlenme-yas"
+          },
+          {
+            "metin": "18 yaşından küçüğüm, hukuki işlemlerimi kendim yapmak istiyorum",
+            "sonraki": "ergin-yas"
+          },
+          {
+            "metin": "Aradığım konu burada yok",
+            "bilgi": "kapsam-disi"
+          }
+        ]
+      },
+      "yakin": {
+        "soru": "Durumunuz hangisi?",
+        "secenekler": [
+          {
+            "metin": "Kendi işlerini yönetemeyen bir yakınım veya kendim için vasi atanması",
+            "islem": "vesayet"
           },
           {
             "metin": "Aradığım konu burada yok",

@@ -1,6 +1,7 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { degerleriBicimle, dilekceModeli } from '../lib/dilekce-model.js';
-import { alanDenetle, alanlarArasiDenetle, istegeBagliMi } from '../lib/dogrulama.js';
+import { alanDenetle, alanlarArasiDenetle, enAzGecmisDenetle, istegeBagliMi } from '../lib/dogrulama.js';
+import { alanGizliMi, gorunurDegerler } from '../lib/kosul.js';
 import { kacis } from '../lib/metin.js';
 import { olay } from '../lib/istatistik.js';
 import { islemBul } from '../lib/veri.js';
@@ -223,13 +224,14 @@ function alanHtml(a) {
   else girdi = `<input type="text" ${ortak}>`;
   // Koşula bağlı zorunlu alanlarda (gerekliEger) bu ek, seçime göre gösterilir veya gizlenir (zorunluluguGuncelle)
   const istege = a.istege ? ` <span id="${a.id}-ek" class="font-normal text-gray-600">(isteğe bağlı)</span>` : '';
-  return `<div class="dk-alan">
+  // data-alan: seçime göre gizlenen alanlar (gizleEger) bu kapla birlikte gizlenir (gizlemeyiGuncelle)
+  return `<div class="dk-alan" data-alan="${a.id}">
     <label for="${a.id}" class="block font-medium text-gray-800">${a.etiket}${istege}</label>
     ${girdi}
     <p id="${a.id}-hata" class="text-sm font-medium text-red-700 hidden"></p>
     ${a.ipucu ? `<p id="${a.id}-ipucu" class="text-sm text-gray-600">${kacis(a.ipucu)}</p>` : ''}
     ${alanYardimiHtml(a)}
-    ${a.id === 'adliye' ? adliyeBulHtml() : ''}
+    ${a.id === 'adliye' && islem.adliyeOtomatik !== false ? adliyeBulHtml() : ''}
     ${a.id === 'tapuMudurlugu' ? tapuBulHtml() : ''}
   </div>`;
 }
@@ -345,7 +347,8 @@ function dilekceKur(islem) {
   const etiketler = Object.fromEntries(d.alanlar.map((a) => [a.id, a.etiket]));
   etiketler.adliye = 'ADLİYE';
 
-  const hamDegerler = () => Object.fromEntries(d.alanlar.map((a) => [a.id, $(a.id).value]));
+  // Gizli alanların (gizleEger) değeri boş sayılır: denetlenmez ve dilekçeye girmez
+  const hamDegerler = () => gorunurDegerler(d.alanlar, Object.fromEntries(d.alanlar.map((a) => [a.id, $(a.id).value])));
   const degerler = () => degerleriBicimle(d, hamDegerler());
 
   function onizle() {
@@ -383,6 +386,19 @@ function dilekceKur(islem) {
   }
   if (kosullu.length) $('dilekce-form').addEventListener('change', zorunluluguGuncelle);
 
+  // Seçime göre gizlenen alanlar (ör. vesayette "kendi isteğim" seçilince vesayet altına alınacak kişinin
+  // bilgileri, çünkü o kişi talep edenin kendisidir). Gizlenen alanın hata mesajı da kalkar.
+  const gizlenebilir = d.alanlar.filter((a) => a.gizleEger);
+  function gizlemeyiGuncelle() {
+    const v = Object.fromEntries(d.alanlar.map((a) => [a.id, $(a.id).value]));
+    for (const a of gizlenebilir) {
+      const gizli = alanGizliMi(a, v);
+      document.querySelector(`[data-alan="${a.id}"]`).hidden = gizli;
+      if (gizli) alanGoster(a, null);
+    }
+  }
+  if (gizlenebilir.length) $('dilekce-form').addEventListener('change', gizlemeyiGuncelle);
+
   // ---------- Doğrulama ----------
   function alanGoster(a, mesaj) {
     const girdi = $(a.id);
@@ -400,15 +416,22 @@ function dilekceKur(islem) {
     const a = d.alanlar.find((x) => x.id === e.target.id);
     if (a && e.target.getAttribute('aria-invalid') === 'true' && !denetle(a)) alanGoster(a, null);
   });
-  const denetle = (a) => alanDenetle(a, $(a.id).value) ?? alanlarArasiDenetle(a, d.alanlar, hamDegerler());
+  const denetle = (a) => {
+    const v = hamDegerler();
+    if (alanGizliMi(a, v)) return null;
+    return alanDenetle(a, $(a.id).value) ?? alanlarArasiDenetle(a, d.alanlar, v);
+  };
   const sorunlar = () => d.alanlar.map((a) => ({ a, mesaj: denetle(a) })).filter((x) => x.mesaj);
   // Çelişki, ilgili alanlardan biri değişince hemen gösterilir
   $('dilekce-form').addEventListener('change', () => {
     // Bir alan değişince ona bağlı diğer alanların uyarısı da güncellenir (yalnızca dolu alanlar)
-    d.alanlar.filter((a) => $(a.id).value.trim() && !alanDenetle(a, $(a.id).value)).forEach((a) => alanGoster(a, alanlarArasiDenetle(a, d.alanlar, hamDegerler())));
+    d.alanlar.filter((a) => $(a.id).value.trim() && !alanDenetle(a, $(a.id).value)).forEach((a) => alanGoster(a, denetle(a)));
   });
 
-  /** Eksik/hatalı alan varsa özet gösterir; kullanıcı "yine de devam" derse işlemi yapar. */
+  /**
+   * Eksik/hatalı alan varsa özet gösterir; kullanıcı "yine de devam" derse işlemi yapar.
+   * Engelleyici sorun varsa (ör. gaiplikte kanuni süre dolmamış, TMK m. 33) "yine de" seçeneği yoktur.
+   */
   function kontrolluCalistir(islemAdi, calistir) {
     const liste = sorunlar();
     liste.forEach(({ a, mesaj }) => alanGoster(a, mesaj));
@@ -417,13 +440,19 @@ function dilekceKur(islem) {
       ozet.classList.add('hidden');
       return calistir();
     }
+    const v = hamDegerler();
+    const engel = liste.some(({ a }) => enAzGecmisDenetle(a, v));
     ozet.innerHTML = `
       <p class="font-semibold mb-2"><i class="fas fa-exclamation-triangle mr-1" aria-hidden="true"></i>Dilekçede ${liste.length} eksik veya hatalı alan var:</p>
       <ul class="list-disc pl-5 space-y-1 mb-3">${liste.map(({ a, mesaj }) => `<li><a href="#${a.id}" class="underline">${kacis(mesaj)}</a></li>`).join('')}</ul>
-      <p class="mb-3">Boş bıraktığınız yerler çıktıda noktalı çizgi olarak görünür; elle doldurabilirsiniz.</p>
+      <p class="mb-3">${
+        engel
+          ? 'Kanunda öngörülen süre dolmadığı için bu dilekçe henüz hazırlanamaz. Süre dolduğunda tekrar deneyin.'
+          : 'Boş bıraktığınız yerler çıktıda noktalı çizgi olarak görünür; elle doldurabilirsiniz.'
+      }</p>
       <div class="flex flex-wrap gap-2">
         <button type="button" data-ozet="duzelt" class="bg-lacivert text-white px-4 py-2 rounded hover:bg-lacivert-800">Eksikleri tamamla</button>
-        <button type="button" data-ozet="devam" class="bg-white border border-gray-400 px-4 py-2 rounded hover:bg-gray-100">Yine de ${islemAdi}</button>
+        ${engel ? '' : `<button type="button" data-ozet="devam" class="bg-white border border-gray-400 px-4 py-2 rounded hover:bg-gray-100">Yine de ${islemAdi}</button>`}
       </div>`;
     ozet.classList.remove('hidden');
     ozet.focus();

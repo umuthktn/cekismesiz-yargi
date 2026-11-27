@@ -6,6 +6,7 @@
 //     tarih: Parca[], imzalar: [{ etiket, ad: Parca[] }], ekler: Oge[] }
 //   Parca = { metin } | { alan: id }          (alan = form alanı yer tutucusu)
 //   Oge   = { parcalar: Parca[], secim?: { alan, deger } }   (secim: boş formda işaretlenecek seçenek)
+import { kosulSaglaniyor } from './kosul.js';
 import { tarihTr } from './metin.js';
 
 /** "Miras bırakan {ad}, ..." → [{metin:'Miras bırakan '}, {alan:'ad'}, {metin:', ...'}] */
@@ -31,14 +32,14 @@ const alanlarIn = (sablon) => [...sablon.matchAll(/\{(\w+)\}/g)].map((m) => m[1]
  */
 export function dilekceModeli(d, degerler = {}, { bosForm = false, bugun = new Date() } = {}) {
   // İsteğe bağlı alan, "gerekliEger" koşulu sağlanıyorsa zorunlu sayılır: satırı düşürülmez, boşsa noktalı yer kalır
-  const kosulluZorunlu = (a) => a.gerekliEger && degerler[a.gerekliEger.alan] === a.gerekliEger.deger;
+  const kosulluZorunlu = (a) => a.gerekliEger && kosulSaglaniyor(a.gerekliEger, degerler);
   const istege = new Set(d.alanlar.filter((a) => a.istege && !kosulluZorunlu(a)).map((a) => a.id));
 
   // Bir satır (string veya {metin, kosul}) bu değerlerle dilekçeye girer mi?
   function oge(satir) {
     const metin = typeof satir === 'string' ? satir : satir.metin;
     const kosul = typeof satir === 'string' ? null : satir.kosul;
-    if (kosul && !bosForm && degerler[kosul.alan] !== kosul.deger) return null;
+    if (kosul && !bosForm && !kosulSaglaniyor(kosul, degerler)) return null;
     if (!bosForm && alanlarIn(metin).some((k) => istege.has(k) && !degerler[k])) return null;
     return { parcalar: parcala(metin), ...(kosul && bosForm ? { secim: kosul } : {}) };
   }
@@ -50,11 +51,13 @@ export function dilekceModeli(d, degerler = {}, { bosForm = false, bugun = new D
       satirlar: [parcala('{adSoyad}'), parcala('T.C. Kimlik No: {tcNo}'), parcala('Adres: {adres}')],
     },
   ];
-  if (d.ekTaraf) taraflar.push({ etiket: d.ekTaraf.etiket, satirlar: [parcala(d.ekTaraf.sablon)] });
+  // Ek taraf (ör. vesayet altına alınacak kişi) bir koşula bağlı olabilir; boş formda her zaman yazılır
+  if (d.ekTaraf && (bosForm || kosulSaglaniyor(d.ekTaraf.kosul, degerler))) taraflar.push({ etiket: d.ekTaraf.etiket, satirlar: [parcala(d.ekTaraf.sablon)] });
   if (d.davali) taraflar.push({ etiket: 'DAVALI', satirlar: [parcala(d.davali)] });
 
   const bolumler = [
-    { etiket: 'KONU', numarali: false, ogeler: [oge(d.konu)] },
+    // Konu tek satırdır; seçime göre değişiyorsa koşullu satırlar listesi olarak yazılır (boş formda hepsi seçim kutusuyla)
+    { etiket: 'KONU', numarali: false, ogeler: Array.isArray(d.konu) ? ogeler(d.konu) : [oge(d.konu)] },
     { etiket: 'AÇIKLAMALAR', numarali: true, ogeler: ogeler(d.aciklamalar) },
     { etiket: 'DELİLLER', numarali: true, ogeler: ogeler(d.deliller) },
     { etiket: 'HUKUKİ NEDENLER', numarali: false, ogeler: [oge(d.hukukiNedenler)] },

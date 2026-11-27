@@ -66,4 +66,17 @@ export const gercekciOrnekler = {
     bosanmaKarari: 'Kadıköy 3. Aile Mahkemesi 2026/123 Esas, 2026/456 Karar',
     kaldirmaSebebi: 'gebe olmadığımın sağlık raporuyla anlaşılması',
   },
+  vesayet: {
+    ...ortak,
+    sebep: 'akıl hastalığı veya akıl zayıflığı (TMK m. 405)',
+    yakinlik: 'kızı',
+    kisiAdSoyad: 'Fatma Yılmazoğlu',
+    kisiTcNo: '10000000078',
+    kisiAdres: 'Caferağa Mahallesi Moda Caddesi No: 112 Daire: 7 Kadıköy / İstanbul',
+    sebepAciklama:
+      'Annem iki yıldır ağır bir hastalık nedeniyle tedavi görüyor. Son bir yılda banka işlemlerini, faturalarını ve kira gelirlerini takip edemez hâle geldi; kendi başına dışarı çıkamıyor ve sürekli bakıma ihtiyaç duyuyor. Elimde hastaneden alınmış raporlar var.',
+    vasiAdSoyad: 'Ayşe Nur Yılmazoğlu',
+    vasiTcNo: '10000000146',
+    vasiYakinlik: 'kızı',
+  },
 };

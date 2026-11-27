@@ -1,0 +1,150 @@
+// Yeni işlemlerin (vesayet, kıymetli evrak, gaiplik, vasiyetname) dilekçe kuralları ve motorun bunlar için
+// eklenen yetenekleri: birden çok değerli koşul, seçime göre gizlenen alan, koşullu ek taraf, "en az N yıl
+// geçmiş" kuralı, ileri tarih, aynı kişi olabilecek T.C. alanları.
+import { readFileSync } from 'node:fs';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { describe, expect, it } from 'vitest';
+import veri from '../src/data/islemler.json';
+import { degerleriBicimle, dilekceModeli } from '../src/lib/dilekce-model.js';
+import { alanDenetle, alanlarArasiDenetle, enAzGecmisDenetle, istegeBagliMi, yilEkle } from '../src/lib/dogrulama.js';
+import { dilekceBaglantisi } from '../src/lib/dilekce-baglantisi.js';
+import { alanGizliMi, gorunurDegerler, kosulSaglaniyor } from '../src/lib/kosul.js';
+import { dilekcePdf } from '../src/lib/pdf.js';
+import { gercekciOrnekler } from './dilekce-ornekleri.js';
+
+const fontNormal = readFileSync('src/assets/fonts/LiberationSerif-Regular.ttf');
+const fontKalin = readFileSync('src/assets/fonts/LiberationSerif-Bold.ttf');
+const bugun = new Date(2026, 10, 20);
+const islemBul = (id) => veri.islemler.find((i) => i.id === id);
+const alan = (d, id) => d.alanlar.find((a) => a.id === id);
+const metin = (m) => JSON.stringify(m);
+
+/** Değerlerle (gizli alanlar boşaltılarak) bütün alanların sorunlarını döndürür: { alanId: mesaj } */
+function sorunlar(d, ham) {
+  const v = gorunurDegerler(d.alanlar, ham);
+  const s = {};
+  for (const a of d.alanlar) {
+    if (alanGizliMi(a, v)) continue;
+    const m = alanDenetle(a, v[a.id] ?? '', bugun) ?? alanlarArasiDenetle(a, d.alanlar, v, bugun);
+    if (m) s[a.id] = m;
+  }
+  return s;
+}
+
+async function sayfaSayisi(d, ham) {
+  const degerler = degerleriBicimle(d, gorunurDegerler(d.alanlar, ham));
+  const bayt = await dilekcePdf(dilekceModeli(d, degerler, { bugun }), { fontNormal, fontKalin, alanlar: d.alanlar, degerler, baslik: d.baslik });
+  const pdf = await getDocument({ data: new Uint8Array(bayt), useSystemFonts: false, disableFontFace: true }).promise;
+  let yazi = '';
+  for (let i = 1; i <= pdf.numPages; i++) yazi += (await (await pdf.getPage(i)).getTextContent()).items.map((x) => x.str).join(' ');
+  return { sayfa: pdf.numPages, yazi: yazi.replace(/\s+/g, ' ') };
+}
+
+describe('koşullar (src/lib/kosul.js)', () => {
+  it('tek değer, değer listesi ve "dolu" koşulu', () => {
+    expect(kosulSaglaniyor({ alan: 'a', deger: 'x' }, { a: 'x' })).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', deger: 'x' }, { a: 'y' })).toBe(false);
+    expect(kosulSaglaniyor({ alan: 'a', degerler: ['x', 'y'] }, { a: 'y' })).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', degerler: ['x', 'y'] }, { a: '' })).toBe(false);
+    expect(kosulSaglaniyor({ alan: 'a', dolu: true }, { a: ' Ali ' })).toBe(true);
+    expect(kosulSaglaniyor({ alan: 'a', dolu: true }, { a: '  ' })).toBe(false);
+    expect(kosulSaglaniyor(undefined, {})).toBe(true);
+  });
+  it('gizli alanın değeri boşaltılır', () => {
+    const alanlar = [{ id: 's' }, { id: 'k', gizleEger: { alan: 's', deger: 'ben' } }];
+    expect(gorunurDegerler(alanlar, { s: 'ben', k: 'eski değer' }).k).toBe('');
+    expect(gorunurDegerler(alanlar, { s: 'o', k: 'değer' }).k).toBe('değer');
+  });
+});
+
+describe('motor: yeni kurallar', () => {
+  it('ileriOlabilir işaretli tarih alanı ileri tarih alabilir; diğerleri alamaz', () => {
+    expect(alanDenetle({ etiket: 'Vade', tip: 'date', ileriOlabilir: true }, '2027-05-01', bugun)).toBeNull();
+    expect(alanDenetle({ etiket: 'Ölüm Tarihi', tip: 'date' }, '2027-05-01', bugun)).toMatch(/ileri bir tarih olamaz/);
+  });
+
+  it('enAzGecmis: seçime göre en az N yıl geçmiş olmalı; 29 Şubat doğru işlenir', () => {
+    const a = {
+      id: 't',
+      tip: 'date',
+      enAzGecmis: [
+        { kosul: { alan: 'd', deger: 'bir' }, yil: 1, mesaj: '1 yıl dolmadı' },
+        { kosul: { alan: 'd', deger: 'bes' }, yil: 5, mesaj: '5 yıl dolmadı' },
+      ],
+    };
+    expect(enAzGecmisDenetle(a, { d: 'bir', t: '2025-11-20' }, bugun)).toBeNull(); // tam 1 yıl
+    expect(enAzGecmisDenetle(a, { d: 'bir', t: '2025-11-21' }, bugun)).toBe('1 yıl dolmadı');
+    expect(enAzGecmisDenetle(a, { d: 'bes', t: '2025-11-20' }, bugun)).toBe('5 yıl dolmadı');
+    expect(enAzGecmisDenetle(a, { d: 'bes', t: '2021-11-20' }, bugun)).toBeNull();
+    expect(enAzGecmisDenetle(a, { d: '', t: '2026-01-01' }, bugun)).toBeNull(); // seçim yoksa kural uygulanmaz
+    expect(yilEkle('2024-02-29', 1).getDate()).toBe(28);
+    expect(alanlarArasiDenetle(a, [a], { d: 'bir', t: '2026-06-01' }, bugun)).toBe('1 yıl dolmadı');
+  });
+
+  it('adliyeOtomatik: false olan işlemde dilekçe bağlantısı adliyeyi taşımaz', () => {
+    const islem = { id: 'x', adliyeOtomatik: false, dilekce: { alanlar: [{ id: 'adliye' }] } };
+    expect(dilekceBaglantisi(islem, { adliye: 'Of' })).toBe('dilekce.html?tur=x');
+    expect(dilekceBaglantisi({ ...islem, adliyeOtomatik: undefined }, { adliye: 'Of' })).toBe('dilekce.html?tur=x&adliye=Of');
+  });
+});
+
+describe('vesayet (vasi atanması)', () => {
+  const d = islemBul('vesayet').dilekce;
+  const [S404, S405, , , S408] = alan(d, 'sebep').secenekler;
+  const ornek = gercekciOrnekler.vesayet;
+
+  it('beş sebep TMK m. 404–408 sırasıyla seçilebiliyor', () => {
+    const secenekler = alan(d, 'sebep').secenekler;
+    expect(secenekler).toHaveLength(5);
+    ['m. 404', 'm. 405', 'm. 406', 'm. 407', 'm. 408'].forEach((m, i) => expect(secenekler[i]).toContain(m));
+  });
+
+  it('başkası için başvuruda vesayet istenen kişi taraf olarak yazılır, kişi bilgileri zorunlu', () => {
+    const m = dilekceModeli(d, degerleriBicimle(d, ornek), { bugun });
+    expect(m.taraflar.map((t) => t.etiket)).toEqual(['TALEP EDEN', 'VESAYET İSTENEN']);
+    expect(metin(m)).toContain('vesayet altına alınmasına (ergin ise kısıtlanmasına)');
+    expect(sorunlar(d, { ...ornek, kisiAdSoyad: '', kisiTcNo: '' })).toMatchObject({ kisiAdSoyad: expect.any(String), kisiTcNo: expect.any(String) });
+  });
+
+  it('"kendi isteğim" (m. 408) seçilince kişi alanları gizlenir, sorulmaz ve dilekçeye girmez', () => {
+    const ham = { ...ornek, sebep: S408, yakinlik: 'eski', kisiAdSoyad: 'Eski Değer', kisiTcNo: '', kisiAdres: '' };
+    for (const id of ['yakinlik', 'kisiAdSoyad', 'kisiTcNo', 'kisiAdres']) expect(alanGizliMi(alan(d, id), ham), id).toBe(true);
+    expect(sorunlar(d, ham)).toEqual({});
+    const m = dilekceModeli(d, degerleriBicimle(d, gorunurDegerler(d.alanlar, ham)), { bugun });
+    expect(m.taraflar.map((t) => t.etiket)).toEqual(['TALEP EDEN']);
+    expect(metin(m)).toContain('Talep edenin kendi isteğiyle kısıtlanmasına');
+    expect(metin(m)).not.toContain('Eski Değer');
+    expect(metin(m)).not.toMatch(/"alan":"(kisiAdSoyad|yakinlik)"/);
+  });
+
+  it('m. 408 dışında talep eden ile vesayet istenen kişi aynı T.C. numarasını taşıyamaz', () => {
+    expect(sorunlar(d, { ...ornek, sebep: S405, kisiTcNo: ornek.tcNo }).kisiTcNo).toMatch(/aynı olamaz/);
+    expect(sorunlar(d, { ...ornek, sebep: S404, kisiTcNo: ornek.tcNo }).kisiTcNo).toMatch(/aynı olamaz/);
+  });
+
+  it('talep eden kendini vasi önerebilir; ama vesayet istenen kişi kendi vasisi olamaz', () => {
+    expect(sorunlar(d, { ...ornek, vasiTcNo: ornek.tcNo }).vasiTcNo).toBeUndefined();
+    expect(sorunlar(d, { ...ornek, vasiTcNo: ornek.kisiTcNo }).vasiTcNo).toMatch(/aynı olamaz/);
+  });
+
+  it('vasi önerilmezse vasi satırı düşer; ad yazılırsa T.C. no ve yakınlık zorunlu olur', () => {
+    const vasisiz = { ...ornek, vasiAdSoyad: '', vasiTcNo: '', vasiYakinlik: '' };
+    expect(sorunlar(d, vasisiz)).toEqual({});
+    expect(metin(dilekceModeli(d, degerleriBicimle(d, vasisiz), { bugun }))).not.toContain('Vasi olarak şu kişinin');
+    const yarim = { ...ornek, vasiTcNo: '', vasiYakinlik: '' };
+    expect(istegeBagliMi(alan(d, 'vasiTcNo'), yarim)).toBe(false);
+    expect(sorunlar(d, yarim)).toMatchObject({ vasiTcNo: expect.stringMatching(/T\.C\./), vasiYakinlik: expect.any(String) });
+  });
+
+  it('akıl hastalığı sebebinde sağlık kurulu raporu delil ve ek olarak yazılır; küçükte yazılmaz', () => {
+    expect(metin(dilekceModeli(d, degerleriBicimle(d, { ...ornek, sebep: S405 }), { bugun }))).toContain('Resmî sağlık kurulu raporu');
+    expect(metin(dilekceModeli(d, degerleriBicimle(d, { ...ornek, sebep: S404 }), { bugun }))).not.toContain('sağlık kurulu raporu');
+  });
+
+  it('uzun açıklamayla da tek sayfa', async () => {
+    const uzun = { ...ornek, sebepAciklama: `${ornek.sebepAciklama} `.repeat(2).trim() };
+    const { sayfa, yazi } = await sayfaSayisi(d, uzun);
+    expect(sayfa).toBe(1);
+    expect(yazi).toContain('VESAYET İSTENEN');
+  });
+});

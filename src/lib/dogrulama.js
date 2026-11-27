@@ -1,4 +1,5 @@
 // Form doğrulama yardımcıları (saf fonksiyonlar, birim testleri: tests/dogrulama.test.js)
+import { kosulSaglaniyor } from './kosul.js';
 
 /**
  * T.C. kimlik numarası algoritma kontrolü.
@@ -56,7 +57,8 @@ export function alanDenetle(alan, deger, bugun = new Date()) {
   if (!v) return alan.istege ? null : `${alan.etiket} boş bırakıldı.`;
   if (alan.tip === 'tc' && !tcGecerliMi(v)) return `${alan.etiket} geçerli görünmüyor (11 hane ve doğrulama kuralına uymalı).`;
   if (alan.tip === 'date') {
-    if (gelecekteMi(v, bugun)) return `${alan.etiket} ileri bir tarih olamaz.`;
+    // Vade veya çek keşide tarihi gibi alanlar ileri bir tarih olabilir (ileriOlabilir)
+    if (!alan.ileriOlabilir && gelecekteMi(v, bugun)) return `${alan.etiket} ileri bir tarih olamaz.`;
     // Kaba bir süre uyarısıdır, kesin hesap değildir: sürenin başlangıcı ve tatil kuralları kişiye göre değişebilir
     if (alan.sureUyarisi && bugun > ayEkle(v, alan.sureUyarisi.ay)) return alan.sureUyarisi.mesaj;
     // Bir süre zaten dolmuşsa başvuruya gerek kalmaz (ör. 300 günlük bekleme süresi)
@@ -89,7 +91,28 @@ export function celiskiDenetle(alan, degerler) {
 export function istegeBagliMi(alan, degerler) {
   if (!alan.istege) return false;
   const g = alan.gerekliEger;
-  return !(g && degerler[g.alan] === g.deger);
+  return !(g && kosulSaglaniyor(g, degerler));
+}
+
+/** "2020-03-15" + n yıl → Date (29 Şubat, artık olmayan yılda 28 Şubat olur) */
+export function yilEkle(iso, yil) {
+  return ayEkle(iso, yil * 12);
+}
+
+/**
+ * "En az şu kadar zaman geçmiş olmalı" kuralı (ör. gaiplik: ölüm tehlikesinin üzerinden en az 1 yıl, son haberin
+ * üzerinden en az 5 yıl; TMK m. 33). Kural seçime bağlı olabilir:
+ *   "enAzGecmis": [{ "kosul": { "alan", "deger" }, "yil": 1, "mesaj": "..." }, ...]
+ * Süre dolmadıysa mesaj döner. Bu kural engelleyicidir: süre dolmadan dilekçe (PDF) hazırlanmaz.
+ */
+export function enAzGecmisDenetle(alan, degerler, bugun = new Date()) {
+  const v = (degerler[alan.id] ?? '').trim();
+  if (!v || !alan.enAzGecmis) return null;
+  for (const k of [].concat(alan.enAzGecmis)) {
+    if (!kosulSaglaniyor(k.kosul, degerler)) continue;
+    if (yilEkle(v, k.yil) > bugun) return k.mesaj;
+  }
+  return null;
 }
 
 /**
@@ -98,17 +121,21 @@ export function istegeBagliMi(alan, degerler) {
  *  - oncesiOlamaz: bu tarih, başka bir tarih alanından önce olamaz (ör. ölümü öğrenme < ölüm tarihi)
  *  - aynı T.C. kimlik numarasının iki farklı kişi alanına yazılması
  */
-export function alanlarArasiDenetle(alan, alanlar, degerler) {
+export function alanlarArasiDenetle(alan, alanlar, degerler, bugun = new Date()) {
   const v = (degerler[alan.id] ?? '').trim();
   const g = alan.gerekliEger;
-  if (!v && g && degerler[g.alan] === g.deger) return g.mesaj;
+  if (!v && g && kosulSaglaniyor(g, degerler)) return g.mesaj;
   if (!v) return null;
+  const sure = enAzGecmisDenetle(alan, degerler, bugun);
+  if (sure) return sure;
   const celiski = celiskiDenetle(alan, degerler);
   if (celiski) return celiski;
   const o = alan.oncesiOlamaz;
   if (o && degerler[o.alan] && v < degerler[o.alan]) return o.mesaj;
   if (alan.tip === 'tc') {
-    const once = alanlar.slice(0, alanlar.indexOf(alan)).find((x) => x.tip === 'tc' && (degerler[x.id] ?? '').trim() === v);
+    // ayniOlabilir: aynı kişi olabilecek alanlar (ör. talep eden kendini vasi olarak önerebilir)
+    const serbest = (x) => alan.ayniOlabilir?.includes(x.id) || x.ayniOlabilir?.includes(alan.id);
+    const once = alanlar.slice(0, alanlar.indexOf(alan)).find((x) => x.tip === 'tc' && !serbest(x) && (degerler[x.id] ?? '').trim() === v);
     if (once) return `${alan.etiket}, ${once.etiket} ile aynı olamaz; iki farklı kişinin numarası yazılmalı.`;
   }
   return null;

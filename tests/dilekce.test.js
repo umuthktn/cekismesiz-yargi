@@ -102,11 +102,21 @@ describe.each(veri.islemler.map((i) => [i.id, i]))('%s dilekçe PDF', (_, islem)
     const adlar = new Set(form.getFields().map((f) => f.getName()));
     for (const a of d.alanlar.filter((x) => x.tip !== 'secim')) expect(adlar.has(a.id), a.id).toBe(true);
     expect(adlar.has('tarih')).toBe(true);
-    const kosullu = [...d.aciklamalar, ...d.deliller, ...d.ekler].filter((s) => typeof s !== 'string').length;
+    const kosullu = [...[].concat(d.konu), ...d.aciklamalar, ...d.deliller, ...d.sonuc, ...d.ekler].filter((s) => typeof s !== 'string').length;
     expect(form.getFields().filter((f) => f.constructor.name === 'PDFCheckBox').length).toBe(kosullu);
     // Türkçe karakter yazılabiliyor mu: alanı doldurup kaydet
     form.getTextField('adSoyad').setText('Çağrı Işıl Öğüt');
     expect(form.getTextField('adSoyad').getText()).toBe('Çağrı Işıl Öğüt');
+  });
+});
+
+describe('taraf etiketleri', () => {
+  // "ETİKET :" sütunu 138 pt (12 pt yazıda); daha uzun etiket değerin üstüne taşar
+  it.each(veri.islemler.filter((i) => i.dilekce.ekTaraf || i.dilekce.davali).map((i) => [i.id, i.dilekce]))('%s: ek taraf etiketi sütuna sığıyor', async (_, d) => {
+    const doc = await PDFDocument.create();
+    doc.registerFontkit((await import('@pdf-lib/fontkit')).default);
+    const kalin = await doc.embedFont(fontKalin);
+    for (const etiket of [d.taraf, d.ekTaraf?.etiket, d.davali && 'DAVALI'].filter(Boolean)) expect(kalin.widthOfTextAtSize(etiket, 12), etiket).toBeLessThan(138 - 12);
   });
 });
 
