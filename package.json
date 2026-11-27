@@ -13,7 +13,8 @@
     "veri:adliye": "node scripts/adliye-uret.mjs",
     "veri:font": "node scripts/font-uret.mjs",
     "veri:tapu": "node scripts/tapu-uret.mjs",
-    "veri:ikon": "node scripts/ikon-uret.mjs"
+    "veri:ikon": "node scripts/ikon-uret.mjs",
+    "veri:mevzuat": "node scripts/mevzuat-al.mjs"
   },
   "license": "MIT",
   "devDependencies": {
