@@ -151,7 +151,25 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Yapılacak (Umut): GoatCounter hesabı aç, site kodunu `site.js`'e yaz. Yayından sonra panelde bir sayımın göründüğünü kontrol et (istek tam adres yerine yalnızca site kökünü Referer olarak gönderiyor)
 - [x] Testler 259 → 323
 
-### ⚖️ Avukat kontrolü listesi (yayın öncesi)
+### ✅ Dört yeni işlem ve resmî mevzuat metinleri (27 Kasım 2026)
+- [x] **İş 0:** `npm run veri:mevzuat` → TMK, TTK, HMK (istenen) ile NK, NHK, 4787 sayılı Kanun ve Tapu Sicili
+  Tüzüğü (eski işlemlerin atıfları için) mevzuat.gov.tr'den indirilip `scripts/kaynak/mevzuat/` altında; dört yeni
+  işlemin 51 maddesi `scripts/kaynak/yeni-islemler-alintilar.md`'de aynen. Kaynak testi: verideki her atıf, kanun
+  bazında kayıtlı metinde aranıyor. Eski 7 işlemin 50 atfının hepsi bulundu (geçemeyen yok). mevzuat'a TTK eklendi
+- [x] **Vasi Atanması (Kısıtlama)** — TMK m. 397, 403–415, 419–420, 438; m. 407 güncel (7499 s. K., 2024).
+  Dilekçe: 5 sebep; "kendi isteğim" (m. 408) seçilince vesayet istenen kişinin alanları gizlenir
+- [x] **Kıymetli Evrak (Çek / Senet) İptali** — TTK m. 4–5, 645, 651–652, 757–765, 778, 818; asliye ticaret.
+  Adliye otomatik doldurma yok (`adliyeOtomatik: false`), yerine uyarı ve HSK bağlantısı
+- [x] **Gaiplik Kararı** — TMK m. 31–35, 44–45, 131, 588; HMK m. 382/2-a-4, 383. Süre (1 yıl / 5 yıl) dolmadıysa
+  PDF hazırlanmıyor (yeni `enAzGecmis` kuralı)
+- [x] **Vasiyetnamenin Açılması** — TMK m. 531–532, 538–541, 559–560, 576, 595–598; veraset bölümüyle karşılıklı bağlantı
+- [x] Sihirbaz: ana ekranda en fazla 4 konu; "Evlilik" ile "18 yaşından küçüğüm" birleşti, yeni "Kaybolan bir yakınım var
+  veya vasi atanması gerekiyor" konusu; gaiplikte süre ara sorusu
+- [x] Motor: koşullar tek yerde (`src/lib/kosul.js`: değer listesi, "alan dolu", alan gizleme), koşullu ek taraf ve konu,
+  `ileriOlabilir`, `ayniOlabilir`, `enAzGecmis`, `adliyeOtomatik`
+- [x] sonKontrol 27 Kasım 2026; testler 323 → 536
+
+### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
 - [ ] İsim davasında davalı olarak hangi nüfus müdürlüğünün yazılacağı (nüfus kaydının bulunduğu yer mi, davacının yerleşim yeri mi; uygulama farklı olabiliyor). Şu an alan boş geliyor, açıklama "adliyenin ön bürosuna sorun" diyor
@@ -160,6 +178,33 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] (Claude'un önerisi) Evlenme izni dilekçesindeki "olağanüstü durum" örneğinin (birlikte yaşama ve beklenen çocuk) uygun olup olmadığı
 - [ ] "Dikkat edilmesi gerekenler" maddeleri (24 madde, `islemler.json` → `sikHatalar`); özellikle tapu maddeleri (Tapu Sicili Tüzüğü m. 75/1 yalnızca kadastrodan kaynaklanan ad/soyad/baba adı hatalarını kapsıyor; m. 74/4'te ilgililerin yazılı oluru alınamazsa 659 sayılı KHK'ya göre işlem yapılacağı yazıyor, mahkeme kararından söz etmiyor)
 - [ ] (Claude'un önerisi, eklenmedi) Mirasın reddinde "reddettiğiniz pay çocuklarınıza geçer" uyarısı: TMK m. 611'e göre pay, reddeden önceden ölmüş gibi geçer; ama en yakın yasal mirasçıların tamamı reddederse miras iflas hükümlerine göre tasfiye edilir (m. 612). İki maddenin birlikte nasıl yazılacağından emin olmadığım için madde eklemedim
+- **Dört yeni işlem (27 Kasım 2026)**
+  - [ ] (a) Kıymetli evrak: asliye ticaret mahkemesinin yargı çevresi pratiği (bazı asliye ticaret mahkemeleri birden
+    çok ilçeye bakıyor; HSK verimizde yok) ve çekte bankaya bildirim (kanunda doğrulanabilen bir hüküm bulunamadığı için
+    sitede bir şey yazılmadı)
+  - [ ] (a') TTK m. 5/4 metni "ticari dava" diyor; kıymetli evrak iptali gibi ticari nitelikteki çekişmesiz yargı
+    işlerinde de asliye hukuk mahkemesi bakar mı? Asliye ticaret olmayan yerde dilekçe başlığı "ASLİYE TİCARET" mi
+    kalmalı, yoksa "ASLİYE HUKUK (TİCARET MAHKEMESİ SIFATIYLA)" mı olmalı?
+  - [ ] (a'') Bonoda muhatap olmadığı için ödeme yasağının kime yöneltileceği; dilekçede genel olarak "senedin
+    ödenmesinin yasaklanmasına" yazıldı (TTK m. 757, 778)
+  - [ ] (b) Vesayet (kısıtlama) kararına itiraz yolu ve süresi: TMK m. 461/2 "vesayet makamının kararlarına karşı
+    tebliğden itibaren 10 gün içinde denetim makamına itiraz" diyor; HMK m. 387 çekişmesiz yargı kararlarına karşı
+    "öğrenmeden itibaren iki hafta içinde istinaf" diyor (özel düzenlemeler saklı). Kısıtlama kararına hangisi
+    uygulanır? Sitede yazılmadı
+  - [ ] (b') Yakınların (eş, çocuk, kardeş) kısıtlama talep etme hakkının açık dayanağı; dilekçede "TALEP EDEN"
+    sıfatı uygun mu? Sitede yalnızca "durumu bilen yakın dilekçeyle mahkemeye iletebilir" yazıldı (TMK m. 419)
+  - [ ] (b'') Hükümlünün kendi isteğiyle başvurusu (TMK m. 407/1) formda ayrı seçenek değil; ana babanın ergin çocuğu
+    için başvurusunda "velâyet altında bırakılma" (TMK m. 419/3) dilekçede ayrıca istenmeli mi?
+  - [ ] (c) Vasiyetnamenin açılması için başvuru dilekçesi pratiği: teslim dilekçeyle mi, tutanakla mı yapılıyor;
+    vasiyetname noterde saklanıyorsa talep edenin dilekçesi yeterli mi?
+  - [ ] (d) Gaiplik nedeniyle evliliğin feshinde görevli mahkeme. Metinden okunabilen: TMK m. 131 eşin feshi gaiplik
+    başvurusuyla birlikte veya ayrı davayla isteyebileceğini, ayrı davada davacının yerleşim yeri mahkemesini söylüyor;
+    4787 s. K. m. 4 TMK İkinci Kitap'taki aile hukuku işlerini aile mahkemesine veriyor. Sitede mahkeme adı yazılmadı
+  - [ ] (e) TMK m. 588 (Hazinenin istemiyle gaiplik): talimatta "asliye hukukta görülür" denmişti; kayıtlı metinden
+    doğrulanamadığı için sitede mahkeme adı yazılmadı
+  - [ ] (e) Gaiplikte kişi Türkiye'de hiç yerleşmemişse dilekçedeki "son yerleşim yeri mahkemenizin yargı
+    çevresindedir" cümlesi uygun değil; ayrı bir seçenek gerekir mi?
+  - [ ] (e) Dört yeni dilekçenin metni, alan açıklamaları ve 20 yeni "Dikkat" maddesi
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`
@@ -177,7 +222,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Sonuç: 973 müdürlükte 41 telefon, 16 e-posta, 2 adres gizlendi. Gizlenen alan varsa kutuda resmî listeye yönlendiren not çıkar
   - Düzeltme: ilk raporda "Burdur/Kemer kaydının adresi de Burdur merkezle aynı" denmişti; yanlıştı, yalnızca e-postası aynı
   - Aynı binadaki iki müdürlüğün ortak telefonu gizlenmez (Denizli: Merkezefendi–Pamukkale, Eskişehir: Odunpazarı–Tepebaşı). 96 kaydın adresi yalnızca "Hükümet Konağı"; TKGM'deki gibi gösteriliyor
-- [ ] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetname işleri
+- [x] Bekleyen çekişmesiz işler: vesayet (vasi atanması), kıymetli evrakın iptali, gaiplik kararı, vasiyetnamenin açılması (27 Kasım 2026)
 - [x] **Adliye eşlemesi (21 Kasım 2026):** 973 ilçenin hepsi HSK Adli Yargı Rehberi'ne (21.10.2026) göre bağlı olduğu faal adliyeye eşlendi; kapanmış/birleştirilmiş adliyelere giden harita linkleri kaldırıldı. Kaynak dosyalar `scripts/kaynak/`, üretici `scripts/adliye-uret.mjs`, test `tests/adliye.test.js`
 - [x] Dilekçede "Adliyemi bilmiyorum, ilçeme göre bul"; işlemler penceresinden gelince adliye alanı dolu gelir
 - [x] Ana sayfa: "Hizmetlerimiz" → "Hangi işlem için buradasınız?"; karusel yerine 7 işlemin tamamı ızgarada

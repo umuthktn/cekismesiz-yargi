@@ -18,8 +18,14 @@ dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 | Evlenme izni (16 yaş) | Aile mahkemesi | TMK m. 124/2, 4787 s. K. m. 4 |
 | Mirasın reddi | Sulh hukuk mahkemesi (miras bırakanın son yerleşim yeri) | TMK m. 605–610 |
 | Kadın için bekleme süresinin kaldırılması | Aile mahkemesi | TMK m. 132 |
+| Vasi atanması (kısıtlama) | Sulh hukuk mahkemesi (vesayet makamı) | TMK m. 397, 404–415; HMK m. 382/2-b-19 |
+| Kıymetli evrak (çek / senet) iptali | Asliye ticaret mahkemesi | TTK m. 4, 5, 651–652, 757–765, 778, 818 |
+| Gaiplik kararı | Sulh hukuk mahkemesi | TMK m. 32–35; HMK m. 382/2-a-4, 383 |
+| Vasiyetnamenin açılması | Sulh hâkimi (miras bırakanın yerleşim yeri) | TMK m. 595–598 |
 
-Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer alır.
+Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer alır. Atıf yapılan kanunların resmî
+metni mevzuat.gov.tr'den indirilip repoda saklanır (`scripts/kaynak/mevzuat/`, `npm run veri:mevzuat`); verideki
+her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
 
 ## Öne çıkan özellikler
 
@@ -47,7 +53,7 @@ Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer al
 
 ## Kalite
 
-- **323 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **536 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler

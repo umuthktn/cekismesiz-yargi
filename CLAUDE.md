@@ -5,7 +5,8 @@ kullanıcıya dönük özet `README.md`'de.
 
 ## Proje ne?
 Çekişmesiz yargı işleri (veraset ilamı, mirasın reddi, isim değişikliği, tapuda kimlik düzeltme,
-ergin kılınma, evlenme izni, bekleme süresinin kaldırılması) için **kaynaklı bilgilendirme rehberi**
+ergin kılınma, evlenme izni, bekleme süresinin kaldırılması, vasi atanması, kıymetli evrak iptali,
+gaiplik kararı, vasiyetnamenin açılması; 11 işlem) için **kaynaklı bilgilendirme rehberi**
 ve **örnek dilekçe hazırlayıcı**. Kullanıcı işlemini ve il/ilçesini seçer; bağlı olduğu adliyeyi,
 gereken belgeleri görür, dilekçesini doldurup resmî formatta PDF indirir.
 Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m. 35).
@@ -25,12 +26,13 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (323 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (536 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
 npm run veri:tapu    # ilçe → tapu müdürlüğü verisini TKGM ham kaynağından üretir (--indir ile günceller)
 npm run veri:ikon    # kullanılan Font Awesome ikonlarının alt kümesini üretir (yeni ikon ekleyince çalıştır)
+npm run veri:mevzuat # TMK, TTK, HMK, NK, NHK, 4787, Tapu Sicili Tüzüğü metnini mevzuat.gov.tr'den indirir
 ```
 Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
@@ -54,6 +56,11 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları, her işlemin "Dikkat edilmesi gerekenler"
   maddeleri `sikHatalar`). Yeni işlem eklemek çoğunlukla JSON işidir. `sikHatalar` maddesinin dayanağı
   `mevzuat` listesindeki bir kanuna bağlı olmalı (test denetler); mevzuat kaydında `ad`, `kisa`, `url` var.
+- **Resmî mevzuat metinleri:** `scripts/kaynak/mevzuat/*.txt` (mevzuat.gov.tr'den indirilip düz metne
+  çevrilmiş; başında kaynak adresi ve indirme tarihi). Ayrıştırma `scripts/lib/mevzuat-metin.mjs`.
+  `tests/mevzuat-kaynak.test.js` verideki her `kaynaklar` ve `dayanak` atfını kanun bazında bu metinlerde arar.
+  Yeni bir kanuna atıf yapacaksan önce `KANUNLAR` listesine ekle ve `npm run veri:mevzuat` çalıştır.
+  Yeni işlemlerin dayandığı maddeler aynen: `scripts/kaynak/yeni-islemler-alintilar.md`.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
@@ -79,6 +86,14 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   sayfada. `pdfDuzeni` PDF üretmeden sayfa sayısını verir (önizlemenin altındaki "PDF 2 sayfa olacak" bilgisi).
 - **Alan açıklamaları:** her dilekçe alanında `ipucu` (alanın altındaki tek satır) ve "Bu alana ne
   yazmalıyım?" kutusu için `aciklama`, `nereden`, `ornek`. Yeni alan eklerken üçü de zorunlu (test kontrol eder).
+- **Dilekçe veri kuralları** (koşullar tek yerde: `src/lib/kosul.js`): satır `kosul`, `gerekliEger` ve
+  `gizleEger` biçimleri `{alan, deger}`, `{alan, degerler: [...]}` veya `{alan, dolu: true}`. `gizleEger` olan
+  alan seçime göre formdan gizlenir, denetlenmez ve dilekçeye girmez. `ekTaraf.kosul` (ek taraf seçime bağlı),
+  `konu` koşullu satır listesi olabilir. Tarih alanında `ileriOlabilir` (vade gibi), `oncesiOlamaz`,
+  `sureUyarisi`, `enAzGecmis` (seçime göre en az N yıl geçmiş olmalı; **engelleyicidir**, PDF hazırlanmaz).
+  T.C. alanında `ayniOlabilir` (talep eden kendini vasi önerebilir). İşlemde `"adliyeOtomatik": false`
+  (kıymetli evrak): adliye yardımcısı yok, `?adliye=` yok sayılır (`dilekce-baglantisi.js → adliyeOtomatikMi`).
+- PDF'te taraf etiketi 138 pt sütuna sığmalı (test kontrol eder; ör. "VESAYET İSTENEN", "GAİP").
 - **Otomatik doldurma:** `src/lib/dilekce-baglantisi.js` işlem penceresinden dilekçeye `?adliye=` ve
   (tapu işleminde) `?tapu=` taşır; dilekçe sayfasında ilçeye göre bulan yardımcılar var.
 - **Doğrulama:** `src/lib/dogrulama.js` (T.C. no algoritması, yaş kuralları, süre uyarıları,
@@ -87,8 +102,10 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   (pencerelerde odak hapsi), `metin.js` (HTML kaçışı, Türkçe büyük harf).
 
 ## Kurallar (bozma)
-- **Doğruluk kritik.** Hukuki içerik kaynaklı olmalı (TMK, HMK, 4787, 5490, Noterlik Kanunu...).
-  Emin olmadığın hukuki bilgiyi yazma; Umut'a sor ve avukat kontrolü öner.
+- **Doğruluk kritik.** Hukuki içerik kaynaklı olmalı (TMK, TTK, HMK, 4787, 5490, Noterlik Kanunu...).
+  Tek kaynak resmî mevzuat metnidir (`scripts/kaynak/mevzuat/`); blog veya avukat sitelerinden bilgi alma.
+  Emin olmadığın hukuki bilgiyi yazma; PLAN.md'deki avukat listesine ekle ve Umut'a söyle.
+  Harç ve masraf tutarı yazma ("güncel tutarı adliyeden öğrenin").
 - **Adres uydurma.** Adliye bilgisi yalnızca HSK verisinden, tapu müdürlüğü bilgisi yalnızca TKGM verisinden gelir.
 - **Otomatik doldurma ilkesi:** Yalnızca resmî listeden kesin çıkarılabilen alanlar otomatik dolar (adliye,
   tapu müdürlüğü). Kişisel bilgiler (ad, T.C. no, adres, tarihler, yakınlık, açıklamalar) asla otomatik
@@ -110,14 +127,16 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
-1. Yeni işlemler: vesayet, kıymetli evrak iptali, gaiplik, vasiyetnamenin açılması.
+1. Avukat kontrolü (PLAN.md → "Avukat kontrolü listesi"): dilekçe metinleri, alan açıklamaları, "Dikkat
+   edilmesi gerekenler" maddeleri ve dört yeni işlemde doğrulanamayan noktalar (kıymetli evrakta asliye ticaret
+   yargı çevresi ve bankaya bildirim, vesayet kararına itiraz yolu, vasiyetname başvuru pratiği, gaiplik
+   nedeniyle evliliğin feshinde görevli mahkeme ve diğerleri).
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
-3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası, avukat kontrolü
-   (soru listesi PLAN.md → "Avukat kontrolü listesi": dilekçe metinleri, alan açıklamaları, "Dikkat edilmesi
-   gerekenler" maddeleri, isim davasında davalı nüfus müdürlüğü, tapu davasında Hazine'nin de davalı olup olmadığı).
+3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası.
 4. Ziyaretçi istatistiği: Umut GoatCounter hesabı açıp site kodunu `src/data/site.js`'e yazacak (altyapı hazır, kapalı).
-5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 10'u geçince).
+5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 11; ~10'u geçince
+   düşünülecekti, artık sırası gelmiş olabilir).
 6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları
    14 pt (yaklaşık 5 mm) aralıklı. Elle doldurma zor gelirse boş formda alt sınır yükseltilebilir.
 7. **Faz 4 (deploy) yalnızca Umut isteyince.**
