@@ -223,6 +223,23 @@ describe('yönlendirme sihirbazı', () => {
     expect([...ulasilanIslem].sort()).toEqual([...islemler].sort());
   });
 
+  it('hiçbir ekranda dörtten fazla konu seçeneği yok ("Aradığım konu burada yok" hariç)', () => {
+    for (const [id, s] of Object.entries(sorular)) {
+      const konular = s.secenekler.filter((x) => x.bilgi !== 'kapsam-disi');
+      expect(konular.length, id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('yeni işlemlere istenen seçeneklerle ulaşılır', () => {
+    const tum = Object.values(sorular).flatMap((s) => s.secenekler);
+    const bul = (metin) => tum.find((x) => x.metin === metin);
+    expect(bul('Vefat eden yakınımın vasiyetnamesi var veya vasiyetname buldum')?.islem).toBe('vasiyetname');
+    expect(bul('Kendi işlerini yönetemeyen bir yakınım veya kendim için vasi atanması')?.islem).toBe('vesayet');
+    expect(bul('Çekim veya senedim kayboldu ya da çalındı')?.islem).toBe('kiymetli-evrak');
+    const gaiplik = bul('Uzun süredir haber alınamayan veya kaybolan bir yakınım var');
+    expect(sorular[gaiplik.sonraki].secenekler.some((x) => x.islem === 'gaiplik')).toBe(true);
+  });
+
   it('bilgi sonuçlarındaki ilgili işlemler tanımlı', () => {
     for (const b of Object.values(bilgiler)) if (b.islem) expect(islemler.has(b.islem), b.islem).toBe(true);
   });
