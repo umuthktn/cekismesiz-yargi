@@ -189,44 +189,69 @@
 }
 
 /* ---------- Sayfa geçişleri (View Transitions API) ----------
-   Sayfalar arası geçişte menü yerinde sabit kalır, içerik hafifçe kayarak gelir.
+   Menü yerinde sabit kalır; menünün altındaki her şey (hero, içerik, footer) tek parça hâlinde çıkar ve gelir.
+   Bunun için yalnızca menüye ad verilir, animasyon sayfanın geri kalanına (root) uygulanır. İçeriğe ayrı ad
+   verilmez: hero dışarıda kalıyordu, üstelik aşağı kaydırılmış sayfadan çıkarken adlandırılmış alan binlerce
+   piksel uçuyordu. Geçiş izni (@view-transition) her sayfanın <head>'indedir: <!--@gecis--> (src/render/kabuk.js).
    Desteklemeyen tarayıcılarda (ör. Firefox) sayfa normal şekilde açılır. */
-@view-transition {
-  navigation: auto;
-}
-
 nav[aria-label='Ana menü'] {
   view-transition-name: ana-menu;
 }
 
-main {
-  view-transition-name: icerik;
+/* Açık işlem penceresi menünün de üstündedir; kendi adıyla menünün üstünde kalıp solar (gizliyken display: none
+   olduğu için geçişe girmez) */
+#islem-modal {
+  view-transition-name: islem-penceresi;
 }
 
-::view-transition-old(root),
+/* Sayfa birkaç piksel aşağıdan gelirken (ya da açık mobil menü kapanırken) menünün arkasında açık renk bir bant
+   görünmesin: hero, menünün altına gizlenen bir gölgeyle yukarı uzar. Yer kaplamaz, menü örttüğü için normalde
+   görünmez. 230 px: açık mobil menüden uzun, en kısa heroya (238 px) göre kısa. */
+nav[aria-label='Ana menü'] + header {
+  box-shadow: 0 -230px 0 0 theme('colors.lacivert.DEFAULT');
+}
+
+::view-transition {
+  background: theme('colors.gray.50');
+}
+
+/* Yeni sayfa eskisinin üstünde hızla belirir (140 ms) ve kaymasını sürdürür (280 ms); eski sayfa yukarı kayarak
+   altında kalır. İkisi birlikte saydamlaşmadığı için lacivert zemin geçiş boyunca açılıp koyulaşmaz. */
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: 140ms cubic-bezier(0, 0, 0.4, 1) both sayfa-cikis;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+  mix-blend-mode: normal;
+  animation:
+    140ms linear both sayfa-belir,
+    280ms cubic-bezier(0.4, 0, 0.2, 1) both sayfa-giris;
 }
 
-::view-transition-old(icerik) {
-  animation: 160ms cubic-bezier(0.4, 0, 1, 1) both icerik-cikis;
+::view-transition-group(ana-menu),
+::view-transition-old(ana-menu),
+::view-transition-new(ana-menu),
+::view-transition-old(islem-penceresi),
+::view-transition-new(islem-penceresi) {
+  animation-duration: 140ms;
 }
 
-::view-transition-new(icerik) {
-  animation: 280ms cubic-bezier(0, 0, 0.2, 1) 60ms both icerik-giris;
-}
-
-@keyframes icerik-cikis {
+@keyframes sayfa-cikis {
   to {
-    opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-16px);
   }
 }
 
-@keyframes icerik-giris {
+@keyframes sayfa-belir {
   from {
     opacity: 0;
-    transform: translateY(10px);
+  }
+}
+
+@keyframes sayfa-giris {
+  from {
+    transform: translateY(24px);
   }
 }
 

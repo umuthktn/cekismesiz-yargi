@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { altBilgi, hataBildir, istatistikNotu, ustMenu } from './src/render/kabuk.js';
+import { altBilgi, gecis, hataBildir, istatistikNotu, ustMenu } from './src/render/kabuk.js';
 import { githubRepoUrl } from './src/data/site.js';
 import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
@@ -18,6 +18,7 @@ const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/
  */
 function parcaEkle() {
   const parcalar = {
+    gecis: () => gecis(),
     menu: (aktif) => ustMenu(aktif),
     footer: () => altBilgi(),
     hataBildir: (sayfa) => hataBildir(sayfa),

@@ -13,6 +13,13 @@ const MENU = [
   { id: 'hakkimizda', href: 'hakkimizda.html', ikon: 'fa-info-circle', metin: 'Hakkımızda' },
 ];
 
+/**
+ * <!--@gecis--> işareti (her sayfanın <head> bölümünde, stil dosyasından önce): sayfalar arası geçiş izni.
+ * İzin main.css'te dursaydı geçiş her seferinde başlamazdı: tarayıcı yeni sayfada stil dosyası inmeden bir kez stil
+ * hesaplarsa izni göremez ve geçişi iptal eder ("ViewTransition opt-in disabled"). Animasyonlar main.css'tedir.
+ */
+export const gecis = () => '<style>@view-transition{navigation:auto}</style>';
+
 export function ustMenu(aktif) {
   const masaustu = MENU.map((m) => {
     const secili = m.id === aktif;

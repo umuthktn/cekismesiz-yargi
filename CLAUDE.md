@@ -52,6 +52,8 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   ona uydurulmuş Arial kullanılır ("Poppins Yedek", `main.css`). Font Awesome'ın yalnızca kullanılan ikonları
   yüklenir (`src/styles/ikonlar.css` + 4 KB WOFF2, üretici `scripts/ikon-uret.mjs`; aile adı "Site Ikonlari",
   çünkü "Font Awesome" OFL'de ayrılmış ad). Sayfa sonradan JS ile çizilecekse yerini baştan ayır veya HTML'e göm.
+- **Sayfa geçişi:** izin her sayfanın `<head>`'inde, stil dosyasından önce `<!--@gecis-->` (CSS'te dursa geçiş bazen iptal olur).
+  Adlı olan yalnızca menü ve işlem penceresidir; hareket `root`'tadır: hero dahil her şey tek parça kayar; içeriğe ayrı ad verme (`tests/gecis.test.js`).
 - **Tüm içerik veride:** `src/data/islemler.json` (prosedür metinleri, başvuru blokları, belgeler,
   dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları, her işlemin "Dikkat edilmesi gerekenler"
   maddeleri `sikHatalar`). Yeni işlem eklemek çoğunlukla JSON işidir. `sikHatalar` maddesinin dayanağı
