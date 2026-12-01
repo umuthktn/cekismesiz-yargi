@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Çekişmesiz Yargı Rehberi | Nasıl Yapılır?</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/images/terazi.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <!--@gecis-->
     <!-- Stil dosyası HTML'den yüklenir: sayfa geliştirme sunucusunda da stilsiz görünmeden açılır -->
     <link rel="stylesheet" href="/src/styles/main.css">
@@ -32,8 +34,8 @@
         </div>
     </header>
 
-    <main id="icerik" tabindex="-1" class="py-8 md:py-16 focus:outline-none">
-        <div class="container">
+    <main id="icerik" tabindex="-1" class="focus:outline-none">
+        <div class="container py-8 md:py-16">
             <div class="flex flex-col md:flex-row gap-8">
                 <aside class="md:w-1/4">
                     <nav class="bg-white rounded-lg shadow-md p-6 sticky top-24" aria-label="Sayfa bölümleri">
@@ -45,7 +47,6 @@
                 <div id="prosedur-icerik" class="okuma-genisligi md:w-3/4"><!--@prosedurIcerik--></div>
             </div>
         </div>
-    </main>
 
     <!-- Uzun sayfada gezinme: mobilde "Bölümler" paneli, her ekranda "Başa dön". Sayfa biraz kaydırılınca görünür. -->
     <div id="gezinme" class="no-print fixed bottom-4 right-4 left-4 md:left-auto z-40 flex justify-end items-center gap-2 transition duration-300 opacity-0 translate-y-4 pointer-events-none" inert>
@@ -75,6 +76,7 @@
             <a href="islemler.html" class="bg-bakir-700 text-white hover:bg-bakir-800 px-8 py-3 rounded-lg font-medium inline-block transition duration-300">Başvuru ve Dilekçe Sayfasına Geç</a>
         </div>
     </section>
+    </main>
     <!--@footer-->
     <script type="module" src="/src/pages/prosedurler.js"></script>
 </body>

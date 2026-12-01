@@ -54,7 +54,7 @@ export function prosedurIcerik(veri) {
     <h2 class="text-2xl font-bold text-lacivert mb-4">${b.baslik}</h2>
     <div class="bg-gray-100 rounded-lg shadow-md p-6">
       ${prosedurBloklari(b.bloklar)}
-      ${dikkatKutusu(b.dikkat, mevzuat, b.id)}
+      ${dikkatKutusu(b.dikkat, mevzuat, b.id, b.kisa)}
       ${
         b.islem
           ? `<div class="mt-6 flex flex-wrap gap-3">
