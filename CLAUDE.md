@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (957 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (999 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -85,7 +85,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı) ve ziyaretçi istatistiği
   ayarı `istatistik` (GoatCounter kodu yazılı, `alanAdlari: []` = KAPALI; sayım yalnızca alan adı listede birebir varsa
   yapılır, Hakkımızda'daki not da aynı koşula bağlıdır). Gönderim `src/lib/istatistik.js`:
-  GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem) ve işlem kimlikli olaylar
+  GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem), sayfa görüntülemede başka siteden
+  gelindiyse o sitenin kökü (`gelisKaynagi`; yol, sorgu, port gitmez, olaylarda hiç yok) ve işlem kimlikli olaylar
   (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`). DNT/GPC açıksa sayım yok.
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm

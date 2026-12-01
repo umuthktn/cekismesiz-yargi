@@ -7,11 +7,13 @@
 //
 // Gönderilen YALNIZCA:
 //   - sayfa görüntüleme: sayfanın yolu; sorgu parametrelerinden yalnızca ?tur= ve ?islem= (işlem kimliği) kalır
+//   - sayfa görüntülemede geliş kaynağı: ziyaretçi BAŞKA bir siteden geldiyse yalnızca o sitenin kökü
+//     ("https://www.linkedin.com"). Olaylarda gönderilmez.
 //   - olaylar: "islem-ac:<işlem>", "pdf-indir:<işlem>", "bos-form-indir:<işlem>", "sihirbaz-sonuc:<işlem>",
 //     "sihirbaz-bilgi:<bilgi>" (kimlikler islemler.json'daki sabit adlardır)
 // Gönderilmeyen: dilekçeye yazılan hiçbir değer, seçilen il/ilçe, adres çubuğundaki adliye/tapu parametreleri,
-// sayfa başlığı, önceki sayfa (referrer), ekran boyutu. İstek, çerezsiz ve tam adres yerine yalnızca site
-// kökünü bildiren "Referer" ile gider.
+// sayfa başlığı, ekran boyutu; gelinen sayfanın yolu, sorgusu ve # kısmı; site içi geçişte önceki sayfa. İstek,
+// çerezsiz ve tam adres yerine yalnızca sitemizin kökünü bildiren "Referer" başlığıyla gider.
 // Sayım yalnızca sayfanın alan adı ayardaki listede (alanAdlari) birebir varsa yapılır: tünel, önizleme ve yerel
 // adresler sayılmaz. Tarayıcıda "Do Not Track" veya "Global Privacy Control" açıksa hiçbir sayım yapılmaz.
 // Otomasyon tarayıcıları (Lighthouse vb.) da sayılmaz.
@@ -34,11 +36,13 @@ const IZINLI_PARAMETRELER = ['tur', 'islem'];
 // Tam alan adı: küçük harf, en az bir nokta; şema, yol, port, yıldız ve boşluk kabul edilmez
 const ALAN_ADI = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 const YEREL = /^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost|.+\.test)$/;
+const KAYNAK_SINIRI = 100; // geliş kaynağı en çok bu kadar karakter; uzunsa hiç gönderilmez
 
 const tarayici = () => ({
   fetch: globalThis.fetch?.bind(globalThis),
   navigator: globalThis.navigator,
   location: globalThis.location,
+  document: globalThis.document,
   window: globalThis.window,
 });
 
@@ -81,17 +85,38 @@ export function temizYol(adres) {
   return u.pathname + (sorgu ? `?${sorgu}` : '');
 }
 
+/**
+ * Geliş kaynağı: ziyaretçinin geldiği BAŞKA sitenin kökü ("https://www.linkedin.com"). Yol, sorgu, #, port ve
+ * kullanıcı bilgisi hiçbir zaman alınmaz. Kendi sitemizden gelişte, boş veya http/https olmayan (android-app:// vb.)
+ * referrer'da, gerçek bir alan adı olmayan adreste (IP, yerel ad) ve çok uzun adlarda null.
+ */
+export function gelisKaynagi(ayar, { document: d, location: l } = tarayici()) {
+  if (typeof d?.referrer !== 'string' || !d.referrer) return null;
+  let u;
+  try {
+    u = new URL(d.referrer);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  if (!ALAN_ADI.test(u.hostname) || YEREL.test(u.hostname)) return null;
+  if (u.hostname === l?.hostname || alanAdlari(ayar).includes(u.hostname)) return null;
+  const kok = `${u.protocol}//${u.hostname}`;
+  return kok.length <= KAYNAK_SINIRI ? kok : null;
+}
+
 /** Olay adı: "pdf-indir:veraset". Tanımsız olay veya kimlik biçimine uymayan değer için null. */
 export function olayAdi(olay, kimlik) {
   if (!OLAYLAR.includes(olay) || typeof kimlik !== 'string' || kimlik.length > 40 || !ISLEM_KIMLIGI.test(kimlik)) return null;
   return `${olay}:${kimlik}`;
 }
 
-/** GoatCounter /count adresi: p (yol veya olay adı), olaysa e=1. Başka hiçbir parametre eklenmez. */
-export function sayimAdresi(ayar, { yol, olay }) {
+/** GoatCounter /count adresi: p (yol veya olay adı), olaysa e=1, sayfaysa varsa r (geliş kaynağı). Başka parametre eklenmez. */
+export function sayimAdresi(ayar, { yol, olay, kaynak }) {
   const u = new URL(SAGLAYICILAR[ayar.saglayici](ayar.kimlik));
   u.searchParams.set('p', olay ?? yol);
   if (olay) u.searchParams.set('e', '1');
+  else if (kaynak) u.searchParams.set('r', kaynak);
   return u.toString();
 }
 
@@ -113,7 +138,7 @@ function gonder(ayar, ortam, veri) {
 /** Sayfa görüntülemesini sayar (her sayfada bir kez, src/components/layout.js) */
 export function sayfaGoruntulendi(ayar = varsayilanAyar, ortam = tarayici()) {
   if (!sayimAcik(ayar, ortam)) return false;
-  gonder(ayar, ortam, { yol: temizYol(ortam.location.href) });
+  gonder(ayar, ortam, { yol: temizYol(ortam.location.href), kaynak: gelisKaynagi(ayar, ortam) });
   return true;
 }
 

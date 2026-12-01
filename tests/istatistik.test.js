@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { istatistik as siteAyari } from '../src/data/site.js';
-import { alanAdlari, olay, olayAdi, sayfaGoruntulendi, sayimAcik, takipIstenmiyor, temizYol } from '../src/lib/istatistik.js';
+import { alanAdlari, gelisKaynagi, olay, olayAdi, sayfaGoruntulendi, sayimAcik, takipIstenmiyor, temizYol } from '../src/lib/istatistik.js';
 import { istatistikNotu } from '../src/render/kabuk.js';
 import veri from '../src/data/islemler.json';
 
@@ -14,9 +14,9 @@ const KAPALI = { ...siteAyari, alanAdlari: [] }; // sitenin kodu, boş liste
 const KISISEL = ['Ayşe', 'Yılmaz', '10000000146', 'İstanbul', 'Anadolu', 'Nilüfer', 'Kadıköy', '1990-05-01', 'Bursa'];
 const ADRES = 'https://cekismesiz.example/dilekce.html?tur=tapu&adliye=%C4%B0stanbul+Anadolu&tapu=Nil%C3%BCfer+Tapu+M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC&ad=Ay%C5%9Fe+Y%C4%B1lmaz&tc=10000000146#Kad%C4%B1k%C3%B6y';
 
-function ortam({ href = ADRES, navigator = {}, window = {} } = {}) {
+function ortam({ href = ADRES, navigator = {}, window = {}, referrer = '' } = {}) {
   const fetch = vi.fn(() => Promise.resolve());
-  return { fetch, navigator, window, location: new URL(href) };
+  return { fetch, navigator, window, location: new URL(href), document: { referrer } };
 }
 const gonderilen = (o) => o.fetch.mock.calls.map(([adres, secenek]) => ({ adres: decodeURIComponent(adres), secenek }));
 
@@ -218,10 +218,103 @@ describe('istatistik açıkken', () => {
   it('Hakkımızda: açıklama hangi servisin kullanıldığını, neyin sayılıp neyin sayılmadığını ve çerez olmadığını söyler', () => {
     const not = istatistikNotu(ACIK);
     expect(not).toMatch(/GoatCounter/);
-    expect(not).toMatch(/Sayılanlar/);
+    expect(not).toMatch(/Sayılanlar:<\/strong>[^<]*hangi siteden gelindiği \(yalnızca sitenin adı\)/);
     expect(not).toMatch(/Sayılmayanlar/);
     expect(not).toMatch(/çerez/i);
     expect(not).toMatch(/Do Not Track/);
+  });
+});
+
+describe('geliş kaynağı: yalnızca başka bir sitenin kökü', () => {
+  const LISTE = { ...ACIK, alanAdlari: ['cekismesiz.example', 'www.cekismesiz.example'] };
+  const parametreler = (o) => gonderilen(o).map((g) => [...new URL(g.adres).searchParams]);
+
+  it.each([
+    ['https://www.linkedin.com/feed/update/urn:li:activity:71/?ad=Ay%C5%9Fe+Y%C4%B1lmaz&tc=10000000146#Kad%C4%B1k%C3%B6y', 'https://www.linkedin.com'],
+    ['https://www.google.com/search?q=Ay%C5%9Fe+Y%C4%B1lmaz+veraset', 'https://www.google.com'],
+    ['http://forum.ornek.com.tr/konu/10000000146', 'http://forum.ornek.com.tr'],
+    ['https://t.co/', 'https://t.co'],
+    ['https://WWW.Ornek.COM/Yol', 'https://www.ornek.com'],
+    ['https://ayse:parola@ornek.com:8443/gizli?x=1', 'https://ornek.com'],
+    ['https://cekismesiz.example.baska.com/sayfa', 'https://cekismesiz.example.baska.com'],
+  ])('tam adres verilse de yalnızca kök gider: %s', (referrer, kok) => {
+    const o = ortam({ referrer });
+    expect(sayfaGoruntulendi(LISTE, o)).toBe(true);
+    expect(parametreler(o)).toEqual([[['p', '/dilekce.html?tur=tapu'], ['r', kok]]]);
+    const [{ adres, secenek }] = gonderilen(o);
+    for (const deger of [...KISISEL, 'parola', 'ayse', 'feed', 'search', 'gizli', 'konu']) expect(adres).not.toContain(deger);
+    // Mevcut gizlilik kuralları aynen
+    expect(secenek).toMatchObject({ method: 'GET', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'strict-origin' });
+  });
+
+  it.each([
+    ['boş', ''],
+    ['tanımsız', undefined],
+    ['metin değil', { toString: () => 'https://www.linkedin.com' }],
+    ['kendi sitemiz', 'https://cekismesiz.example/islemler.html?islem=veraset'],
+    ['kendi sitemizin www\'li hâli', 'https://www.cekismesiz.example/'],
+    ['kendi sitemiz, http ve port', 'http://cekismesiz.example:8080/'],
+    ['kendi sitemiz, büyük harf', 'https://CEKISMESIZ.example/'],
+    ['Android uygulaması', 'android-app://com.linkedin.android/'],
+    ['iOS uygulaması', 'ios-app://123/'],
+    ['about', 'about:blank'],
+    ['javascript', 'javascript:alert(1)'],
+    ['data', 'data:text/html,x'],
+    ['dosya', 'file:///C:/Users/Ayse/dilekce.html'],
+    ['ftp', 'ftp://ornek.com/'],
+    ['blob', 'blob:https://www.linkedin.com/1-2-3'],
+    ['adres değil', 'linkedin'],
+    ['şemasız', '//www.linkedin.com/feed'],
+    ['bozuk', 'https://'],
+    ['boşluk', '   '],
+    ['IP adresi', 'http://192.168.1.20/'],
+    ['IPv6', 'http://[2001:db8::1]/'],
+    ['yerel ad', 'http://localhost:3000/'],
+    ['noktasız iç ağ adı', 'http://intranet/Ayse'],
+    ['sondaki nokta', 'https://www.linkedin.com./'],
+    ['alt çizgili ad', 'https://ayse_yilmaz.ornek.com/'],
+    ['çok uzun', `https://${'a'.repeat(60)}.${'b'.repeat(60)}.com/`],
+    ['aşırı uzun', `https://${'a.'.repeat(5000)}com/`],
+  ])('gönderilmez: %s', (_, referrer) => {
+    const o = ortam();
+    o.document.referrer = referrer;
+    expect(gelisKaynagi(LISTE, o)).toBeNull();
+    expect(sayfaGoruntulendi(LISTE, o)).toBe(true);
+    expect(parametreler(o)).toEqual([[['p', '/dilekce.html?tur=tapu']]]);
+  });
+
+  it('en çok 100 karakter: sınırdaki ad gider, bir fazlası gitmez', () => {
+    const kok = (n) => `https://${'a'.repeat(60)}.${'b'.repeat(n - 8 - 60 - 1 - 4)}.com`;
+    for (const [n, beklenen] of [[100, kok(100)], [101, null]]) {
+      expect(kok(n)).toHaveLength(n);
+      expect(gelisKaynagi(LISTE, ortam({ referrer: `${kok(n)}/yol` }))).toBe(beklenen);
+    }
+  });
+
+  it('olaylarda geliş kaynağı yok', () => {
+    const o = ortam({ referrer: 'https://www.linkedin.com/feed/' });
+    for (const ad of ['islem-ac', 'pdf-indir', 'bos-form-indir', 'sihirbaz-sonuc', 'sihirbaz-bilgi']) expect(olay(ad, 'veraset', LISTE, o)).toBe(true);
+    for (const p of parametreler(o)) expect(p.map(([k]) => k)).toEqual(['p', 'e']);
+    for (const g of gonderilen(o)) expect(g.adres).not.toContain('linkedin');
+  });
+
+  it.each([
+    ['boş liste', KAPALI, {}],
+    ['listede olmayan adres', LISTE, { href: 'https://brave-sky-1.trycloudflare.com/' }],
+    ['Do Not Track', LISTE, { navigator: { doNotTrack: '1' } }],
+    ['Global Privacy Control', LISTE, { navigator: { globalPrivacyControl: true } }],
+    ['otomasyon tarayıcısı', LISTE, { navigator: { webdriver: true } }],
+  ])('%s: geliş kaynağı olsa da hiçbir istek gitmez', (_, ayar, ek) => {
+    const o = ortam({ referrer: 'https://www.linkedin.com/feed/', ...ek });
+    expect(sayfaGoruntulendi(ayar, o)).toBe(false);
+    expect(o.fetch).not.toHaveBeenCalled();
+  });
+
+  it('document olmayan ortamda da sayım çalışır', () => {
+    const { document, ...o } = ortam();
+    expect(document.referrer).toBe('');
+    expect(sayfaGoruntulendi(LISTE, o)).toBe(true);
+    expect(parametreler(o)).toEqual([[['p', '/dilekce.html?tur=tapu']]]);
   });
 });
 

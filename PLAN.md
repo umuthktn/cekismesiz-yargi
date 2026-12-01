@@ -186,6 +186,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Veri güncelliği artık elle takip edilmez: adliye ve tapu verisini ayda bir bekçi denetler. Değişiklik çıkınca veri elle ve
   bilinçli güncellenir (adımlar: CLAUDE.md → "Bekçi issue açarsa yapılacaklar"). İl-ilçe listesi için otomatik denetim yok;
   yeni veya kalkan ilçe HSK rehberinden fark edilir
+- [x] İstatistikte geliş kaynağı (hâlâ KAPALI): sayfa görüntülemede yalnızca gelinen sitenin kökü; site içi geçişte, uygulamadan
+  gelişte (android-app://), IP/yerel adreste ve olaylarda gönderilmez. Hakkımızda'daki not güncellendi
 - [ ] **İlk gerçek çalıştırmanın bulguları (2 Aralık 2026; veriye dokunulmadı, Umut'un kararı bekleniyor):**
   - Adliye eşlemesi: 973 ilçede değişiklik yok
   - Adliye sitesi: Bakanlık listesinde İstanbul Anadolu Adliyesi'nin sitesi var (`istanbulanadolu.adalet.gov.tr`), bizde yok. Yeni
