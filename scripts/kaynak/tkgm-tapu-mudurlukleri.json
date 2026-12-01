@@ -2,7 +2,7 @@
  "kaynak": {
   "ad": "TKGM bölge müdürlükleri, Bağlı Müdürlükler sayfaları",
   "url": "https://www.tkgm.gov.tr/tasra",
-  "tarih": "25.11.2026",
+  "tarih": "02.12.2026",
   "not": "Sayfalara gömülü müdürlük verisinden yalnızca tapu müdürlükleri alınmıştır. Alanlar olduğu gibi aktarılmış, yalnızca adreslerdeki satır sonu ve fazla boşluklar temizlenmiştir.",
   "sayfalar": [
    {
@@ -239,7 +239,7 @@
    "ad": "ADIYAMAN TAPU MÜDÜRLÜĞÜ",
    "il": "ADIYAMAN",
    "adres": "Barbaros Hayerettin Mah. Atatürk Bul. No:87 Adıyaman",
-   "telefon": "4162801151",
+   "telefon": "4162801154-1155",
    "ePosta": "adiyaman-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro XXI. Şanlıurfa Bölge Müdürlüğü",
    "sayfa": "https://www.tkgm.gov.tr/sanliurfa-bm/bagli-mudurlukler/sanliurfa-bm-adiyaman-tapu-mudurlugu"
@@ -868,7 +868,7 @@
   {
    "ad": "Polatlı Tapu Müdürlüğü",
    "il": "ANKARA",
-   "adres": "Hükümet Konağı",
+   "adres": "Yenimahalle Kiremit Sokak 2689 ada 1 parseldeki C Blokta (Mevlana Evleri)",
    "telefon": "312 551 2912",
    "ePosta": "polatli-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro I. Ankara Bölge Müdürlüğü",
@@ -1922,7 +1922,7 @@
    "ad": "Mudurnu Tapu Müdürlüğü",
    "il": "BOLU",
    "adres": "Hükümet Konağı",
-   "telefon": "374 280 1023",
+   "telefon": "374 280 1025",
    "ePosta": "mudurnu-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro I. Ankara Bölge Müdürlüğü",
    "sayfa": "https://www.tkgm.gov.tr/ankara-bm/bagli-mudurlukler/ankara-bm-mudurnu-tapu-mudurlugu"

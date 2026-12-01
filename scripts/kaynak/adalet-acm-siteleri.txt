@@ -84,6 +84,7 @@ ISPARTA=isparta
 İSKENDERUN=iskenderun
 İSLAHİYE=islahiye
 İSTANBUL=istanbul
+İSTANBUL ANADOLU=istanbulanadolu
 İZMİR=izmir
 KADİRLİ=kadirli
 KAHRAMANMARAŞ=kahramanmaras

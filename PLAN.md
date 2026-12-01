@@ -188,13 +188,14 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   yeni veya kalkan ilçe HSK rehberinden fark edilir
 - [x] İstatistikte geliş kaynağı (hâlâ KAPALI): sayfa görüntülemede yalnızca gelinen sitenin kökü; site içi geçişte, uygulamadan
   gelişte (android-app://), IP/yerel adreste ve olaylarda gönderilmez. Hakkımızda'daki not güncellendi
-- [ ] **İlk gerçek çalıştırmanın bulguları (2 Aralık 2026; veriye dokunulmadı, Umut'un kararı bekleniyor):**
+- [x] **İlk gerçek çalıştırmanın bulguları (2 Aralık 2026; Umut'un onayıyla aynı gün veriye işlendi):**
   - Adliye eşlemesi: 973 ilçede değişiklik yok
   - Adliye sitesi: Bakanlık listesinde İstanbul Anadolu Adliyesi'nin sitesi var (`istanbulanadolu.adalet.gov.tr`), bizde yok. Yeni
     değil, bizim eksiğimiz: listede "ADLİYESİ" yerine "ADALET SARAYI" yazdığı için 21 Kasım'daki aktarımda atlanmış (arşivdeki
-    Mart 2026 ve 17 Kasım 2026 kopyalarında da var). 14 ilçede "Resmî site" bağlantısı eksik
-  - TKGM, 25 Kasım'dan sonra üç iletişim bilgisini değiştirmiş: Adıyaman Merkez telefonu, Polatlı adresi, Mudurnu telefonu
-  - Güncellenirse: `tests/adliye.test.js` içindeki "İstanbul Anadolu'nun sitesi yok" beklentisi de değişecek
+    Mart 2026 ve 17 Kasım 2026 kopyalarında da var). Düzeltildi: 14 ilçede "Resmî site" bağlantısı çıkıyor
+  - TKGM, 25 Kasım'dan sonra üç iletişim bilgisini değiştirmiş: Adıyaman Merkez telefonu, Polatlı adresi, Mudurnu telefonu.
+    Ham liste 02.12.2026 tarihli hâliyle yenilendi
+  - Bakanlık listesinde sitesi olmayan tek ağır ceza merkezi artık Sandıklı
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)

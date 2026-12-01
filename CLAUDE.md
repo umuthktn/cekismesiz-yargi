@@ -77,7 +77,7 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   değerini bu listede doğrular (`adliyeAdiDogrula`); listede yoksa alana yazmaz.
 - `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün TKGM'deki adı
   (tamamı büyük harfse yalnızca harf büyüklüğü düzeltilir, `resmiAd`) ve adres/telefon/e-postası.
-  Ham kaynak `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 25.11.2026), üretici
+  Ham kaynak `scripts/kaynak/tkgm-tapu-mudurlukleri.json` (973 tapu müdürlüğü, 02.12.2026), üretici
   `scripts/tapu-uret.mjs`. Ham listede şüpheli görünen alanlar (ortak telefon, hatalı e-posta, yanlış il)
   veride `null` yazılır ve sitede gizlenir; kurallar `supheliAlanlar` fonksiyonunda. İşlemler sayfası bu
   dosyayı yalnızca tapu işlemi açılınca yükler (~150 KB). Dilekçe sayfası `?tapu=` değerini bu listede

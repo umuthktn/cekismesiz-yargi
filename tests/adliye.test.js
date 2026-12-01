@@ -67,7 +67,8 @@ describe('İlçe → bağlı adliye (HSK Adli Yargı Rehberi)', () => {
     expect(haritaSorgusu(of)).toBe('Of Adliyesi Trabzon');
     expect(haritaSorgusu(bul('Trabzon', 'Ortahisar'))).toBe('Trabzon Adliyesi');
     expect(resmiSite(of)).toBe('https://trabzon.adalet.gov.tr');
-    expect(resmiSite(bul('İstanbul', 'Kadıköy'))).toBeNull(); // Bakanlık listesinde sitesi yok: bağlantı gösterilmez
+    expect(resmiSite(bul('İstanbul', 'Kadıköy'))).toBe('https://istanbulanadolu.adalet.gov.tr'); // listede "ADALET SARAYI" diye geçer
+    expect(resmiSite(bul('Afyonkarahisar', 'Sandıklı'))).toBeNull(); // Bakanlık listesinde sitesi yok: bağlantı gösterilmez
   });
 
   it('bilinmeyen ilçe için null döner', () => {
