@@ -48,7 +48,7 @@ her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
 - **Alan açıklamaları:** Dilekçedeki her alanın altında "Bu alana ne yazmalıyım?" kutusu: alanın ne olduğu (hukuki terimler sade dille), bilginin nereden bulunacağı (doğrulanmış e-Devlet hizmet adlarıyla) ve bir örnek. Form tek sütun; yardım metinleri en az 14 px, dokunma alanları en az 24 px.
 - **Dikkat edilmesi gerekenler:** Her işlemin "Nasıl Yapılır?" bölümünün sonunda, o işlemde sık karşılaşılan yanlışları anlatan 3–5 madde (ör. mirasın reddinde 3 aylık süre, ret beyanının notere değil mahkemeye yapılması). Her maddenin dayanağı bir kanun maddesine bağlıdır ve mevzuat.gov.tr'ye bağlanır; dayanaksız madde testten geçmez.
 - **Performans:** PDF kütüphanesi ve yazı tipleri ilk açılışta yüklenmez; kullanıcı forma yazmaya başlayınca (PDF'in kaç sayfa olacağını hesaplamak için) arka planda iner. Font Awesome'ın yalnızca kullanılan 45 ikonu yüklenir (158 KB yerine 4 KB; `npm run veri:ikon`). Poppins gelene kadar ölçüsü ona uydurulmuş Arial kullanılır, bu yüzden yazı tipi değişince sayfa kaymaz. Dilekçe başlığı ve notu ilk boyamada görünür; İşlem Bul'un ilk sorusu HTML'e gömülüdür.
-- **Gizliliğe saygılı istatistik (kapalı):** İstenirse GoatCounter ile çerezsiz sayım açılabilir (`src/data/site.js`). Yalnızca sayfa yolu ve işlem kimlikli olaylar (ör. "pdf-indir:veraset") gider. Form değerleri, il/ilçe ve adres çubuğundaki adliye/tapu adı gitmez. "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz. Varsayılan olarak kapalıdır; hiçbir istek gitmez.
+- **Gizliliğe saygılı istatistik (kapalı):** GoatCounter ile çerezsiz sayım; GoatCounter'ın betiği yüklenmez, isteği sitenin kendi kodu gönderir. Yalnızca `src/data/site.js`'teki alan adlarında sayılır (tünel, önizleme ve yerel adresler sayılmaz). Yalnızca sayfa yolu ve işlem kimlikli olaylar (ör. "pdf-indir:veraset") gider. Form değerleri, il/ilçe ve adres çubuğundaki adliye/tapu adı gitmez. "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz. Alan adı listesi şu an boş; hiçbir istek gitmez.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
 ## Mevzuat bekçisi
@@ -62,7 +62,7 @@ Sitenin atıf yaptığı bir kanun maddesi değişirse bunu fark eden küçük b
 
 ## Kalite
 
-- **860 birim testi** (Vitest): mevzuat bekçisi, doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **881 birim testi** (Vitest): mevzuat bekçisi, doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler
@@ -108,7 +108,7 @@ npm run bekci     # atıf yapılan kanun maddeleri değişmiş mi?
     │   ├── bloklar.js        # JSON içerik bloklarını HTML'e çevirir
     │   ├── dilekce-model.js  # dilekçe şablonunu bölümlere ayırır (HTML önizleme ve PDF aynı modeli kullanır)
     │   ├── dogrulama.js      # T.C. no, yaş, tarih ve çelişki kontrolleri
-    │   ├── istatistik.js     # gizliliğe saygılı ziyaretçi istatistiği (varsayılan kapalı)
+    │   ├── istatistik.js     # gizliliğe saygılı ziyaretçi istatistiği (alan adı listesi boşken kapalı)
     │   ├── metin.js          # HTML kaçışı, Türkçe büyük harf, şablon doldurma
     │   ├── odak.js           # pencerelerde odak hapsi
     │   ├── pdf.js            # pdf-lib ile dizgi: satır kırma, sayfa bölme, form alanları

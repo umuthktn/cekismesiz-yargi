@@ -148,7 +148,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **İş 8:** Tapu: "(isteğe bağlı)" eki seçime göre (mirasçı seçilince kalkar, aria-required eklenir); tapu müdürlüğü ipucu genel ifade
 - [x] **İş 9: "Dikkat edilmesi gerekenler"** (yedi işlem, 24 madde, `islemler.json` → `sikHatalar`): her madde mevzuat.gov.tr'deki güncel metinle karşılaştırılan bir dayanağa bağlı. Mevzuata Tapu Sicili Tüzüğü eklendi. "Nasıl Yapılır?" bölümlerinin sonunda kutu, işlem penceresinde bağlantı
 - [x] **İş 10: Ziyaretçi istatistiği altyapısı (KAPALI).** GoatCounter; `src/data/site.js` → `istatistik` boşken hiçbir istek yok. Açılınca yalnızca sayfa yolu (+ ?tur/?islem) ve işlem kimlikli olaylar gider; DNT/GPC açıksa hiç sayım yok. Hakkımızda'daki açıklama istatistik açılınca build sırasında eklenir
-  - Yapılacak (Umut): GoatCounter hesabı aç, site kodunu `site.js`'e yaz. Yayından sonra panelde bir sayımın göründüğünü kontrol et (istek tam adres yerine yalnızca site kökünü Referer olarak gönderiyor)
+  - (1 Aralık 2026) GoatCounter kodu `site.js`'e yazıldı; sayım alan adı listesine bağlandı, liste boş (kapalı). Yayından sonra panelde bir sayımın göründüğünü kontrol et (istek tam adres yerine yalnızca site kökünü Referer olarak gönderiyor)
 - [x] Testler 259 → 323
 
 ### ✅ Dört yeni işlem ve resmî mevzuat metinleri (27 Kasım 2026)
@@ -240,6 +240,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
+- [ ] **İstatistik, yayın günü:** `src/data/site.js` → `istatistik.alanAdlari` listesine sitenin gerçek adresi eklenecek (tam alan adı; www'li hâli ayrıca). Güvenlik başlıklarında (CSP) `connect-src`'ye `https://cekismesiz-yargi.goatcounter.com` izni verilecek
 - [ ] **Mevzuat bekçisi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Mevzuat bekçisi" → Run workflow ile elle çalıştırılacak. GitHub sunucuları mevzuat.gov.tr'ye erişemezse yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır; e-postayla uyarır, Actions sayfasından tek tıkla açılır
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü

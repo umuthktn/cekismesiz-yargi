@@ -6,8 +6,10 @@ export const SITE = {
 
 export const githubRepoUrl = `https://github.com/${SITE.github}`;
 
-// Ziyaretçi istatistiği. VARSAYILAN: KAPALI. İkisi de null iken hiçbir dış betik yüklenmez, hiçbir istek gitmez.
-// Açmak için GoatCounter'da hesap açıp site kodunu yazın: { saglayici: 'goatcounter', kimlik: 'site-kodu' }
-// ("site-kodu".goatcounter.com). Ne gönderildiği: src/lib/istatistik.js. Açılınca Hakkımızda sayfasındaki
-// Gizlilik bölümüne açıklama kendiliğinden eklenir (build sırasında).
-export const istatistik = { saglayici: null, kimlik: null };
+// Ziyaretçi istatistiği (GoatCounter; panel: https://cekismesiz-yargi.goatcounter.com). ŞU AN KAPALI: alanAdlari boş.
+// Sayım YALNIZCA sayfanın alan adı alanAdlari listesinde birebir varsa yapılır; tünel (trycloudflare), önizleme
+// (vercel.app) ve yerel adresler bu yüzden sayılmaz. Liste boşken hiçbir istek gitmez.
+// Yayın günü: gerçek sitenin tam alan adlarını ekleyin (küçük harf, https:// ve / olmadan; www'li hâli ayrı bir addır).
+// Açılınca Hakkımızda → Gizlilik bölümüne açıklama kendiliğinden eklenir (build sırasında).
+// GoatCounter'ın kendi betiği (count.js) siteye EKLENMEZ; ne gönderildiği: src/lib/istatistik.js.
+export const istatistik = { saglayici: 'goatcounter', kimlik: 'cekismesiz-yargi', alanAdlari: [] };

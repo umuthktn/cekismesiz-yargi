@@ -92,7 +92,7 @@ export function hataBildir(sayfa) {
 
 /**
  * <!--@istatistikNotu--> işareti (Hakkımızda → Gizlilik): ziyaretçi istatistiği açıksa ne sayıldığını anlatan not.
- * İstatistik kapalıyken (src/data/site.js, varsayılan) boş döner; sayfada hiçbir şey görünmez.
+ * İstatistik kapalıyken (src/data/site.js: site kodu veya alan adı yoksa) boş döner; sayfada hiçbir şey görünmez.
  */
 export function istatistikNotu(ayar = istatistik) {
   if (!ayarGecerli(ayar)) return '';

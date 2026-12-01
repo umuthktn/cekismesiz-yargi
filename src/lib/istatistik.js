@@ -1,4 +1,4 @@
-// Gizliliğe saygılı ziyaretçi istatistiği. VARSAYILAN OLARAK KAPALI (src/data/site.js → istatistik).
+// Gizliliğe saygılı ziyaretçi istatistiği. Ayar: src/data/site.js → istatistik. Alan adı listesi boşken KAPALIDIR.
 //
 // Sağlayıcı: GoatCounter (https://www.goatcounter.com). Çerez kullanmaz, tarayıcıda hiçbir şey saklamaz,
 // IP adresini ve tam User-Agent'ı veritabanına yazmaz; kaynak kodu açıktır; kişisel ve küçük siteler için ücretsizdir.
@@ -12,8 +12,9 @@
 // Gönderilmeyen: dilekçeye yazılan hiçbir değer, seçilen il/ilçe, adres çubuğundaki adliye/tapu parametreleri,
 // sayfa başlığı, önceki sayfa (referrer), ekran boyutu. İstek, çerezsiz ve tam adres yerine yalnızca site
 // kökünü bildiren "Referer" ile gider.
-// Tarayıcıda "Do Not Track" veya "Global Privacy Control" açıksa hiçbir sayım yapılmaz. Otomasyon
-// tarayıcıları (Lighthouse vb.) ve yerel geliştirme adresleri de sayılmaz.
+// Sayım yalnızca sayfanın alan adı ayardaki listede (alanAdlari) birebir varsa yapılır: tünel, önizleme ve yerel
+// adresler sayılmaz. Tarayıcıda "Do Not Track" veya "Global Privacy Control" açıksa hiçbir sayım yapılmaz.
+// Otomasyon tarayıcıları (Lighthouse vb.) da sayılmaz.
 
 import { istatistik as varsayilanAyar } from '../data/site.js';
 
@@ -30,6 +31,8 @@ const KIMLIK = /^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/;
 // böylece yanlışlıkla bir T.C. kimlik numarası veya tarih olay adına giremez.
 const ISLEM_KIMLIGI = /^[a-z]+(?:-[a-z]+)*$/;
 const IZINLI_PARAMETRELER = ['tur', 'islem'];
+// Tam alan adı: küçük harf, en az bir nokta; şema, yol, port, yıldız ve boşluk kabul edilmez
+const ALAN_ADI = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 const YEREL = /^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost|.+\.test)$/;
 
 const tarayici = () => ({
@@ -45,16 +48,22 @@ export function takipIstenmiyor({ navigator: n, window: w } = tarayici()) {
   return dnt.some((d) => d === '1' || d === 'yes') || n?.globalPrivacyControl === true;
 }
 
-/** Ayar geçerli mi (sağlayıcı destekleniyor ve kimlik biçimi doğru mu)? Boş ayar = kapalı. */
+/** Sayım yapılacak alan adları: listedeki biçimi doğru ve yerel olmayan adlar. */
+export function alanAdlari(ayar) {
+  if (!Array.isArray(ayar?.alanAdlari)) return [];
+  return ayar.alanAdlari.filter((a) => typeof a === 'string' && ALAN_ADI.test(a) && !YEREL.test(a));
+}
+
+/** Ayar geçerli mi (sağlayıcı destekleniyor, kimlik biçimi doğru ve en az bir alan adı var mı)? Değilse = kapalı. */
 export function ayarGecerli(ayar) {
-  return Boolean(ayar && Object.hasOwn(SAGLAYICILAR, ayar.saglayici ?? '') && KIMLIK.test(ayar.kimlik ?? ''));
+  return Boolean(ayar && Object.hasOwn(SAGLAYICILAR, ayar.saglayici ?? '') && KIMLIK.test(ayar.kimlik ?? '') && alanAdlari(ayar).length);
 }
 
 /** Bu ziyarette sayım yapılacak mı? */
 export function sayimAcik(ayar = varsayilanAyar, ortam = tarayici()) {
   if (!ayarGecerli(ayar) || typeof ortam.fetch !== 'function') return false;
   if (takipIstenmiyor(ortam) || ortam.navigator?.webdriver) return false;
-  return !YEREL.test(ortam.location?.hostname ?? 'localhost');
+  return alanAdlari(ayar).includes(ortam.location?.hostname);
 }
 
 /**

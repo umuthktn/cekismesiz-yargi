@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (860 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (881 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -78,7 +78,8 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   dosyayı yalnızca tapu işlemi açılınca yükler (~150 KB). Dilekçe sayfası `?tapu=` değerini bu listede
   doğrular (`tapuAdiDogrula`); listede yoksa alana yazmaz.
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı) ve ziyaretçi istatistiği
-  ayarı `istatistik` (varsayılan `{ saglayici: null, kimlik: null }` = KAPALI). Gönderim `src/lib/istatistik.js`:
+  ayarı `istatistik` (GoatCounter kodu yazılı, `alanAdlari: []` = KAPALI; sayım yalnızca alan adı listede birebir varsa
+  yapılır, Hakkımızda'daki not da aynı koşula bağlıdır). Gönderim `src/lib/istatistik.js`:
   GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem) ve işlem kimlikli olaylar
   (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`). DNT/GPC açıksa sayım yok.
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
@@ -152,7 +153,7 @@ değişince "mevzuat-degisikligi" etiketli issue açar. Bekçi taban metni ve i�
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
 3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası.
-4. Ziyaretçi istatistiği: Umut GoatCounter hesabı açıp site kodunu `src/data/site.js`'e yazacak (altyapı hazır, kapalı).
+4. Ziyaretçi istatistiği: site kodu yazıldı, alan adı listesi boş (kapalı). Yayın günü `alanAdlari`'na gerçek adres eklenecek (PLAN.md Faz 4).
 5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 11; ~10'u geçince
    düşünülecekti, artık sırası gelmiş olabilir).
 6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları

@@ -5,7 +5,7 @@ import { sayfaGoruntulendi } from '../lib/istatistik.js';
 
 export function sayfaHazirla() {
   hataBildirKur();
-  sayfaGoruntulendi(); // istatistik kapalıyken (varsayılan) hiçbir şey yapmaz; bkz. src/lib/istatistik.js
+  sayfaGoruntulendi(); // istatistik kapalıyken hiçbir şey yapmaz; bkz. src/lib/istatistik.js
   const buton = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   buton?.addEventListener('click', () => {

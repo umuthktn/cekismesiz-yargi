@@ -3,11 +3,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { istatistik as siteAyari } from '../src/data/site.js';
-import { olay, olayAdi, sayfaGoruntulendi, sayimAcik, takipIstenmiyor, temizYol } from '../src/lib/istatistik.js';
+import { alanAdlari, olay, olayAdi, sayfaGoruntulendi, sayimAcik, takipIstenmiyor, temizYol } from '../src/lib/istatistik.js';
 import { istatistikNotu } from '../src/render/kabuk.js';
 import veri from '../src/data/islemler.json';
 
-const ACIK = { saglayici: 'goatcounter', kimlik: 'cekismesiz' };
+const ACIK = { saglayici: 'goatcounter', kimlik: 'cekismesiz', alanAdlari: ['cekismesiz.example'] };
+const KAPALI = { ...siteAyari, alanAdlari: [] }; // sitenin kodu, boş liste
 
 // Kullanıcının dilekçeye yazdığı ve adres çubuğunda taşınan değerler: hiçbiri gönderilmemeli
 const KISISEL = ['Ayşe', 'Yılmaz', '10000000146', 'İstanbul', 'Anadolu', 'Nilüfer', 'Kadıköy', '1990-05-01', 'Bursa'];
@@ -20,21 +21,23 @@ function ortam({ href = ADRES, navigator = {}, window = {} } = {}) {
 const gonderilen = (o) => o.fetch.mock.calls.map(([adres, secenek]) => ({ adres: decodeURIComponent(adres), secenek }));
 
 describe('istatistik kapalıyken', () => {
-  it('varsayılan ayar kapalı: sağlayıcı ve kimlik boş', () => {
-    expect(siteAyari).toEqual({ saglayici: null, kimlik: null });
-    expect(sayimAcik(siteAyari, ortam())).toBe(false);
+  it('sitenin ayarı: GoatCounter kodu yazılı; alanAdlari yalnızca gerçek alan adlarından oluşan bir liste', () => {
+    expect(siteAyari).toMatchObject({ saglayici: 'goatcounter', kimlik: 'cekismesiz-yargi' });
+    // Listedeki her ad geçerli sayılmalı (yazım hatası olan ad sessizce sayım dışı kalırdı); tünel ve önizleme adresi girmemeli
+    expect(alanAdlari(siteAyari)).toEqual(siteAyari.alanAdlari);
+    for (const a of siteAyari.alanAdlari) expect(a).not.toMatch(/trycloudflare|ngrok|-git-|localhost/);
   });
 
-  it('hiçbir istek gitmez (sayfa görüntüleme ve bütün olaylar)', () => {
-    const o = ortam();
-    expect(sayfaGoruntulendi(siteAyari, o)).toBe(false);
-    for (const i of veri.islemler) {
-      olay('islem-ac', i.id, siteAyari, o);
-      olay('pdf-indir', i.id, siteAyari, o);
-      olay('bos-form-indir', i.id, siteAyari, o);
-      olay('sihirbaz-sonuc', i.id, siteAyari, o);
+  it('boş listede hiçbir istek gitmez (sayfa görüntüleme ve bütün olaylar, hangi adreste olursa olsun)', () => {
+    for (const href of [ADRES, 'https://cekismesiz-yargi.example/', 'https://cekismesiz-yargi.vercel.app/', 'http://localhost:4173/']) {
+      const o = ortam({ href });
+      expect(sayimAcik(KAPALI, o)).toBe(false);
+      expect(sayfaGoruntulendi(KAPALI, o)).toBe(false);
+      for (const i of veri.islemler) {
+        for (const ad of ['islem-ac', 'pdf-indir', 'bos-form-indir', 'sihirbaz-sonuc']) expect(olay(ad, i.id, KAPALI, o)).toBe(false);
+      }
+      expect(o.fetch).not.toHaveBeenCalled();
     }
-    expect(o.fetch).not.toHaveBeenCalled();
   });
 
   it('kodda dış betik yükleme yok (script etiketi veya count.js eklenmez)', () => {
@@ -44,21 +47,88 @@ describe('istatistik kapalıyken', () => {
     expect(kod).not.toMatch(/localStorage|sessionStorage|document\.cookie/);
   });
 
-  it('Hakkımızda sayfasında istatistik açıklaması görünmez', () => {
-    expect(istatistikNotu(siteAyari)).toBe('');
+  it('GoatCounter betiği (gc.zgo.at/count.js) hiçbir sayfada ve kodda yok', () => {
+    for (const f of readdirSync('.').filter((x) => x.endsWith('.html'))) expect(readFileSync(f, 'utf8'), f).not.toMatch(/gc\.zgo\.at|goatcounter/i);
+    for (const f of ['src/lib/istatistik.js', 'src/data/site.js', 'src/render/kabuk.js', 'src/components/layout.js']) expect(readFileSync(f, 'utf8'), f).not.toContain('gc.zgo.at');
   });
 
+  it('Hakkımızda sayfasında istatistik açıklaması yalnızca kod VE en az bir alan adı varsa görünür', () => {
+    expect(istatistikNotu(KAPALI)).toBe('');
+    expect(istatistikNotu({ ...ACIK, alanAdlari: undefined })).toBe('');
+    expect(istatistikNotu({ ...ACIK, alanAdlari: ['https://cekismesiz.example/'] }), 'geçersiz ad').toBe('');
+    expect(istatistikNotu({ ...ACIK, kimlik: null })).toBe('');
+    expect(istatistikNotu({ ...ACIK, saglayici: null })).toBe('');
+    expect(istatistikNotu(ACIK)).not.toBe('');
+  });
+
+  const L = ['cekismesiz.example'];
   it.each([
-    [{ saglayici: 'goatcounter', kimlik: '' }],
-    [{ saglayici: 'goatcounter', kimlik: 'kotu.example/x' }],
-    [{ saglayici: 'goatcounter', kimlik: 'a?b' }],
-    [{ saglayici: 'bilinmeyen', kimlik: 'cekismesiz' }],
-    [{ saglayici: '__proto__', kimlik: 'cekismesiz' }],
+    [{ saglayici: null, kimlik: null }],
+    [{ saglayici: null, kimlik: null, alanAdlari: L }],
+    [{ saglayici: 'goatcounter', kimlik: '', alanAdlari: L }],
+    [{ saglayici: 'goatcounter', kimlik: 'kotu.example/x', alanAdlari: L }],
+    [{ saglayici: 'goatcounter', kimlik: 'a?b', alanAdlari: L }],
+    [{ saglayici: 'bilinmeyen', kimlik: 'cekismesiz', alanAdlari: L }],
+    [{ saglayici: '__proto__', kimlik: 'cekismesiz', alanAdlari: L }],
+    [{ saglayici: 'goatcounter', kimlik: 'cekismesiz' }],
+    [{ saglayici: 'goatcounter', kimlik: 'cekismesiz', alanAdlari: null }],
+    [{ saglayici: 'goatcounter', kimlik: 'cekismesiz', alanAdlari: 'cekismesiz.example' }],
+    [{ saglayici: 'goatcounter', kimlik: 'cekismesiz', alanAdlari: ['*'] }],
+    [{ saglayici: 'goatcounter', kimlik: 'cekismesiz', alanAdlari: ['*.example', 'https://cekismesiz.example', 'cekismesiz.example/', 'CEKISMESIZ.example', '', null, 5] }],
     [null],
   ])('geçersiz ayar (%j) sayımı açmaz', (ayar) => {
     const o = ortam();
     expect(sayfaGoruntulendi(ayar, o)).toBe(false);
+    expect(olay('pdf-indir', 'veraset', ayar, o)).toBe(false);
     expect(o.fetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('alan adı listesi', () => {
+  const LISTE = { ...ACIK, alanAdlari: ['cekismesiz.example', 'www.cekismesiz.example'] };
+
+  it.each([
+    ['Cloudflare tüneli', 'https://brave-sky-1.trycloudflare.com/index.html'],
+    ['Vercel önizlemesi', 'https://cekismesiz-yargi-git-main-umuthktn.vercel.app/'],
+    ['Vercel varsayılan adresi', 'https://cekismesiz-yargi.vercel.app/'],
+    ['yerel geliştirme', 'http://localhost:5173/index.html'],
+    ['yerel ağ adresi', 'http://192.168.1.20:4173/index.html'],
+    ['başka alt alan adı', 'https://deneme.cekismesiz.example/'],
+    ['sonuna eklenmiş ad', 'https://cekismesiz.example.kotu.example/'],
+    ['başına eklenmiş ad', 'https://xcekismesiz.example/'],
+    ['sondaki nokta', 'https://cekismesiz.example./'],
+    ['üst alan adı', 'https://example/'],
+  ])('listede yoksa istek yok: %s', (_, href) => {
+    const o = ortam({ href });
+    expect(sayimAcik(LISTE, o)).toBe(false);
+    expect(sayfaGoruntulendi(LISTE, o)).toBe(false);
+    expect(olay('pdf-indir', 'veraset', LISTE, o)).toBe(false);
+    expect(o.fetch).not.toHaveBeenCalled();
+  });
+
+  it.each([['https://cekismesiz.example'], ['https://www.cekismesiz.example']])('listede birebir varsa (%s) yalnızca izin verilen veri gider', (kok) => {
+    const o = ortam({ href: ADRES.replace('https://cekismesiz.example', kok) });
+    expect(sayfaGoruntulendi(LISTE, o)).toBe(true);
+    expect(olay('pdf-indir', 'tapu', LISTE, o)).toBe(true);
+    const adresler = gonderilen(o).map((g) => g.adres);
+    expect(adresler).toEqual(['https://cekismesiz.goatcounter.com/count?p=/dilekce.html?tur=tapu', 'https://cekismesiz.goatcounter.com/count?p=pdf-indir:tapu&e=1']);
+    for (const deger of KISISEL) for (const a of adresler) expect(a).not.toContain(deger);
+    for (const g of gonderilen(o)) expect(g.secenek).toMatchObject({ method: 'GET', credentials: 'omit', referrerPolicy: 'strict-origin' });
+  });
+
+  it('yerel ve otomasyon kuralları liste doluyken de geçerli', () => {
+    const yerel = { ...ACIK, alanAdlari: ['localhost', '127.0.0.1', 'site.test', 'cekismesiz.example'] };
+    expect(alanAdlari(yerel)).toEqual(['cekismesiz.example']);
+    for (const href of ['http://localhost:5173/', 'http://127.0.0.1:4173/', 'http://site.test/']) {
+      const o = ortam({ href });
+      expect(sayfaGoruntulendi(yerel, o)).toBe(false);
+      expect(o.fetch).not.toHaveBeenCalled();
+    }
+    for (const ek of [{ navigator: { webdriver: true } }, { navigator: { doNotTrack: '1' } }, { navigator: { globalPrivacyControl: true } }]) {
+      const o = ortam(ek);
+      expect(sayfaGoruntulendi(yerel, o)).toBe(false);
+      expect(o.fetch).not.toHaveBeenCalled();
+    }
   });
 });
 
