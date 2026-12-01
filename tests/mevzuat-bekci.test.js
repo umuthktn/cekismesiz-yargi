@@ -314,7 +314,7 @@ describe('GitHub Actions iş akışı', () => {
     expect(yml).toMatch(/^permissions:\n {2}contents: read\n {2}issues: write\n\n/m);
     expect(yml.match(/permissions:/g)).toHaveLength(1);
     expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7']);
-    expect(yml).toContain("node-version: '22.14.0'");
+    expect(yml).toMatch(/^ {10}node-version-file: \.nvmrc$/m);
   });
 
   it('kabuk betiklerine ifade gömülmez; etiketler ve rapor kullanılır', () => {

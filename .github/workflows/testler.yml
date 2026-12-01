@@ -1,0 +1,45 @@
+# Her push'ta ve pull request'te: testler, build ve veri tutarlılığı. Yalnızca okur.
+name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Paketleri kur
+        run: npm ci
+
+      - name: Testler
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Üretilen dosyalar kaynaklarından birebir üretilebiliyor mu? (Elle düzenlenen veya yeniden üretilmesi unutulan
+      # dosyayı yakalar.) Yalnızca ağ gerektirmeyen ve her çalıştırmada aynı sonucu veren üreticiler.
+      - name: Veri tutarlılığı
+        run: |
+          npm run veri:il-ilce
+          npm run veri:adliye
+          npm run veri:tapu
+          npm run veri:ikon
+          npm run veri:font
+          node scripts/mevzuat-al.mjs --yalniz-alinti
+          git diff --exit-code

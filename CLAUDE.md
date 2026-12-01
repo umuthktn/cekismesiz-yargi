@@ -37,6 +37,8 @@ npm run bekci        # atıf yapılan maddeleri güncel metinle karşılaştır�
 ```
 Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
+CI (`.github/workflows/testler.yml`): npm ci → npm test → npm run build → ağsız üreticiler + `git diff --exit-code`. Üretilen bir
+dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI düşer. Node sürümü `.nvmrc`'de (iki iş akışı da oradan okur).
 
 ## Teknik yapı
 - **Vite 8** çok sayfalı site, **Tailwind CSS v3**, vanilla JS (ES modülleri). Framework yok.

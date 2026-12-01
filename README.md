@@ -1,3 +1,5 @@
+[![Testler](https://github.com/umuthktn/cekismesiz-yargi/actions/workflows/testler.yml/badge.svg)](https://github.com/umuthktn/cekismesiz-yargi/actions/workflows/testler.yml)
+
 # Çekişmesiz Yargı Rehberi
 
 Çekişmesiz yargı işleri için **kaynaklı bilgilendirme rehberi** ve **örnek dilekçe hazırlayıcı**.
@@ -62,6 +64,7 @@ Sitenin atıf yaptığı bir kanun maddesi değişirse bunu fark eden küçük b
 
 ## Kalite
 
+- **Otomatik testler (CI):** main'e her push'ta ve pull request'te GitHub Actions testleri, build'i ve veri tutarlılığını denetler ([testler.yml](.github/workflows/testler.yml)). Veri tutarlılığı: repodaki üretilmiş dosyalar (il-ilçe, adliye, tapu, ikon, yazı tipi, kanun alıntıları) kaynaklarından yeniden üretilir ve birebir aynı çıkmalıdır. Node sürümü `.nvmrc` dosyasındadır.
 - **881 birim testi** (Vitest): mevzuat bekçisi, doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
