@@ -26,13 +26,14 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (536 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (860 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
 npm run veri:tapu    # ilçe → tapu müdürlüğü verisini TKGM ham kaynağından üretir (--indir ile günceller)
 npm run veri:ikon    # kullanılan Font Awesome ikonlarının alt kümesini üretir (yeni ikon ekleyince çalıştır)
 npm run veri:mevzuat # TMK, TTK, HMK, NK, NHK, 4787, Tapu Sicili Tüzüğü metnini mevzuat.gov.tr'den indirir
+npm run bekci        # atıf yapılan maddeleri güncel metinle karşılaştırır → bekci-raporu.md (çıkış 0 aynı, 1 değişti, 2 hata)
 ```
 Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
@@ -59,8 +60,9 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
   maddeleri `sikHatalar`). Yeni işlem eklemek çoğunlukla JSON işidir. `sikHatalar` maddesinin dayanağı
   `mevzuat` listesindeki bir kanuna bağlı olmalı (test denetler); mevzuat kaydında `ad`, `kisa`, `url` var.
 - **Resmî mevzuat metinleri:** `scripts/kaynak/mevzuat/*.txt` (mevzuat.gov.tr'den indirilip düz metne
-  çevrilmiş; başında kaynak adresi ve indirme tarihi). Ayrıştırma `scripts/lib/mevzuat-metin.mjs`.
-  `tests/mevzuat-kaynak.test.js` verideki her `kaynaklar` ve `dayanak` atfını kanun bazında bu metinlerde arar.
+  çevrilmiş; başında kaynak adresi ve indirme tarihi). Ayrıştırma `scripts/lib/mevzuat-metin.mjs`, indirme
+  `mevzuat-indir.mjs`, verideki bütün atıfların toplanması `mevzuat-atif.mjs` (metin içi atıflar ve dilekçe hukuki
+  nedenleri dahil; biçim yalnızca "TMK m. 598"). `tests/mevzuat-kaynak.test.js` her atfı kanun bazında bu metinlerde arar.
   Yeni bir kanuna atıf yapacaksan önce `KANUNLAR` listesine ekle ve `npm run veri:mevzuat` çalıştır.
   Yeni işlemlerin dayandığı maddeler aynen: `scripts/kaynak/yeni-islemler-alintilar.md`.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
@@ -127,6 +129,20 @@ Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
 - Dilekçe formu tek sütun; alan parçaları arasındaki boşluk `.dk-alan` kuralından gelir. 13 px altı yazı kullanma
   (`text-xs` dilekçe sayfasında yok; test kontrol eder). Dokunma alanları en az 24 px.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
+
+## Bekçi issue açarsa yapılacaklar
+Mevzuat bekçisi (`scripts/mevzuat-bekci.mjs`, ayda bir `.github/workflows/mevzuat-bekcisi.yml`) atıf yapılan bir madde
+değişince "mevzuat-degisikligi" etiketli issue açar. Bekçi taban metni ve içeriği hiçbir zaman değiştirmez.
+1. Raporu oku: hangi madde, hangi kelimeler, sitede hangi işlem ve bölümler (Prosedür / Dikkat / Dilekçe).
+2. Etkilenen içeriği yeni resmî metne göre güncelle. Doğruluk kuralları geçerli: tek kaynak resmî metin; emin
+   olunamayan nokta siteye yazılmaz, PLAN.md'deki avukat listesine eklenir ve Umut'a söylenir. "Yürürlükten kalkmış"
+   maddede atıf kaldırılır veya yerine gelen maddeye çevrilir.
+3. `npm run veri:mevzuat` ile taban metni güncelle (diff'te rapordaki değişiklik görünmeli).
+4. `npm run bekci` (çıkış 0), `npm test`, `npm run build`.
+5. Commit: içerik ve taban metin birlikte.
+
+"bekci-hatasi" etiketli issue değişiklik demek değildir: indirme veya biçim sorunudur. Önce `npm run bekci` yerelde
+çalıştırılır; yerelde de hata veriyorsa mevzuat.gov.tr'nin sayfa biçimi değişmiş olabilir.
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
 1. Avukat kontrolü (PLAN.md → "Avukat kontrolü listesi"): dilekçe metinleri, alan açıklamaları, "Dikkat

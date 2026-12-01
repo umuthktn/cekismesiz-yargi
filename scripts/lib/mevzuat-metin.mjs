@@ -1,6 +1,6 @@
-// Resmî mevzuat metinleri: mevzuat.gov.tr'den indirilen HTML'i düz metne çevirir, maddelere ayırır ve
-// islemler.json'daki "m. 382–384" gibi atıfları madde numaralarına çözer. İndirme: scripts/mevzuat-al.mjs
-// (npm run veri:mevzuat). Kaynak testi: tests/mevzuat-kaynak.test.js.
+// Resmî mevzuat metinleri: mevzuat.gov.tr'den indirilen HTML'i düz metne çevirir ve maddelere ayırır.
+// İndirme: mevzuat-indir.mjs (npm run veri:mevzuat ve npm run bekci). Atıfların çözülmesi: mevzuat-atif.mjs.
+// Kaynak testi: tests/mevzuat-kaynak.test.js.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -44,6 +44,9 @@ export function htmlDenMetne(html) {
 const MADDE_BASI = /^(?:Ek )?(?:Madde|MADDE)\s+(\d+(?:\/[A-ZÇĞİÖŞÜ])?)\s*[-–—]/;
 const MADDE_ICINDE = /(\S)[ \t]*((?:Ek )?(?:Madde|MADDE)\s+\d+(?:\/[A-ZÇĞİÖŞÜ])?\s*[-–—]\s*(?:\(|[A-ZÇĞİÖŞÜ]))/g;
 
+// Cümle sonu: noktalama; ardından dipnot işareti gelebilir ("…karar verir.[3]")
+const CUMLE_SONU = /[.:;)](?:\s*\[\d+\])*$/;
+
 /**
  * Metni maddelere ayırır: madde numarası → madde metni ("Madde 32-" satırından bir sonraki madde başına kadar).
  * Aynı numara ikinci kez geçerse (metnin sonundaki değiştiren kanunların maddeleri) ilki tutulur.
@@ -52,13 +55,13 @@ const MADDE_ICINDE = /(\S)[ \t]*((?:Ek )?(?:Madde|MADDE)\s+\d+(?:\/[A-ZÇĞİÖ�
  */
 export function maddeleriAyir(metin) {
   // Bazı metinlerde madde başı kenar başlığıyla aynı satırdadır ("Karşı dava açılabilmesinin şartlarıMADDE 132-")
-  const satirlar = metin.replace(MADDE_ICINDE, '$1\n$2').split('\n');
+  const satirlar = metin.replace(/\r\n/g, '\n').replace(MADDE_ICINDE, '$1\n$2').split('\n');
   const maddeler = new Map();
   let no = null;
   let govde = [];
   const kapat = () => {
     if (no === null) return;
-    while (govde.length > 1 && govde.at(-1).length < 120 && !/[.:;)]$/.test(govde.at(-1))) govde.pop();
+    while (govde.length > 1 && govde.at(-1).length < 120 && !CUMLE_SONU.test(govde.at(-1))) govde.pop();
     if (!maddeler.has(no)) maddeler.set(no, govde.join('\n'));
   };
   for (const s of satirlar) {
@@ -74,31 +77,21 @@ export function maddeleriAyir(metin) {
 }
 
 /**
- * islemler.json'daki madde atfını kontrol edilecek madde numaralarına çevirir.
- *   "m. 598" → ["598"]; "m. 382–384" → ["382","383","384"]; "m. 71/A–71/C" → ["71/A","71/C"];
- *   "m. 382/2-b-19" → ["382"] (fıkra ve bent atılır); "m. 2, 4" ve "m. 2 ve 4" → ["2","4"]
- * Aralık yalnızca uzun tire (–) ile yazılır; kısa tire fıkra/bent ayıracıdır.
+ * Kayıtlı metni okur (başlık bölümü atılır). Dosya yoksa null. Git, Windows'ta satır sonlarını CRLF yapabilir;
+ * maddelere ayırma satır sonuna baktığı için LF'ye çevrilir.
  */
-export function atifMaddeleri(madde) {
-  const govde = madde.replace(/^m\.\s*/, '');
-  const sonuc = [];
-  for (const parca of govde.split(/\s*(?:,|\bve\b)\s*/).filter(Boolean)) {
-    const uclar = parca.split('–').map((u) => u.trim().match(/^(\d+)(\/[A-ZÇĞİÖŞÜ](?![\w]))?/));
-    if (uclar.some((u) => !u)) throw new Error(`Çözülemeyen madde atfı: "${madde}"`);
-    const [bas, son] = uclar;
-    if (!son) sonuc.push(bas[1] + (bas[2] ?? ''));
-    else if (!bas[2] && !son[2]) for (let n = Number(bas[1]); n <= Number(son[1]); n++) sonuc.push(String(n));
-    else sonuc.push(bas[1] + (bas[2] ?? ''), son[1] + (son[2] ?? ''));
-  }
-  return sonuc;
-}
-
-/** Kayıtlı metni okur (başlık bölümü atılır). Dosya yoksa null. */
-export function kayitliMetin(kok, kanun) {
+export function kayitliMetin(kok, kanun, klasor = MEVZUAT_KLASORU) {
   const k = KANUNLAR[kanun];
-  const yol = k && resolve(kok, MEVZUAT_KLASORU, k.dosya);
+  const yol = k && resolve(kok, klasor, k.dosya);
   if (!yol || !existsSync(yol)) return null;
-  const metin = readFileSync(yol, 'utf8');
+  const metin = readFileSync(yol, 'utf8').replace(/\r\n/g, '\n');
   const ayrac = metin.indexOf('\n----\n');
   return ayrac >= 0 ? metin.slice(ayrac + 6) : metin;
+}
+
+/** Kayıtlı metnin başında yazan indirme tarihi (YYYY-AA-GG); yoksa null. */
+export function indirmeTarihi(kok, kanun, klasor = MEVZUAT_KLASORU) {
+  const yol = resolve(kok, klasor, KANUNLAR[kanun].dosya);
+  if (!existsSync(yol)) return null;
+  return readFileSync(yol, 'utf8').match(/^İndirme tarihi: (\d{4}-\d{2}-\d{2})/m)?.[1] ?? null;
 }

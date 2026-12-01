@@ -1,0 +1,86 @@
+# Mevzuat bekçisi: sitenin atıf yaptığı kanun maddeleri mevzuat.gov.tr'de değiştiyse issue açar.
+# Yalnızca okur ve issue açar; depoya yazmaz. Aynısı yerelde: npm run bekci
+name: Mevzuat bekçisi
+
+on:
+  schedule:
+    - cron: '23 5 3 * *' # her ayın 3'ü, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mevzuat-bekcisi
+
+jobs:
+  bekci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.14.0'
+
+      # Bekçi yalnızca Node'un kendi modüllerini kullanır; npm install gerekmez
+      - name: Maddeleri karşılaştır
+        id: bekci
+        run: |
+          kod=0
+          node scripts/mevzuat-bekci.mjs > bekci-cikti.txt 2>&1 || kod=$?
+          cat bekci-cikti.txt
+          # Çıkış kodu raporun ilk satırıyla da doğrulanır: betik hiç başlayamazsa Node da 1 ile biter,
+          # bu "değişiklik var" sayılmamalı
+          isaret=$(head -n 1 bekci-raporu.md 2>/dev/null || true)
+          case "$kod:$isaret" in
+            '0:<!-- bekci-sonuc: ayni -->') sonuc=ayni ;;
+            '1:<!-- bekci-sonuc: degisti -->') sonuc=degisti ;;
+            '2:<!-- bekci-sonuc: hata -->') sonuc=hata ;;
+            *)
+              sonuc=hata
+              {
+                echo '# Mevzuat bekçisi raporu'
+                echo
+                echo "Bekçi rapor üretemedi (çıkış kodu $kod). Çıktının sonu:"
+                echo
+                echo '```'
+                tail -c 4000 bekci-cikti.txt
+                echo '```'
+              } > bekci-raporu.md
+              ;;
+          esac
+          echo "sonuc=$sonuc" >> "$GITHUB_OUTPUT"
+          cat bekci-raporu.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Issue aç veya açık olana yorum ekle
+        if: steps.bekci.outputs.sonuc != 'ayni'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          SONUC: ${{ steps.bekci.outputs.sonuc }}
+        run: |
+          if [ "$SONUC" = degisti ]; then
+            etiket=mevzuat-degisikligi
+            renk=B60205
+            aciklama='Sitenin atıf yaptığı bir kanun maddesi değişti'
+            baslik='Mevzuat bekçisi: atıf yapılan maddede değişiklik var'
+          else
+            etiket=bekci-hatasi
+            renk=FBCA04
+            aciklama='Mevzuat bekçisi karşılaştırma yapamadı'
+            baslik='Mevzuat bekçisi: karşılaştırma yapılamadı'
+          fi
+          if ! gh label list --limit 200 --json name --jq '.[].name' | grep -qxF "$etiket"; then
+            gh label create "$etiket" --color "$renk" --description "$aciklama"
+          fi
+          acik=$(gh issue list --label "$etiket" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$acik" ]; then
+            gh issue comment "$acik" --body-file bekci-raporu.md
+          else
+            gh issue create --title "$baslik" --label "$etiket" --body-file bekci-raporu.md
+          fi

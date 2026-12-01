@@ -9,7 +9,8 @@
 // Kaynak testi (tests/mevzuat-kaynak.test.js) islemler.json'daki her madde atfını bu metinlerde arar.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { KANUNLAR, MEVZUAT_KLASORU, htmlDenMetne, iframeAdresi, kayitliMetin, maddeleriAyir, resmiAdres } from './lib/mevzuat-metin.mjs';
+import { indir } from './lib/mevzuat-indir.mjs';
+import { KANUNLAR, MEVZUAT_KLASORU, kayitliMetin, maddeleriAyir, resmiAdres } from './lib/mevzuat-metin.mjs';
 
 const kok = resolve(import.meta.dirname, '..');
 const bugun = new Date().toISOString().slice(0, 10);
@@ -22,21 +23,6 @@ const ALINTILAR = [
   { baslik: 'Gaiplik kararı', kanun: 'TMK', maddeler: ['31', '32', '33', '34', '35', '588'] },
   { baslik: 'Vasiyetnamenin açılması', kanun: 'TMK', maddeler: ['532', '538', '539', '540', '541', '559', '576', '595', '596', '597', '598'] },
 ];
-
-async function indir(ad, k) {
-  const adres = iframeAdresi(k);
-  let yanit;
-  try {
-    yanit = await fetch(adres, { headers: { 'User-Agent': 'Mozilla/5.0 (cekismesiz-yargi-rehberi mevzuat-al)' } });
-  } catch (hata) {
-    throw new Error(`${ad}: bağlantı kurulamadı (${hata.message})`);
-  }
-  if (!yanit.ok) throw new Error(`${ad}: HTTP ${yanit.status}`);
-  const metin = htmlDenMetne(await yanit.text());
-  const madde = maddeleriAyir(metin);
-  if (madde.size < 10) throw new Error(`${ad}: sayfada madde bulunamadı (${madde.size}); sayfa biçimi değişmiş olabilir`);
-  return { adres, metin, maddeSayisi: madde.size };
-}
 
 async function hepsiniIndir() {
   const sonuclar = {};

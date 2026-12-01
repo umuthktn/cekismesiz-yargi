@@ -169,6 +169,14 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   `ileriOlabilir`, `ayniOlabilir`, `enAzGecmis`, `adliyeOtomatik`
 - [x] sonKontrol 27 Kasım 2026; testler 323 → 536
 
+### ✅ Mevzuat bekçisi (1 Aralık 2026)
+- [x] `npm run bekci`: verideki bütün madde atıfları (318 atıf, 94 farklı madde, 7 kanun) güncel metinle karşılaştırılır; rapor `bekci-raporu.md`. Çıkış 0/1/2. Taban metni değiştirmez
+- [x] Atıf ayrıştırıcısı testle ortak (`scripts/lib/mevzuat-atif.mjs`); kaynak testi artık metin içi atıfları ve dilekçe hukuki nedenlerini de denetliyor
+- [x] Aylık iş akışı `.github/workflows/mevzuat-bekcisi.yml` (issue açar; açık issue varsa yorum ekler)
+- [x] İlk sonuç (1 Aralık 2026): 27 Kasım'daki taban metne göre değişiklik yok
+  - Bilinen sınır: "m. 382 ve devamı" yalnızca 382 sayılır (HMK 383–388 genel kaynak listesinde ayrıca denetleniyor; TMK 426, 432 ve 438'in devamı denetlenmiyor). Maddenin kenar başlığı karşılaştırılmaz
+  - Bilinen durum: mevzuat.gov.tr'nin IPv6 adresi yok; bazı DNS'lerde Node'un `fetch`'i zaman aşımına uğruyor. İndirme bu yüzden IPv4 ile
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
@@ -232,6 +240,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
+- [ ] **Mevzuat bekçisi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Mevzuat bekçisi" → Run workflow ile elle çalıştırılacak. GitHub sunucuları mevzuat.gov.tr'ye erişemezse yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
+  - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır; e-postayla uyarır, Actions sayfasından tek tıkla açılır
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü
 - [ ] LinkedIn paylaşımı
 

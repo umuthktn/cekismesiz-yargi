@@ -51,9 +51,18 @@ her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
 - **Gizliliğe saygılı istatistik (kapalı):** İstenirse GoatCounter ile çerezsiz sayım açılabilir (`src/data/site.js`). Yalnızca sayfa yolu ve işlem kimlikli olaylar (ör. "pdf-indir:veraset") gider. Form değerleri, il/ilçe ve adres çubuğundaki adliye/tapu adı gitmez. "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz. Varsayılan olarak kapalıdır; hiçbir istek gitmez.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
+## Mevzuat bekçisi
+
+Sitenin atıf yaptığı bir kanun maddesi değişirse bunu fark eden küçük bir denetim (`npm run bekci`):
+
+- İçerikteki bütün madde atıflarını toplar (prosedürler, "Dikkat" maddeleri, dilekçelerin hukuki nedenleri), güncel metni mevzuat.gov.tr'den indirir ve kayıtlı metinle karşılaştırır. Dipnot numarası ve boşluk farkı sayılmaz; "(Değişik: …)" ve "(Mülga: …)" notları sayılır.
+- Rapor (`bekci-raporu.md`): değişen madde, resmî bağlantı, sitede geçtiği işlem ve bölümler, eski ve yeni metin (değişen kelimeler işaretli).
+- Bir kanun bile inmezse veya metin eksik görünürse sonuç "değişti" değil "hata"dır. Çıkış kodu: 0 aynı, 1 değişti, 2 hata.
+- GitHub Actions ayda bir çalıştırır ([mevzuat-bekcisi.yml](.github/workflows/mevzuat-bekcisi.yml)) ve değişiklikte issue açar. İçeriği ve kayıtlı metni hiçbir zaman kendisi değiştirmez.
+
 ## Kalite
 
-- **536 birim testi** (Vitest): doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **860 birim testi** (Vitest): mevzuat bekçisi, doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler
@@ -75,6 +84,7 @@ npm run dev       # geliştirme sunucusu: http://localhost:5173
 npm run build     # yayın için dist/ klasörü
 npm run preview   # build çıktısını yerelde önizle
 npm test          # birim testleri
+npm run bekci     # atıf yapılan kanun maddeleri değişmiş mi?
 ```
 
 ## Proje yapısı
@@ -87,7 +97,7 @@ npm test          # birim testleri
 ├── hakkimizda.html         # Hakkımızda
 ├── dilekce.html            # dilekçe hazırlayıcı (?tur=<işlem>)
 ├── public/images/          # statik görseller
-├── scripts/                # veri üreticileri: il-ilçe, adliye, tapu, önizleme yazı tipi, ikon alt kümesi (npm run veri:*)
+├── scripts/                # veri üreticileri (npm run veri:*) ve mevzuat bekçisi (npm run bekci)
 ├── tests/                  # Vitest birim testleri
 └── src/
     ├── components/layout.js  # ortak menü ve footer

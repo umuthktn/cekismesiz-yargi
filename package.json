@@ -14,7 +14,8 @@
     "veri:font": "node scripts/font-uret.mjs",
     "veri:tapu": "node scripts/tapu-uret.mjs",
     "veri:ikon": "node scripts/ikon-uret.mjs",
-    "veri:mevzuat": "node scripts/mevzuat-al.mjs"
+    "veri:mevzuat": "node scripts/mevzuat-al.mjs",
+    "bekci": "node scripts/mevzuat-bekci.mjs"
   },
   "license": "MIT",
   "devDependencies": {
