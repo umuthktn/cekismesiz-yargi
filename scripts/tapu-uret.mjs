@@ -10,15 +10,16 @@
 // (bkz. supheliAlanlar). Kurallar yalnızca listenin kendi içindeki çelişkilere bakar; dışarıdan bilgi eklenmez.
 //
 // Kullanım:
-//   node scripts/tapu-uret.mjs --indir   TKGM'den güncel listeyi indirir → scripts/kaynak/tkgm-tapu-mudurlukleri.json
-//   node scripts/tapu-uret.mjs           ham kaynaktan src/data/tapu-mudurlukleri.json'ı üretir (ağ gerekmez)
-import { get } from 'node:https';
+//   node scripts/tapu-uret.mjs                     ham kaynaktan src/data/tapu-mudurlukleri.json'ı üretir (ağ gerekmez)
+//   node scripts/tapu-uret.mjs --indir             TKGM'den güncel listeyi indirir → scripts/kaynak/tkgm-tapu-mudurlukleri.json
+//   node scripts/tapu-uret.mjs --indir --yazmadan  indirir, kayıtlı listeyle farkı sayar; hiçbir dosyaya yazmaz
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { anahtar } from './adliye-uret.mjs';
+import { sayfaAl } from './lib/indir.mjs';
 
 const kok = resolve(import.meta.dirname, '..');
-const HAM = 'scripts/kaynak/tkgm-tapu-mudurlukleri.json';
+export const HAM = 'scripts/kaynak/tkgm-tapu-mudurlukleri.json';
 const SITE = 'https://www.tkgm.gov.tr';
 
 // TKGM listesindeki ad/il ile il-ilçe verisindeki ad arasındaki bilinen farklar.
@@ -46,30 +47,22 @@ function kayitlariAyikla(html) {
   return [...kayitlar.values()];
 }
 
-/** Sayfayı indirir. (Node'un fetch'i bu sunucuda bağlantı zaman aşımına düşebildiği için https modülü kullanılır.) */
-function al(yol) {
-  return new Promise((tamam, hata) => {
-    const istek = get(SITE + yol, { headers: { 'User-Agent': 'Mozilla/5.0 (veri uretici)' }, timeout: 60_000 }, (yanit) => {
-      if (yanit.statusCode !== 200) return hata(new Error(`${yol}: HTTP ${yanit.statusCode}`));
-      yanit.setEncoding('utf8');
-      let govde = '';
-      yanit.on('data', (parca) => (govde += parca));
-      yanit.on('end', () => tamam(govde));
-    });
-    istek.on('timeout', () => istek.destroy(new Error(`${yol}: zaman aşımı`)));
-    istek.on('error', hata);
-  });
-}
-
-async function indir() {
+/**
+ * TKGM'den güncel ham listeyi indirir; hiçbir dosyaya yazmaz. Bir sayfa bile inmezse veya bir bölge müdürlüğünün
+ * sayfasında hiç tapu müdürlüğü yoksa hata verir.
+ */
+export async function hamIndir({ al = sayfaAl, bildir = () => {} } = {}) {
+  const sayfa = (yol) => al(`TKGM ${yol}`, SITE + yol);
   // Bölge müdürlükleri: TKGM'nin taşra teşkilatı haritası ve ana sayfa menüsü
   const sluglar = new Set();
-  for (const yol of ['/tasra', '/']) for (const m of (await al(yol)).replace(/\\"/g, '"').matchAll(/["/]([a-z-]+-bm)["/]/g)) sluglar.add(m[1]);
+  for (const yol of ['/tasra', '/']) for (const m of (await sayfa(yol)).replace(/\\"/g, '"').matchAll(/["/]([a-z-]+-bm)["/]/g)) sluglar.add(m[1]);
+  if (!sluglar.size) throw new Error('TKGM: bölge müdürlüğü listesi bulunamadı; sayfa biçimi değişmiş olabilir');
   const sayfalar = [];
   const kayitlar = [];
   for (const slug of [...sluglar].sort()) {
     const yol = `/${slug}/bagli-mudurlukler`;
-    const bulunan = kayitlariAyikla(await al(yol)).filter((k) => k.mudurlukTipi === 'Tapu');
+    const bulunan = kayitlariAyikla(await sayfa(yol)).filter((k) => k.mudurlukTipi === 'Tapu');
+    if (!bulunan.length) throw new Error(`TKGM ${yol}: sayfada tapu müdürlüğü bulunamadı; sayfa biçimi değişmiş olabilir`);
     sayfalar.push({ url: SITE + yol, tapuMudurlugu: bulunan.length });
     for (const k of bulunan)
       kayitlar.push({
@@ -81,11 +74,11 @@ async function indir() {
         bolge: k.bolgeMudurlugu?.trim() ?? '',
         sayfa: `${SITE}/${k.slug}`,
       });
-    console.log(`${slug}: ${bulunan.length} tapu müdürlüğü`);
+    bildir(`${slug}: ${bulunan.length} tapu müdürlüğü`);
   }
   const tarih = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Istanbul' });
   kayitlar.sort((a, b) => a.il.localeCompare(b.il, 'tr') || a.ad.localeCompare(b.ad, 'tr'));
-  const ham = {
+  return {
     kaynak: {
       ad: 'TKGM bölge müdürlükleri, Bağlı Müdürlükler sayfaları',
       url: `${SITE}/tasra`,
@@ -95,8 +88,17 @@ async function indir() {
     },
     kayitlar,
   };
+}
+
+async function indir(yazmadan) {
+  const ham = await hamIndir({ bildir: console.log });
+  const ozet = (k) => JSON.stringify(k);
+  const eski = new Set(JSON.parse(readFileSync(resolve(kok, HAM), 'utf8')).kayitlar.map(ozet));
+  const fark = ham.kayitlar.filter((k) => !eski.has(ozet(k))).length;
+  console.log(`Toplam ${ham.kayitlar.length} tapu müdürlüğü, ${new Set(ham.kayitlar.map((k) => k.il)).size} il; kayıtlı listede aynısı olmayan: ${fark}`);
+  if (yazmadan) return;
   writeFileSync(resolve(kok, HAM), JSON.stringify(ham, null, 1) + '\n');
-  console.log(`Toplam ${kayitlar.length} tapu müdürlüğü, ${new Set(kayitlar.map((k) => k.il)).size} il → ${HAM}`);
+  console.log(`Yazıldı: ${HAM}. Şimdi: npm run veri:tapu`);
 }
 
 /** "BURDUR/KEMER TAPU MÜDÜRLÜĞÜ" → "kemer": ad kökü, il adıyla yapılan ayrım ("/İL") atılır */
@@ -162,10 +164,9 @@ export function supheliAlanlar(kayitlar, eslesme) {
  * Her ilçenin TKGM listesinde tam olarak bir tapu müdürlüğü olmalı; yoksa "eslesmeyen" listesine düşer.
  * Sonuç: iller[plaka] = { bolge: [bölge müdürlüğü adı, sayfa kısa adı], ilceler: { İlçe: [ad, adres, telefon, ePosta] } }
  * ad: TKGM listesindeki müdürlük adı (resmiAd); şüpheli iletişim alanları null yazılır.
+ * ham: varsayılan olarak kayıtlı liste; bekçi güncel listeyi vererek aynı eşlemeyi geçici olarak üretir.
  */
-export function uret() {
-  const ham = JSON.parse(readFileSync(resolve(kok, HAM), 'utf8'));
-  const iller = JSON.parse(readFileSync(resolve(kok, 'src/data/il-ilce.json'), 'utf8'));
+export function uret({ ham = JSON.parse(readFileSync(resolve(kok, HAM), 'utf8')), iller = JSON.parse(readFileSync(resolve(kok, 'src/data/il-ilce.json'), 'utf8')) } = {}) {
   // "il|ad kökü" → kayıtlar (her ilçe için tüm listeyi taramamak için)
   const dizin = new Map();
   for (const k of ham.kayitlar) {
@@ -174,7 +175,7 @@ export function uret() {
   }
   const eslesme = new Map(); // kayıt → { il, ilDuzeltildi }
   const ilceKaydi = []; // [plaka, ilçe, kayıt]
-  const eslesmeyen = [];
+  const eslesmeyen = []; // { il, ilce, sayi: listede kaç karşılığı bulundu } veya { il, bolgeSayisi }
   const bolgeler = {};
   for (const { plaka, ad: ilAd, ilceler } of iller) {
     const ildeki = new Map();
@@ -182,7 +183,7 @@ export function uret() {
       const [aranIl, aranAd] = ESANLAM[`${ilAd}/${ilceAd}`] ?? [ilAd, ilceAd === 'Merkez' ? ilAd : ilceAd];
       const bulunan = dizin.get(`${anahtar(aranIl)}|${anahtar(aranAd)}`) ?? [];
       if (bulunan.length !== 1) {
-        eslesmeyen.push(`${ilAd}/${ilceAd} (${bulunan.length} eşleşme)`);
+        eslesmeyen.push({ il: ilAd, ilce: ilceAd, sayi: bulunan.length });
         continue;
       }
       const k = bulunan[0];
@@ -190,7 +191,7 @@ export function uret() {
       ilceKaydi.push([plaka, ilceAd, k]);
       ildeki.set(new URL(k.sayfa).pathname.split('/')[1], k.bolge);
     }
-    if (ildeki.size !== 1) eslesmeyen.push(`${ilAd}: ${ildeki.size} bölge müdürlüğü`);
+    if (ildeki.size !== 1) eslesmeyen.push({ il: ilAd, bolgeSayisi: ildeki.size });
     const [[slug, bolge] = []] = ildeki;
     bolgeler[plaka] = [bolge, slug];
   }
@@ -203,7 +204,7 @@ export function uret() {
     s.forEach((a) => gizlenen[a]++);
     sonuc[plaka].ilceler[ilce] = [resmiAd(k.ad), ...['adres', 'telefon', 'ePosta'].map((a) => (s.has(a) ? null : k[a]))];
   }
-  const artan = ham.kayitlar.filter((k) => !eslesme.has(k)).map((k) => `${k.il}/${k.ad}`);
+  const artan = ham.kayitlar.filter((k) => !eslesme.has(k)).map((k) => ({ il: k.il, ad: k.ad }));
   const { url, tarih } = ham.kaynak;
   return {
     veri: { kaynak: { ad: 'TKGM Bağlı Müdürlükler listesi', url, tarih }, iller: sonuc },
@@ -211,19 +212,19 @@ export function uret() {
     artan,
     gizlenen,
     // Her ilçenin eşlendiği ham kayıttaki ad (testler, sitedeki adın TKGM'dekiyle aynı olduğunu bununla denetler)
-    eslesmeler: ilceKaydi.map(([plaka, ilce, k]) => ({ plaka, ilce, tkgmAdi: k.ad })),
+    eslesmeler: ilceKaydi.map(([plaka, ilce, k]) => ({ plaka, ilce, tkgmAdi: k.ad, kayit: k })),
     kayitSayisi: ham.kayitlar.length,
     ilceSayisi: eslesme.size,
   };
 }
 
 if (process.argv[1]?.endsWith('tapu-uret.mjs')) {
-  if (process.argv.includes('--indir')) await indir();
+  if (process.argv.includes('--indir')) await indir(process.argv.includes('--yazmadan'));
   else {
     const { veri, eslesmeyen, artan, gizlenen, kayitSayisi, ilceSayisi } = uret();
     if (eslesmeyen.length || artan.length) {
-      if (eslesmeyen.length) console.error(`Eşleşmeyenler:\n${eslesmeyen.join('\n')}`);
-      if (artan.length) console.error(`Hiçbir ilçeye eşlenmeyen müdürlükler:\n${artan.join('\n')}`);
+      if (eslesmeyen.length) console.error(`Eşleşmeyenler:\n${eslesmeyen.map((e) => (e.ilce ? `${e.il}/${e.ilce} (${e.sayi} eşleşme)` : `${e.il}: ${e.bolgeSayisi} bölge müdürlüğü`)).join('\n')}`);
+      if (artan.length) console.error(`Hiçbir ilçeye eşlenmeyen müdürlükler:\n${artan.map((a) => `${a.il}/${a.ad}`).join('\n')}`);
       process.exit(1);
     }
     writeFileSync(resolve(kok, 'src/data/tapu-mudurlukleri.json'), JSON.stringify(veri) + '\n');

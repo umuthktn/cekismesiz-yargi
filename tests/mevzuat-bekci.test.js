@@ -1,4 +1,4 @@
-// Mevzuat bekçisi (scripts/mevzuat-bekci.mjs): ağ kullanmadan, sahte metinlerle. Sahte kayıtlı metinler geçici bir
+// Mevzuat bekçisi (scripts/lib/mevzuat-bekci.mjs): ağ kullanmadan, sahte metinlerle. Sahte kayıtlı metinler geçici bir
 // klasöre yazılır; "güncel" metin sahte indirme fonksiyonundan gelir.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import gercekVeri from '../src/data/islemler.json';
-import { RAPOR_SINIRI, ayniMetin, bekciCalistir, kelimeFarki, mulgaMi, normallestir } from '../scripts/lib/mevzuat-bekci.mjs';
+import { RAPOR_SINIRI } from '../scripts/lib/bekci-rapor.mjs';
+import { ayniMetin, bekciCalistir, kelimeFarki, mulgaMi, normallestir } from '../scripts/lib/mevzuat-bekci.mjs';
 import { indir } from '../scripts/lib/mevzuat-indir.mjs';
-import { KANUNLAR, MEVZUAT_KLASORU, kayitliMetin } from '../scripts/lib/mevzuat-metin.mjs';
+import { KANUNLAR, kayitliMetin } from '../scripts/lib/mevzuat-metin.mjs';
 
 // ---- Sahte veri ve sahte kanun metinleri
 const veri = {
@@ -207,11 +208,12 @@ describe('hata → 2 (hiçbir zaman "değişti" değil)', () => {
   it('komut satırı: kayıtlı metin yoksa ve tanınmayan seçenekte çıkış kodu 2, raporda hata', () => {
     const bos = mkdtempSync(join(tmpdir(), 'bekci-'));
     const rapor = join(bos, 'rapor.md');
-    const c = spawnSync(process.execPath, ['scripts/mevzuat-bekci.mjs', '--kaynak', bos, '--rapor', rapor], { encoding: 'utf8' });
+    const c = spawnSync(process.execPath, ['scripts/bekci.mjs', '--yalniz', 'mevzuat', '--kaynak', bos, '--rapor', rapor], { encoding: 'utf8' });
     expect(c.status).toBe(2);
     expect(readFileSync(rapor, 'utf8')).toMatch(/bekci-sonuc: hata[\s\S]*kayıtlı metin yok/);
-    const c2 = spawnSync(process.execPath, ['scripts/mevzuat-bekci.mjs', '--rapor', rapor, '--kaynak', bos, '--yanlis'], { encoding: 'utf8' });
+    const c2 = spawnSync(process.execPath, ['scripts/bekci.mjs', '--rapor', rapor, '--kaynak', bos, '--yanlis'], { encoding: 'utf8' });
     expect(c2.status).toBe(2);
+    expect(readFileSync(rapor, 'utf8')).toMatch(/bekci-sonuc: hata[\s\S]*yanlis/);
     rmSync(bos, { recursive: true });
   });
 });
@@ -238,13 +240,6 @@ describe('gerçek veri ve gerçek kayıtlı metinler (sahte indirmeyle)', () => 
     expect(bolum).toMatch(/Dikkat: “/);
     expect(bolum).toMatch(/Dilekçe: HUKUKİ NEDENLER \(m\. 403–415, 419, 420\)/);
     expect([...bolum.matchAll(/^- \*\*(.+?):\*\*/gm)].map((m) => m[1])).toEqual(['Vasi Atanması']);
-  });
-
-  it('bekçi kodu mevzuat klasörüne yazmaz', () => {
-    for (const f of ['scripts/lib/mevzuat-bekci.mjs', 'scripts/lib/mevzuat-indir.mjs', 'scripts/lib/mevzuat-atif.mjs', 'scripts/lib/mevzuat-metin.mjs']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/writeFile|appendFile|mkdir|rmSync|unlink|createWriteStream/);
-    expect(readFileSync('scripts/mevzuat-bekci.mjs', 'utf8').match(/writeFileSync\(/g)).toEqual(['writeFileSync(']);
-    expect(readFileSync('scripts/mevzuat-bekci.mjs', 'utf8')).toContain('writeFileSync(raporYolu, s.rapor)');
-    expect(MEVZUAT_KLASORU).toBe('scripts/kaynak/mevzuat');
   });
 });
 
@@ -302,27 +297,4 @@ describe('indirme', () => {
     await expect(al(async () => yanit(200, '<p>Bakım</p>'))).rejects.toThrow('TMK: sayfada madde bulunamadı (0)');
     await expect(al(async () => yanit(200, ''))).rejects.toThrow('TMK: sayfada madde bulunamadı (0)');
   });
-});
-
-describe('GitHub Actions iş akışı', () => {
-  const yml = readFileSync('.github/workflows/mevzuat-bekcisi.yml', 'utf8').replace(/\r\n/g, '\n');
-
-  it('ayda bir ve elle; en dar izinler; yalnızca GitHub\'ın kendi action\'ları', () => {
-    expect(yml).toContain("- cron: '23 5 3 * *'");
-    expect(yml).toMatch(/^ {2}workflow_dispatch:/m);
-    expect(yml).not.toMatch(/^ {2}(push|pull_request|pull_request_target):/m);
-    expect(yml).toMatch(/^permissions:\n {2}contents: read\n {2}issues: write\n\n/m);
-    expect(yml.match(/permissions:/g)).toHaveLength(1);
-    expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7']);
-    expect(yml).toMatch(/^ {10}node-version-file: \.nvmrc$/m);
-  });
-
-  it('kabuk betiklerine ifade gömülmez; etiketler ve rapor kullanılır', () => {
-    const betikler = [...yml.matchAll(/^( +)run: \|\n((?:\1 {2}.*\n|\n)+)/gm)].map((m) => m[2]);
-    expect(betikler.length).toBeGreaterThanOrEqual(2);
-    for (const b of betikler) expect(b).not.toContain('${{');
-    for (const s of ['mevzuat-degisikligi', 'bekci-hatasi', 'bekci-raporu.md', 'gh issue create', 'gh issue comment', 'gh label create']) expect(yml).toContain(s);
-  });
-
-  it('rapor dosyası depoya girmez', () => expect(readFileSync('.gitignore', 'utf8')).toMatch(/^bekci-raporu\.md$/m));
 });

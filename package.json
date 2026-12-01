@@ -15,7 +15,10 @@
     "veri:tapu": "node scripts/tapu-uret.mjs",
     "veri:ikon": "node scripts/ikon-uret.mjs",
     "veri:mevzuat": "node scripts/mevzuat-al.mjs",
-    "bekci": "node scripts/mevzuat-bekci.mjs"
+    "bekci": "node scripts/bekci.mjs",
+    "bekci:mevzuat": "node scripts/bekci.mjs --yalniz mevzuat",
+    "bekci:adliye": "node scripts/bekci.mjs --yalniz adliye",
+    "bekci:tapu": "node scripts/bekci.mjs --yalniz tapu"
   },
   "license": "MIT",
   "devDependencies": {

@@ -1,6 +1,6 @@
-# Mevzuat bekçisi: sitenin atıf yaptığı kanun maddeleri mevzuat.gov.tr'de değiştiyse issue açar.
-# Yalnızca okur ve issue açar; depoya yazmaz. Aynısı yerelde: npm run bekci
-name: Mevzuat bekçisi
+# Bekçi: sitenin dayandığı resmî kaynaklar değiştiyse issue açar. Üç bağımsız denetim: mevzuat (mevzuat.gov.tr),
+# adliye (HSK ve Adalet Bakanlığı), tapu (TKGM). Yalnızca okur ve issue açar; depoya yazmaz. Aynısı yerelde: npm run bekci
+name: Bekçi (mevzuat, adliye, tapu)
 
 on:
   schedule:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   bekci:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,61 +26,87 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: npm
 
-      # Bekçi yalnızca Node'un kendi modüllerini kullanır; npm install gerekmez
-      - name: Maddeleri karşılaştır
+      # Yalnızca adliye denetimi bir pakete ihtiyaç duyar (pdfjs-dist). Kurulum başarısız olursa diğer ikisi yine yapılır.
+      - name: Paketleri kur
+        run: npm ci --ignore-scripts || echo '::warning::npm ci başarısız; adliye denetimi yapılamayacak'
+
+      - name: Denetle
         id: bekci
         run: |
-          kod=0
-          node scripts/mevzuat-bekci.mjs > bekci-cikti.txt 2>&1 || kod=$?
-          cat bekci-cikti.txt
-          # Çıkış kodu raporun ilk satırıyla da doğrulanır: betik hiç başlayamazsa Node da 1 ile biter,
-          # bu "değişiklik var" sayılmamalı
-          isaret=$(head -n 1 bekci-raporu.md 2>/dev/null || true)
-          case "$kod:$isaret" in
-            '0:<!-- bekci-sonuc: ayni -->') sonuc=ayni ;;
-            '1:<!-- bekci-sonuc: degisti -->') sonuc=degisti ;;
-            '2:<!-- bekci-sonuc: hata -->') sonuc=hata ;;
-            *)
-              sonuc=hata
-              {
-                echo '# Mevzuat bekçisi raporu'
-                echo
-                echo "Bekçi rapor üretemedi (çıkış kodu $kod). Çıktının sonu:"
-                echo
-                echo '```'
-                tail -c 4000 bekci-cikti.txt
-                echo '```'
-              } > bekci-raporu.md
-              ;;
-          esac
-          echo "sonuc=$sonuc" >> "$GITHUB_OUTPUT"
-          cat bekci-raporu.md >> "$GITHUB_STEP_SUMMARY"
+          for denetim in mevzuat adliye tapu; do
+            rapor="bekci-raporu-$denetim.md"
+            kod=0
+            node scripts/bekci.mjs --yalniz "$denetim" --rapor "$rapor" > bekci-cikti.txt 2>&1 || kod=$?
+            cat bekci-cikti.txt
+            # Çıkış kodu raporun ilk satırıyla da doğrulanır: betik hiç başlayamazsa Node da 1 ile biter,
+            # bu "değişiklik var" sayılmamalı
+            isaret=$(head -n 1 "$rapor" 2>/dev/null || true)
+            case "$kod:$isaret" in
+              '0:<!-- bekci-sonuc: ayni -->') sonuc=ayni ;;
+              '1:<!-- bekci-sonuc: degisti -->') sonuc=degisti ;;
+              '2:<!-- bekci-sonuc: hata -->') sonuc=hata ;;
+              *)
+                sonuc=hata
+                {
+                  echo "# Bekçi raporu ($denetim)"
+                  echo
+                  echo "Bekçi rapor üretemedi (çıkış kodu $kod). Çıktının sonu:"
+                  echo
+                  echo '```'
+                  tail -c 4000 bekci-cikti.txt
+                  echo '```'
+                } > "$rapor"
+                ;;
+            esac
+            echo "$denetim=$sonuc" >> "$GITHUB_OUTPUT"
+            cat "$rapor" >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: Issue aç veya açık olana yorum ekle
-        if: steps.bekci.outputs.sonuc != 'ayni'
+        if: steps.bekci.outputs.mevzuat != 'ayni' || steps.bekci.outputs.adliye != 'ayni' || steps.bekci.outputs.tapu != 'ayni'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          SONUC: ${{ steps.bekci.outputs.sonuc }}
+          MEVZUAT: ${{ steps.bekci.outputs.mevzuat }}
+          ADLIYE: ${{ steps.bekci.outputs.adliye }}
+          TAPU: ${{ steps.bekci.outputs.tapu }}
         run: |
-          if [ "$SONUC" = degisti ]; then
-            etiket=mevzuat-degisikligi
-            renk=B60205
-            aciklama='Sitenin atıf yaptığı bir kanun maddesi değişti'
-            baslik='Mevzuat bekçisi: atıf yapılan maddede değişiklik var'
-          else
-            etiket=bekci-hatasi
-            renk=FBCA04
-            aciklama='Mevzuat bekçisi karşılaştırma yapamadı'
-            baslik='Mevzuat bekçisi: karşılaştırma yapılamadı'
+          # gonder <etiket> <renk> <etiket açıklaması> <issue başlığı> <rapor dosyası>
+          gonder() {
+            if ! gh label list --limit 200 --json name --jq '.[].name' | grep -qxF "$1"; then
+              gh label create "$1" --color "$2" --description "$3" || return 1
+            fi
+            acik=$(gh issue list --label "$1" --state open --limit 1 --json number --jq '.[0].number // empty') || return 1
+            if [ -n "$acik" ]; then
+              gh issue comment "$acik" --body-file "$5" || return 1
+            else
+              gh issue create --title "$4" --label "$1" --body-file "$5" || return 1
+            fi
+          }
+          cikis=0
+          if [ "$MEVZUAT" = degisti ]; then
+            gonder mevzuat-degisikligi B60205 'Sitenin atıf yaptığı bir kanun maddesi değişti' 'Mevzuat bekçisi: atıf yapılan maddede değişiklik var' bekci-raporu-mevzuat.md || cikis=1
           fi
-          if ! gh label list --limit 200 --json name --jq '.[].name' | grep -qxF "$etiket"; then
-            gh label create "$etiket" --color "$renk" --description "$aciklama"
+          if [ "$ADLIYE" = degisti ]; then
+            gonder adliye-degisikligi D93F0B 'Bir ilçenin adliyesi veya adliye sitesi resmî kaynakta değişti' 'Adliye bekçisi: resmî kaynakta değişiklik var' bekci-raporu-adliye.md || cikis=1
           fi
-          acik=$(gh issue list --label "$etiket" --state open --limit 1 --json number --jq '.[0].number // empty')
-          if [ -n "$acik" ]; then
-            gh issue comment "$acik" --body-file bekci-raporu.md
-          else
-            gh issue create --title "$baslik" --label "$etiket" --body-file bekci-raporu.md
+          if [ "$TAPU" = degisti ]; then
+            gonder tapu-degisikligi D93F0B 'Bir tapu müdürlüğü veya iletişim bilgisi resmî kaynakta değişti' 'Tapu bekçisi: resmî kaynakta değişiklik var' bekci-raporu-tapu.md || cikis=1
           fi
+          # Hata veren denetimler tek issue'da toplanır. Sonucu hiç yazılmamış denetim (adım yarıda kaldıysa) da hatadır
+          : > bekci-hatasi.md
+          for d in "mevzuat:$MEVZUAT" "adliye:$ADLIYE" "tapu:$TAPU"; do
+            case "${d#*:}" in
+              ayni | degisti) ;;
+              *)
+                cat "bekci-raporu-${d%%:*}.md" >> bekci-hatasi.md 2>/dev/null || echo "Denetim yapılamadı: ${d%%:*}" >> bekci-hatasi.md
+                echo >> bekci-hatasi.md
+                ;;
+            esac
+          done
+          if [ -s bekci-hatasi.md ]; then
+            gonder bekci-hatasi FBCA04 'Bekçi karşılaştırma yapamadı' 'Bekçi: karşılaştırma yapılamadı' bekci-hatasi.md || cikis=1
+          fi
+          exit "$cikis"

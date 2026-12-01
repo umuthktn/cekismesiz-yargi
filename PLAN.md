@@ -177,6 +177,23 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Bilinen sınır: "m. 382 ve devamı" yalnızca 382 sayılır (HMK 383–388 genel kaynak listesinde ayrıca denetleniyor; TMK 426, 432 ve 438'in devamı denetlenmiyor). Maddenin kenar başlığı karşılaştırılmaz
   - Bilinen durum: mevzuat.gov.tr'nin IPv6 adresi yok; bazı DNS'lerde Node'un `fetch`'i zaman aşımına uğruyor. İndirme bu yüzden IPv4 ile
 
+### ✅ Otomatik testler (CI) ve bekçinin genişletilmesi (2 Aralık 2026)
+- [x] CI: `.github/workflows/testler.yml` (npm ci, testler, build, ağsız üreticiler + `git diff --exit-code`); Node sürümü `.nvmrc`
+- [x] HSK indiricisi (`scripts/lib/adliye-kaynak.mjs`): HSK sayfasından güncel PDF'i bulur, indirir, çevirir. 21.10.2026 tarihli
+  PDF'ten kayıtlı `hsk-adli-yargi-rehberi.txt` **birebir** üretildi (1004 satır). Adalet Bakanlığı site listesi de otomatik indiriliyor
+- [x] Bekçi üç bağımsız denetim: mevzuat, adliye, tapu (`scripts/bekci.mjs`; `npm run bekci`, `bekci:mevzuat`, `bekci:adliye`, `bekci:tapu`).
+  Ham metni değil sitede kullanılan sonucu karşılaştırır; her denetim kendi etiketiyle issue açar
+- [x] Veri güncelliği artık elle takip edilmez: adliye ve tapu verisini ayda bir bekçi denetler. Değişiklik çıkınca veri elle ve
+  bilinçli güncellenir (adımlar: CLAUDE.md → "Bekçi issue açarsa yapılacaklar"). İl-ilçe listesi için otomatik denetim yok;
+  yeni veya kalkan ilçe HSK rehberinden fark edilir
+- [ ] **İlk gerçek çalıştırmanın bulguları (2 Aralık 2026; veriye dokunulmadı, Umut'un kararı bekleniyor):**
+  - Adliye eşlemesi: 973 ilçede değişiklik yok
+  - Adliye sitesi: Bakanlık listesinde İstanbul Anadolu Adliyesi'nin sitesi var (`istanbulanadolu.adalet.gov.tr`), bizde yok. Yeni
+    değil, bizim eksiğimiz: listede "ADLİYESİ" yerine "ADALET SARAYI" yazdığı için 21 Kasım'daki aktarımda atlanmış (arşivdeki
+    Mart 2026 ve 17 Kasım 2026 kopyalarında da var). 14 ilçede "Resmî site" bağlantısı eksik
+  - TKGM, 25 Kasım'dan sonra üç iletişim bilgisini değiştirmiş: Adıyaman Merkez telefonu, Polatlı adresi, Mudurnu telefonu
+  - Güncellenirse: `tests/adliye.test.js` içindeki "İstanbul Anadolu'nun sitesi yok" beklentisi de değişecek
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
@@ -241,7 +258,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
 - [ ] **İstatistik, yayın günü:** `src/data/site.js` → `istatistik.alanAdlari` listesine sitenin gerçek adresi eklenecek (tam alan adı; www'li hâli ayrıca). Güvenlik başlıklarında (CSP) `connect-src`'ye `https://cekismesiz-yargi.goatcounter.com` izni verilecek
-- [ ] **Mevzuat bekçisi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Mevzuat bekçisi" → Run workflow ile elle çalıştırılacak. GitHub sunucuları mevzuat.gov.tr'ye erişemezse yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
+- [ ] **CI, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Testler" yeşil olmalı (Linux'ta henüz denenmedi; README'deki rozet o zaman görünür)
+- [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır; e-postayla uyarır, Actions sayfasından tek tıkla açılır
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü
 - [ ] LinkedIn paylaşımı

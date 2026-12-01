@@ -8,5 +8,5 @@ __pycache__/
 # Geçici test arşivleri
 .test-*.tar
 
-# Mevzuat bekçisinin raporu (npm run bekci)
-bekci-raporu.md
+# Bekçinin raporu (npm run bekci)
+bekci-raporu*.md

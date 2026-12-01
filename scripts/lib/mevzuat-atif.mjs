@@ -1,5 +1,5 @@
 // islemler.json'daki kanun maddesi atıflarını bulur ve madde numaralarına çözer. Kaynak testi
-// (tests/mevzuat-kaynak.test.js) ve mevzuat bekçisi (scripts/mevzuat-bekci.mjs) aynı kodu kullanır.
+// (tests/mevzuat-kaynak.test.js) ve mevzuat bekçisi (scripts/lib/mevzuat-bekci.mjs) aynı kodu kullanır.
 //
 // İki tür atıf vardır:
 //   - yapısal: { kanun: "TMK", madde: "m. 605–610" } (kaynaklar, sikHatalar → dayanak)

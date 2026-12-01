@@ -26,14 +26,15 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (881 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (957 test, hepsi geçmeli)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
-npm run veri:adliye  # ilçe → bağlı adliye verisini HSK kaynağından üretir
+npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
 npm run veri:tapu    # ilçe → tapu müdürlüğü verisini TKGM ham kaynağından üretir (--indir ile günceller)
 npm run veri:ikon    # kullanılan Font Awesome ikonlarının alt kümesini üretir (yeni ikon ekleyince çalıştır)
 npm run veri:mevzuat # TMK, TTK, HMK, NK, NHK, 4787, Tapu Sicili Tüzüğü metnini mevzuat.gov.tr'den indirir
-npm run bekci        # atıf yapılan maddeleri güncel metinle karşılaştırır → bekci-raporu.md (çıkış 0 aynı, 1 değişti, 2 hata)
+npm run bekci        # resmî kaynaklar değişti mi? mevzuat + adliye (HSK) + tapu (TKGM) → bekci-raporu.md (çıkış 0 aynı, 1 değişti, 2 hata)
+                     # tek denetim: npm run bekci:mevzuat | bekci:adliye | bekci:tapu
 ```
 Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
@@ -69,8 +70,10 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   Yeni işlemlerin dayandığı maddeler aynen: `scripts/kaynak/yeni-islemler-alintilar.md`.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
-  kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi, 21.10.2026) ve
-  `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`. Dilekçe sayfası `?adliye=`
+  kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi; tarihi ve PDF adresi yanındaki
+  `.kaynak.json`'da, şu an 21.10.2026) ve `scripts/kaynak/adalet-acm-siteleri.txt`, üretici `scripts/adliye-uret.mjs`,
+  indirip PDF'ten çeviren `scripts/lib/adliye-kaynak.mjs` (`--indir`; denemek için `--indir --yazmadan`).
+  PDF'te beklenmeyen bir şey görülürse çevirici tahmin yürütmez, hata verir. Dilekçe sayfası `?adliye=`
   değerini bu listede doğrular (`adliyeAdiDogrula`); listede yoksa alana yazmaz.
 - `src/data/tapu-mudurlukleri.json`: il → TKGM bölge müdürlüğü ve ilçe → tapu müdürlüğünün TKGM'deki adı
   (tamamı büyük harfse yalnızca harf büyüklüğü düzeltilir, `resmiAd`) ve adres/telefon/e-postası.
@@ -134,18 +137,38 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
 
 ## Bekçi issue açarsa yapılacaklar
-Mevzuat bekçisi (`scripts/mevzuat-bekci.mjs`, ayda bir `.github/workflows/mevzuat-bekcisi.yml`) atıf yapılan bir madde
-değişince "mevzuat-degisikligi" etiketli issue açar. Bekçi taban metni ve içeriği hiçbir zaman değiştirmez.
+Bekçi (`scripts/bekci.mjs`, çekirdeği `scripts/lib/*-bekci.mjs`, ayda bir `.github/workflows/mevzuat-bekcisi.yml`) üç
+bağımsız denetim yapar ve her biri kendi etiketiyle issue açar. Taban metni, kaynak dosyalarını, veriyi ve içeriği hiçbir
+zaman kendisi değiştirmez. Her durumda sıra aynı: raporu oku → kaynağı güncelle → yeniden üret → test → commit.
+
+**"mevzuat-degisikligi"** (atıf yapılan bir kanun maddesi değişti)
 1. Raporu oku: hangi madde, hangi kelimeler, sitede hangi işlem ve bölümler (Prosedür / Dikkat / Dilekçe).
 2. Etkilenen içeriği yeni resmî metne göre güncelle. Doğruluk kuralları geçerli: tek kaynak resmî metin; emin
    olunamayan nokta siteye yazılmaz, PLAN.md'deki avukat listesine eklenir ve Umut'a söylenir. "Yürürlükten kalkmış"
    maddede atıf kaldırılır veya yerine gelen maddeye çevrilir.
 3. `npm run veri:mevzuat` ile taban metni güncelle (diff'te rapordaki değişiklik görünmeli).
-4. `npm run bekci` (çıkış 0), `npm test`, `npm run build`.
+4. `npm run bekci:mevzuat` (çıkış 0), `npm test`, `npm run build`.
 5. Commit: içerik ve taban metin birlikte.
 
-"bekci-hatasi" etiketli issue değişiklik demek değildir: indirme veya biçim sorunudur. Önce `npm run bekci` yerelde
-çalıştırılır; yerelde de hata veriyorsa mevzuat.gov.tr'nin sayfa biçimi değişmiş olabilir.
+**"adliye-degisikligi"** (HSK rehberi veya Bakanlığın adliye sitesi listesi değişti)
+1. Raporu oku. "Önemli": ilçenin adliyesi, rehberden kalkan veya rehbere giren yer. "Bilgi": adliyenin site bağlantısı.
+2. `node scripts/adliye-uret.mjs --indir --yazmadan` ile farkı gör; önemli değişikliği HSK'nın PDF'inde gözle doğrula.
+3. `node scripts/adliye-uret.mjs --indir` ile kaynak dosyaları güncelle (git diff'te yalnızca rapordaki değişiklik görünmeli).
+4. `npm run veri:adliye`. "Eşleşmeyen ilçeler" derse: ilçenin adı değişmişse üreticideki eşleme tablosuna ekle; yeni ilçe
+   kurulmuşsa il-ilçe listesi de değişmeli, Umut'a sor.
+5. `npm run bekci:adliye` (çıkış 0), `npm test` (elle yazılmış örnekler değiştiyse testleri resmî veriye göre düzelt), `npm run build`.
+6. Commit: kaynak ve `adliyeler.json` birlikte. README ve bu dosyadaki rehber tarihini güncelle.
+
+**"tapu-degisikligi"** (TKGM listesi değişti)
+1. Raporu oku. "Önemli": ilçenin müdürlüğü veya ilin bölge müdürlüğü. "Bilgi": adres, telefon, e-posta, gizlenen ve gizlemesi kalkan alanlar.
+2. `node scripts/tapu-uret.mjs --indir` ile ham listeyi güncelle, sonra `npm run veri:tapu`. Eşleşmeyen ilçe veya artan müdürlük
+   çıkarsa üretim durur: eşleme tablosuna yalnızca resmî listede açıkça karşılığı görülen kaydı ekle.
+3. Gizlenen alanı elle açma, açılanı elle gizleme; kurallar `supheliAlanlar`'da. Kural yanlış sonuç veriyorsa Umut'a sor.
+4. `npm run bekci:tapu` (çıkış 0), `npm test` (örnekler değiştiyse düzelt), `npm run build`.
+5. Commit: ham liste ve `tapu-mudurlukleri.json` birlikte.
+
+**"bekci-hatasi"** değişiklik demek değildir: indirme veya biçim sorunudur. Önce ilgili denetim yerelde çalıştırılır
+(`npm run bekci:…`); yerelde de hata veriyorsa kaynak sitenin sayfa (veya HSK'nın PDF) biçimi değişmiş olabilir.
 
 ## Bekleyen işler (öncelik sırası Umut'ta)
 1. Avukat kontrolü (PLAN.md → "Avukat kontrolü listesi"): dilekçe metinleri, alan açıklamaları, "Dikkat

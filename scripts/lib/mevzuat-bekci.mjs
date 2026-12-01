@@ -1,18 +1,17 @@
 // Mevzuat bekçisinin çekirdeği: sitenin atıf yaptığı kanun maddelerinin güncel hâlini kayıtlı (taban) metinle
-// karşılaştırır ve rapor üretir. Hiçbir dosyaya yazmaz; raporu dosyaya yazan scripts/mevzuat-bekci.mjs'tir.
+// karşılaştırır ve rapor üretir. Hiçbir dosyaya yazmaz; raporu dosyaya yazan scripts/bekci.mjs'tir.
 // İndirme fonksiyonu ve kayıtlı metin klasörü dışarıdan verilebilir (testler ağ kullanmaz).
+import { CIKIS, RAPOR_SINIRI, basKisim, hataSonucu, md } from './bekci-rapor.mjs';
 import { atiflariTopla } from './mevzuat-atif.mjs';
 import { EN_AZ_MADDE, indir as gercekIndir } from './mevzuat-indir.mjs';
 import { KANUNLAR, MEVZUAT_KLASORU, indirmeTarihi, kayitliMetin, maddeleriAyir, resmiAdres } from './mevzuat-metin.mjs';
 
-export const CIKIS = { ayni: 0, degisti: 1, hata: 2 };
+export const BASLIK = 'Mevzuat bekçisi raporu';
+export const KOMUT = 'npm run bekci:mevzuat';
 
 // Güncel metindeki madde sayısı kayıtlı metnin bu oranının altına düşerse sayfa eksik inmiş sayılır. Yürürlükten
 // kalkan maddeler metinde "(Mülga: …)" notuyla kalır; yani madde sayısı normalde azalmaz.
 const EN_AZ_ORAN = 0.9;
-
-// GitHub issue gövdesi en çok 65.536 karakter alır; rapor bunun altında kalır
-export const RAPOR_SINIRI = 60_000;
 
 const GORUNMEZ = /[\u00ad\u200b-\u200d\u2060\ufeff]/g;
 
@@ -73,8 +72,6 @@ export function kelimeFarki(eskiMetin, yeniMetin) {
 
 // ---- Rapor (Markdown)
 
-const md = (s) => s.replace(/[\\`*_~[\]<>|#]/g, '\\$&').replace(/@/g, '@\u2060');
-
 /** Kelime listesini alıntı bloğuna çevirir; ardışık farklı kelimeler tek işaretin içine girer. */
 function alinti(liste, isaret) {
   const satirlar = [];
@@ -86,9 +83,6 @@ function alinti(liste, isaret) {
   }
   return satirlar.map((s) => `> ${s.map((g) => (g.fark ? isaret + md(g.metin) + isaret : md(g.metin))).join(' ')}`).join('\n>\n');
 }
-
-const tarihYaz = (d) => new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'Europe/Istanbul' }).format(d);
-const basKisim = (sonuc, simdi) => [`<!-- bekci-sonuc: ${sonuc} -->`, '# Mevzuat bekçisi raporu', '', `**Tarih:** ${tarihYaz(simdi)}`, ''];
 
 const DURUM_ADI = { degisti: 'değişti', kalkmis: 'yürürlükten kalkmış' };
 
@@ -110,7 +104,7 @@ function degisiklikBolumu(s, veri) {
   if (s.yeni === null) govde.push('> (Madde güncel metinde yok.)');
   else if (ayniMetin(s.eski, s.yeni)) govde.push('> (Aynı. Madde, kayıtlı metinde de yürürlükten kalkmış görünüyor; site hâlâ atıf yapıyor.)');
   else govde.push(alinti(yeni, '**'));
-  return { tam: [...ust, ...govde, ''].join('\n'), kisa: [...ust, '_Rapor sınırına sığmadığı için metinler yazılmadı; resmî metinden karşılaştırın veya `npm run bekci` çalıştırın._', ''].join('\n') };
+  return { tam: [...ust, ...govde, ''].join('\n'), kisa: [...ust, `_Rapor sınırına sığmadığı için metinler yazılmadı; resmî metinden karşılaştırın veya \`${KOMUT}\` çalıştırın._`, ''].join('\n') };
 }
 
 function raporYaz({ sonuclar, tarihler, veri, simdi, sinir }) {
@@ -120,7 +114,7 @@ function raporYaz({ sonuclar, tarihler, veri, simdi, sinir }) {
   const ozet = degisen.length
     ? `**Özet:** Atıf yapılan ${sonuclar.length} maddeden ${degisen.length} tanesi kayıtlı metinden farklı (değişti: ${sayi('degisti')}, yürürlükten kalkmış: ${sayi('kalkmis')}, aynı: ${sayi('ayni')}).`
     : `**Özet:** Değişiklik yok. Atıf yapılan ${sonuclar.length} maddenin hepsi kayıtlı metinle aynı.`;
-  const satirlar = [...basKisim(degisen.length ? 'degisti' : 'ayni', simdi), ozet, '', `Kayıtlı (taban) metnin indirme tarihi: ${taban}. Denetlenen kanunlar: ${Object.keys(tarihler).join(', ')}.`, ''];
+  const satirlar = [...basKisim(degisen.length ? 'degisti' : 'ayni', simdi, BASLIK), ozet, '', `Kayıtlı (taban) metnin indirme tarihi: ${taban}. Denetlenen kanunlar: ${Object.keys(tarihler).join(', ')}.`, ''];
   if (degisen.length) {
     satirlar.push(...degisen.map((s) => `- ${s.kanun} m. ${s.no}: ${DURUM_ADI[s.durum]} (${[...new Set(s.atiflar.map((a) => a.islem))].map(md).join(', ')})`), '');
     satirlar.push('Yapılacaklar: CLAUDE.md → "Bekçi issue açarsa yapılacaklar". Eski metinde ~~üstü çizili~~ kelimeler kalkmış, yeni metinde **kalın** kelimeler eklenmiştir.', '');
@@ -134,29 +128,14 @@ function raporYaz({ sonuclar, tarihler, veri, simdi, sinir }) {
   return rapor.length <= sinir ? rapor : `${rapor.slice(0, sinir - 80)}\n\n_(Rapor sınırı aşıldığı için kesildi.)_\n`;
 }
 
-/** Hata raporu: karşılaştırma yapılamadı; içerikte bir değişiklik olduğu anlamına gelmez. */
-export function hataRaporu(hatalar, simdi = new Date()) {
-  return [
-    ...basKisim('hata', simdi),
-    '**Özet:** Karşılaştırma yapılamadı. Bu, bir maddenin değiştiği anlamına gelmez.',
-    '',
-    'Hatalar:',
-    '',
-    ...hatalar.map((h) => `- ${md(h)}`),
-    '',
-    'Geçici bir bağlantı sorunuysa iş yeniden çalıştırılabilir. Sürüyorsa bekçi yerelde çalıştırılır (`npm run bekci`).',
-    '',
-  ].join('\n');
-}
-
 // ---- Denetim
 
 /**
- * Bütün denetim. Dönen: { sonuc: 'ayni'|'degisti'|'hata', cikis, rapor, sonuclar, hatalar }.
+ * Bütün denetim. Dönen: { sonuc: 'ayni'|'degisti'|'hata', cikis, rapor, ozet, satirlar, sonuclar, hatalar }.
  * Biri bile inmezse, sayfa biçimi bozuksa veya taban metin eksikse sonuç "hata"dır; kısmi değişiklik raporlanmaz.
  */
 export async function bekciCalistir({ veri, kok, kaynak = MEVZUAT_KLASORU, indir = gercekIndir, simdi = new Date(), sinir = RAPOR_SINIRI }) {
-  const hataliBitir = (hatalar) => ({ sonuc: 'hata', cikis: CIKIS.hata, rapor: hataRaporu(hatalar, simdi), sonuclar: [], hatalar });
+  const hataliBitir = (hatalar) => ({ ...hataSonucu(hatalar, simdi, BASLIK, KOMUT), sonuclar: [] });
   const hatalar = [];
   let atiflar;
   try {
@@ -204,5 +183,14 @@ export async function bekciCalistir({ veri, kok, kaynak = MEVZUAT_KLASORU, indir
   });
   const sonuc = sonuclar.some((s) => s.durum !== 'ayni') ? 'degisti' : 'ayni';
   const tarihler = Object.fromEntries(kanunlar.map((k) => [k, indirmeTarihi(kok, k, kaynak)]));
-  return { sonuc, cikis: CIKIS[sonuc], rapor: raporYaz({ sonuclar, tarihler, veri, simdi, sinir }), sonuclar, hatalar };
+  const degisen = sonuclar.filter((s) => s.durum !== 'ayni');
+  return {
+    sonuc,
+    cikis: CIKIS[sonuc],
+    rapor: raporYaz({ sonuclar, tarihler, veri, simdi, sinir }),
+    ozet: `${sonuclar.length} madde denetlendi, ${degisen.length ? `${degisen.length} maddede değişiklik var` : 'değişiklik yok'}`,
+    satirlar: degisen.map((s) => `${s.kanun} m. ${s.no}: ${DURUM_ADI[s.durum]}`),
+    sonuclar,
+    hatalar,
+  };
 }

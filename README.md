@@ -38,7 +38,7 @@ her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
 - **İçerikte hata bildir:** Her bölümde, sayfa ve bölüm bilgisi hazır doldurulmuş bir e-posta taslağı veya GitHub issue'su açan bağlantı. JavaScript kapalıyken de e-posta bağlantısı olarak çalışır.
 - **Gizlilik:** Dilekçe bilgileri (T.C. kimlik no dahil) yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez, kaydedilmez.
 - **Güvenlik:** Kullanıcı girdisi önizlemeye eklenmeden önce HTML kaçışından geçirilir.
-- **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`scripts/adliye-uret.mjs`, `npm run veri:adliye`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar; adres çubuğundan gelen ad HSK listesinde yoksa alana yazılmaz.
+- **81 il, 973 ilçe → bağlı adliye:** Her ilçenin hangi adliyenin yargı çevresinde olduğu, HSK'nın resmî *Adli Yargı Rehberi*'nden (21.10.2026) üretilir (`npm run veri:adliye`, indirmek için `node scripts/adliye-uret.mjs --indir`). Örneğin Kadıköy → İstanbul Anadolu Adliyesi. Harita bağlantısı bu resmî adliye adına, "Resmî site" bağlantısı Adalet Bakanlığı'nın adliye sitesine gider. Dilekçedeki adliye alanı seçilen ilçeye göre dolar; adres çubuğundan gelen ad HSK listesinde yoksa alana yazılmaz.
 - **973 ilçe → tapu müdürlüğü:** Tapu işleminde ilçenin tapu müdürlüğü, adresi, telefonu, e-postası ve TKGM'nin o ili kapsayan resmî "Bağlı Müdürlükler" listesi gösterilir. TKGM listesinde kendi içinde çelişen alanlar (ör. 40 müdürlükte ortak telefon, hatalı e-posta) gösterilmez; yerine resmî listeye yönlendiren bir not çıkar. Dilekçedeki "Davalı Tapu Müdürlüğü" alanı, seçilen ilçeye göre müdürlüğün TKGM'deki adıyla dolar; adres çubuğundan gelen ad listede yoksa alana yazılmaz. Veri TKGM'nin 23 bölge müdürlüğü sayfasından alınır (`npm run veri:tapu`, indirmek için `node scripts/tapu-uret.mjs --indir`); 973 ilçenin her birinin listede tam bir karşılığı olduğu testle denetlenir. Noter için Türkiye Noterler Birliği'nin resmî *Noter Bul* sayfasına bağlanılır.
 - **Build sırasında HTML üretimi:** Menü, footer ve veriden üretilen içerik küçük bir Vite eklentisiyle HTML'e gömülür. Sayfa titremeden açılır, JavaScript kapalıyken de içerik okunur.
 - **Form doğrulama:** T.C. kimlik no algoritma kontrolü, zorunlu alanlar, ileri tarih ve işleme özel yaş kuralları.
@@ -53,19 +53,21 @@ her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
 - **Gizliliğe saygılı istatistik (kapalı):** GoatCounter ile çerezsiz sayım; GoatCounter'ın betiği yüklenmez, isteği sitenin kendi kodu gönderir. Yalnızca `src/data/site.js`'teki alan adlarında sayılır (tünel, önizleme ve yerel adresler sayılmaz). Yalnızca sayfa yolu ve işlem kimlikli olaylar (ör. "pdf-indir:veraset") gider. Form değerleri, il/ilçe ve adres çubuğundaki adliye/tapu adı gitmez. "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz. Alan adı listesi şu an boş; hiçbir istek gitmez.
 - **Erişilebilirlik:** Anlamsal HTML, odak hapsi, görünür odak çerçevesi, WCAG AA kontrastı, hareket azaltma tercihine uyum.
 
-## Mevzuat bekçisi
+## Bekçi
 
-Sitenin atıf yaptığı bir kanun maddesi değişirse bunu fark eden küçük bir denetim (`npm run bekci`):
+Sitenin dayandığı resmî kaynaklar değişirse bunu fark eden üç bağımsız denetim (`npm run bekci`; tek tek: `npm run bekci:mevzuat`, `bekci:adliye`, `bekci:tapu`). Biri hata verirse diğerleri yine yapılır.
 
-- İçerikteki bütün madde atıflarını toplar (prosedürler, "Dikkat" maddeleri, dilekçelerin hukuki nedenleri), güncel metni mevzuat.gov.tr'den indirir ve kayıtlı metinle karşılaştırır. Dipnot numarası ve boşluk farkı sayılmaz; "(Değişik: …)" ve "(Mülga: …)" notları sayılır.
-- Rapor (`bekci-raporu.md`): değişen madde, resmî bağlantı, sitede geçtiği işlem ve bölümler, eski ve yeni metin (değişen kelimeler işaretli).
-- Bir kanun bile inmezse veya metin eksik görünürse sonuç "değişti" değil "hata"dır. Çıkış kodu: 0 aynı, 1 değişti, 2 hata.
-- GitHub Actions ayda bir çalıştırır ([mevzuat-bekcisi.yml](.github/workflows/mevzuat-bekcisi.yml)) ve değişiklikte issue açar. İçeriği ve kayıtlı metni hiçbir zaman kendisi değiştirmez.
+- **Mevzuat:** İçerikteki bütün madde atıflarını toplar (prosedürler, "Dikkat" maddeleri, dilekçelerin hukuki nedenleri), güncel metni mevzuat.gov.tr'den indirir ve kayıtlı metinle karşılaştırır. Dipnot numarası ve boşluk farkı sayılmaz; "(Değişik: …)" ve "(Mülga: …)" notları sayılır.
+  Rapor: değişen madde, resmî bağlantı, sitede geçtiği işlem ve bölümler, eski ve yeni metin (değişen kelimeler işaretli).
+- **Adliye:** HSK'nın sayfasından güncel Adli Yargı Rehberi PDF'ini bulur, indirir, satır satır denetleyerek çevirir ve ilçe → adliye eşlemesini sitedekiyle karşılaştırır. Adliye sitelerinin bağlantıları Adalet Bakanlığı'nın listesiyle karşılaştırılır.
+- **Tapu:** TKGM'nin güncel listesini indirir; ilçe → tapu müdürlüğü eşlemesini ve adres, telefon, e-posta bilgilerini karşılaştırır. Şüpheli alan gizleme kuralları güncel listeye de uygulanır.
+- Rapor (`bekci-raporu.md`) sade Türkçedir: "Saimbeyli (Adana): Feke → Kozan". Bir kaynak bile inmezse veya eksik görünürse o denetimin sonucu "değişti" değil "hata"dır. Çıkış kodu: 0 aynı, 1 değişti, 2 hata.
+- GitHub Actions ayda bir çalıştırır ([mevzuat-bekcisi.yml](.github/workflows/mevzuat-bekcisi.yml)); her denetim kendi etiketiyle issue açar. Bekçi hiçbir kaynağı, veriyi veya içeriği kendisi değiştirmez.
 
 ## Kalite
 
 - **Otomatik testler (CI):** main'e her push'ta ve pull request'te GitHub Actions testleri, build'i ve veri tutarlılığını denetler ([testler.yml](.github/workflows/testler.yml)). Veri tutarlılığı: repodaki üretilmiş dosyalar (il-ilçe, adliye, tapu, ikon, yazı tipi, kanun alıntıları) kaynaklarından yeniden üretilir ve birebir aynı çıkmalıdır. Node sürümü `.nvmrc` dosyasındadır.
-- **881 birim testi** (Vitest): mevzuat bekçisi, doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **957 birim testi** (Vitest): bekçi (mevzuat, adliye, tapu), doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler
@@ -100,7 +102,7 @@ npm run bekci     # atıf yapılan kanun maddeleri değişmiş mi?
 ├── hakkimizda.html         # Hakkımızda
 ├── dilekce.html            # dilekçe hazırlayıcı (?tur=<işlem>)
 ├── public/images/          # statik görseller
-├── scripts/                # veri üreticileri (npm run veri:*) ve mevzuat bekçisi (npm run bekci)
+├── scripts/                # veri üreticileri (npm run veri:*) ve bekçi (npm run bekci)
 ├── tests/                  # Vitest birim testleri
 └── src/
     ├── components/layout.js  # ortak menü ve footer
