@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1039 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1050 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -113,7 +113,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   (tapu işleminde) `?tapu=` taşır; dilekçe sayfasında ilçeye göre bulan yardımcılar var.
 - **Doğrulama:** `src/lib/dogrulama.js` (T.C. no algoritması, yaş kuralları, süre uyarıları,
   alanlar arası çelişki/koşullu zorunluluk).
-- Diğer: `src/lib/adliye.js`, `bloklar.js`, `hata-bildir.js` (e-posta + GitHub issue), `odak.js`
+- Diğer: `src/lib/adliye.js`, `bloklar.js`, `hata-bildir.js` (e-posta + GitHub issue formu `.github/ISSUE_TEMPLATE/icerik-hatasi.yml`;
+  bağlantı sayfa/bölüm/adres alanlarını doldurur, parametre adları formdaki `id`'lerle aynı; adresten yalnızca yol, ?tur/?islem ve #bölüm), `odak.js`
   (pencerelerde odak hapsi), `metin.js` (HTML kaçışı, Türkçe büyük harf).
 
 ## Kurallar (bozma)

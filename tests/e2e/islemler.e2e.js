@@ -117,6 +117,23 @@ test.describe('hata bildir', () => {
     await expect(page.locator('#islem-modal')).toBeHidden();
   });
 
+  test('dilekçe sayfasından: adres çubuğundaki adliye ve tapu adı bağlantılara girmez; GitHub bağlantısı formu açar', { tag: '@temel' }, async ({ page }) => {
+    await page.goto(`dilekce.html?tur=tapu&adliye=Of&tapu=${encodeURIComponent('Nilüfer Tapu Müdürlüğü')}`);
+    await expect(page.locator('#tapuMudurlugu')).toHaveValue('Nilüfer Tapu Müdürlüğü');
+    await page.locator('#adSoyad').fill('Zeynep Gizlitestoğlu');
+    await page.locator('#dilekce-hata [data-hata-bildir]').click();
+    const hata = page.locator('dialog#hata-bildir');
+    await expect(hata).toBeVisible();
+    const github = new URL(await hata.locator('[data-github]').getAttribute('href'));
+    expect(github.searchParams.get('template')).toBe('icerik-hatasi.yml');
+    expect(github.searchParams.get('sayfa')).toBe('Dilekçe');
+    expect(github.searchParams.get('adres')).toBe(new URL('dilekce.html?tur=tapu', page.url()).href);
+    const eposta = await hata.locator('[data-eposta]').getAttribute('href');
+    for (const b of [decodeURIComponent(github.href), decodeURIComponent(eposta)]) {
+      for (const x of ['adliye', 'Nilüfer', 'Gizlitestoğlu']) expect(b).not.toContain(x);
+    }
+  });
+
   test('Nasıl Yapılır? bölümünden: bölüm adı ve bölüm adresi', async ({ page }) => {
     const islem = islemBul('gaiplik');
     await page.goto('prosedurler.html');

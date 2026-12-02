@@ -1,0 +1,55 @@
+# İçerik hatası bildirimi (GitHub issue formu). Sitedeki "İçerikte hata bildir → GitHub'da bildir" bağlantısı bu şablonu
+# açar ve sayfa, bölüm, adres alanlarını önceden doldurur (src/lib/hata-bildir.js). Alan kimlikleri (id) oradaki sorgu
+# parametreleriyle birebir aynı olmalı (tests/hata-bildir.test.js denetler).
+name: İçerik hatası
+description: Sitede yanlış veya eskimiş bir bilgi gördüyseniz bildirin.
+title: '[Hata bildirimi] '
+labels: [icerik-hatasi]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bu bildirim herkese açıktır; ad, T.C. kimlik no, adres gibi kişisel bilgi yazmayın.**
+
+        Bildirmek istediğiniz şey sizin kendi başvurunuzla ilgiliyse buraya yazmayın. Bu site kişiye özel hukuki görüş vermez.
+  - type: input
+    id: sayfa
+    attributes:
+      label: Sayfa
+      description: Hatanın bulunduğu sayfa (ör. Nasıl Yapılır?, Başvuru ve Dilekçe, Dilekçe)
+    validations:
+      required: true
+  - type: input
+    id: bolum
+    attributes:
+      label: Bölüm
+      description: Sayfadaki bölüm veya işlem (ör. Veraset İlamı)
+    validations:
+      required: false
+  - type: input
+    id: adres
+    attributes:
+      label: Sayfanın adresi
+      description: Sitedeki bağlantıdan geldiyseniz kendiliğinden dolar.
+    validations:
+      required: false
+  - type: textarea
+    id: yanlis
+    attributes:
+      label: Ne yanlış?
+      description: Hatalı bulduğunuz ifadeyi yazın veya aynen kopyalayın.
+    validations:
+      required: true
+  - type: textarea
+    id: dogrusu
+    attributes:
+      label: Doğrusu ne olmalı?
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Kaynak (isteğe bağlı)
+      description: Kanun maddesi veya resmî sitedeki bağlantı (ör. TMK m. 605, mevzuat.gov.tr bağlantısı)
+    validations:
+      required: false

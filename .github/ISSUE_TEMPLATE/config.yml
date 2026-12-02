@@ -1,0 +1,6 @@
+# Boş issue kapalı: içerik hataları icerik-hatasi.yml formuyla bildirilir. GitHub hesabı olmayanlar için e-posta.
+blank_issues_enabled: false
+contact_links:
+  - name: E-posta ile bildir
+    url: mailto:umuthaktantopur@gmail.com
+    about: GitHub hesabınız yoksa veya bildiriminizin herkese açık olmasını istemiyorsanız e-posta ile yazın.

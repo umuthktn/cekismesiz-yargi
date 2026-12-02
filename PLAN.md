@@ -205,6 +205,9 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Otomasyonun sınırları: JavaScript kapatılınca tarayıcı `<noscript>` içeriğini yine de çizmiyor (gerçek kullanıcı ayarından farklı);
     uyarılar sayfadaki varlıklarıyla denetleniyor. Yazdırma penceresi denetlenemiyor; "Yazdır"ın PDF'i yeni sekmede açtığı deneniyor
     (ekransız Chromium'da sekme PDF'i dosya olarak alıyor, test onu okuyor)
+- [x] **Issue şablonu** (`.github/ISSUE_TEMPLATE/icerik-hatasi.yml`, issue formu): sayfa, bölüm, adres, ne yanlış, doğrusu ne, kaynak;
+  en üstte "herkese açıktır, kişisel bilgi yazmayın" uyarısı; boş issue kapalı, e-posta iletişim bağlantısı. Sitedeki GitHub bağlantısı
+  bu formu açıp sayfa/bölüm/adres alanlarını doldurur; adresteki adliye, tapu ve diğer parametreler atılır
 - [x] **Dependabot** (`.github/dependabot.yml`): npm ve GitHub Actions ayda bir; minor/patch tek PR'da; en çok 3 (Actions 2) açık PR;
   yeni sürüm 14 gün beklenir (cooldown). Dependabot PR'larında testler.yml (tarayıcı testleri dahil) çalışır
 - [x] **Son otomatik denetim tarihi:** `src/data/denetim.json` (mevzuat, adliye, tapu). İlk değer 2 Aralık 2026 (yerelde `npm run bekci`:
@@ -280,6 +283,9 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   (sürüm güncellemeleri `.github/dependabot.yml` ile kendiliğinden gelir: npm ve Actions ayda bir, küçükler tek PR'da, yeni sürüm
   14 gün beklenir). Bir paket güncellemesi yazı tipi veya ikon çıktısını değiştirirse CI'daki veri tutarlılığı adımı düşer;
   o PR'da `npm run veri:font` / `npm run veri:ikon` çalıştırılıp çıktı commit edilir
+- [ ] **Issue şablonu, repo açılınca:** Issues → Labels'ta `icerik-hatasi` etiketi oluşturulacak (etiket yoksa GitHub formdan
+  gelen issue'ya eklemez). "New issue" sayfasında "İçerik hatası" formu ve "E-posta ile bildir" bağlantısı görünmeli
+  (`mailto:` bağlantısının iletişim bağlantılarında çalıştığı GitHub belgelerinde açıkça yazmıyor; görünmezse sitenin Hakkımızda sayfasına bağlanır)
 - [ ] **CI, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Testler" yeşil olmalı (Linux'ta henüz denenmedi; README'deki rozet o zaman görünür)
 - [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır. Bekçi "değişiklik yok" dedikçe son denetim tarihini

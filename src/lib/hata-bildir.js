@@ -1,8 +1,15 @@
 // "İçerikte hata bildir": e-posta veya GitHub Issues üzerinden bildirim.
 // Bağlantı JavaScript olmadan da çalışır (doğrudan e-posta taslağı açar); JavaScript varsa
 // kullanıcıya iki seçenekli küçük bir pencere gösterilir.
+// GitHub bağlantısı içerik hatası formunu açar (.github/ISSUE_TEMPLATE/icerik-hatasi.yml) ve sayfa, bölüm, adres
+// alanlarını sorgu parametreleriyle doldurur; parametre adları formdaki alan kimlikleriyle (id) aynıdır.
+// Sayfa adresinden yalnızca yol, ?tur= / ?islem= (işlem kimliği) ve bölüm (#...) alınır; adres çubuğundaki adliye,
+// tapu gibi parametreler hiçbir bağlantıya girmez. Form değerleri zaten hiçbir zaman bağlantıya girmez.
 import { SITE, githubRepoUrl } from '../data/site.js';
+import { temizYol } from './istatistik.js';
 import { kacis } from './metin.js';
+
+export const SABLON = 'icerik-hatasi.yml';
 
 const UYARI = 'Lütfen T.C. kimlik numarası gibi kişisel bilgilerinizi yazmayın.';
 
@@ -23,14 +30,31 @@ function govde({ adres, bolum }) {
     .join('\n');
 }
 
+/**
+ * Bildirime yazılan sayfa adresi: site kökü, yol, yalnızca ?tur= ve ?islem= (değeri işlem kimliğiyse) ve bölüm
+ * bağlantısı (#veraset gibi). Diğer bütün parametreler atılır. Adres değilse boş döner.
+ */
+export function guvenliAdres(adres) {
+  try {
+    const u = new URL(adres);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+    const bolum = /^#[a-z0-9-]{1,60}$/.test(u.hash) ? u.hash : '';
+    return u.origin + temizYol(u.href) + bolum;
+  } catch {
+    return '';
+  }
+}
+
 /** Bildirim için e-posta ve GitHub bağlantılarını üretir (saf fonksiyon, test edilir). */
 export function bildirimLinkleri({ sayfa, bolum = '', adres = '' }) {
   const baslik = `[Hata bildirimi] ${sayfa}${bolum ? ` – ${bolum}` : ''}`;
-  const metin = govde({ adres: adres || sayfa, bolum });
+  const guvenli = guvenliAdres(adres);
+  const metin = govde({ adres: guvenli || sayfa, bolum });
   const e = encodeURIComponent;
+  const alanlar = [['template', SABLON], ['title', baslik], ['sayfa', sayfa], ['bolum', bolum], ['adres', guvenli]].filter(([, v]) => v);
   return {
     eposta: `mailto:${SITE.eposta}?subject=${e(baslik)}&body=${e(metin)}`,
-    github: `${githubRepoUrl}/issues/new?title=${e(baslik)}&body=${e(metin)}`,
+    github: `${githubRepoUrl}/issues/new?${alanlar.map(([k, v]) => `${k}=${e(v)}`).join('&')}`,
   };
 }
 
