@@ -2,7 +2,7 @@ import { sayfaHazirla } from '../components/layout.js';
 import { basvuruBloklari, belgeListesi } from '../lib/bloklar.js';
 import { basHarfBuyuk } from '../lib/metin.js';
 import { odakHapsi } from '../lib/odak.js';
-import { islemBul } from '../lib/veri.js';
+import { islemBul, veri } from '../lib/veri.js';
 import iller from '../data/il-ilce.json';
 import adliyeVerisi from '../data/adliyeler.json';
 import { adliyeBul } from '../lib/adliye.js';
@@ -115,7 +115,7 @@ ilceSec.addEventListener('change', async () => {
   // Dilekçedeki "Başvurulacak Adliye" ve (tapu işleminde) "Davalı Tapu Müdürlüğü" alanları seçilen ilçeye göre dolu gelsin
   $('dilekce-link').href = dilekceBaglantisi(seciliIslem, { adliye: adliye?.ad, tapu: tapu?.ad });
   $('basvuru-detay').innerHTML =
-    basvuruBloklari(seciliIslem.basvuru, yer, adliye, adliyeVerisi.kaynak, tapu && { bilgi: tapu, kaynak: tapuVerisi.kaynak }) +
+    basvuruBloklari(seciliIslem.basvuru, yer, adliye, adliyeVerisi.kaynak, tapu && { bilgi: tapu, kaynak: tapuVerisi.kaynak }, { uyap: veri.uyap, mevzuat: veri.mevzuat }) +
     `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}`;
   $('basvuru-bilgisi').classList.remove('hidden');
 });

@@ -94,6 +94,7 @@ function yer(veri, yol) {
   if (ust === 'genel') return { islem: 'Genel Bilgiler', kimlik: 'genel', bolum: n === 'kaynaklar' ? 'Prosedür (kaynak listesi)' : 'Prosedür' };
   if (ust === 'sss') return { islem: 'Sıkça Sorulan Sorular', kimlik: 'sss', bolum: veri.sss[n].soru };
   if (ust === 'sihirbaz') return { islem: 'İşlem Bul', kimlik: 'sihirbaz', bolum: yol.slice(1, 3).join(' → ') };
+  if (ust === 'uyap') return { islem: 'Online başvuru kutusu (UYAP)', kimlik: 'uyap', bolum: n === 'kaynaklar' ? 'Başvuru yeri (kaynak)' : 'Başvuru yeri' };
   if (ust !== 'islemler') return { islem: ust, kimlik: ust, bolum: yol.slice(1).join(' → ') };
   const i = veri.islemler[n];
   const bolum = {

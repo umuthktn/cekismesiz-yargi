@@ -208,6 +208,10 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **Issue şablonu** (`.github/ISSUE_TEMPLATE/icerik-hatasi.yml`, issue formu): sayfa, bölüm, adres, ne yanlış, doğrusu ne, kaynak;
   en üstte "herkese açıktır, kişisel bilgi yazmayın" uyarısı; boş issue kapalı, e-posta iletişim bağlantısı. Sitedeki GitHub bağlantısı
   bu formu açıp sayfa/bölüm/adres alanlarını doldurur; adresteki adliye, tapu ve diğer parametreler atılır
+- [x] **Online başvuru kutusu (UYAP Vatandaş Portalı):** işlem penceresindeki başvuru bilgisinde, mahkemeye başvurulan 11 işlemin
+  hepsinde (verasette yalnızca mahkeme yolunda, kıymetli evrakta da). İçerik tek veri parçası (`islemler.json` → `uyap`); işlemlerde
+  yalnızca `{ "tip": "uyap" }` işareti. Kaynak: HMK m. 445 (kaynak testi ve bekçi izliyor; bekçi artık 95 madde) ve Adalet
+  Bakanlığı'nın portal kullanım kılavuzu. Doğrulanamayan noktalar avukat listesinde
 - [x] **Dependabot** (`.github/dependabot.yml`): npm ve GitHub Actions ayda bir; minor/patch tek PR'da; en çok 3 (Actions 2) açık PR;
   yeni sürüm 14 gün beklenir (cooldown). Dependabot PR'larında testler.yml (tarayıcı testleri dahil) çalışır
 - [x] **Son otomatik denetim tarihi:** `src/data/denetim.json` (mevzuat, adliye, tapu). İlk değer 2 Aralık 2026 (yerelde `npm run bekci`:
@@ -251,6 +255,11 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - [ ] (e) Gaiplikte kişi Türkiye'de hiç yerleşmemişse dilekçedeki "son yerleşim yeri mahkemenizin yargı
     çevresindedir" cümlesi uygun değil; ayrı bir seçenek gerekir mi?
   - [ ] (e) Dört yeni dilekçenin metni, alan açıklamaları ve 20 yeni "Dikkat" maddesi
+- **Online başvuru, UYAP Vatandaş Portalı (2 Aralık 2026)** — sitede yalnızca HMK m. 445/2, 445/4 ve Adalet Bakanlığı'nın portal
+  kullanım kılavuzundaki bilgi yazıldı; aşağıdakiler yazılmadı
+  - [ ] (a) Mirasın reddinin UYAP'tan e-imzalı dilekçeyle yapılması uygulamada kabul görüyor mu?
+  - [ ] (b) Çekişmesiz işler (değişik iş) Vatandaş Portalı'ndan hangi seçenekle açılır?
+  - [ ] (c) Bu sitedeki PDF dilekçe portala yüklenip e-imzayla imzalanabilir mi?
 
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`

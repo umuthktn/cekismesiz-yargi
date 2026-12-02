@@ -94,6 +94,24 @@
       }
     ]
   },
+  "uyap": {
+    "baslik": "Adliyeye gitmeden de başvurabilirsiniz",
+    "html": "UYAP Vatandaş Portalı'nda güvenli elektronik imzayla (e-imza) giriş yaparak elektronik ortamda dava açılabilir ve harç ödenebilir (HMK m. 445/2). e-Devlet şifresiyle giriş yaptığınızda dosyalarınızı görebilirsiniz, ama dava açamaz ve evrak gönderemezsiniz. Elektronik ortamdaki işlemlerde süre gün sonunda biter (HMK m. 445/4). Başvurunuzun portalda hangi seçenekle yapılacağını adliyenin ön bürosundan teyit edin.",
+    "baglanti": {
+      "metin": "UYAP Vatandaş Portalı",
+      "url": "https://vatandas.uyap.gov.tr"
+    },
+    "kaynaklar": [
+      {
+        "kanun": "HMK",
+        "madde": "m. 445"
+      },
+      {
+        "metin": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, UYAP Vatandaş Portal kullanım kılavuzu",
+        "url": "https://vatandas.uyap.gov.tr/main/destek/uyap-kullanim-kilavuzu-ve-yasanan-problemler.pdf"
+      }
+    ]
+  },
   "islemler": [
     {
       "id": "veraset",
@@ -240,6 +258,9 @@
         },
         {
           "tip": "adliye"
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -531,6 +552,9 @@
         {
           "tip": "uyari",
           "html": "Süre 3 aydır ve ölümü öğrendiğiniz tarihten başlar. Son güne bırakmayın; o tarihe kadar tereke mallarını satmayın ve kullanmayın."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -802,6 +826,9 @@
         {
           "tip": "uyari",
           "html": "Adınız nüfus kütüğüne dayanak belgedekinden farklı (hatalı) yazılmışsa bu bir değiştirme değil düzeltmedir; önce nüfus müdürlüğüne başvurun."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -1047,6 +1074,9 @@
         },
         {
           "tip": "adliye"
+        },
+        {
+          "tip": "uyap"
         },
         {
           "tip": "not",
@@ -1341,6 +1371,9 @@
         },
         {
           "tip": "adliye"
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -1619,6 +1652,9 @@
         },
         {
           "tip": "adliye"
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -1872,6 +1908,9 @@
         {
           "tip": "uyari",
           "html": "Eski eşinizle yeniden evlenecekseniz sağlık raporu gerekmez."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -2292,6 +2331,9 @@
         {
           "tip": "uyari",
           "html": "Akıl hastalığı veya akıl zayıflığı sebebiyle başvuruyorsanız: elinizde resmî sağlık kurulu raporu varsa dilekçeye ekleyin; yoksa raporun nasıl alınacağını mahkeme belirler (TMK m. 409)."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -2840,6 +2882,9 @@
               "url": "https://www.hsk.gov.tr/adli-ve-idari-yargi-listesi"
             }
           ]
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -3280,6 +3325,9 @@
         {
           "tip": "uyari",
           "html": "Başvuru için ölüm tehlikesinin üzerinden en az 1 yıl veya son haber tarihinin üzerinden en az 5 yıl geçmiş olmalıdır (TMK m. 33)."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [
@@ -3702,6 +3750,9 @@
         {
           "tip": "uyari",
           "html": "Vasiyetname, geçerli olup olmadığına bakılmaksızın hemen sulh hâkimine teslim edilmelidir (TMK m. 595)."
+        },
+        {
+          "tip": "uyap"
         }
       ],
       "belgeler": [

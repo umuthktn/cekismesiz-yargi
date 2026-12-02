@@ -25,6 +25,8 @@ dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 | Gaiplik kararı | Sulh hukuk mahkemesi | TMK m. 32–35; HMK m. 382/2-a-4, 383 |
 | Vasiyetnamenin açılması | Sulh hâkimi (miras bırakanın yerleşim yeri) | TMK m. 595–598 |
 
+Mahkemeye başvurulan her işlemin başvuru bilgisinde, UYAP Vatandaş Portalı'ndan e-imzayla elektronik başvuru yapılabileceğini anlatan kısa bir kutu vardır (HMK m. 445/2, 445/4 ve Adalet Bakanlığı'nın portal kullanım kılavuzu). Portalda hangi seçenekle başvurulacağı doğrulanamadığı için yazılmaz; adliyenin ön bürosuna sorulması önerilir.
+
 Her prosedürün altında kanun maddesi kaynakları ve son kontrol tarihi yer alır. Atıf yapılan kanunların resmî
 metni mevzuat.gov.tr'den indirilip repoda saklanır (`scripts/kaynak/mevzuat/`, `npm run veri:mevzuat`); verideki
 her madde atfının bu metinlerde gerçekten bulunduğu testle denetlenir.
@@ -70,7 +72,7 @@ Sitenin dayandığı resmî kaynaklar değişirse bunu fark eden üç bağımsı
 - **Otomatik testler (CI):** main'e her push'ta ve pull request'te GitHub Actions birim testlerini, build'i, tarayıcı testlerini ve veri tutarlılığını denetler; tarayıcı testi düşerse Playwright raporu iş akışına eklenir ([testler.yml](.github/workflows/testler.yml)). Veri tutarlılığı: repodaki üretilmiş dosyalar (il-ilçe, adliye, tapu, ikon, yazı tipi, kanun alıntıları) kaynaklarından yeniden üretilir ve birebir aynı çıkmalıdır. Node sürümü `.nvmrc` dosyasındadır.
 - **Bağımlılık güncellemeleri:** Dependabot npm paketlerini ve GitHub Actions sürümlerini ayda bir denetler; küçük güncellemeler tek pull request'te toplanır, yeni yayımlanan sürüm 14 gün beklenir. Her güncelleme PR'ında bütün testler çalışır.
 - **Tarayıcı testleri** (Playwright, `tests/e2e/`): sitede gerçekten tıklayan senaryolar. Chromium masaüstü (1280×800) ve mobil (390×844) bütün senaryoları, WebKit (iPhone) temel akışları çalıştırır: altı sayfa ve menüler, JavaScript kapalıyken içerik, İşlem Bul'un bütün yolları, Nasıl Yapılır? gezinmesi, 11 işlemin penceresi ve dilekçesi (indirilen PDF okunup denetlenir), özel dilekçe kuralları, sayfa geçişleri, axe erişilebilirlik taraması, gizlilik (form verisi hiçbir isteğe girmiyor, tarayıcıda saklanmıyor) ve dış adrese istek olmaması. Rastgelelik yok; tarih kuralları için tarayıcı saati sabit.
-- **1050 birim testi** (Vitest): bekçi (mevzuat, adliye, tapu), doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **1073 birim testi** (Vitest): bekçi (mevzuat, adliye, tapu), doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler

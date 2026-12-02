@@ -158,11 +158,31 @@ export function tapuKutusu(t, kaynak) {
 }
 
 /**
+ * "Adliyeye gitmeden de başvurabilirsiniz" kutusu (UYAP Vatandaş Portalı). İçerik tek bir veri parçasıdır
+ * (islemler.json → uyap); işlemler yalnızca { "tip": "uyap" } işaretiyle kutunun yerini belirler.
+ * Yalnızca doğrulanmış bilgi: HMK m. 445/2 ve 445/4, Adalet Bakanlığı'nın portal kullanım kılavuzu.
+ */
+export function uyapKutusu(uyap, mevzuat) {
+  if (!uyap) return '';
+  const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
+  const baglanti = (metin, url) => `<a href="${kacis(url)}" target="_blank" rel="noopener noreferrer" class="text-lacivert-600 underline hover:text-lacivert-900">${metin}${yeniSekme}</a>`;
+  const kaynaklar = uyap.kaynaklar.map((k) => (k.kanun ? baglanti(`${mevzuat[k.kanun].kisa} ${k.madde}`, mevzuat[k.kanun].url) : baglanti(k.metin, k.url))).join('; ');
+  return `
+    <div class="uyap-kutusu my-3 bg-white border-l-4 border-lacivert-600 rounded-r-md p-3 text-sm">
+      <p class="font-semibold text-lacivert mb-1"><i class="fas fa-circle-info mr-1" aria-hidden="true"></i>${uyap.baslik}</p>
+      <p class="text-gray-800">${uyap.html}</p>
+      <p class="mt-2">${baglanti(uyap.baglanti.metin, uyap.baglanti.url)}</p>
+      <p class="mt-1 text-gray-600">Kaynak: ${kaynaklar}</p>
+    </div>`;
+}
+
+/**
  * İşlemler sayfasındaki "nereye başvurulur" blokları.
  * {yer}: seçilen "İlçe / İl"; {adliye}: ilçenin bağlı olduğu adliyenin adı (ör. "İstanbul Anadolu").
  * tapu: { bilgi: tapuBul(...) sonucu, kaynak } (yalnızca "tapu" bloğu olan işlemlerde kullanılır)
+ * ortak: { uyap, mevzuat } (islemler.json'dan; "uyap" bloğu için)
  */
-export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null, tapu = null) {
+export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null, tapu = null, ortak = {}) {
   const yerDoldur = (s) => s.replaceAll('{yer}', kacis(yer)).replaceAll('{adliye}', kacis(adliye?.ad ?? yer));
   return bloklar
     .map((b) => {
@@ -188,6 +208,8 @@ export function basvuruBloklari(bloklar, yer, adliye = null, kaynak = null, tapu
           return adliyeKutusu(adliye, kaynak);
         case 'tapu':
           return tapuKutusu(tapu?.bilgi, tapu?.kaynak);
+        case 'uyap':
+          return uyapKutusu(ortak.uyap, ortak.mevzuat);
         default:
           console.warn('Bilinmeyen blok tipi:', b.tip);
           return '';

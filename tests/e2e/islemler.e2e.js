@@ -71,6 +71,20 @@ for (const [id, o] of Object.entries(ORNEKLER)) {
     } else {
       await expect(detay.getByText('Başvuracağınız tapu müdürlüğü')).toHaveCount(0);
     }
+    // Online başvuru kutusu (UYAP): mahkeme yolunun bilgisinde, resmî portal bağlantısıyla
+    const uyap = detay.locator('.uyap-kutusu');
+    await expect(uyap).toHaveCount(1);
+    await expect(uyap).toContainText('Adliyeye gitmeden de başvurabilirsiniz');
+    await expect(uyap).toContainText('(HMK m. 445/2)');
+    await expect(uyap.getByRole('link', { name: /UYAP Vatandaş Portalı/ })).toHaveAttribute('href', 'https://vatandas.uyap.gov.tr');
+    if (id === 'veraset') {
+      // Noter yolunda değil: kutu "2. Seçenek – Sulh Hukuk Mahkemesi" paragrafından sonra gelir
+      const sira = await detay.evaluate((d) => {
+        const mahkeme = [...d.querySelectorAll('p')].find((p) => p.textContent.includes('2. Seçenek'));
+        return mahkeme.compareDocumentPosition(d.querySelector('.uyap-kutusu')) & Node.DOCUMENT_POSITION_FOLLOWING;
+      });
+      expect(sira).toBeTruthy();
+    }
     expect(new URL(await dilekce.getAttribute('href'), 'http://x/').searchParams.get('tur')).toBe(id);
     await expect(page.locator('#prosedur-link')).toHaveAttribute('href', `prosedurler.html#${islem.bolumId}`);
     await expect(page.locator('#dikkat-link')).toHaveAttribute('href', `prosedurler.html#${islem.bolumId}-dikkat`);
