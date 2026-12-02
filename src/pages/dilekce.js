@@ -365,10 +365,17 @@ function dilekceKur(islem) {
     if (e.isTrusted) sayfaBilgisi(d, v);
   };
   $('dilekce-form').addEventListener('input', degisti);
-  // Alt düğme çubuğu, kullanıcı forma ilk kez girince ekranın altına yapışır. Sayfa açılırken yapışık olsaydı
-  // ekranın altındaki form alanını kısmen örterdi (dokunma alanı küçülür; Lighthouse target-size). Çubuk akıştaki
-  // yerini korur, yapışma yalnızca kaydırınca görünür; bu yüzden sınıfın eklenmesi sayfayı kaydırmaz.
-  $('dilekce-form').addEventListener('focusin', () => $('dilekce-eylem').classList.add('sticky'), { once: true });
+  // Alt düğme çubuğu, kullanıcı forma ilk kez bir şey yazınca veya seçince ekranın altına yapışır. Sayfa açılırken
+  // yapışık olsaydı ekranın altındaki form alanını kısmen örterdi (dokunma alanı küçülür; Lighthouse target-size).
+  // Odaklanma anında yapışsaydı telefonda ekranın altındaki "Bu alana ne yazmalıyım?" kutusuna ilk dokunuş boşa
+  // giderdi: çubuk dokunulan yerin üstüne gelir, tıklama kutuya ulaşmazdı (tests/e2e/dilekce.e2e.js).
+  // Çubuk akıştaki yerini korur, yapışma yalnızca kaydırınca görünür; bu yüzden sınıfın eklenmesi sayfayı kaydırmaz.
+  // Adres çubuğundan otomatik doldurma da input olayı gönderir; o sayılmaz (yalnızca kullanıcının kendi girişi)
+  $('dilekce-form').addEventListener('input', function yapistir(e) {
+    if (!e.isTrusted) return;
+    $('dilekce-eylem').classList.add('sticky');
+    $('dilekce-form').removeEventListener('input', yapistir);
+  });
   $('dilekce-form').addEventListener('change', degisti);
   adliyeBulKur();
   tapuBulKur();

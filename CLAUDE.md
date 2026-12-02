@@ -26,7 +26,8 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (999 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1001 test, hepsi geçmeli)
+npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
 npm run veri:font    # önizleme için WOFF2 yazı tipi alt kümesini üretir
@@ -38,7 +39,7 @@ npm run bekci        # resmî kaynaklar değişti mi? mevzuat + adliye (HSK) + t
 ```
 Performans ölçümü: `npm run build` + `npm run preview` (4173), `npx lighthouse <adres>` (mobil) ve `--preset=desktop`.
 Her değişiklikten sonra en az `npm test` ve `npm run build` çalıştır.
-CI (`.github/workflows/testler.yml`): npm ci → npm test → npm run build → ağsız üreticiler + `git diff --exit-code`. Üretilen bir
+CI (`.github/workflows/testler.yml`): npm ci → npm test → npm run build → tarayıcı testleri → ağsız üreticiler + `git diff --exit-code`. Üretilen bir
 dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI düşer. Node sürümü `.nvmrc`'de (iki iş akışı da oradan okur).
 
 ## Teknik yapı

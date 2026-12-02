@@ -66,8 +66,9 @@ Sitenin dayandığı resmî kaynaklar değişirse bunu fark eden üç bağımsı
 
 ## Kalite
 
-- **Otomatik testler (CI):** main'e her push'ta ve pull request'te GitHub Actions testleri, build'i ve veri tutarlılığını denetler ([testler.yml](.github/workflows/testler.yml)). Veri tutarlılığı: repodaki üretilmiş dosyalar (il-ilçe, adliye, tapu, ikon, yazı tipi, kanun alıntıları) kaynaklarından yeniden üretilir ve birebir aynı çıkmalıdır. Node sürümü `.nvmrc` dosyasındadır.
-- **999 birim testi** (Vitest): bekçi (mevzuat, adliye, tapu), doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
+- **Otomatik testler (CI):** main'e her push'ta ve pull request'te GitHub Actions birim testlerini, build'i, tarayıcı testlerini ve veri tutarlılığını denetler; tarayıcı testi düşerse Playwright raporu iş akışına eklenir ([testler.yml](.github/workflows/testler.yml)). Veri tutarlılığı: repodaki üretilmiş dosyalar (il-ilçe, adliye, tapu, ikon, yazı tipi, kanun alıntıları) kaynaklarından yeniden üretilir ve birebir aynı çıkmalıdır. Node sürümü `.nvmrc` dosyasındadır.
+- **Tarayıcı testleri** (Playwright, `tests/e2e/`): sitede gerçekten tıklayan senaryolar. Chromium masaüstü (1280×800) ve mobil (390×844) bütün senaryoları, WebKit (iPhone) temel akışları çalıştırır: altı sayfa ve menüler, JavaScript kapalıyken içerik, İşlem Bul'un bütün yolları, Nasıl Yapılır? gezinmesi, 11 işlemin penceresi ve dilekçesi (indirilen PDF okunup denetlenir), özel dilekçe kuralları, sayfa geçişleri, axe erişilebilirlik taraması, gizlilik (form verisi hiçbir isteğe girmiyor, tarayıcıda saklanmıyor) ve dış adrese istek olmaması. Rastgelelik yok; tarih kuralları için tarayıcı saati sabit.
+- **1001 birim testi** (Vitest): bekçi (mevzuat, adliye, tapu), doğrulama, metin yardımcıları, içerik verisinin tutarlılığı, sihirbaz ağacı, ikon alt kümesi, istatistik gizliliği, her madde atfının resmî metinde bulunması ve her işlemin dolu/boş PDF'i (üretilen PDF'in metni pdf.js ile geri okunup denetlenir)
 - **Lighthouse (yerel sunucu, 26 Kasım 2026):** bütün sayfalarda erişilebilirlik 100. Performans mobilde 98–100, masaüstünde 100. Kayma (CLS) her sayfada 0,03'ün altında; dilekçe sayfasında mobil LCP 1,4–1,7 sn
 
 ## Teknolojiler
@@ -89,6 +90,8 @@ npm run dev       # geliştirme sunucusu: http://localhost:5173
 npm run build     # yayın için dist/ klasörü
 npm run preview   # build çıktısını yerelde önizle
 npm test          # birim testleri
+npx playwright install chromium webkit   # tarayıcı testleri için, bir kez
+npm run test:e2e  # tarayıcı testleri (build + önizleme sunucusu kendiliğinden açılır)
 npm run bekci     # atıf yapılan kanun maddeleri değişmiş mi?
 ```
 

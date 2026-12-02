@@ -8,5 +8,10 @@ __pycache__/
 # Geçici test arşivleri
 .test-*.tar
 
+# Playwright çıktıları (npm run test:e2e)
+test-results/
+playwright-report/
+blob-report/
+
 # Bekçinin raporu (npm run bekci)
 bekci-raporu*.md

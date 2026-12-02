@@ -197,6 +197,15 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
     Ham liste 02.12.2026 tarihli hâliyle yenilendi
   - Bakanlık listesinde sitesi olmayan tek ağır ceza merkezi artık Sandıklı
 
+### ✅ Tarayıcı testleri, son denetim tarihi, Dependabot, issue şablonu, UYAP kutusu (2 Aralık 2026)
+- [x] **Tarayıcı testleri (Playwright, `tests/e2e/`, `npm run test:e2e`):** Chromium masaüstü ve mobil bütün senaryolar, WebKit
+  (iPhone) `@temel` etiketli akışlar. CI'da build'den sonra çalışır; düşerse rapor yüklenir. Yeniden deneme yok (kararsız test gizlenmesin)
+  - Testin bulduğu hata (düzeltildi): telefonda ekranın altındaki "Bu alana ne yazmalıyım?" kutusuna ilk dokunuş boşa gidiyordu.
+    Alt düğme çubuğu odaklanma anında yapışıp dokunulan yerin üstüne geliyordu. Çubuk artık kullanıcı forma ilk kez yazınca yapışıyor
+  - Otomasyonun sınırları: JavaScript kapatılınca tarayıcı `<noscript>` içeriğini yine de çizmiyor (gerçek kullanıcı ayarından farklı);
+    uyarılar sayfadaki varlıklarıyla denetleniyor. Yazdırma penceresi denetlenemiyor; "Yazdır"ın PDF'i yeni sekmede açtığı deneniyor
+    (ekransız Chromium'da sekme PDF'i dosya olarak alıyor, test onu okuyor)
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)

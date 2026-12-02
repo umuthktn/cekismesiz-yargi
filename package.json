@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "veri:il-ilce": "node scripts/il-ilce-uret.mjs",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "veri:adliye": "node scripts/adliye-uret.mjs",
     "veri:font": "node scripts/font-uret.mjs",
     "veri:tapu": "node scripts/tapu-uret.mjs",
@@ -22,6 +23,8 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
     "autoprefixer": "^10.7.0",
     "fontverter": "^2.1.0",
     "memleketim-tr-cities": "^1.0.0",

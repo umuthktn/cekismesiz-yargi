@@ -1,0 +1,136 @@
+// a) Sayfalar, menüler, "İçeriğe geç", ana sayfa kartları · b) JavaScript kapalıyken · j) istatistik isteği yok
+import { SAYFALAR, expect, test, veri } from './yardimci.js';
+
+const MENU = ['Ana Sayfa', 'İşlem Bul', 'Nasıl Yapılır?', 'Başvuru ve Dilekçe', 'Hakkımızda'];
+const adres = (s) => (s === 'dilekce' ? 'dilekce.html?tur=veraset' : `${s}.html`);
+
+test.describe('sayfalar', () => {
+  for (const s of SAYFALAR) {
+    test(`${s}: açılıyor, başlık ve içerik var; konsolda hata yok`, { tag: '@temel' }, async ({ page }) => {
+      const yanit = await page.goto(adres(s));
+      expect(yanit.status()).toBe(200);
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('#icerik')).toBeAttached();
+      await expect(page).toHaveTitle(/Çekişmesiz Yargı/);
+    });
+  }
+
+  test('istatistik: hiçbir sayfada GoatCounter isteği yok (alan adı listesi boş)', async ({ page }) => {
+    const istekler = [];
+    page.on('request', (r) => istekler.push(r.url()));
+    for (const s of SAYFALAR) {
+      await page.goto(adres(s));
+      await page.waitForLoadState('networkidle');
+    }
+    // İşlem penceresi ve sihirbaz sonucu da olay saymaz
+    await page.goto('islemler.html?islem=veraset');
+    await expect(page.locator('#islem-modal')).toBeVisible();
+    await page.goto('yardim.html');
+    await page.getByRole('button', { name: /Çekim, senedim/ }).click();
+    await expect(page.locator('#sihirbaz-baslik')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect(istekler.length).toBeGreaterThan(20);
+    expect(istekler.filter((u) => /goatcounter\.com|gc\.zgo\.at/.test(u))).toEqual([]);
+  });
+
+  test('masaüstü menü: beş bağlantı, bulunulan sayfa işaretli, her biri doğru sayfaya gider', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'masaüstü menüsü');
+    await page.goto('index.html');
+    const menu = page.getByRole('navigation', { name: 'Ana menü' });
+    await expect(menu.getByRole('button', { name: 'Menüyü aç' })).toBeHidden();
+    for (const [i, ad] of MENU.entries()) {
+      await menu.getByRole('link', { name: ad, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`${SAYFALAR[i]}\\.html$`));
+      await expect(page.getByRole('navigation', { name: 'Ana menü' }).locator('[aria-current="page"]:visible')).toHaveText(ad);
+    }
+  });
+
+  test('mobil menü: düğme açar ve kapatır, bağlantılar çalışır', { tag: '@temel' }, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobil menü');
+    await page.goto('index.html');
+    const dugme = page.locator('#menu-toggle');
+    const menu = page.locator('#mobile-menu');
+    await expect(menu).toBeHidden();
+    await dugme.click();
+    await expect(menu).toBeVisible();
+    await expect(dugme).toHaveAttribute('aria-expanded', 'true');
+    await expect(dugme).toHaveAccessibleName('Menüyü kapat');
+    await dugme.click();
+    await expect(menu).toBeHidden();
+    await expect(dugme).toHaveAttribute('aria-expanded', 'false');
+    await dugme.click();
+    await menu.getByRole('link', { name: 'Hakkımızda' }).click();
+    await expect(page).toHaveURL(/hakkimizda\.html$/);
+    await expect(page.locator('#mobile-menu')).toBeHidden();
+  });
+
+  test('"İçeriğe geç": ilk Tab ile görünür, ana içeriğe götürür', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Safari Tab ile bağlantılara gitmez (sistem ayarı)');
+    for (const s of ['index', 'prosedurler', 'islemler']) {
+      await page.goto(`${s}.html`);
+      await page.keyboard.press('Tab');
+      const atla = page.getByRole('link', { name: 'İçeriğe geç' });
+      await expect(atla).toBeFocused();
+      await expect(atla).toBeInViewport();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#icerik$/);
+    }
+  });
+
+  test('ana sayfa: 11 işlem kartı; kartın boş bir köşesine tıklamak da bölüme götürür', { tag: '@temel' }, async ({ page }) => {
+    await page.goto('index.html');
+    const kartlar = page.locator('#hizmet-kartlari > li');
+    await expect(kartlar).toHaveCount(veri.islemler.length);
+    expect(veri.islemler).toHaveLength(11);
+    for (const [i, islem] of veri.islemler.entries()) {
+      await expect(kartlar.nth(i).getByRole('link')).toHaveText(islem.kisaBaslik);
+      await expect(kartlar.nth(i).getByRole('link')).toHaveAttribute('href', `prosedurler.html#${islem.bolumId}`);
+    }
+    const kart = kartlar.nth(3);
+    await kart.scrollIntoViewIfNeeded();
+    const kutu = await kart.boundingBox();
+    await page.mouse.click(kutu.x + kutu.width - 6, kutu.y + kutu.height - 6); // başlığın dışı, sağ alt köşe
+    await expect(page).toHaveURL(new RegExp(`prosedurler\\.html#${veri.islemler[3].bolumId}$`));
+  });
+});
+
+// Not: Otomasyonda JavaScript kapatıldığında tarayıcı <noscript> içeriğini yine de çizmiyor (Chromium ve WebKit;
+// gerçek kullanıcı ayarından farklı). Bu yüzden <noscript> uyarıları görünürlükle değil, sayfadaki varlıklarıyla
+// denetlenir; geri kalan içeriğin JavaScript olmadan okunduğu ise gerçekten denenir.
+const noscriptMetni = (page) => page.locator('noscript').evaluateAll((l) => l.map((n) => n.textContent).join(' '));
+
+test.describe('JavaScript kapalıyken', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('Nasıl Yapılır?: bütün bölümler ve metinleri okunuyor', async ({ page }) => {
+    await page.goto('prosedurler.html');
+    const bolumler = page.locator('#prosedur-icerik section[id]');
+    await expect(bolumler).toHaveCount(13);
+    for (const i of veri.islemler) {
+      const b = page.locator(`#${i.bolumId}`);
+      await expect(b.getByRole('heading', { level: 2 })).toHaveText(i.baslik);
+      await expect(b.getByText('Dikkat edilmesi gerekenler')).toBeVisible();
+    }
+    await expect(page.locator('#sss details')).toHaveCount(veri.sss.length);
+  });
+
+  test('Başvuru ve Dilekçe: 11 işlem kartı okunuyor', async ({ page }) => {
+    await page.goto('islemler.html');
+    const kartlar = page.locator('#islem-kartlari article');
+    await expect(kartlar).toHaveCount(11);
+    for (const [n, i] of veri.islemler.entries()) await expect(kartlar.nth(n).getByRole('heading')).toHaveText(i.kisaBaslik);
+  });
+
+  test('dilekçe sayfası: "JavaScript gerektirir" uyarısı', async ({ page }) => {
+    await page.goto('dilekce.html?tur=veraset');
+    expect(await noscriptMetni(page)).toContain('Bu sayfa JavaScript gerektirir.');
+    expect(await noscriptMetni(page)).toContain('“Nasıl Yapılır?” sayfasından JavaScript olmadan da ulaşabilirsiniz');
+    await expect(page.locator('#dilekce-form .dk-alan')).toHaveCount(0); // JavaScript gerçekten çalışmadı
+  });
+
+  test('İşlem Bul: ilk soru ve yönlendirme okunuyor', async ({ page }) => {
+    await page.goto('yardim.html');
+    await expect(page.getByText(veri.sihirbaz.sorular[veri.sihirbaz.baslangic].soru)).toBeVisible();
+    expect(await noscriptMetni(page)).toContain('Seçeneklerin çalışması için JavaScript gerekir.');
+  });
+});

@@ -1,4 +1,4 @@
-# Her push'ta ve pull request'te: testler, build ve veri tutarlılığı. Yalnızca okur.
+# Her push'ta ve pull request'te: birim testleri, build, tarayıcı testleri ve veri tutarlılığı. Yalnızca okur.
 name: Testler
 
 on:
@@ -12,7 +12,7 @@ permissions:
 jobs:
   testler:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,6 +31,23 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Tarayıcı testleri (Playwright): Chromium masaüstü ve mobil, WebKit (iPhone) temel akışlar
+      - name: Tarayıcıları kur
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Tarayıcı testleri
+        run: npm run test:e2e
+
+      - name: Playwright raporu
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-raporu
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
 
       # Üretilen dosyalar kaynaklarından birebir üretilebiliyor mu? (Elle düzenlenen veya yeniden üretilmesi unutulan
       # dosyayı yakalar.) Yalnızca ağ gerektirmeyen ve her çalıştırmada aynı sonucu veren üreticiler.

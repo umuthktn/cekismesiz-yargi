@@ -1,5 +1,5 @@
 // CI iş akışı (.github/workflows/testler.yml): yalnızca okuma izni, Node sürümü .nvmrc'den, adımların sırası.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const yml = readFileSync('.github/workflows/testler.yml', 'utf8').replace(/\r\n/g, '\n');
@@ -9,7 +9,7 @@ describe('CI iş akışı (testler.yml)', () => {
     expect(yml).toMatch(/^on:\n {2}push:\n {4}branches: \[main\]\n {2}pull_request:\n\npermissions:\n {2}contents: read\n\n/m);
     expect(yml.match(/permissions:/g)).toHaveLength(1);
     expect(yml).not.toMatch(/secrets\.|\$\{\{/);
-    expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7']);
+    expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7', 'actions/upload-artifact@v7']);
   });
 
   it('Node sürümü .nvmrc\'den okunur; npm önbelleği açık', () => {
@@ -18,10 +18,27 @@ describe('CI iş akışı (testler.yml)', () => {
     expect(yml).not.toContain('node-version:');
   });
 
-  it('adımların sırası: npm ci, testler, build, ağsız üreticiler, git diff', () => {
-    const komutlar = yml.split('\n').map((s) => s.trim().replace(/^run: /, '')).filter((s) => /^(npm|node|git) /.test(s));
-    expect(komutlar).toEqual(['npm ci', 'npm test', 'npm run build', 'npm run veri:il-ilce', 'npm run veri:adliye', 'npm run veri:tapu', 'npm run veri:ikon', 'npm run veri:font', 'node scripts/mevzuat-al.mjs --yalniz-alinti', 'git diff --exit-code']);
+  it('adımların sırası: npm ci, testler, build, tarayıcı testleri, ağsız üreticiler, git diff', () => {
+    const komutlar = yml.split('\n').map((s) => s.trim().replace(/^run: /, '')).filter((s) => /^(npm|npx|node|git) /.test(s));
+    expect(komutlar).toEqual(['npm ci', 'npm test', 'npm run build', 'npx playwright install --with-deps chromium webkit', 'npm run test:e2e', 'npm run veri:il-ilce', 'npm run veri:adliye', 'npm run veri:tapu', 'npm run veri:ikon', 'npm run veri:font', 'node scripts/mevzuat-al.mjs --yalniz-alinti', 'git diff --exit-code']);
     const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
     for (const k of komutlar) if (k.startsWith('npm run ')) expect(scripts).toHaveProperty([k.slice(8)]);
+  });
+});
+
+describe('tarayıcı testleri (Playwright)', () => {
+  const yml = readFileSync('.github/workflows/testler.yml', 'utf8').replace(/\r\n/g, '\n');
+  const ayar = readFileSync('playwright.config.js', 'utf8');
+
+  it('hata olursa rapor yüklenir; yalnızca gereken tarayıcılar kurulur', () => {
+    expect(yml).toMatch(/- name: Playwright raporu\n {8}if: failure\(\)\n {8}uses: actions\/upload-artifact@v7/);
+    expect(yml).toContain('playwright-report/');
+    for (const p of ['chromium-masaustu', 'chromium-mobil', 'webkit-iphone']) expect(ayar).toContain(`name: '${p}'`);
+  });
+
+  it('kararsız test gizlenmez (yeniden deneme yok); Vitest e2e dosyalarını çalıştırmaz', () => {
+    expect(ayar).toMatch(/retries: 0/);
+    expect(ayar).toContain("testMatch: '**/*.e2e.js'");
+    expect(readdirSync('tests/e2e').filter((f) => /\.(test|spec)\.[cm]?js$/.test(f))).toEqual([]);
   });
 });
