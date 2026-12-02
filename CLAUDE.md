@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1001 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1037 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -83,6 +83,9 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   veride `null` yazılır ve sitede gizlenir; kurallar `supheliAlanlar` fonksiyonunda. İşlemler sayfası bu
   dosyayı yalnızca tapu işlemi açılınca yükler (~150 KB). Dilekçe sayfası `?tapu=` değerini bu listede
   doğrular (`tapuAdiDogrula`); listede yoksa alana yazmaz.
+- `src/data/denetim.json`: bekçinin her denetimi (mevzuat, adliye, tapu) değişiklik bulmadan en son ne zaman tamamladı. Footer'daki
+  "en son … otomatik olarak denetlendi" satırı build sırasında bundan gelir (en eski tarih; biri boşsa satır yok; `src/lib/denetim.js`).
+  Elle değiştirme; bekçi iş akışının "tarih" işi yazar (`scripts/denetim-tarihi.mjs`). Bu tarih "Son kontrol" (insan) değildir.
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı) ve ziyaretçi istatistiği
   ayarı `istatistik` (GoatCounter kodu yazılı, `alanAdlari: []` = KAPALI; sayım yalnızca alan adı listede birebir varsa
   yapılır, Hakkımızda'daki not da aynı koşula bağlıdır). Gönderim `src/lib/istatistik.js`:
@@ -141,7 +144,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
 ## Bekçi issue açarsa yapılacaklar
 Bekçi (`scripts/bekci.mjs`, çekirdeği `scripts/lib/*-bekci.mjs`, ayda bir `.github/workflows/mevzuat-bekcisi.yml`) üç
 bağımsız denetim yapar ve her biri kendi etiketiyle issue açar. Taban metni, kaynak dosyalarını, veriyi ve içeriği hiçbir
-zaman kendisi değiştirmez. Her durumda sıra aynı: raporu oku → kaynağı güncelle → yeniden üret → test → commit.
+zaman kendisi değiştirmez (tek istisna: "değişiklik yok" diyen denetimin tarihini `src/data/denetim.json`'a yazan "tarih" işi).
+Her durumda sıra aynı: raporu oku → kaynağı güncelle → yeniden üret → test → commit.
 
 **"mevzuat-degisikligi"** (atıf yapılan bir kanun maddesi değişti)
 1. Raporu oku: hangi madde, hangi kelimeler, sitede hangi işlem ve bölümler (Prosedür / Dikkat / Dilekçe).

@@ -1,6 +1,7 @@
 import { githubRepoUrl, istatistik } from '../data/site.js';
 import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
 import { ayarGecerli } from '../lib/istatistik.js';
+import { denetimCumlesi } from '../lib/denetim.js';
 
 // Ortak menü ve footer HTML'i. Saf fonksiyonlar (DOM kullanmaz): build sırasında Vite eklentisi
 // tarafından HTML'e gömülür, böylece sayfa JavaScript beklemeden hazır gelir.
@@ -53,7 +54,13 @@ export function ustMenu(aktif) {
   </nav>`;
 }
 
-export function altBilgi() {
+/**
+ * Footer. denetim: src/data/denetim.json (vite.config.js build sırasında okur). Üç denetimin de tarihi varsa en eskisi
+ * "otomatik olarak denetlendi" satırında yazılır; yoksa satır hiç görünmez.
+ */
+export function altBilgi({ denetim } = {}) {
+  const cumle = denetimCumlesi(denetim);
+  const denetimSatiri = cumle ? `<p class="text-sm mt-2">${cumle} <a href="hakkimizda.html#denetim" class="text-gray-300 underline hover:text-white">Nasıl?</a></p>` : '';
   const linkler = MENU.map((m) => `<li><a href="${m.href}" class="text-gray-400 hover:text-white">${m.metin}</a></li>`).join('');
   return `
   <footer class="no-print bg-gray-800 text-white py-12">
@@ -78,6 +85,7 @@ export function altBilgi() {
       </div>
       <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
         <p>&copy; ${new Date().getFullYear()} Çekişmesiz Yargı Rehberi</p>
+        ${denetimSatiri}
       </div>
     </div>
   </footer>`;

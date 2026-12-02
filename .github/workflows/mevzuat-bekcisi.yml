@@ -1,5 +1,8 @@
 # Bekçi: sitenin dayandığı resmî kaynaklar değiştiyse issue açar. Üç bağımsız denetim: mevzuat (mevzuat.gov.tr),
-# adliye (HSK ve Adalet Bakanlığı), tapu (TKGM). Yalnızca okur ve issue açar; depoya yazmaz. Aynısı yerelde: npm run bekci
+# adliye (HSK ve Adalet Bakanlığı), tapu (TKGM). Aynısı yerelde: npm run bekci
+#  - "bekci" işi yalnızca okur ve issue açar; depoya yazamaz.
+#  - "tarih" işi, "değişiklik yok" diyen denetimlerin son denetim tarihini src/data/denetim.json'a yazar (sitenin
+#    footer'ında görünür) ve commit eder. Depoya yazma izni yalnızca bu iştedir; içerik ve veri dosyalarına dokunmaz.
 name: Bekçi (mevzuat, adliye, tapu)
 
 on:
@@ -7,9 +10,7 @@ on:
     - cron: '23 5 3 * *' # her ayın 3'ü, 05:23 UTC
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
   group: mevzuat-bekcisi
@@ -18,6 +19,13 @@ jobs:
   bekci:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      mevzuat: ${{ steps.bekci.outputs.mevzuat }}
+      adliye: ${{ steps.bekci.outputs.adliye }}
+      tapu: ${{ steps.bekci.outputs.tapu }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -110,3 +118,48 @@ jobs:
             gonder bekci-hatasi FBCA04 'Bekçi karşılaştırma yapamadı' 'Bekçi: karşılaştırma yapılamadı' bekci-hatasi.md || cikis=1
           fi
           exit "$cikis"
+
+  # Son otomatik denetim tarihi: yalnızca "değişiklik yok" diyen denetimlerin tarihi bugüne çekilir. Değişiklik veya hata
+  # varsa o denetimin tarihi eski hâliyle kalır (issue zaten açılır).
+  tarih:
+    needs: bekci
+    if: always() && (needs.bekci.outputs.mevzuat == 'ayni' || needs.bekci.outputs.adliye == 'ayni' || needs.bekci.outputs.tapu == 'ayni')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tarihi yaz, commit et ve gönder
+        env:
+          MEVZUAT: ${{ needs.bekci.outputs.mevzuat }}
+          ADLIYE: ${{ needs.bekci.outputs.adliye }}
+          TAPU: ${{ needs.bekci.outputs.tapu }}
+        run: |
+          ayni=''
+          for d in "mevzuat:$MEVZUAT" "adliye:$ADLIYE" "tapu:$TAPU"; do
+            if [ "${d#*:}" = ayni ]; then ayni="$ayni ${d%%:*}"; fi
+          done
+          node scripts/denetim-tarihi.mjs $ayni
+          if git diff --quiet -- src/data/denetim.json; then
+            echo 'Tarih değişmedi; commit yok.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/denetim.json
+          git commit -m "Bekçi: son otomatik denetim tarihi ($(echo $ayni | tr ' ' ','))"
+          # Bu arada main'e başka commit geldiyse önce onu çek; çakışmada birkaç kez dene
+          for deneme in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((deneme * 5))
+          done
+          echo "::error::Tarih commit'i gönderilemedi"
+          exit 1

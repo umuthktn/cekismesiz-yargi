@@ -136,10 +136,27 @@ describe('GitHub Actions iş akışı', () => {
     expect(yml).toContain("- cron: '23 5 3 * *'");
     expect(yml).toMatch(/^ {2}workflow_dispatch:/m);
     expect(yml).not.toMatch(/^ {2}(push|pull_request|pull_request_target):/m);
-    expect(yml).toMatch(/^permissions:\n {2}contents: read\n {2}issues: write\n\n/m);
-    expect(yml.match(/permissions:/g)).toHaveLength(1);
-    expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7']);
-    expect(yml).toMatch(/^ {10}node-version-file: \.nvmrc$/m);
+    // Varsayılan izin yok; her iş yalnızca kendi ihtiyacını alır. Depoya yazma izni yalnızca "tarih" işinde
+    expect(yml).toMatch(/^permissions: \{\}\n/m);
+    expect(yml.match(/permissions:/g)).toHaveLength(3);
+    expect(yml).toMatch(/^ {2}bekci:\n(?: {4}.*\n)*? {4}permissions:\n {6}contents: read\n {6}issues: write\n/m);
+    expect(yml).toMatch(/^ {2}tarih:\n(?: {4}.*\n)*? {4}permissions:\n {6}contents: write\n {4}steps:/m);
+    expect(yml.match(/contents: write/g)).toHaveLength(1);
+    expect([...yml.matchAll(/uses: (\S+)/g)].map((m) => m[1])).toEqual(['actions/checkout@v7', 'actions/setup-node@v7', 'actions/checkout@v7', 'actions/setup-node@v7']);
+    expect(yml.match(/node-version-file: \.nvmrc/g)).toHaveLength(2);
+  });
+
+  it('tarih işi: yalnızca "değişiklik yok" diyen denetimlerin tarihi yazılır; değişiklik varsa commit, önce main çekilir', () => {
+    const tarih = yml.slice(yml.indexOf('\n  tarih:'));
+    expect(tarih).toContain("needs: bekci\n    if: always() && (needs.bekci.outputs.mevzuat == 'ayni' || needs.bekci.outputs.adliye == 'ayni' || needs.bekci.outputs.tapu == 'ayni')");
+    expect(betikler[2]).toContain('if [ "${d#*:}" = ayni ]; then ayni="$ayni ${d%%:*}"; fi');
+    expect(betikler[2]).toContain('node scripts/denetim-tarihi.mjs $ayni');
+    expect(betikler[2]).toContain('git add src/data/denetim.json\n');
+    expect(betikler[2]).not.toMatch(/git add (-A|\.|--all)/);
+    expect(betikler[2].indexOf('git pull --rebase origin main')).toBeLessThan(betikler[2].indexOf('git push origin HEAD:main'));
+    expect(betikler[2]).toContain("git config user.name 'github-actions[bot]'");
+    // Bekçi işinin checkout'u kimlik bilgisini saklamaz (o iş depoya yazamaz)
+    expect(yml.slice(0, yml.indexOf('\n  tarih:'))).toContain('persist-credentials: false');
   });
 
   it('paketler kurulum betikleri çalıştırılmadan kurulur; kurulum başarısız olsa da denetimler yapılır', () => {
@@ -147,7 +164,7 @@ describe('GitHub Actions iş akışı', () => {
   });
 
   it('üç denetim ayrı ayrı çalışır; her birinin kendi etiketi, hata için bekci-hatasi', () => {
-    expect(betikler).toHaveLength(2);
+    expect(betikler).toHaveLength(3);
     expect(betikler[0]).toContain(`for denetim in ${Object.keys(DENETIMLER).join(' ')}; do`);
     expect(betikler[0]).toContain('node scripts/bekci.mjs --yalniz "$denetim" --rapor "$rapor"');
     for (const id of Object.keys(DENETIMLER)) {

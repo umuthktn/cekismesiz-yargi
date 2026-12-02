@@ -205,6 +205,10 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Otomasyonun sınırları: JavaScript kapatılınca tarayıcı `<noscript>` içeriğini yine de çizmiyor (gerçek kullanıcı ayarından farklı);
     uyarılar sayfadaki varlıklarıyla denetleniyor. Yazdırma penceresi denetlenemiyor; "Yazdır"ın PDF'i yeni sekmede açtığı deneniyor
     (ekransız Chromium'da sekme PDF'i dosya olarak alıyor, test onu okuyor)
+- [x] **Son otomatik denetim tarihi:** `src/data/denetim.json` (mevzuat, adliye, tapu). İlk değer 2 Aralık 2026 (yerelde `npm run bekci`:
+  üçü de değişiklik yok). Footer'da en eskisi yazılır ("… en son 2 Aralık 2026'da otomatik olarak denetlendi."); Hakkımızda'da
+  bekçinin ne yaptığı ve "Son kontrol" (insan) ile farkı anlatılır. Bekçi iş akışının ikinci işi ("tarih") yalnızca "değişiklik yok"
+  diyen denetimin tarihini yazar ve commit eder; depoya yazma izni yalnızca o iştedir
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
@@ -272,7 +276,10 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [ ] **İstatistik, yayın günü:** `src/data/site.js` → `istatistik.alanAdlari` listesine sitenin gerçek adresi eklenecek (tam alan adı; www'li hâli ayrıca). Güvenlik başlıklarında (CSP) `connect-src`'ye `https://cekismesiz-yargi.goatcounter.com` izni verilecek
 - [ ] **CI, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Testler" yeşil olmalı (Linux'ta henüz denenmedi; README'deki rozet o zaman görünür)
 - [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
-  - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır; e-postayla uyarır, Actions sayfasından tek tıkla açılır
+  - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır. Bekçi "değişiklik yok" dedikçe son denetim tarihini
+    commit ettiği için (ayda bir bot commit'i) repo hareketli kalır. Üç denetim de iki ay üst üste değişiklik bulur veya hata verirse
+    commit olmaz; o durumda GitHub e-postayla uyarır, iş Actions sayfasından tek tıkla açılır
+  - main dalına koruma (branch protection) konursa github-actions bot'unun doğrudan push'una izin verilmeli; yoksa tarih işi düşer
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü
 - [ ] LinkedIn paylaşımı
 

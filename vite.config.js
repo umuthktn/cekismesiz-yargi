@@ -10,6 +10,8 @@ import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
 
 const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/islemler.json'), 'utf8'));
+// Son otomatik denetim tarihleri (bekçi iş akışı yazar); footer'da gösterilir
+const denetimOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/denetim.json'), 'utf8'));
 
 /**
  * HTML'deki <!--@parca--> ve <!--@parca:arguman--> işaretlerini build sırasında gerçek HTML ile değiştirir.
@@ -20,7 +22,7 @@ function parcaEkle() {
   const parcalar = {
     gecis: () => gecis(),
     menu: (aktif) => ustMenu(aktif),
-    footer: () => altBilgi(),
+    footer: () => altBilgi({ denetim: denetimOku() }),
     hataBildir: (sayfa) => hataBildir(sayfa),
     repoUrl: () => githubRepoUrl,
     istatistikNotu: () => istatistikNotu(),
@@ -42,7 +44,7 @@ function parcaEkle() {
     // Geliştirme sırasında içerik JSON'u değişince sayfayı yenile
     configureServer(server) {
       server.watcher.on('change', (dosya) => {
-        if (dosya.endsWith('islemler.json')) server.ws.send({ type: 'full-reload' });
+        if (dosya.endsWith('islemler.json') || dosya.endsWith('denetim.json')) server.ws.send({ type: 'full-reload' });
       });
     },
   };

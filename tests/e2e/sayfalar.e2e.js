@@ -12,6 +12,8 @@ test.describe('sayfalar', () => {
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('#icerik')).toBeAttached();
       await expect(page).toHaveTitle(/Çekişmesiz Yargı/);
+      // Son otomatik denetim tarihi footer'da (src/data/denetim.json'dan build sırasında)
+      await expect(page.locator('footer')).toContainText(/Mevzuat, adliye ve tapu bilgileri en son \d{1,2} \S+ \d{4}'(de|da|te|ta) otomatik olarak denetlendi\./);
     });
   }
 
