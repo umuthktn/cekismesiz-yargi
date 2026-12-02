@@ -42,3 +42,25 @@ describe('tarayıcı testleri (Playwright)', () => {
     expect(readdirSync('tests/e2e').filter((f) => /\.(test|spec)\.[cm]?js$/.test(f))).toEqual([]);
   });
 });
+
+describe('Dependabot (.github/dependabot.yml)', () => {
+  const d = readFileSync('.github/dependabot.yml', 'utf8').replace(/\r\n/g, '\n');
+  const bolumler = d.split(/\n(?=  - package-ecosystem: )/).slice(1);
+
+  it('npm ve GitHub Actions ayda bir; küçük güncellemeler gruplu; açık PR sınırlı; yeni sürüm 14 gün beklenir', () => {
+    expect(d).toMatch(/^version: 2$/m);
+    expect(bolumler.map((b) => b.match(/package-ecosystem: (\S+)/)[1])).toEqual(['npm', 'github-actions']);
+    for (const b of bolumler) {
+      expect(b).toContain('directory: /');
+      expect(b).toMatch(/schedule:\n {6}interval: monthly/);
+      expect(Number(b.match(/open-pull-requests-limit: (\d+)/)[1])).toBeLessThanOrEqual(3);
+      expect(b).toMatch(/cooldown:\n {6}default-days: 14/);
+      expect(b).toMatch(/groups:\n {6}[a-z]+-[a-z]+:\n {8}patterns: \['\*'\]\n {8}update-types: \[minor, patch\]/);
+    }
+  });
+
+  it('Dependabot PR\'larında testler çalışır (testler.yml pull_request ile tetiklenir, gizli anahtar gerekmez)', () => {
+    expect(yml).toMatch(/^ {2}pull_request:$/m);
+    expect(yml).not.toContain('secrets.');
+  });
+});

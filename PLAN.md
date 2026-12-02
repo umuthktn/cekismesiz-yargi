@@ -205,6 +205,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Otomasyonun sınırları: JavaScript kapatılınca tarayıcı `<noscript>` içeriğini yine de çizmiyor (gerçek kullanıcı ayarından farklı);
     uyarılar sayfadaki varlıklarıyla denetleniyor. Yazdırma penceresi denetlenemiyor; "Yazdır"ın PDF'i yeni sekmede açtığı deneniyor
     (ekransız Chromium'da sekme PDF'i dosya olarak alıyor, test onu okuyor)
+- [x] **Dependabot** (`.github/dependabot.yml`): npm ve GitHub Actions ayda bir; minor/patch tek PR'da; en çok 3 (Actions 2) açık PR;
+  yeni sürüm 14 gün beklenir (cooldown). Dependabot PR'larında testler.yml (tarayıcı testleri dahil) çalışır
 - [x] **Son otomatik denetim tarihi:** `src/data/denetim.json` (mevzuat, adliye, tapu). İlk değer 2 Aralık 2026 (yerelde `npm run bekci`:
   üçü de değişiklik yok). Footer'da en eskisi yazılır ("… en son 2 Aralık 2026'da otomatik olarak denetlendi."); Hakkımızda'da
   bekçinin ne yaptığı ve "Son kontrol" (insan) ile farkı anlatılır. Bekçi iş akışının ikinci işi ("tarih") yalnızca "değişiklik yok"
@@ -274,6 +276,10 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
 - [ ] **İstatistik, yayın günü:** `src/data/site.js` → `istatistik.alanAdlari` listesine sitenin gerçek adresi eklenecek (tam alan adı; www'li hâli ayrıca). Güvenlik başlıklarında (CSP) `connect-src`'ye `https://cekismesiz-yargi.goatcounter.com` izni verilecek
+- [ ] **Dependabot, repo açılınca:** Settings → Code security → "Dependabot alerts" ve "Dependabot security updates" açılacak
+  (sürüm güncellemeleri `.github/dependabot.yml` ile kendiliğinden gelir: npm ve Actions ayda bir, küçükler tek PR'da, yeni sürüm
+  14 gün beklenir). Bir paket güncellemesi yazı tipi veya ikon çıktısını değiştirirse CI'daki veri tutarlılığı adımı düşer;
+  o PR'da `npm run veri:font` / `npm run veri:ikon` çalıştırılıp çıktı commit edilir
 - [ ] **CI, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Testler" yeşil olmalı (Linux'ta henüz denenmedi; README'deki rozet o zaman görünür)
 - [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır. Bekçi "değişiklik yok" dedikçe son denetim tarihini
