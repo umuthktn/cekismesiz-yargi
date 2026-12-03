@@ -112,6 +112,19 @@
       }
     ]
   },
+  "harcHesaplama": {
+    "html": "Harcı UYAP Vatandaş Portalı'ndaki harç hesaplama hizmetiyle de hesaplayabilirsiniz.",
+    "baglanti": {
+      "metin": "UYAP Vatandaş Portalı",
+      "url": "https://vatandas.uyap.gov.tr"
+    },
+    "kaynaklar": [
+      {
+        "metin": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, UYAP Vatandaş Portal kullanım kılavuzu",
+        "url": "https://vatandas.uyap.gov.tr/main/destek/uyap-kullanim-kilavuzu-ve-yasanan-problemler.pdf"
+      }
+    ]
+  },
   "islemler": [
     {
       "id": "veraset",
@@ -291,7 +304,8 @@
         },
         {
           "metin": "Harç ve gider avansı",
-          "grup": "Mahkemeden alacaksanız"
+          "grup": "Mahkemeden alacaksanız",
+          "harcNotu": true
         }
       ],
       "dilekce": {
@@ -570,7 +584,8 @@
           "metin": "Miras bırakanın ölüm tarihini gösteren belge veya nüfus kayıt örneği"
         },
         {
-          "metin": "Harç ve gider avansı"
+          "metin": "Harç ve gider avansı",
+          "harcNotu": true
         }
       ],
       "dilekce": {
@@ -845,7 +860,8 @@
           "metin": "Haklı sebebi destekleyen deliller: yeni adla tanındığınızı gösteren belgeler, tanık listesi vb."
         },
         {
-          "metin": "Harç ve gider avansı"
+          "metin": "Harç ve gider avansı",
+          "harcNotu": true
         }
       ],
       "dilekce": {
@@ -2359,7 +2375,8 @@
         },
         {
           "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
-          "grup": "Her durumda"
+          "grup": "Her durumda",
+          "harcNotu": true
         },
         {
           "metin": "Resmî sağlık kurulu raporu (varsa; yoksa raporun nasıl alınacağını mahkeme belirler)",
@@ -2907,7 +2924,8 @@
         },
         {
           "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
-          "grup": "Başvuru için"
+          "grup": "Başvuru için",
+          "harcNotu": true
         },
         {
           "metin": "Senedin fotokopisi veya sureti (varsa); yoksa senedin esas içeriğini dilekçede bildirin (TTK m. 759)",
@@ -3355,7 +3373,8 @@
         },
         {
           "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
-          "grup": "Başvuru için"
+          "grup": "Başvuru için",
+          "harcNotu": true
         },
         {
           "metin": "Kaybolma olayını veya son haberi gösteren belgeler (varsa)",
@@ -3785,7 +3804,8 @@
         },
         {
           "metin": "Harç ve gider avansı (güncel tutarı adliyeden öğrenin)",
-          "grup": "Başvuru için"
+          "grup": "Başvuru için",
+          "harcNotu": true
         },
         {
           "metin": "Bilinen mirasçıların ad, soyad ve adresleri",

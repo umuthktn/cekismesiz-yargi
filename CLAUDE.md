@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1100 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1116 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -66,6 +66,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   `uyap`: "Adliyeye gitmeden de başvurabilirsiniz" kutusu (UYAP Vatandaş Portalı); içerik tek yerde, işlemlerin başvuru
   bloklarında yalnızca `{ "tip": "uyap" }` işareti. Yalnızca HMK m. 445/2, 445/4 ve Bakanlığın kılavuzundaki bilgi yazılır;
   portaldaki seçenek/menü adı, mobil imza, dosya biçimi doğrulanmadı, yazma (`tests/uyap.test.js`).
+  `harcHesaplama`: belge listesindeki harç satırlarının yanındaki not ("Harcı UYAP Vatandaş Portalı'ndaki harç hesaplama
+  hizmetiyle de hesaplayabilirsiniz."); satırlarda yalnızca `"harcNotu": true`. Giriş şekli, menü yolu ve tutar yazılmaz (`tests/harc.test.js`).
 - **Resmî mevzuat metinleri:** `scripts/kaynak/mevzuat/*.txt` (mevzuat.gov.tr'den indirilip düz metne
   çevrilmiş; başında kaynak adresi ve indirme tarihi). Ayrıştırma `scripts/lib/mevzuat-metin.mjs`, indirme
   `mevzuat-indir.mjs`, verideki bütün atıfların toplanması `mevzuat-atif.mjs` (metin içi atıflar ve dilekçe hukuki

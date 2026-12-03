@@ -227,6 +227,9 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **Paylaş düğmesi:** Nasıl Yapılır? başlıklarında ve işlem penceresinde. Adres yalnızca rehberin bölümü; `navigator.share` →
   pano → seçilebilir alan. Metin her işlemin `paylasimSorusu`'ndan ("Veraset İlamı (Mirasçılık Belgesi) nasıl alınır? Çekişmesiz
   Yargı Rehberi"). İstatistik açıksa `paylas:<işlem>` olayı
+- [x] **Harç hesaplama notu:** harç satırı olan 7 işlemin belge listesinde ("Harcı UYAP Vatandaş Portalı'ndaki harç hesaplama
+  hizmetiyle de hesaplayabilirsiniz."). Tek veri parçası (`harcHesaplama`); kaynak, UYAP kutusundaki kılavuzla aynı. Doğrulanan:
+  portalın "Tüm Hizmetler" listesinde "Harç Hesaplama – Avukat, Vatandaş Portal" (3 Aralık 2026). Giriş şekli, menü yolu ve tutar yazılmadı
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)

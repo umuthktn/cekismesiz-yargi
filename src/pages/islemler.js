@@ -124,7 +124,7 @@ ilceSec.addEventListener('change', async () => {
   $('dilekce-link').href = dilekceBaglantisi(seciliIslem, { adliye: adliye?.ad, tapu: tapu?.ad });
   $('basvuru-detay').innerHTML =
     basvuruBloklari(seciliIslem.basvuru, yer, adliye, adliyeVerisi.kaynak, tapu && { bilgi: tapu, kaynak: tapuVerisi.kaynak }, { uyap: veri.uyap, mevzuat: veri.mevzuat }) +
-    `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler)}`;
+    `<h4 class="font-semibold mt-4 mb-1">Hazırlamanız gerekenler</h4>${belgeListesi(seciliIslem.belgeler, { harcHesaplama: veri.harcHesaplama })}`;
   $('basvuru-bilgisi').classList.remove('hidden');
 });
 

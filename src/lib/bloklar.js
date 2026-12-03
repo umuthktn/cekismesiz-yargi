@@ -230,12 +230,25 @@ export function belgeGruplari(belgeler) {
   return gruplar;
 }
 
-/** İşlem penceresindeki kısa belge listesi (işaretlenemez) */
-export function belgeListesi(belgeler) {
+/**
+ * Harç satırının yanındaki not: harcı UYAP Vatandaş Portalı'ndaki harç hesaplama hizmetiyle de hesaplayabilirsiniz.
+ * İçerik tek veri parçasıdır (islemler.json → harcHesaplama); harç satırlarında yalnızca "harcNotu": true işareti var.
+ * Yalnızca doğrulanmış bilgi: hizmetin portalda bulunması. Giriş gerekip gerekmediği, menü yolu ve tutar yazılmaz.
+ */
+export function harcNotu(harc) {
+  if (!harc) return '';
+  const yeniSekme = '<span class="sr-only"> (yeni sekmede açılır)</span>';
+  const baglanti = (metin, url) => `<a href="${kacis(url)}" target="_blank" rel="noopener noreferrer" class="text-lacivert-600 underline hover:text-lacivert-900">${metin}${yeniSekme}</a>`;
+  const kaynak = harc.kaynaklar.map((k) => baglanti(k.metin, k.url)).join('; ');
+  return `<span class="harc-notu block text-sm text-gray-600 mt-0.5">${harc.html} ${baglanti(harc.baglanti.metin, harc.baglanti.url)} <span class="block">Kaynak: ${kaynak}</span></span>`;
+}
+
+/** İşlem penceresindeki kısa belge listesi (işaretlenemez). ortak: { harcHesaplama } (harç notu için) */
+export function belgeListesi(belgeler, ortak = {}) {
   return belgeGruplari(belgeler)
     .map(
       (g) => `${g.grup ? `<p class="font-medium mt-3 mb-1">${g.grup}:</p>` : ''}
-      <ul class="list-disc pl-5 space-y-1">${g.belgeler.map((b) => `<li>${b.metin}</li>`).join('')}</ul>`,
+      <ul class="list-disc pl-5 space-y-1">${g.belgeler.map((b) => `<li>${b.metin}${b.harcNotu ? harcNotu(ortak.harcHesaplama) : ''}</li>`).join('')}</ul>`,
     )
     .join('');
 }

@@ -71,6 +71,13 @@ for (const [id, o] of Object.entries(ORNEKLER)) {
     } else {
       await expect(detay.getByText('Başvuracağınız tapu müdürlüğü')).toHaveCount(0);
     }
+    // Harç satırı olan işlemde: UYAP harç hesaplama notu, resmî bağlantıyla
+    const harcSatirlari = islem.belgeler.filter((b) => b.harcNotu).length;
+    await expect(detay.locator('.harc-notu')).toHaveCount(harcSatirlari);
+    if (harcSatirlari) {
+      await expect(detay.locator('.harc-notu').first()).toContainText('harç hesaplama hizmetiyle de hesaplayabilirsiniz');
+      await expect(detay.locator('.harc-notu').first().getByRole('link', { name: /UYAP Vatandaş Portalı/ })).toHaveAttribute('href', 'https://vatandas.uyap.gov.tr');
+    }
     // Online başvuru kutusu (UYAP): mahkeme yolunun bilgisinde, resmî portal bağlantısıyla
     const uyap = detay.locator('.uyap-kutusu');
     await expect(uyap).toHaveCount(1);
