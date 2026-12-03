@@ -356,3 +356,39 @@ nav[aria-label='Ana menü'] + header {
   color: theme('colors.bakir.700');
   margin-top: 0.15rem;
 }
+
+/* "Anlaşılır mıydı?" geri bildirimi (src/render/geri-bildirim.js). Yalnızca istatistik sayımı bu ziyarette açıksa
+   görünür: karar <head>'deki satır içi betikte, sayfa çizilmeden verilir (<html class="sayim-acik">, kabuk.js →
+   sayimKarari). Sayım kapalıyken satır hiç görünmez; sonradan eklenip içeriği kaydırmaz. */
+.geri-bildirim {
+  display: none;
+}
+.sayim-acik .geri-bildirim {
+  display: flex;
+}
+.geri-bildirim[hidden] {
+  display: none;
+}
+/* Dilekçe: satırın yeri sayfa açılırken ayrılır, içi PDF indirilince görünür. Böylece sonradan belirmesi alttaki
+   önizlemeyi kaydırmaz. Ayrılan yükseklik, satırın ilk hâline yeter (telefonda soru ve düğmeler iki satır). */
+.dk-geri-bildirim-yer {
+  display: none;
+}
+.sayim-acik .dk-geri-bildirim-yer {
+  display: block;
+  min-height: 6rem;
+}
+.sayim-acik .dk-geri-bildirim-yer[hidden] {
+  display: none;
+}
+.dk-geri-bildirim-yer .geri-bildirim {
+  visibility: hidden;
+}
+.dk-geri-bildirim-yer.goster .geri-bildirim {
+  visibility: visible;
+}
+@media (min-width: 640px) {
+  .sayim-acik .dk-geri-bildirim-yer {
+    min-height: 4.25rem;
+  }
+}

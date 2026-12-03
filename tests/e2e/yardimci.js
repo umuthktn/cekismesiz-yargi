@@ -3,6 +3,7 @@
 //  - site, kendi sunucusu dışında hiçbir adrese istek göndermiyor (istatistik kapalı; yazı tipleri ve ikonlar yerel)
 import { readFileSync } from 'node:fs';
 import { expect, test as temel } from '@playwright/test';
+import { DENEME_ALAN_ADI, ISTATISTIK_PORT } from './ayarlar.js';
 import { PDFDocument } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
@@ -31,13 +32,16 @@ export const test = temel.extend({
     },
     { auto: true },
   ],
+  // Testin kendisinin yakaladığı adresler (ör. istatistik açık build'in deneme alan adı ve yakalanan sayım istekleri)
+  izinliKokler: [[], { option: true }],
   // Her testin sonunda: dış adrese istek yok (bağlantılara tıklayıp siteden çıkan testler bu listeyi kendisi boşaltır)
   disIstekler: [
-    async ({ page, baseURL }, use) => {
+    async ({ page, baseURL, izinliKokler }, use) => {
       const disarisi = [];
       page.on('request', (r) => {
         const u = new URL(r.url());
-        if (!['blob:', 'data:'].includes(u.protocol) && u.origin !== new URL(baseURL).origin) disarisi.push(r.url());
+        if (['blob:', 'data:'].includes(u.protocol) || u.origin === new URL(baseURL).origin || izinliKokler.includes(u.origin)) return;
+        disarisi.push(r.url());
       });
       await use(disarisi);
       expect(disarisi, 'site dış adrese istek göndermemeli').toEqual([]);
@@ -83,3 +87,31 @@ export async function pdfOku(bayt) {
   // duz: satır sonları boşluğa çevrilmiş metin; satıra sığmayıp bölünen ifadeler (adres gibi) bununla aranır
   return { sayfa: pdf.numPages, metin, duz: metin.replace(/\s+/g, ' '), alanSayisi };
 }
+
+// ---- İstatistik açık build (dist-e2e): deneme alan adında sayım açık
+export const DENEME_KOK = `https://${DENEME_ALAN_ADI}`;
+export const SAYIM_KOKU = 'https://cekismesiz-yargi.goatcounter.com';
+
+/**
+ * Sayfayı deneme alan adında açar: istekler ağ yakalamayla istatistik açık build'e yönlendirilir, sayım istekleri yakalanıp
+ * `sayimlar` listesine yazılır (gerçek GoatCounter'a hiçbir istek gitmez). Otomasyon tarayıcıları sayılmadığı için
+ * (navigator.webdriver) testte bu değer false yapılır; bu ayar yalnızca test tarayıcısındadır, sitede değil.
+ */
+export async function istatistikAcikAc(page, yol, { sayimlar = [], otomasyonGizle = true } = {}) {
+  if (otomasyonGizle) await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  await page.route(`${DENEME_KOK}/**`, async (route) => {
+    const u = new URL(route.request().url());
+    const yanit = await route.fetch({ url: `http://127.0.0.1:${ISTATISTIK_PORT}${u.pathname}${u.search}` });
+    await route.fulfill({ response: yanit });
+  });
+  await page.route(`${SAYIM_KOKU}/**`, (route) => {
+    sayimlar.push(route.request().url());
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto(`${DENEME_KOK}/${yol}`);
+  return sayimlar;
+}
+
+/** Sayım isteğinin parametreleri: [['p', '...'], ['e', '1']] */
+export const sayimParametreleri = (adres) => [...new URL(adres).searchParams];
+

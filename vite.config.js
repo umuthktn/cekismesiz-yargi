@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { altBilgi, gecis, hataBildir, istatistikNotu, ustMenu } from './src/render/kabuk.js';
-import { githubRepoUrl } from './src/data/site.js';
+import { altBilgi, gecis, hataBildir, istatistikNotu, sayimKarari, ustMenu } from './src/render/kabuk.js';
+import { dilekceGeriBildirim } from './src/render/geri-bildirim.js';
+import { githubRepoUrl, istatistik } from './src/data/site.js';
 import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 
@@ -10,6 +11,11 @@ import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
 
 const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/islemler.json'), 'utf8'));
+// Yalnızca tarayıcı testleri için (playwright.config.js): istatistiği bir deneme alan adında AÇIK derleyen ayrı build.
+// Çıktısı dist-e2e'ye gider. Üretim build'i (npm run build) bu değişkeni görmez; dist'te hiçbir test kapısı yoktur.
+const e2eAlanAdi = process.env.E2E_ISTATISTIK_ALAN_ADI;
+const istatistikAyari = e2eAlanAdi ? { ...istatistik, alanAdlari: [e2eAlanAdi] } : istatistik;
+
 // Son otomatik denetim tarihleri (bekçi iş akışı yazar); footer'da gösterilir
 const denetimOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/denetim.json'), 'utf8'));
 
@@ -25,11 +31,13 @@ function parcaEkle() {
     footer: () => altBilgi({ denetim: denetimOku() }),
     hataBildir: (sayfa) => hataBildir(sayfa),
     repoUrl: () => githubRepoUrl,
-    istatistikNotu: () => istatistikNotu(),
+    istatistikNotu: () => istatistikNotu(istatistikAyari),
+    sayimKarari: () => sayimKarari(istatistikAyari),
+    dilekceGeriBildirim: () => dilekceGeriBildirim(istatistikAyari),
     hizmetKartlari: () => hizmetKartlari(veriOku()),
     islemKartlari: () => islemKartlari(veriOku()),
     prosedurMenu: () => prosedurMenu(veriOku()),
-    prosedurIcerik: () => prosedurIcerik(veriOku()),
+    prosedurIcerik: () => prosedurIcerik(veriOku(), { ayar: istatistikAyari }),
     sihirbazIlkSoru: () => sihirbazIlkSoru(veriOku()),
     dilekceOnBilgi: () => dilekceOnBilgi(veriOku()),
   };
@@ -71,15 +79,32 @@ function sihirbazVerisi() {
   };
 }
 
+/**
+ * Tarayıcı testlerinin istatistik açık build'i: sayfalardaki kodun gördüğü alan adı listesini (src/data/site.js) deneme
+ * alan adıyla değiştirir. Yalnızca E2E_ISTATISTIK_ALAN_ADI tanımlıysa çalışır.
+ */
+function e2eIstatistik() {
+  return {
+    name: 'e2e-istatistik',
+    transform(kod, id) {
+      if (!e2eAlanAdi || !id.replaceAll('\\', '/').endsWith('/src/data/site.js')) return null;
+      const yeni = kod.replace('alanAdlari: []', `alanAdlari: ${JSON.stringify([e2eAlanAdi])}`);
+      if (yeni === kod) throw new Error('e2e-istatistik: site.js içinde "alanAdlari: []" bulunamadı');
+      return yeni;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [parcaEkle(), sihirbazVerisi()],
+  plugins: [parcaEkle(), sihirbazVerisi(), e2eIstatistik()],
   // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
   // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
   // geliştirme sunucusunun (npm run dev) ayarı değişmez.
   preview: {
-    allowedHosts: ['.trycloudflare.com'],
+    allowedHosts: ['.trycloudflare.com', ...(e2eAlanAdi ? [e2eAlanAdi] : [])],
   },
   build: {
+    outDir: e2eAlanAdi ? 'dist-e2e' : 'dist',
     // PDF motoru (pdf-lib + fontkit, ~1,3 MB) yalnızca PDF oluşturulurken dinamik olarak yüklenir; sayfa açılışını etkilemez.
     chunkSizeWarningLimit: 1400,
     rollupOptions: {

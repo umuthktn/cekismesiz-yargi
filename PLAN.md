@@ -219,6 +219,12 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   bekçinin ne yaptığı ve "Son kontrol" (insan) ile farkı anlatılır. Bekçi iş akışının ikinci işi ("tarih") yalnızca "değişiklik yok"
   diyen denetimin tarihini yazar ve commit eder; depoya yazma izni yalnızca o iştedir
 
+### ✅ Geri bildirim, paylaş, harç hesaplama notu, yeni SSS (3 Aralık 2026)
+- [x] **"Anlaşılır mıydı?"** Nasıl Yapılır?'da 11 işlem bölümünde ve dilekçede (PDF indirilince, bir kez). Olaylar
+  `anlasilir-evet|hayir:<işlem>`, `dilekce-kolay-evet|hayir:<işlem>`; ✕ için olay yok. Yalnızca sayım açıksa görünür; istatistik
+  kapalı olduğu için şu an sitede yok. Görünür hâl, tarayıcı testlerinde ayrı bir build'le (`dist-e2e`, deneme alan adı
+  `rehber.example`, ağ yakalama) deneniyor; gerçek GoatCounter'a istek gitmiyor
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)

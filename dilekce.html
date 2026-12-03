@@ -10,6 +10,7 @@
     <!--@gecis-->
     <!-- Stil dosyası HTML'den yüklenir: sayfa geliştirme sunucusunda da stilsiz görünmeden açılır -->
     <link rel="stylesheet" href="/src/styles/main.css">
+    <!--@sayimKarari-->
     <meta name="description" content="Bilgilerinizi girerek örnek dilekçenizi hazırlayın, yazdırın veya PDF olarak indirin. Bilgileriniz tarayıcınızdan çıkmaz.">
     <meta name="theme-color" content="#1E3A8A">
     <!-- Sosyal medya önizlemesi. Not: Yayına alınınca og:image tam adresle (https://...) güncellenmeli. -->
@@ -69,6 +70,9 @@
                     <button id="pdf-indir" type="button" class="flex-1 sm:flex-none bg-lacivert text-white px-4 py-2.5 rounded hover:bg-lacivert-800 transition duration-300 font-medium"><i class="fas fa-download mr-2" aria-hidden="true"></i>PDF İndir</button>
                 </div>
             </div>
+
+            <!-- "Dilekçeyi hazırlamak kolay mıydı?": yalnızca istatistik açıksa; yeri baştan ayrılır, PDF indirilince görünür -->
+            <!--@dilekceGeriBildirim-->
 
             <section aria-label="Dilekçe önizlemesi">
                 <h2 class="text-lg font-semibold mb-3">Önizleme <span class="text-sm font-normal text-gray-600">(PDF birebir bu düzende oluşturulur)</span></h2>

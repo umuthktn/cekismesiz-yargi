@@ -1,0 +1,182 @@
+// "Anlaşılır mıydı?" geri bildirimi. Görünür hâli istatistik açık build'de (dist-e2e) denenir: deneme alan adı
+// (tests/e2e/ayarlar.js) ağ yakalamayla bu build'e yönlendirilir ve sayım istekleri yakalanır; gerçek GoatCounter'a hiçbir
+// şey gitmez. Üretim build'inde (istatistik kapalı) satırın hiç olmadığı ayrıca denetlenir.
+import AxeBuilder from '@axe-core/playwright';
+import { gercekciOrnekler } from '../dilekce-ornekleri.js';
+import { ISTATISTIK_PORT } from './ayarlar.js';
+import { BUGUN, DENEME_KOK, SAYIM_KOKU, expect, formuDoldur, indir, islemBul, istatistikAcikAc, sayimParametreleri, test, veri } from './yardimci.js';
+
+const ISTATISTIK_KOKU = `http://127.0.0.1:${ISTATISTIK_PORT}`;
+test.use({ izinliKokler: [DENEME_KOK, SAYIM_KOKU, ISTATISTIK_KOKU] });
+
+const satir = (page, islemId) => page.locator(`.geri-bildirim[data-geri-bildirim="${islemId}"]`);
+const olaylar = (sayimlar) => sayimlar.map((s) => new URL(s).searchParams).filter((p) => p.get('e') === '1').map((p) => p.get('p'));
+
+/** Her sayım isteği yalnızca izinli veriyi taşır: p (yol veya olay adı), olaysa e=1; başka parametre yok */
+function izinliVeri(sayimlar) {
+  for (const s of sayimlar) {
+    const u = new URL(s);
+    expect(u.origin + u.pathname).toBe(`${SAYIM_KOKU}/count`);
+    const p = sayimParametreleri(s);
+    expect(p.map(([k]) => k)).toEqual(p.length === 2 ? ['p', 'e'] : ['p']);
+    expect(p[0][1]).toMatch(/^(\/[a-z]+\.html(\?(tur|islem)=[a-z-]+)?|[a-z-]+:[a-z-]+)$/);
+  }
+}
+
+test.describe('Nasıl Yapılır?', () => {
+  test('istatistik açıkken her işlem bölümünde satır görünür; Evet → teşekkür, yalnızca izinli veri, ikinci oy yok', { tag: '@temel' }, async ({ page, isMobile }) => {
+    const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
+    await expect(page.locator('html')).toHaveClass(/\bsayim-acik\b/);
+    await expect(page.locator('.geri-bildirim')).toHaveCount(veri.islemler.length);
+    for (const i of veri.islemler) await expect(satir(page, i.id)).toBeVisible();
+
+    const s = satir(page, 'veraset');
+    await s.scrollIntoViewIfNeeded();
+    await expect(s.getByText('Bu anlatım anlaşılır mıydı?')).toBeVisible();
+    // Dokunma alanları en az 44 × 44 px
+    for (const d of await s.locator('button').all()) {
+      const k = await d.boundingBox();
+      expect(k.width).toBeGreaterThanOrEqual(44);
+      expect(k.height).toBeGreaterThanOrEqual(44);
+    }
+    await s.getByRole('button', { name: 'Evet' }).click();
+    await expect(s.getByRole('status')).toHaveText('Teşekkürler!');
+    await expect(s.locator('[data-oy]')).toHaveCount(0);
+    await expect.poll(() => olaylar(sayimlar)).toEqual(['anlasilir-evet:veraset']);
+    // Sayfa görüntüleme ve oy dışında istek yok; hepsi izinli veri
+    expect(sayimlar).toHaveLength(2);
+    izinliVeri(sayimlar);
+    if (!isMobile) await expect(page.locator('#prosedur-menu')).toBeVisible();
+  });
+
+  test('klavyeyle: Tab ile "Hayır"a gelinir, Enter ile oy verilir; hata bildir bağlantısı o bölümle açılır', async ({ page }) => {
+    const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
+    const islem = islemBul('gaiplik');
+    const s = satir(page, 'gaiplik');
+    await s.getByRole('button', { name: 'Evet' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(s.getByRole('button', { name: 'Hayır' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(s.getByRole('status')).toContainText('Teşekkürler. Neyin anlaşılmadığını yazarsanız düzeltiriz:');
+    await expect.poll(() => olaylar(sayimlar)).toEqual(['anlasilir-hayir:gaiplik']);
+
+    await s.getByRole('link', { name: /İçerikte hata bildir/ }).click();
+    const hata = page.locator('dialog#hata-bildir');
+    await expect(hata.getByText(`Bölüm: ${islem.baslik}`)).toBeVisible();
+    const github = new URL(await hata.locator('[data-github]').getAttribute('href'));
+    expect(github.searchParams.get('sayfa')).toBe('Nasıl Yapılır?');
+    expect(github.searchParams.get('bolum')).toBe(islem.baslik);
+    expect(github.searchParams.get('adres')).toBe(`${DENEME_KOK}/prosedurler.html#${islem.bolumId}`);
+    izinliVeri(sayimlar);
+  });
+
+  test('✕ yalnızca o satırı kapatır ve hiçbir istek göndermez', async ({ page }) => {
+    const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
+    await expect.poll(() => sayimlar.length).toBe(1); // sayfa görüntüleme
+    await satir(page, 'isim').getByRole('button', { name: 'Kapat' }).click();
+    await expect(satir(page, 'isim')).toBeHidden();
+    await expect(satir(page, 'tapu')).toBeVisible();
+    // Sabit bekleme yerine: ✕'ten sonra bilinen bir oy verilir; ✕ bir istek göndermiş olsaydı ondan önce sırada olurdu
+    await satir(page, 'tapu').getByRole('button', { name: 'Evet' }).click();
+    await expect.poll(() => sayimlar.length).toBe(2);
+    expect(sayimlar.map((s) => new URL(s).searchParams.get('p'))).toEqual(['/prosedurler.html', 'anlasilir-evet:tapu']);
+  });
+
+  test('"Do Not Track" açıksa satır görünmez ve sayım yapılmaz', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }));
+    const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
+    await expect(page.locator('html')).not.toHaveClass(/sayim-acik/);
+    await expect(page.locator('.geri-bildirim')).toHaveCount(0); // JavaScript satırları kaldırır
+    await page.waitForLoadState('networkidle');
+    expect(sayimlar).toEqual([]);
+  });
+
+  test('axe: satırlar görünürken ihlal yok', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'axe Chromium\'da çalışır');
+    await istatistikAcikAc(page, 'prosedurler.html');
+    await satir(page, 'veraset').getByRole('button', { name: 'Hayır' }).click();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+});
+
+test.describe('dilekçe', () => {
+  const ac = async (page, sayimlar) => {
+    await page.clock.setFixedTime(BUGUN);
+    await istatistikAcikAc(page, 'dilekce.html?tur=veraset', { sayimlar });
+    await expect(page.locator('#dilekce-kok')).not.toHaveClass(/dk-hazirlaniyor/);
+  };
+
+  test('satır yalnızca PDF indirilince çıkar, sayfayı kaydırmaz; bir kez sorulur; Evet → izinli olay', { tag: '@temel' }, async ({ page }) => {
+    const sayimlar = [];
+    await ac(page, sayimlar);
+    const yer = page.locator('#dilekce-geri-bildirim');
+    const s = yer.locator('.geri-bildirim');
+    await expect(yer).toBeAttached();
+    await expect(s).toBeHidden(); // yer ayrılmış ama içi görünmez
+    await formuDoldur(page, islemBul('veraset'), gercekciOrnekler.veraset);
+    const onizlemeUstu = () => page.locator('#dilekce-onizleme').evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+    const once = await onizlemeUstu();
+    await indir(page, '#pdf-indir');
+    await expect(s).toBeVisible();
+    await expect(s.getByText('Dilekçeyi hazırlamak kolay ve anlaşılır mıydı?')).toBeVisible();
+    expect(await onizlemeUstu(), 'satır belirince önizleme kaymamalı').toBe(once);
+    expect(await s.evaluate((e) => e.offsetHeight)).toBeLessThanOrEqual(await yer.evaluate((e) => e.offsetHeight));
+
+    await s.getByRole('button', { name: 'Evet' }).click();
+    await expect(s.getByRole('status')).toHaveText('Teşekkürler!');
+    await expect.poll(() => olaylar(sayimlar)).toEqual(['pdf-indir:veraset', 'dilekce-kolay-evet:veraset']);
+    // İkinci indirmede yeniden sorulmaz
+    await indir(page, '#pdf-indir');
+    await expect(s.locator('[data-oy]')).toHaveCount(0);
+    await expect.poll(() => olaylar(sayimlar)).toEqual(['pdf-indir:veraset', 'dilekce-kolay-evet:veraset', 'pdf-indir:veraset']);
+    izinliVeri(sayimlar);
+    // Form değerleri hiçbir sayım isteğine girmez
+    for (const deger of ['Ayşe', 'Yılmazoğlu', '10000000146', 'Caferağa']) for (const x of sayimlar) expect(decodeURIComponent(x)).not.toContain(deger);
+  });
+
+  test('Hayır → hata bildir dilekçe bilgisiyle açılır; ✕ satırı kapatır', async ({ page, browserName }) => {
+    const sayimlar = [];
+    await ac(page, sayimlar);
+    await formuDoldur(page, islemBul('veraset'), gercekciOrnekler.veraset);
+    await indir(page, '#pdf-indir');
+    const s = page.locator('#dilekce-geri-bildirim .geri-bildirim');
+    await s.getByRole('button', { name: 'Hayır' }).click();
+    await expect.poll(() => olaylar(sayimlar)).toEqual(['pdf-indir:veraset', 'dilekce-kolay-hayir:veraset']);
+    await s.getByRole('link', { name: /İçerikte hata bildir/ }).click();
+    const github = new URL(await page.locator('dialog#hata-bildir [data-github]').getAttribute('href'));
+    expect(github.searchParams.get('sayfa')).toBe('Dilekçe');
+    expect(github.searchParams.get('bolum')).toBe(islemBul('veraset').dilekce.baslik);
+    expect(github.searchParams.get('adres')).toBe(`${DENEME_KOK}/dilekce.html?tur=veraset`);
+    await page.keyboard.press('Escape');
+    if (browserName === 'chromium') {
+      const { violations } = await new AxeBuilder({ page }).include('#dilekce-geri-bildirim').analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+    }
+    await s.getByRole('button', { name: 'Kapat' }).click();
+    await expect(page.locator('#dilekce-geri-bildirim')).toBeHidden();
+    expect(olaylar(sayimlar)).toHaveLength(2);
+  });
+});
+
+test.describe('istatistik kapalıyken satır yok', () => {
+  test('üretim build\'i: Nasıl Yapılır? ve dilekçede satır, yer ve karar betiği hiç yok', { tag: '@temel' }, async ({ page }) => {
+    for (const yol of ['prosedurler.html', 'dilekce.html?tur=veraset']) {
+      const yanit = await page.goto(yol);
+      const html = await yanit.text();
+      expect(html, yol).not.toMatch(/class="geri-bildirim|id="dilekce-geri-bildirim|sayim-acik|data-oy=/);
+      await expect(page.locator('html')).not.toHaveClass(/sayim-acik/);
+      await expect(page.locator('.geri-bildirim, #dilekce-geri-bildirim')).toHaveCount(0);
+    }
+  });
+
+  test('istatistik açık build, listede olmayan adreste: satırlar kaldırılır, istek yok', async ({ page }) => {
+    const sayimlar = [];
+    await page.route(`${SAYIM_KOKU}/**`, (r) => (sayimlar.push(r.request().url()), r.fulfill({ status: 204 })));
+    await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+    await page.goto(`${ISTATISTIK_KOKU}/prosedurler.html`);
+    await expect(page.locator('.geri-bildirim')).toHaveCount(0);
+    await page.waitForLoadState('networkidle');
+    expect(sayimlar).toEqual([]);
+  });
+});

@@ -11,6 +11,8 @@
 //     ("https://www.linkedin.com"). Olaylarda gönderilmez.
 //   - olaylar: "islem-ac:<işlem>", "pdf-indir:<işlem>", "bos-form-indir:<işlem>", "sihirbaz-sonuc:<işlem>",
 //     "sihirbaz-bilgi:<bilgi>" (kimlikler islemler.json'daki sabit adlardır)
+//   - "Anlaşılır mıydı?" oyları: "anlasilir-evet|hayir:<işlem>" (Nasıl Yapılır?), "dilekce-kolay-evet|hayir:<işlem>"
+//     (dilekçe). Yalnızca evet/hayır ve işlem kimliği; serbest metin yok. Satır yalnızca sayım açıkken görünür.
 // Gönderilmeyen: dilekçeye yazılan hiçbir değer, seçilen il/ilçe, adres çubuğundaki adliye/tapu parametreleri,
 // sayfa başlığı, ekran boyutu; gelinen sayfanın yolu, sorgusu ve # kısmı; site içi geçişte önceki sayfa. İstek,
 // çerezsiz ve tam adres yerine yalnızca sitemizin kökünü bildiren "Referer" başlığıyla gider.
@@ -25,7 +27,17 @@ export const SAGLAYICILAR = {
   goatcounter: (kimlik) => `https://${kimlik}.goatcounter.com/count`,
 };
 
-export const OLAYLAR = ['islem-ac', 'pdf-indir', 'bos-form-indir', 'sihirbaz-sonuc', 'sihirbaz-bilgi'];
+export const OLAYLAR = [
+  'islem-ac',
+  'pdf-indir',
+  'bos-form-indir',
+  'sihirbaz-sonuc',
+  'sihirbaz-bilgi',
+  'anlasilir-evet',
+  'anlasilir-hayir',
+  'dilekce-kolay-evet',
+  'dilekce-kolay-hayir',
+];
 
 // Site kodu: harf, rakam ve tire (alan adına başka bir şey eklenemesin)
 const KIMLIK = /^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/;

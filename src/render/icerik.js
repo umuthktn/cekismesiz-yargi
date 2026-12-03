@@ -1,5 +1,7 @@
 // Veriden üretilen sayfa içerikleri. Saf fonksiyonlar: build sırasında HTML'e gömülür.
+import { istatistik } from '../data/site.js';
 import { dikkatKutusu, kaynakListesi, prosedurBloklari } from '../lib/bloklar.js';
+import { geriBildirimSatiri } from './geri-bildirim.js';
 
 export function hizmetKartlari(veri) {
   // Kartın tamamı tıklanabilir: bağlantı başlıkta, ::after ile kartı kaplar (bkz. .kart-link)
@@ -47,7 +49,8 @@ export function prosedurMenu(veri) {
     .join('');
 }
 
-export function prosedurIcerik(veri) {
+/** ayar: istatistik ayarı (varsayılan src/data/site.js); "Anlaşılır mıydı?" satırları yalnızca ayar geçerliyse üretilir */
+export function prosedurIcerik(veri, { ayar = istatistik } = {}) {
   const { mevzuat, sonKontrol } = veri;
   const bolum = (b) => `
   <section id="${b.id}" class="mb-12 scroll-mt-24">
@@ -62,6 +65,7 @@ export function prosedurIcerik(veri) {
         </div>`
           : ''
       }
+      ${b.islem ? geriBildirimSatiri({ soru: 'Bu anlatım anlaşılır mıydı?', islem: b.islem, olaylar: ['anlasilir-evet', 'anlasilir-hayir'], sayfa: 'Nasıl Yapılır?', bolum: b.baslik, sinif: 'mt-6', ayar }) : ''}
       ${kaynakListesi(b.kaynaklar, mevzuat, sonKontrol, b.baslik)}
     </div>
   </section>`;

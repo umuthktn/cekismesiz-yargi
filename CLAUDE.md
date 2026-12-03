@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1073 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1086 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -94,7 +94,14 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   yapılır, Hakkımızda'daki not da aynı koşula bağlıdır). Gönderim `src/lib/istatistik.js`:
   GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem), sayfa görüntülemede başka siteden
   gelindiyse o sitenin kökü (`gelisKaynagi`; yol, sorgu, port gitmez, olaylarda hiç yok) ve işlem kimlikli olaylar
-  (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`). DNT/GPC açıksa sayım yok.
+  (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`, "Anlaşılır mıydı?" oyları `anlasilir-evet|hayir`,
+  `dilekce-kolay-evet|hayir`). DNT/GPC açıksa sayım yok.
+- **"Anlaşılır mıydı?" satırı** (`src/render/geri-bildirim.js`, davranış `src/lib/geri-bildirim.js`): Nasıl Yapılır?'da her işlem
+  bölümünde ve dilekçede PDF indirilince. YALNIZCA sayım bu ziyarette açıksa görünür: istatistik ayarı kapalıyken HTML'i hiç
+  üretilmez; açıkken `<head>`'deki `<!--@sayimKarari-->` betiği sayfa çizilmeden `<html class="sayim-acik">` der (koşullar
+  `sayimAcik` ile aynı, test karşılaştırır). Dilekçede satırın yeri baştan ayrılır (CLS yok). Tarayıcıda hiçbir şey saklanmaz.
+  Tarayıcı testleri görünür hâli ayrı bir build'de dener: `E2E_ISTATISTIK_ALAN_ADI` (vite.config.js) yalnızca o build'de
+  `alanAdlari`'nı deneme adıyla doldurur ve `dist-e2e`'ye yazar; testler bu adı ağ yakalamayla yönlendirir. Üretim build'inde test kapısı yok.
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
   boş form). Dilekçeler HMK m. 119 düzeninde: başlık, taraflar, KONU, AÇIKLAMALAR, DELİLLER,

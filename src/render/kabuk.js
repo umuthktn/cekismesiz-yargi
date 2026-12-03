@@ -1,6 +1,6 @@
 import { githubRepoUrl, istatistik } from '../data/site.js';
 import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
-import { ayarGecerli } from '../lib/istatistik.js';
+import { alanAdlari, ayarGecerli } from '../lib/istatistik.js';
 import { denetimCumlesi } from '../lib/denetim.js';
 
 // Ortak menü ve footer HTML'i. Saf fonksiyonlar (DOM kullanmaz): build sırasında Vite eklentisi
@@ -99,6 +99,28 @@ export function hataBildir(sayfa) {
 }
 
 /**
+ * <!--@sayimKarari--> işareti (<head>, stil dosyasından sonra): istatistik sayımı bu ziyarette açıksa <html>'e
+ * "sayim-acik" sınıfını ekleyen satır içi betik. "Anlaşılır mıydı?" satırları yalnızca bu sınıf varken görünür (main.css).
+ * Karar sayfa çizilmeden verilir; böylece satır sonradan eklenip içeriği kaydırmaz (CLS).
+ * Koşullar src/lib/istatistik.js → sayimAcik ile aynıdır (tests/geri-bildirim.test.js ikisini karşılaştırır):
+ * fetch var, "Do Not Track" ve "Global Privacy Control" kapalı, otomasyon tarayıcısı değil, alan adı listede birebir var.
+ * İstatistik kapalıyken (alan adı listesi boş) betik hiç eklenmez.
+ */
+export function sayimKarari(ayar = istatistik) {
+  if (!ayarGecerli(ayar)) return '';
+  const liste = JSON.stringify(alanAdlari(ayar)).replaceAll('<', '\\u003c');
+  return `<script>
+(function () {
+  var n = navigator, w = window, d = [n.doNotTrack, w.doNotTrack, n.msDoNotTrack];
+  if (typeof w.fetch !== 'function' || n.webdriver || n.globalPrivacyControl === true) return;
+  for (var i = 0; i < d.length; i++) if (d[i] === '1' || d[i] === 'yes') return;
+  if (${liste}.indexOf(location.hostname) < 0) return;
+  document.documentElement.classList.add('sayim-acik');
+})();
+</script>`;
+}
+
+/**
  * <!--@istatistikNotu--> işareti (Hakkımızda → Gizlilik): ziyaretçi istatistiği açıksa ne sayıldığını anlatan not.
  * İstatistik kapalıyken (src/data/site.js: site kodu veya alan adı yoksa) boş döner; sayfada hiçbir şey görünmez.
  */
@@ -107,7 +129,7 @@ export function istatistikNotu(ayar = istatistik) {
   return `
                         <div class="text-gray-700 text-sm mt-4 space-y-2">
                             <p><strong>Ziyaretçi istatistiği:</strong> Sitenin nasıl kullanıldığını görmek için GoatCounter ile kimliksiz sayım yapıyoruz. Çerez kullanılmaz; tarayıcınızda hiçbir şey saklanmaz.</p>
-                            <p><strong>Sayılanlar:</strong> hangi sayfanın açıldığı, hangi siteden gelindiği (yalnızca sitenin adı), hangi işlemin penceresinin açıldığı, hangi işlemin PDF'inin veya boş formunun indirildiği ve İşlem Bul aracının hangi sonuçla bittiği.</p>
+                            <p><strong>Sayılanlar:</strong> hangi sayfanın açıldığı, hangi siteden gelindiği (yalnızca sitenin adı), hangi işlemin penceresinin açıldığı, hangi işlemin PDF'inin veya boş formunun indirildiği, İşlem Bul aracının hangi sonuçla bittiği ve bir anlatımın anlaşılır olup olmadığına dair evet/hayır oyları.</p>
                             <p><strong>Sayılmayanlar:</strong> dilekçeye yazdığınız hiçbir bilgi, seçtiğiniz il ve ilçe, adliye ve tapu müdürlüğü adı.</p>
                             <p>Tarayıcınızda "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz.</p>
                         </div>`;

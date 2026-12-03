@@ -5,11 +5,13 @@ import { alanGizliMi, gorunurDegerler } from '../lib/kosul.js';
 import { adliyeOtomatikMi } from '../lib/dilekce-baglantisi.js';
 import { kacis } from '../lib/metin.js';
 import { olay } from '../lib/istatistik.js';
+import { dilekceGeriBildirimiGoster, geriBildirimKur } from '../lib/geri-bildirim.js';
 import { islemBul } from '../lib/veri.js';
 import fontNormalUrl from '../assets/fonts/LiberationSerif-Regular.ttf?url';
 import fontKalinUrl from '../assets/fonts/LiberationSerif-Bold.ttf?url';
 
 sayfaHazirla();
+geriBildirimKur(); // "Kolay mıydı?" satırı: yalnızca istatistik sayımı açıksa (gösterim PDF indirilince)
 
 const $ = (id) => document.getElementById(id);
 const islem = islemBul(new URLSearchParams(location.search).get('tur'));
@@ -481,6 +483,7 @@ function dilekceKur(islem) {
       mesgulIken(buton, async () => {
         indir(await pdfUret(d, false, degerler()), `${islem.id}-dilekce.pdf`);
         olay('pdf-indir', islem.id); // istatistik: yalnızca işlem kimliği; form değerleri gönderilmez
+        dilekceGeriBildirimiGoster(islem.id, d.baslik); // "Kolay mıydı?" (yalnızca istatistik açıksa, bir kez)
       }),
     );
   });

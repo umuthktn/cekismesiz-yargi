@@ -1,7 +1,9 @@
 import { sayfaHazirla } from '../components/layout.js';
+import { geriBildirimKur } from '../lib/geri-bildirim.js';
 
 // İçerik build sırasında HTML'e gömülür (bkz. src/render/icerik.js).
 sayfaHazirla();
+geriBildirimKur(); // "Anlaşılır mıydı?" satırları: yalnızca istatistik sayımı açıksa
 
 const $ = (id) => document.getElementById(id);
 const menu = $('prosedur-menu');
