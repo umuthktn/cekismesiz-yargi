@@ -1,5 +1,5 @@
 /* OTOMATİK ÜRETİLDİ: npm run veri:ikon (scripts/ikon-uret.mjs). Elle düzenlemeyin.
- * Sitede kullanılan 51 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * Sitede kullanılan 52 Font Awesome ikonu. Kaynak: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
  * Lisans: https://fontawesome.com/license/free (İkonlar: CC BY 4.0, Yazı tipi: SIL OFL 1.1, Kod: MIT). Telif: Fonticons, Inc.
  * Yazı tipi alt kümedir; "Font Awesome" ayrılmış yazı tipi adı olduğundan aile adı "Site Ikonlari" yapıldı (OFL madde 3).
  */
@@ -85,6 +85,7 @@
 .fa-rotate-left { --fa: "\f2ea"; }
 .fa-scale-balanced { --fa: "\f24e"; }
 .fa-scroll { --fa: "\f70e"; }
+.fa-share-nodes { --fa: "\f1e0"; }
 .fa-spinner { --fa: "\f110"; }
 .fa-tasks { --fa: "\f0ae"; }
 .fa-thumbs-down { --fa: "\f165"; }

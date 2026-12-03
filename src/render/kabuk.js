@@ -129,7 +129,7 @@ export function istatistikNotu(ayar = istatistik) {
   return `
                         <div class="text-gray-700 text-sm mt-4 space-y-2">
                             <p><strong>Ziyaretçi istatistiği:</strong> Sitenin nasıl kullanıldığını görmek için GoatCounter ile kimliksiz sayım yapıyoruz. Çerez kullanılmaz; tarayıcınızda hiçbir şey saklanmaz.</p>
-                            <p><strong>Sayılanlar:</strong> hangi sayfanın açıldığı, hangi siteden gelindiği (yalnızca sitenin adı), hangi işlemin penceresinin açıldığı, hangi işlemin PDF'inin veya boş formunun indirildiği, İşlem Bul aracının hangi sonuçla bittiği ve bir anlatımın anlaşılır olup olmadığına dair evet/hayır oyları.</p>
+                            <p><strong>Sayılanlar:</strong> hangi sayfanın açıldığı, hangi siteden gelindiği (yalnızca sitenin adı), hangi işlemin penceresinin açıldığı, hangi işlemin PDF'inin veya boş formunun indirildiği, İşlem Bul aracının hangi sonuçla bittiği, bir anlatımın anlaşılır olup olmadığına dair evet/hayır oyları ve hangi işlemin rehberinde paylaş düğmesine basıldığı.</p>
                             <p><strong>Sayılmayanlar:</strong> dilekçeye yazdığınız hiçbir bilgi, seçtiğiniz il ve ilçe, adliye ve tapu müdürlüğü adı.</p>
                             <p>Tarayıcınızda "Do Not Track" veya "Global Privacy Control" açıksa hiç sayım yapılmaz.</p>
                         </div>`;

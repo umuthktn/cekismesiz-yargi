@@ -1,9 +1,11 @@
 import { sayfaHazirla } from '../components/layout.js';
 import { geriBildirimKur } from '../lib/geri-bildirim.js';
+import { paylasKur } from '../lib/paylas.js';
 
 // İçerik build sırasında HTML'e gömülür (bkz. src/render/icerik.js).
 sayfaHazirla();
 geriBildirimKur(); // "Anlaşılır mıydı?" satırları: yalnızca istatistik sayımı açıksa
+paylasKur(); // bölüm başlıklarındaki "Paylaş" düğmeleri
 
 const $ = (id) => document.getElementById(id);
 const menu = $('prosedur-menu');

@@ -9,8 +9,10 @@ import { adliyeBul } from '../lib/adliye.js';
 import { tapuBul } from '../lib/tapu.js';
 import { dilekceBaglantisi } from '../lib/dilekce-baglantisi.js';
 import { olay } from '../lib/istatistik.js';
+import { paylasKur } from '../lib/paylas.js';
 
 sayfaHazirla();
+paylasKur();
 
 const $ = (id) => document.getElementById(id);
 let seciliIslem = null;
@@ -61,6 +63,12 @@ const tapuVerisiAl = () => (tapuYukleniyor ??= import('../data/tapu-mudurlukleri
 function islemPenceresiAc() {
   if (tapuGerekli(seciliIslem)) tapuVerisiAl(); // il/ilçe seçilirken arka planda insin
   $('islem-baslik').textContent = seciliIslem.kisaBaslik;
+  // Paylaş: rehberdeki bölüm (seçilen il/ilçe hiçbir zaman paylaşılmaz)
+  const paylas = $('islem-paylas');
+  Object.assign(paylas.dataset, { paylas: seciliIslem.id, bolum: seciliIslem.bolumId, baslik: seciliIslem.baslik, soru: seciliIslem.paylasimSorusu });
+  paylas.setAttribute('aria-label', `Paylaş: ${seciliIslem.kisaBaslik}`);
+  paylas.parentElement.querySelector('[data-paylas-durum]').textContent = '';
+  paylas.parentElement.querySelector('[data-paylas-adres]')?.remove();
   $('yer-secimi').textContent = seciliIslem.yerSecimi;
   const hataLinki = $('islem-hata').querySelector('[data-hata-bildir]');
   hataLinki.dataset.bolum = seciliIslem.kisaBaslik;

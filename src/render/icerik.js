@@ -2,6 +2,18 @@
 import { istatistik } from '../data/site.js';
 import { dikkatKutusu, kaynakListesi, prosedurBloklari } from '../lib/bloklar.js';
 import { geriBildirimSatiri } from './geri-bildirim.js';
+import { kacis } from '../lib/metin.js';
+
+/**
+ * "Paylaş" düğmesi ve sonucunun yazıldığı alan (davranış: src/lib/paylas.js). JavaScript kapalıyken gizlidir
+ * (prosedurler.html → <noscript>). Erişilebilir adı işlemi de söyler ("Paylaş: Veraset İlamı"); görünen "Paylaş" adın başındadır.
+ */
+export function paylasDugmesi(i) {
+  return `<div class="relative shrink-0 flex flex-col items-end">
+        <button type="button" class="paylas-dugme inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-md border border-gray-300 bg-white text-sm font-medium text-lacivert hover:bg-lacivert-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lacivert" data-paylas="${i.id}" data-bolum="${i.bolumId}" data-baslik="${kacis(i.baslik)}" data-soru="${kacis(i.paylasimSorusu)}" aria-label="Paylaş: ${kacis(i.kisaBaslik)}"><i class="fas fa-share-nodes" aria-hidden="true"></i>Paylaş</button>
+        <span data-paylas-durum class="text-sm text-green-800" role="status" aria-live="polite"></span>
+      </div>`;
+}
 
 export function hizmetKartlari(veri) {
   // Kartın tamamı tıklanabilir: bağlantı başlıkta, ::after ile kartı kaplar (bkz. .kart-link)
@@ -39,7 +51,7 @@ export function islemKartlari(veri) {
 function bolumler(veri) {
   return [
     { id: 'genel-bilgi', baslik: veri.genel.baslik, kisa: 'Genel Bilgiler', bloklar: veri.genel.bloklar, kaynaklar: veri.genel.kaynaklar },
-    ...veri.islemler.map((i) => ({ id: i.bolumId, baslik: i.baslik, kisa: i.kisaBaslik, bloklar: i.prosedur.bloklar, kaynaklar: i.prosedur.kaynaklar, islem: i.id, dikkat: i.sikHatalar })),
+    ...veri.islemler.map((i) => ({ id: i.bolumId, baslik: i.baslik, kisa: i.kisaBaslik, bloklar: i.prosedur.bloklar, kaynaklar: i.prosedur.kaynaklar, islem: i.id, dikkat: i.sikHatalar, kayit: i })),
   ];
 }
 
@@ -54,7 +66,14 @@ export function prosedurIcerik(veri, { ayar = istatistik } = {}) {
   const { mevzuat, sonKontrol } = veri;
   const bolum = (b) => `
   <section id="${b.id}" class="mb-12 scroll-mt-24">
-    <h2 class="text-2xl font-bold text-lacivert mb-4">${b.baslik}</h2>
+    ${
+      b.kayit
+        ? `<div class="flex items-start justify-between gap-3 mb-4">
+      <h2 class="text-2xl font-bold text-lacivert">${b.baslik}</h2>
+      ${paylasDugmesi(b.kayit)}
+    </div>`
+        : `<h2 class="text-2xl font-bold text-lacivert mb-4">${b.baslik}</h2>`
+    }
     <div class="bg-gray-100 rounded-lg shadow-md p-6">
       ${prosedurBloklari(b.bloklar)}
       ${dikkatKutusu(b.dikkat, mevzuat, b.id, b.kisa)}

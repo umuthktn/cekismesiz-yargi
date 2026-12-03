@@ -118,6 +118,7 @@
       "bolumId": "veraset",
       "baslik": "Veraset İlamı (Mirasçılık Belgesi)",
       "kisaBaslik": "Veraset İlamı",
+      "paylasimSorusu": "Veraset İlamı (Mirasçılık Belgesi) nasıl alınır?",
       "ikon": "fa-scroll",
       "ozet": "Mirasçılık belgesi için noter ve mahkeme yolları, gerekli belgeler ve adımlar.",
       "prosedur": {
@@ -413,6 +414,7 @@
       "bolumId": "mirasin-reddi",
       "baslik": "Mirasın Reddi (Reddi Miras)",
       "kisaBaslik": "Mirasın Reddi",
+      "paylasimSorusu": "Miras nasıl reddedilir?",
       "ikon": "fa-file-circle-xmark",
       "ozet": "Vefat eden yakınınızın borçlarını üstlenmemek için mirası 3 ay içinde reddetme.",
       "prosedur": {
@@ -699,6 +701,7 @@
       "bolumId": "isim-degisikligi",
       "baslik": "İsim Değişikliği",
       "kisaBaslik": "İsim Değişikliği",
+      "paylasimSorusu": "İsim değişikliği nasıl yapılır?",
       "ikon": "fa-id-card",
       "ozet": "Haklı sebeple ad değiştirme davası: başvuru yeri, şartlar ve örnek dilekçe.",
       "prosedur": {
@@ -966,6 +969,7 @@
       "bolumId": "tapu-kimlik-duzeltme",
       "baslik": "Tapu Kaydında Kimlik Bilgisi Düzeltme",
       "kisaBaslik": "Tapuda Kimlik Düzeltme",
+      "paylasimSorusu": "Tapu kaydındaki kimlik bilgisi nasıl düzeltilir?",
       "ikon": "fa-home",
       "ozet": "Tapudaki adınız veya kimlik bilgileriniz nüfus kaydınızla uyuşmuyorsa izlenecek yol.",
       "prosedur": {
@@ -1266,6 +1270,7 @@
       "bolumId": "ergin",
       "baslik": "Ergin Kılınma",
       "kisaBaslik": "Ergin Kılınma",
+      "paylasimSorusu": "Ergin kılınma nasıl istenir?",
       "ikon": "fa-user-check",
       "ozet": "15 yaşını doldurmuş küçüğün mahkeme kararıyla ergin kılınması.",
       "prosedur": {
@@ -1516,6 +1521,7 @@
       "bolumId": "evlenme",
       "baslik": "Evlenme İzni",
       "kisaBaslik": "Evlenme İzni",
+      "paylasimSorusu": "Evlenme izni nasıl alınır?",
       "ikon": "fa-heart",
       "ozet": "18 yaşından küçükler için evlenme yaşı kuralları ve mahkeme izni.",
       "prosedur": {
@@ -1792,6 +1798,7 @@
       "bolumId": "bekleme-suresi",
       "baslik": "Kadın İçin Bekleme Süresinin (İddet Müddeti) Kaldırılması",
       "kisaBaslik": "Bekleme Süresinin Kaldırılması",
+      "paylasimSorusu": "Kadın için bekleme süresi nasıl kaldırılır?",
       "ikon": "fa-calendar-xmark",
       "ozet": "Evliliği sona eren kadının 300 günlük bekleme süresinin mahkeme kararıyla kaldırılması.",
       "prosedur": {
@@ -2134,6 +2141,7 @@
       "bolumId": "vasi-atanmasi",
       "baslik": "Vasi Atanması (Kısıtlama)",
       "kisaBaslik": "Vasi Atanması",
+      "paylasimSorusu": "Vasi atanması nasıl istenir?",
       "ikon": "fa-user-shield",
       "ozet": "Kendi işlerini yönetemeyen bir kişi veya velâyet altında olmayan bir küçük için mahkemeden vasi atanmasını isteme.",
       "prosedur": {
@@ -2663,6 +2671,7 @@
       "bolumId": "kiymetli-evrak-iptali",
       "baslik": "Kıymetli Evrak (Çek / Senet) İptali",
       "kisaBaslik": "Çek / Senet İptali",
+      "paylasimSorusu": "Kaybolan veya çalınan çek ve senet nasıl iptal edilir?",
       "ikon": "fa-money-check",
       "ozet": "Kaybolan veya çalınan çek, bono (senet) ya da poliçenin ödenmesini durdurma ve iptal ettirme.",
       "prosedur": {
@@ -3150,6 +3159,7 @@
       "bolumId": "gaiplik-karari",
       "baslik": "Gaiplik Kararı",
       "kisaBaslik": "Gaiplik Kararı",
+      "paylasimSorusu": "Gaiplik kararı nasıl alınır?",
       "ikon": "fa-person-circle-question",
       "ozet": "Ölüm tehlikesi içinde kaybolan veya uzun süredir haber alınamayan bir yakınınız için mahkemeden gaiplik kararı isteme.",
       "prosedur": {
@@ -3556,6 +3566,7 @@
       "bolumId": "vasiyetnamenin-acilmasi",
       "baslik": "Vasiyetnamenin Açılması",
       "kisaBaslik": "Vasiyetnamenin Açılması",
+      "paylasimSorusu": "Vasiyetname nasıl açılır?",
       "ikon": "fa-envelope-open-text",
       "ozet": "Vefat eden yakınınızın vasiyetnamesini sulh hâkimine teslim etme ve açılıp mirasçılara okunmasını sağlama.",
       "prosedur": {

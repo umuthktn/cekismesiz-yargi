@@ -44,6 +44,11 @@
         <div class="bg-white rounded-lg p-6 md:p-8 max-w-4xl w-full mx-4 max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div class="flex justify-between items-start mb-2">
                 <h2 id="islem-baslik" class="text-2xl font-bold"></h2>
+                <!-- Paylaş: işlemin rehber adresi (seçilen il/ilçe değil); davranış src/lib/paylas.js, bilgiler islemler.js'ten -->
+                <div class="relative shrink-0 ml-auto mr-2 flex flex-col items-end">
+                    <button id="islem-paylas" type="button" class="paylas-dugme inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-md border border-gray-300 bg-white text-sm font-medium text-lacivert hover:bg-lacivert-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lacivert" data-paylas="" data-bolum="" data-baslik="" data-soru="" aria-label="Paylaş"><i class="fas fa-share-nodes" aria-hidden="true"></i>Paylaş</button>
+                    <span data-paylas-durum class="text-sm text-green-800" role="status" aria-live="polite"></span>
+                </div>
                 <button id="islem-kapat" type="button" class="text-gray-500 hover:text-gray-700" aria-label="Kapat">
                     <i class="fas fa-times text-xl" aria-hidden="true"></i>
                 </button>

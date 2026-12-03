@@ -224,6 +224,9 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   `anlasilir-evet|hayir:<işlem>`, `dilekce-kolay-evet|hayir:<işlem>`; ✕ için olay yok. Yalnızca sayım açıksa görünür; istatistik
   kapalı olduğu için şu an sitede yok. Görünür hâl, tarayıcı testlerinde ayrı bir build'le (`dist-e2e`, deneme alan adı
   `rehber.example`, ağ yakalama) deneniyor; gerçek GoatCounter'a istek gitmiyor
+- [x] **Paylaş düğmesi:** Nasıl Yapılır? başlıklarında ve işlem penceresinde. Adres yalnızca rehberin bölümü; `navigator.share` →
+  pano → seçilebilir alan. Metin her işlemin `paylasimSorusu`'ndan ("Veraset İlamı (Mirasçılık Belgesi) nasıl alınır? Çekişmesiz
+  Yargı Rehberi"). İstatistik açıksa `paylas:<işlem>` olayı
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)

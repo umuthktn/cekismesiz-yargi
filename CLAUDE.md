@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1086 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1100 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -95,7 +95,11 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem), sayfa görüntülemede başka siteden
   gelindiyse o sitenin kökü (`gelisKaynagi`; yol, sorgu, port gitmez, olaylarda hiç yok) ve işlem kimlikli olaylar
   (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`, "Anlaşılır mıydı?" oyları `anlasilir-evet|hayir`,
-  `dilekce-kolay-evet|hayir`). DNT/GPC açıksa sayım yok.
+  `dilekce-kolay-evet|hayir`, Paylaş düğmesi `paylas`). DNT/GPC açıksa sayım yok.
+- **Paylaş düğmesi** (`src/lib/paylas.js`): Nasıl Yapılır?'da her işlem başlığının yanında ve işlem penceresinde. Paylaşılan adres
+  yalnızca `location.origin + "/prosedurler.html#<bölüm>"`; sorgu (il, ilçe, adliye, tapu, form) asla girmez. Sıra: `navigator.share`
+  → pano ("Bağlantı kopyalandı") → seçilebilir alan; menü kapatılırsa (AbortError) mesaj yok. Metin: işlemin `paylasimSorusu` +
+  "Çekişmesiz Yargı Rehberi". JavaScript kapalıyken düğmeler gizli (`<noscript>` stil).
 - **"Anlaşılır mıydı?" satırı** (`src/render/geri-bildirim.js`, davranış `src/lib/geri-bildirim.js`): Nasıl Yapılır?'da her işlem
   bölümünde ve dilekçede PDF indirilince. YALNIZCA sayım bu ziyarette açıksa görünür: istatistik ayarı kapalıyken HTML'i hiç
   üretilmez; açıkken `<head>`'deki `<!--@sayimKarari-->` betiği sayfa çizilmeden `<html class="sayim-acik">` der (koşullar
