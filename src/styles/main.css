@@ -364,7 +364,25 @@ nav[aria-label='Ana menü'] + header {
   display: none;
 }
 .sayim-acik .geri-bildirim {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+/* Soru ve teşekkür mesajı aynı hücrede (biri doluyken öteki boştur); ✕ her zaman sağ sütunda. Telefonda soru ve düğmeler
+   iki satıra iner, ✕ sağ üst köşede durur; geniş ekranda satırın ortasındadır. ✕ kendi satırına düşmez, metinle çakışmaz. */
+.geri-bildirim > [data-soru],
+.geri-bildirim > [data-tesekkur] {
+  grid-area: 1 / 1;
+}
+.geri-bildirim > [data-kapat] {
+  grid-area: 1 / 2;
+  align-self: start;
+}
+@media (min-width: 640px) {
+  .geri-bildirim > [data-kapat] {
+    align-self: center;
+  }
 }
 .geri-bildirim[hidden] {
   display: none;

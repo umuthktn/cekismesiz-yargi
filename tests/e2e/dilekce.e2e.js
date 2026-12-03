@@ -238,8 +238,13 @@ test('yazdır: dilekçenin PDF\'i yeni sekmede açılır', async ({ page, browse
   const islem = islemBul('ergin');
   await dilekceAc(page, 'dilekce.html?tur=ergin');
   await formuDoldur(page, islem, gercekciOrnekler.ergin);
-  const [sekme] = await Promise.all([page.waitForEvent('popup'), page.locator('#yazdir').click()]);
-  const dosya = await sekme.waitForEvent('download');
+  // İndirme dinleyicisi tıklamadan ÖNCE kurulur: yeni sekme açılır açılmaz (aynı olay döngüsünde) o sekmenin indirmesi
+  // dinlenir. Sekme açıldıktan sonra dinlemeye başlamak, yük altında indirmenin kaçırılmasına yol açıyordu.
+  const indirme = new Promise((coz, reddet) => {
+    page.once('popup', (sekme) => sekme.waitForEvent('download').then(coz, reddet));
+  });
+  await page.locator('#yazdir').click();
+  const dosya = await indirme;
   const { sayfa, metin } = await pdfOku(readFileSync(await dosya.path()));
   expect(sayfa).toBe(1);
   expect(metin).toContain(gercekciOrnekler.ergin.adSoyad);

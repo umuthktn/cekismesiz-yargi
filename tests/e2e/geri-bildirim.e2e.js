@@ -23,7 +23,48 @@ function izinliVeri(sayimlar) {
   }
 }
 
+/**
+ * Satırın yerleşimi: ✕ sağda ve en az 44 × 44 px; metinle çakışmaz; kutuda boş satır kalmaz. Telefonda ✕ sağ üst
+ * köşede, geniş ekranda satırın ortasındadır.
+ */
+async function yerlesimiDenetle(s, telefon) {
+  const y = await s.evaluate((e) => {
+    const k = e.getBoundingClientRect();
+    const olc = (x) => {
+      const b = x.getBoundingClientRect();
+      return { sol: b.left - k.left, ust: b.top - k.top, sag: k.right - b.right, alt: b.bottom - k.top, gen: b.width, yuk: b.height };
+    };
+    const icerik = e.querySelector('[data-soru]') ?? e.querySelector('[data-tesekkur]');
+    const metinler = [...icerik.querySelectorAll('p, button, a')].concat(icerik.matches('p') ? [icerik] : []).map(olc);
+    return { yuk: k.height, kapat: olc(e.querySelector('[data-kapat]')), icerik: olc(icerik), metinler };
+  });
+  expect(y.kapat.gen).toBeGreaterThanOrEqual(44);
+  expect(y.kapat.yuk).toBeGreaterThanOrEqual(44);
+  expect(y.kapat.sag, '✕ sağ kenarda').toBeLessThanOrEqual(16);
+  for (const m of y.metinler) expect(m.sol + m.gen, 'metin ve düğmeler ✕ ile çakışmamalı').toBeLessThanOrEqual(y.kapat.sol);
+  // Boş satır yok: kutu, içerikle ✕'in en alt noktasından en fazla iç boşluk (8 px) ve kenarlık kadar uzun
+  expect(y.yuk, 'kutuda boş satır kalmamalı').toBeLessThanOrEqual(Math.max(y.icerik.alt, y.kapat.alt) + 10);
+  if (telefon) expect(y.kapat.ust, '✕ sağ üst köşede').toBeLessThanOrEqual(12);
+  else expect(Math.abs(y.kapat.ust + y.kapat.yuk / 2 - y.yuk / 2), '✕ satırın ortasında').toBeLessThanOrEqual(2);
+}
+
 test.describe('Nasıl Yapılır?', () => {
+  test('yerleşim: telefonda ✕ sağ üst köşede, masaüstünde satırın ortasında; metinle çakışmaz, boş satır yok', { tag: '@temel' }, async ({ page, isMobile }) => {
+    await istatistikAcikAc(page, 'prosedurler.html');
+    for (const id of ['veraset', 'kiymetli-evrak']) {
+      const s = satir(page, id);
+      await s.scrollIntoViewIfNeeded();
+      await yerlesimiDenetle(s, isMobile);
+    }
+    // Teşekkür mesajında da aynı düzen ("Hayır" mesajı uzundur, telefonda birkaç satıra iner)
+    await satir(page, 'veraset').getByRole('button', { name: 'Hayır' }).click();
+    await expect(satir(page, 'veraset').getByRole('status')).toContainText('Teşekkürler.');
+    await yerlesimiDenetle(satir(page, 'veraset'), isMobile);
+    await satir(page, 'kiymetli-evrak').getByRole('button', { name: 'Evet' }).click();
+    await expect(satir(page, 'kiymetli-evrak').getByRole('status')).toHaveText('Teşekkürler!');
+    await yerlesimiDenetle(satir(page, 'kiymetli-evrak'), isMobile);
+  });
+
   test('istatistik açıkken her işlem bölümünde satır görünür; Evet → teşekkür, yalnızca izinli veri, ikinci oy yok', { tag: '@temel' }, async ({ page, isMobile }) => {
     const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
     await expect(page.locator('html')).toHaveClass(/\bsayim-acik\b/);
@@ -107,7 +148,7 @@ test.describe('dilekçe', () => {
     await expect(page.locator('#dilekce-kok')).not.toHaveClass(/dk-hazirlaniyor/);
   };
 
-  test('satır yalnızca PDF indirilince çıkar, sayfayı kaydırmaz; bir kez sorulur; Evet → izinli olay', { tag: '@temel' }, async ({ page }) => {
+  test('satır yalnızca PDF indirilince çıkar, sayfayı kaydırmaz; bir kez sorulur; Evet → izinli olay', { tag: '@temel' }, async ({ page, isMobile }) => {
     const sayimlar = [];
     await ac(page, sayimlar);
     const yer = page.locator('#dilekce-geri-bildirim');
@@ -122,9 +163,11 @@ test.describe('dilekçe', () => {
     await expect(s.getByText('Dilekçeyi hazırlamak kolay ve anlaşılır mıydı?')).toBeVisible();
     expect(await onizlemeUstu(), 'satır belirince önizleme kaymamalı').toBe(once);
     expect(await s.evaluate((e) => e.offsetHeight)).toBeLessThanOrEqual(await yer.evaluate((e) => e.offsetHeight));
+    await yerlesimiDenetle(s, isMobile); // telefonda ✕ sağ üst köşede, boş satır yok
 
     await s.getByRole('button', { name: 'Evet' }).click();
     await expect(s.getByRole('status')).toHaveText('Teşekkürler!');
+    await yerlesimiDenetle(s, isMobile);
     await expect.poll(() => olaylar(sayimlar)).toEqual(['pdf-indir:veraset', 'dilekce-kolay-evet:veraset']);
     // İkinci indirmede yeniden sorulmaz
     await indir(page, '#pdf-indir');

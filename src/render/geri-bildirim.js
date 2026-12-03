@@ -20,7 +20,7 @@ const DUGME =
 export function geriBildirimSatiri({ soru, islem = '', olaylar: [evet, hayir], sayfa, bolum = '', sinif = '', ayar = istatistik }) {
   if (!ayarGecerli(ayar)) return '';
   return `
-      <div class="geri-bildirim flex-wrap items-center gap-x-3 gap-y-2 bg-white border border-gray-200 rounded-md px-3 py-2 text-sm ${sinif}" data-geri-bildirim="${kacis(islem)}" data-evet="${evet}" data-hayir="${hayir}" data-sayfa="${kacis(sayfa)}" data-bolum="${kacis(bolum)}">
+      <div class="geri-bildirim bg-white border border-gray-200 rounded-md px-3 py-2 text-sm ${sinif}" data-geri-bildirim="${kacis(islem)}" data-evet="${evet}" data-hayir="${hayir}" data-sayfa="${kacis(sayfa)}" data-bolum="${kacis(bolum)}">
         <div data-soru class="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p class="font-medium text-gray-800">${kacis(soru)}</p>
           <div class="flex gap-2">
@@ -29,7 +29,7 @@ export function geriBildirimSatiri({ soru, islem = '', olaylar: [evet, hayir], s
           </div>
         </div>
         <p data-tesekkur class="text-gray-800" role="status" aria-live="polite"></p>
-        <button type="button" data-kapat class="ml-auto inline-flex items-center justify-center w-11 h-11 rounded-md text-gray-500 hover:text-gray-800 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lacivert" aria-label="Kapat"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" data-kapat class="inline-flex items-center justify-center w-11 h-11 rounded-md text-gray-500 hover:text-gray-800 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lacivert" aria-label="Kapat"><i class="fas fa-xmark" aria-hidden="true"></i></button>
       </div>`;
 }
 
