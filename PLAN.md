@@ -230,6 +230,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **Harç hesaplama notu:** harç satırı olan 7 işlemin belge listesinde ("Harcı UYAP Vatandaş Portalı'ndaki harç hesaplama
   hizmetiyle de hesaplayabilirsiniz."). Tek veri parçası (`harcHesaplama`); kaynak, UYAP kutusundaki kılavuzla aynı. Doğrulanan:
   portalın "Tüm Hizmetler" listesinde "Harç Hesaplama – Avukat, Vatandaş Portal" (3 Aralık 2026). Giriş şekli, menü yolu ve tutar yazılmadı
+- [x] **SSS: yeni dört işlem** (gaiplik, çek/senet iptali, vasi atanması, vasiyetname); SSS 8 → 12. Cevaplar yalnızca işlemin
+  sitedeki içeriğinden; test, her cevaptaki atıfın işlemin kendi metninde zaten geçtiğini denetler. Her cevabın sonunda rehbere bağlantı
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)

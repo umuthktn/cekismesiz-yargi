@@ -26,7 +26,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1116 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1139 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -74,6 +74,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   nedenleri dahil; biçim yalnızca "TMK m. 598"). `tests/mevzuat-kaynak.test.js` her atfı kanun bazında bu metinlerde arar.
   Yeni bir kanuna atıf yapacaksan önce `KANUNLAR` listesine ekle ve `npm run veri:mevzuat` çalıştır.
   Yeni işlemlerin dayandığı maddeler aynen: `scripts/kaynak/yeni-islemler-alintilar.md`.
+- **SSS** (`islemler.json` → `sss`, 12 soru): cevap yalnızca ilgili işlemin sitedeki içeriğinden; sonunda
+  `Ayrıntılar: <a href="#<bölüm>" ...>` bağlantısı. `tests/sss.test.js` cevaptaki atıfların işlemin kendi metninde geçtiğini denetler.
 - `src/data/il-ilce.json`: 81 il, 973 ilçe.
 - `src/data/adliyeler.json`: 973 ilçenin bağlı olduğu faal adliye. **Elle düzenleme**;
   kaynağı `scripts/kaynak/hsk-adli-yargi-rehberi.txt` (HSK Adli Yargı Rehberi; tarihi ve PDF adresi yanındaki

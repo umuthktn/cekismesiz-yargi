@@ -51,6 +51,19 @@ test('mobil: Bölümler paneli bölüme götürür; Başa dön en üste çıkar'
   await expect(gezinme).toHaveClass(/opacity-0/);
 });
 
+test('SSS: yeni işlemlerin cevabındaki bağlantı işlemin rehberine götürür', async ({ page }) => {
+  await page.goto('prosedurler.html#sss');
+  await expect(page.locator('#sss details')).toHaveCount(veri.sss.length);
+  for (const [soru, id] of [['Kaybolan bir yakınım', 'gaiplik'], ['Vefat eden yakınımın vasiyetnamesini', 'vasiyetname']]) {
+    const i = veri.islemler.find((x) => x.id === id);
+    const s = page.locator('#sss details').filter({ hasText: soru });
+    await s.locator('summary').click();
+    await s.getByRole('link', { name: i.kisaBaslik }).click();
+    await expect(page).toHaveURL(new RegExp(`#${i.bolumId}$`));
+    await expect(page.locator(`section#${i.bolumId} h2`)).toBeInViewport();
+  }
+});
+
 test('SSS: soru tıklanınca açılır, tekrar tıklanınca kapanır', async ({ page }) => {
   await page.goto('prosedurler.html#sss');
   const ilk = page.locator('#sss details').first();
