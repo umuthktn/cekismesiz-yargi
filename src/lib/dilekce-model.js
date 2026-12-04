@@ -9,7 +9,7 @@
 import { kosulSaglaniyor } from './kosul.js';
 import { tarihTr } from './metin.js';
 
-/** "Miras bırakan {ad}, ..." → [{metin:'Miras bırakan '}, {alan:'ad'}, {metin:', ...'}] */
+/** "Mirasbırakan {ad}, ..." → [{metin:'Mirasbırakan '}, {alan:'ad'}, {metin:', ...'}] */
 export function parcala(sablon) {
   const parcalar = [];
   let son = 0;

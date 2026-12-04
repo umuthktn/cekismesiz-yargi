@@ -301,7 +301,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Ana sayfa: "Hizmetlerimiz" → "Hangi işlem için buradasınız?"; karusel yerine 7 işlemin tamamı ızgarada
 - [x] Geliştirme sunucusunda sayfa geçişlerinde stilsiz görünme (FOUC) giderildi: CSS artık HTML'den yükleniyor
 - [x] İşlem penceresi: hangi il/ilçenin seçileceği yazıyor; dilekçe düğmesi mobilde altta sabit; formda yapılacak seçimler belirtiliyor
-- [x] Mantık taraması düzeltmeleri: 300 günlük bekleme yalnızca kadınlar için (SSS + sihirbaz), 4787 m. 2 atfı, ölümü öğrenme < ölüm tarihi, 300 gün dolmuşsa uyarı, iki kişiye aynı T.C. no, tapuda mirasçı başvurusunda miras bırakan adı zorunlu, kapsam dışı sonucunda işlem listesi
+- [x] Mantık taraması düzeltmeleri: 300 günlük bekleme yalnızca kadınlar için (SSS + sihirbaz), 4787 m. 2 atfı, ölümü öğrenme < ölüm tarihi, 300 gün dolmuşsa uyarı, iki kişiye aynı T.C. no, tapuda mirasçı başvurusunda mirasbırakan adı zorunlu, kapsam dışı sonucunda işlem listesi
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
 - [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)

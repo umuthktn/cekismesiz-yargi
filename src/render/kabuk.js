@@ -80,7 +80,7 @@ export function altBilgi({ denetim } = {}) {
         </div>
         <div>
           <h2 class="text-lg font-semibold mb-4">Yasal Uyarı</h2>
-          <p class="text-gray-400 text-sm">Bu site bağımsız bir öğrenci projesidir; hiçbir resmi kurum, baro veya hukuk bürosuyla bağlantısı yoktur. Buradaki bilgiler genel bilgilendirme amaçlıdır ve hukuki tavsiye yerine geçmez.</p>
+          <p class="text-gray-400 text-sm">Bu site bağımsız bir öğrenci projesidir; hiçbir resmî kurum, baro veya hukuk bürosuyla bağlantısı yoktur. Buradaki bilgiler genel bilgilendirme amaçlıdır ve hukuki tavsiye yerine geçmez.</p>
         </div>
       </div>
       <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">

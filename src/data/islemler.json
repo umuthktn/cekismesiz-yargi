@@ -1,5 +1,5 @@
 {
-  "sonKontrol": "27 Kasım 2026",
+  "sonKontrol": "5 Aralık 2026",
   "mevzuat": {
     "TMK": {
       "ad": "4721 sayılı Türk Medeni Kanunu",
@@ -239,7 +239,7 @@
         },
         {
           "baslik": "Mirası reddetme süresini aklınızda tutun",
-          "metin": "Miras bırakanın borçları mallarından fazla olabilir. Yasal mirasçılar mirası kural olarak ölümü öğrendikleri tarihten başlayarak 3 ay içinde reddedebilir. Bu süre içinde reddedilmeyen miras kayıtsız şartsız kazanılmış olur.",
+          "metin": "Mirasbırakanın borçları mallarından fazla olabilir. Yasal mirasçılar mirası kural olarak ölümü öğrendikleri tarihten başlayarak 3 ay içinde reddedebilir. Bu süre içinde reddedilmeyen miras kayıtsız şartsız kazanılmış olur.",
           "dayanak": [
             {
               "kanun": "TMK",
@@ -318,9 +318,9 @@
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "miras bırakanın son yerleşim yerinin veya sizin yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
-            "aciklama": "Dilekçeyi vereceğiniz adliye: miras bırakanın (vefat eden kişinin) son yerleşim yerinin ya da sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
-            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında miras bırakanın son oturduğu ilçeyi veya kendi ilçenizi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ipucu": "mirasbırakanın son yerleşim yerinin veya sizin yerleşim yerinizin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: mirasbırakanın (vefat eden kişinin) son yerleşim yerinin ya da sizin yerleşim yerinizin (sürekli oturduğunuz yerin) bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında mirasbırakanın son oturduğu ilçeyi veya kendi ilçenizi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
             "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
@@ -350,15 +350,15 @@
           },
           {
             "id": "muteveffaAdSoyad",
-            "etiket": "Miras Bırakanın Ad Soyadı",
+            "etiket": "Mirasbırakanın Ad Soyadı",
             "tip": "text",
-            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “mirasbırakan” (eski dilde müteveffa) denir.",
             "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
             "ornek": "Mehmet Ali Yılmaz"
           },
           {
             "id": "muteveffaTcNo",
-            "etiket": "Miras Bırakanın T.C. Kimlik No",
+            "etiket": "Mirasbırakanın T.C. Kimlik No",
             "tip": "tc",
             "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar.",
             "nereden": "Vefat edenin kimlik kartında, ölüm belgesinde veya nüfus kayıt örneğinde yazar.",
@@ -368,16 +368,16 @@
             "id": "olumTarihi",
             "etiket": "Ölüm Tarihi",
             "tip": "date",
-            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün.",
+            "aciklama": "Mirasbırakanın (vefat eden kişinin) öldüğü gün.",
             "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
             "ornek": "14 Ağustos 2026"
           },
           {
             "id": "mirasciSifati",
-            "etiket": "Miras Bırakana Yakınlığınız",
+            "etiket": "Mirasbırakana Yakınlığınız",
             "tip": "text",
             "ipucu": "örn. oğlu, kızı, eşi, kardeşi",
-            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “miras bırakanın … olup” diye yazılır.",
+            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “mirasbırakanın … olup” diye yazılır.",
             "nereden": "Nüfus kayıt örneğinde kişiler arasındaki yakınlık yazar.",
             "ornek": "oğlu, kızı, eşi, kardeşi, torunu"
           },
@@ -393,12 +393,12 @@
             "ornek": "Fatma Yılmaz (eşi), Ahmet Yılmaz (oğlu), Zeynep Kaya (kızı)"
           }
         ],
-        "konu": "Miras bırakanın mirasçılarını ve miras paylarını gösterir mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
+        "konu": "Mirasbırakanın mirasçılarını ve miras paylarını gösterir mirasçılık belgesi (veraset ilamı) verilmesi talebidir.",
         "aciklamalar": [
-          "Miras bırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir.",
-          "Talep eden, miras bırakanın {mirasciSifati} olup yasal mirasçılarındandır.",
+          "Mirasbırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir.",
+          "Talep eden, mirasbırakanın {mirasciSifati} olup yasal mirasçılarındandır.",
           "Talep edenin bildiği diğer mirasçılar şunlardır: {digerMirascilar}",
-          "Miras bırakanın mirasçılarının ve miras paylarının belirlenmesi amacıyla mirasçılık belgesi verilmesi için iş bu talepte bulunma zorunluluğu doğmuştur."
+          "Mirasbırakanın mirasçılarının ve miras paylarının belirlenmesi amacıyla mirasçılık belgesi verilmesi için iş bu talepte bulunma zorunluluğu doğmuştur."
         ],
         "deliller": [
           "Nüfus kayıtları (mahkemece getirtilmesi talep olunur)",
@@ -408,7 +408,7 @@
         ],
         "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
         "sonuc": [
-          "Miras bırakan {muteveffaAdSoyad} isimli kişinin mirasçılarını ve miras paylarını gösterir mirasçılık belgesi verilmesine karar verilmesini saygılarımla arz ve talep ederim."
+          "Mirasbırakan {muteveffaAdSoyad} isimli kişinin mirasçılarını ve miras paylarını gösterir mirasçılık belgesi verilmesine karar verilmesini saygılarımla arz ve talep ederim."
         ],
         "ekler": [
           "Kimlik belgesi fotokopisi",
@@ -421,7 +421,7 @@
           }
         ]
       },
-      "yerSecimi": "Miras bırakanın son yerleşim yerini veya kendi yerleşim yerinizi seçin."
+      "yerSecimi": "Mirasbırakanın son yerleşim yerini veya kendi yerleşim yerinizi seçin."
     },
     {
       "id": "mirasin-reddi",
@@ -435,12 +435,12 @@
         "bloklar": [
           {
             "tip": "p",
-            "html": "Mirasın reddi, mirasçının miras bırakandan kalan malları ve borçları kabul etmediğini beyan etmesidir (TMK m. 605). Mirası reddeden kişi mirasçılık sıfatını kaybeder: ne mallardan pay alır ne de borçlardan sorumlu olur. Özellikle borçları mallarından fazla olan (borca batık) terekelerde mirasçıyı korur."
+            "html": "Mirasın reddi, mirasçının mirasbırakandan kalan malları ve borçları kabul etmediğini beyan etmesidir (TMK m. 605). Mirası reddeden kişi mirasçılık sıfatını kaybeder: ne mallardan pay alır ne de borçlardan sorumlu olur. Özellikle borçları mallarından fazla olan (borca batık) terekelerde mirasçıyı korur."
           },
           {
             "tip": "kutu",
             "baslik": "Süre: 3 ay",
-            "metin": "Yasal mirasçılar için süre, miras bırakanın ölümünü öğrendikleri tarihten; vasiyetnameyle atanmış mirasçılar için mirasçı olduklarının kendilerine bildirildiği tarihten başlar (TMK m. 606). Süre içinde reddedilmeyen miras kabul edilmiş sayılır. Önemli sebepler varsa sulh hâkimi süreyi uzatabilir veya yeni bir süre verebilir (TMK m. 615)."
+            "metin": "Yasal mirasçılar için süre, mirasbırakanın ölümünü öğrendikleri tarihten; vasiyetnameyle atanmış mirasçılar için mirasçı olduklarının kendilerine bildirildiği tarihten başlar (TMK m. 606). Süre içinde reddedilmeyen miras kabul edilmiş sayılır. Önemli sebepler varsa sulh hâkimi süreyi uzatabilir veya yeni bir süre verebilir (TMK m. 615)."
           },
           {
             "tip": "baslik",
@@ -448,7 +448,7 @@
           },
           {
             "tip": "p",
-            "html": "Ret beyanı, miras bırakanın <strong>son yerleşim yerindeki sulh hukuk mahkemesine</strong> sözlü veya yazılı olarak yapılır. Ret kayıtsız ve şartsız olmalıdır; mirasın bir kısmı kabul edilip bir kısmı reddedilemez. Mahkeme beyanı tutanağa geçirir ve özel kütüğe kaydeder; isteyen mirasçıya reddi gösteren bir belge verilir (TMK m. 609). Noterde yapılan ret beyanı geçerli değildir."
+            "html": "Ret beyanı, mirasbırakanın <strong>son yerleşim yerindeki sulh hukuk mahkemesine</strong> sözlü veya yazılı olarak yapılır. Ret kayıtsız ve şartsız olmalıdır; mirasın bir kısmı kabul edilip bir kısmı reddedilemez. Mahkeme beyanı tutanağa geçirir ve özel kütüğe kaydeder; isteyen mirasçıya reddi gösteren bir belge verilir (TMK m. 609). Noterde yapılan ret beyanı geçerli değildir."
           },
           {
             "tip": "kutu",
@@ -483,7 +483,7 @@
           {
             "tip": "kutu",
             "baslik": "Süre geçtiyse: hükmen ret",
-            "metin": "Miras bırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse veya resmen tespit edilmişse miras reddedilmiş sayılır (TMK m. 605/2). Bu yol için süre sınırı yoktur; ancak asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Bir avukattan veya baroların adli yardım bürolarından destek almanız önerilir."
+            "metin": "Mirasbırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse veya resmen tespit edilmişse miras reddedilmiş sayılır (TMK m. 605/2). Bu yol için süre sınırı yoktur; ancak asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Bir avukattan veya baroların adli yardım bürolarından destek almanız önerilir."
           }
         ],
         "kaynaklar": [
@@ -504,7 +504,7 @@
       "sikHatalar": [
         {
           "baslik": "Üç aylık süreyi kaçırmayın",
-          "metin": "Yasal mirasçılar için 3 aylık ret süresi, mirasçı olduklarını daha sonra öğrendikleri ispat edilmedikçe, miras bırakanın ölümünü öğrendikleri tarihte başlar. Süre içinde reddetmeyen mirasçı mirası kayıtsız şartsız kazanmış olur.",
+          "metin": "Yasal mirasçılar için 3 aylık ret süresi, mirasçı olduklarını daha sonra öğrendikleri ispat edilmedikçe, mirasbırakanın ölümünü öğrendikleri tarihte başlar. Süre içinde reddetmeyen mirasçı mirası kayıtsız şartsız kazanmış olur.",
           "dayanak": [
             {
               "kanun": "TMK",
@@ -560,7 +560,7 @@
       "basvuru": [
         {
           "tip": "p",
-          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>miras bırakanın son yerleşim yeri</strong> olmalıdır."
+          "html": "<strong>Başvuru yeri:</strong> {adliye} Sulh Hukuk Mahkemesi. Seçtiğiniz il ve ilçe, <strong>mirasbırakanın son yerleşim yeri</strong> olmalıdır."
         },
         {
           "tip": "adliye"
@@ -581,7 +581,7 @@
           "metin": "Kimlik belgeniz"
         },
         {
-          "metin": "Miras bırakanın ölüm tarihini gösteren belge veya nüfus kayıt örneği"
+          "metin": "Mirasbırakanın ölüm tarihini gösteren belge veya nüfus kayıt örneği"
         },
         {
           "metin": "Harç ve gider avansı",
@@ -592,15 +592,15 @@
         "baslik": "Mirasın Reddi Dilekçesi",
         "mahkeme": "SULH HUKUK",
         "taraf": "TALEP EDEN",
-        "not": "Dilekçe, miras bırakanın son yerleşim yerindeki sulh hukuk mahkemesine verilir. Süre, ölümü öğrendiğiniz tarihten itibaren 3 aydır.",
+        "not": "Dilekçe, mirasbırakanın son yerleşim yerindeki sulh hukuk mahkemesine verilir. Süre, ölümü öğrendiğiniz tarihten itibaren 3 aydır.",
         "alanlar": [
           {
             "id": "adliye",
             "etiket": "Başvurulacak Adliye",
             "tip": "text",
-            "ipucu": "miras bırakanın son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
-            "aciklama": "Dilekçeyi vereceğiniz adliye: miras bırakanın (vefat eden kişinin) son yerleşim yerinin, yani sürekli oturduğu yerin bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
-            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında miras bırakanın son oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
+            "ipucu": "mirasbırakanın son yerleşim yerinin bağlı olduğu adliye; örn. Of, İstanbul Anadolu",
+            "aciklama": "Dilekçeyi vereceğiniz adliye: mirasbırakanın (vefat eden kişinin) son yerleşim yerinin, yani sürekli oturduğu yerin bağlı olduğu adliye. Başlıkta “… NÖBETÇİ SULH HUKUK MAHKEMESİ'NE” diye yazılır; dosyayı adliye, oradaki mahkemelerden birine dağıtır.",
+            "nereden": "Alanın altındaki “Adliyemi bilmiyorum, ilçeme göre bul” yardımcısında mirasbırakanın son oturduğu ilçeyi seçin; ilçenin bağlı olduğu adliye HSK listesinden yazılır.",
             "ornek": "Trabzon’un Hayrat ilçesi için “Of”, İstanbul’un Kadıköy ilçesi için “İstanbul Anadolu”"
           },
           {
@@ -630,15 +630,15 @@
           },
           {
             "id": "muteveffaAdSoyad",
-            "etiket": "Miras Bırakanın Ad Soyadı",
+            "etiket": "Mirasbırakanın Ad Soyadı",
             "tip": "text",
-            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “mirasbırakan” (eski dilde müteveffa) denir.",
             "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
             "ornek": "Mehmet Ali Yılmaz"
           },
           {
             "id": "muteveffaTcNo",
-            "etiket": "Miras Bırakanın T.C. Kimlik No",
+            "etiket": "Mirasbırakanın T.C. Kimlik No",
             "tip": "tc",
             "istege": true,
             "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar. Bilmiyorsanız boş bırakabilirsiniz; bu satır dilekçeden çıkar.",
@@ -649,7 +649,7 @@
             "id": "olumTarihi",
             "etiket": "Ölüm Tarihi",
             "tip": "date",
-            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün.",
+            "aciklama": "Mirasbırakanın (vefat eden kişinin) öldüğü gün.",
             "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
             "ornek": "14 Ağustos 2026"
           },
@@ -671,21 +671,21 @@
           },
           {
             "id": "mirasciSifati",
-            "etiket": "Miras Bırakana Yakınlığınız",
+            "etiket": "Mirasbırakana Yakınlığınız",
             "tip": "text",
             "ipucu": "örn. oğlu, kızı, eşi, kardeşi",
-            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “miras bırakanın … olup” diye yazılır.",
+            "aciklama": "Vefat eden kişiyle akrabalığınız. Mirasçı olmanızın sebebi olan bu yakınlığa “mirasçı sıfatı” denir; dilekçede “mirasbırakanın … olup” diye yazılır.",
             "nereden": "Nüfus kayıt örneğinde kişiler arasındaki yakınlık yazar.",
             "ornek": "oğlu, kızı, eşi, kardeşi, torunu"
           }
         ],
         "konu": "Mirasın kayıtsız ve şartsız reddi beyanıdır.",
         "aciklamalar": [
-          "Miras bırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
-          "Miras bırakanın T.C. kimlik numarası: {muteveffaTcNo}",
-          "Miras bırakanın son yerleşim yeri mahkemenizin yargı çevresindedir.",
-          "Talep eden, miras bırakanın {mirasciSifati} olup yasal mirasçılarındandır. Talep eden, miras bırakanın ölümünü {ogrenmeTarihi} tarihinde öğrenmiştir. İş bu beyan, Türk Medeni Kanunu m. 606'da öngörülen üç aylık süre içinde yapılmaktadır.",
-          "Talep eden, miras bırakandan kalan mirası kayıtsız ve şartsız olarak reddetmektedir."
+          "Mirasbırakan {muteveffaAdSoyad}, {olumTarihi} tarihinde vefat etmiştir.",
+          "Mirasbırakanın T.C. kimlik numarası: {muteveffaTcNo}",
+          "Mirasbırakanın son yerleşim yeri mahkemenizin yargı çevresindedir.",
+          "Talep eden, mirasbırakanın {mirasciSifati} olup yasal mirasçılarındandır. Talep eden, mirasbırakanın ölümünü {ogrenmeTarihi} tarihinde öğrenmiştir. İş bu beyan, Türk Medeni Kanunu m. 606'da öngörülen üç aylık süre içinde yapılmaktadır.",
+          "Talep eden, mirasbırakandan kalan mirası kayıtsız ve şartsız olarak reddetmektedir."
         ],
         "deliller": [
           "Nüfus kayıtları",
@@ -694,7 +694,7 @@
         ],
         "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 605, 606, 609; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
         "sonuc": [
-          "Talep edenin, miras bırakan {muteveffaAdSoyad} isimli kişiden kalan mirası kayıtsız ve şartsız reddettiğinin tespitine,",
+          "Talep edenin, mirasbırakan {muteveffaAdSoyad} isimli kişiden kalan mirası kayıtsız ve şartsız reddettiğinin tespitine,",
           "Ret beyanının tutanağa geçirilerek mahkemenizin özel kütüğüne tesciline,",
           "Talep edene mirası reddettiğini gösterir bir belge verilmesine karar verilmesini saygılarımla arz ve talep ederim."
         ],
@@ -709,7 +709,7 @@
           }
         ]
       },
-      "yerSecimi": "Miras bırakanın son yerleşim yerini seçin."
+      "yerSecimi": "Mirasbırakanın son yerleşim yerini seçin."
     },
     {
       "id": "isim",
@@ -1000,7 +1000,7 @@
           },
           {
             "tip": "p",
-            "html": "Hata basitse ve tapudaki kişinin siz (veya miras bırakanınız) olduğu belgelerden açıkça anlaşılıyorsa, tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Bu genellikle en hızlı yoldur."
+            "html": "Hata basitse ve tapudaki kişinin siz (veya mirasbırakanınız) olduğu belgelerden açıkça anlaşılıyorsa, tapu müdürlüğü düzeltmeyi idari olarak yapabilir. Bu genellikle en hızlı yoldur."
           },
           {
             "tip": "baslik",
@@ -1184,14 +1184,14 @@
             "etiket": "Tapuda Malik Olarak Görünen Kişi",
             "tip": "text",
             "istege": true,
-            "ipucu": "mirasçı olarak başvuruyorsanız zorunlu: miras bırakanın adı soyadı",
+            "ipucu": "mirasçı olarak başvuruyorsanız zorunlu: mirasbırakanın adı soyadı",
             "aciklama": "Tapuda taşınmazın sahibi (malik) olarak yazan kişinin adı ve soyadı; mirasçı olarak başvuruyorsanız bu kişi vefat eden yakınınızdır. Tapuda nasıl yazıyorsa öyle yazın; hatalı kısmı aşağıdaki alanlarda açıklayacaksınız.",
             "nereden": "Tapu senedinde yazar. e-Devlet’teki “Tapu Bilgileri Sorgulama (Mirasçısı Olduğunuz Kişi Adına)” hizmetinde de görebilirsiniz.",
             "ornek": "Hasan Hüseyin Yılmaz",
             "gerekliEger": {
               "alan": "sifat",
               "deger": "taşınmazın maliki olan kişinin mirasçısı",
-              "mesaj": "Mirasçı olarak başvuruyorsanız tapuda malik olarak görünen kişinin (miras bırakanın) adını yazın."
+              "mesaj": "Mirasçı olarak başvuruyorsanız tapuda malik olarak görünen kişinin (mirasbırakanın) adını yazın."
             }
           },
           {
@@ -1236,7 +1236,7 @@
             }
           },
           {
-            "metin": "Tapuda malik olarak görünen {malikAdSoyad} isimli kişi davacının miras bırakanıdır. Davacı, miras bırakanın mirasçısı sıfatıyla iş bu davayı açmaktadır.",
+            "metin": "Tapuda malik olarak görünen {malikAdSoyad} isimli kişi davacının mirasbırakanıdır. Davacı, mirasbırakanın mirasçısı sıfatıyla iş bu davayı açmaktadır.",
             "kosul": {
               "alan": "sifat",
               "deger": "taşınmazın maliki olan kişinin mirasçısı"
@@ -1473,7 +1473,7 @@
             "id": "veliAdSoyad",
             "etiket": "Velinin Ad Soyadı",
             "tip": "text",
-            "aciklama": "Veli, 18 yaşından küçük kişinin velayetini taşıyan, yani onun adına karar veren anne veya babadır. Dilekçede velinin ergin kılınmanıza rıza gösterdiği (onay verdiği) yazılır ve veli dilekçeyi sizinle birlikte imzalar.",
+            "aciklama": "Veli, 18 yaşından küçük kişinin velâyetini taşıyan, yani onun adına karar veren anne veya babadır. Dilekçede velinin ergin kılınmanıza rıza gösterdiği (onay verdiği) yazılır ve veli dilekçeyi sizinle birlikte imzalar.",
             "nereden": "Kimlik kartında yazdığı gibi yazın.",
             "ornek": "Fatma Yılmaz (anneniz)"
           },
@@ -1498,7 +1498,7 @@
         ],
         "konu": "Türk Medeni Kanunu m. 12 uyarınca ergin kılınma talebidir.",
         "aciklamalar": [
-          "Talep eden, {dogumTarihi} doğumlu olup on beş yaşını doldurmuştur ve velayet altındadır.",
+          "Talep eden, {dogumTarihi} doğumlu olup on beş yaşını doldurmuştur ve velâyet altındadır.",
           "Talep eden, kendi isteğiyle ergin kılınmayı talep etmektedir. Ergin kılınmak istemesinin sebebi şudur: {gerekce}",
           "Talep edenin velisi {veliAdSoyad}, ergin kılınma talebine rıza göstermekte olup iş bu dilekçeyi talep edenle birlikte imzalamaktadır.",
           "Talep edenin ergin kılınması kendi yararınadır."
@@ -3894,15 +3894,15 @@
           },
           {
             "id": "muteveffaAdSoyad",
-            "etiket": "Miras Bırakanın Ad Soyadı",
+            "etiket": "Mirasbırakanın Ad Soyadı",
             "tip": "text",
-            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “miras bırakan” (eski dilde müteveffa) denir.",
+            "aciklama": "Vefat eden kişinin adı ve soyadı. Hukukta mirası kalan bu kişiye “mirasbırakan” (eski dilde müteveffa) denir.",
             "nereden": "Ölüm belgesinde veya nüfus kayıt örneğinde yazdığı gibi yazın. Nüfus kayıt örneğini e-Devlet’teki “Nüfus Kayıt Örneği Belgesi Sorgulama” hizmetinden alabilirsiniz.",
             "ornek": "Mehmet Ali Yılmaz"
           },
           {
             "id": "muteveffaTcNo",
-            "etiket": "Miras Bırakanın T.C. Kimlik No",
+            "etiket": "Mirasbırakanın T.C. Kimlik No",
             "tip": "tc",
             "aciklama": "Vefat eden kişinin 11 haneli T.C. kimlik numarası; nüfus kayıtlarının doğru kişiden getirtilmesine yarar.",
             "nereden": "Vefat edenin kimlik kartında, ölüm belgesinde veya nüfus kayıt örneğinde yazar.",
@@ -3912,13 +3912,13 @@
             "id": "olumTarihi",
             "etiket": "Ölüm Tarihi",
             "tip": "date",
-            "aciklama": "Miras bırakanın (vefat eden kişinin) öldüğü gün. İleri bir tarih olamaz.",
+            "aciklama": "Mirasbırakanın (vefat eden kişinin) öldüğü gün. İleri bir tarih olamaz.",
             "nereden": "Ölüm belgesinde yazar. Belgeniz yoksa nüfus müdürlüğünden veya e-Devlet’ten nüfus kayıt örneği alabilirsiniz.",
             "ornek": "14 Ağustos 2026"
           },
           {
             "id": "sonYerlesim",
-            "etiket": "Miras Bırakanın Son Yerleşim Yeri",
+            "etiket": "Mirasbırakanın Son Yerleşim Yeri",
             "tip": "text",
             "genis": true,
             "aciklama": "Vefat eden kişinin en son sürekli oturduğu yerin adresi. Vasiyetnameyi bu yerin sulh hâkimi açar (TMK m. 596).",
@@ -3948,24 +3948,24 @@
         ],
         "konu": "Vasiyetnamenin açılması ve ilgililere okunması talebidir.",
         "aciklamalar": [
-          "Miras bırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir. Son yerleşim yeri {sonYerlesim} olup mahkemenizin yargı çevresindedir.",
+          "Mirasbırakan {muteveffaAdSoyad} (T.C. Kimlik No: {muteveffaTcNo}), {olumTarihi} tarihinde vefat etmiştir. Son yerleşim yeri {sonYerlesim} olup mahkemenizin yargı çevresindedir.",
           "Talep eden, vasiyetname ile ilgili olarak {sifat} sıfatıyla başvurmaktadır.",
           {
-            "metin": "Miras bırakanın el yazılı vasiyetnamesi bulunmaktadır.",
+            "metin": "Mirasbırakanın el yazılı vasiyetnamesi bulunmaktadır.",
             "kosul": {
               "alan": "tur",
               "deger": "el yazılı"
             }
           },
           {
-            "metin": "Miras bırakanın resmî vasiyetnamesi bulunmaktadır.",
+            "metin": "Mirasbırakanın resmî vasiyetnamesi bulunmaktadır.",
             "kosul": {
               "alan": "tur",
               "deger": "resmî (noterde veya sulh hâkiminde düzenlenmiş)"
             }
           },
           {
-            "metin": "Miras bırakanın vasiyetnamesi bulunmaktadır; türü talep edence bilinmemektedir.",
+            "metin": "Mirasbırakanın vasiyetnamesi bulunmaktadır; türü talep edence bilinmemektedir.",
             "kosul": {
               "alan": "tur",
               "deger": "bilmiyorum"
@@ -4002,7 +4002,7 @@
         ],
         "hukukiNedenler": "4721 sayılı Türk Medeni Kanunu m. 576, 595–598; 6100 sayılı Hukuk Muhakemeleri Kanunu m. 382 ve devamı.",
         "sonuc": [
-          "Miras bırakan {muteveffaAdSoyad} isimli kişinin vasiyetnamesinin açılarak ilgililere okunmasına (TMK m. 596),",
+          "Mirasbırakan {muteveffaAdSoyad} isimli kişinin vasiyetnamesinin açılarak ilgililere okunmasına (TMK m. 596),",
           "Bilinen mirasçılar ve diğer ilgililerin açılma sırasında hazır bulunmak üzere çağrılmasına (TMK m. 596),",
           "Vasiyetnamenin hak sahiplerine ilişkin kısımlarının onaylı örneklerinin tebliğine (TMK m. 597) karar verilmesini saygılarımla arz ve talep ederim."
         ],
@@ -4042,7 +4042,7 @@
     },
     {
       "soru": "Mirası reddetmek için ne kadar sürem var?",
-      "cevap": "Yasal mirasçılar için süre, miras bırakanın ölümünü öğrendiğiniz tarihten itibaren 3 aydır (TMK m. 606). Süre geçerse miras kabul edilmiş sayılır. Ret, miras bırakanın son yerleşim yerindeki sulh hukuk mahkemesine yapılır; noterde yapılan ret geçerli değildir."
+      "cevap": "Yasal mirasçılar için süre, mirasbırakanın ölümünü öğrendiğiniz tarihten itibaren 3 aydır (TMK m. 606). Süre geçerse miras kabul edilmiş sayılır. Ret, mirasbırakanın son yerleşim yerindeki sulh hukuk mahkemesine yapılır; noterde yapılan ret geçerli değildir."
     },
     {
       "soru": "İsim değişikliği için haklı sebep ne olabilir?",
@@ -4276,7 +4276,7 @@
       },
       "sure-gecti": {
         "baslik": "3 aylık süre geçtiyse: hükmen ret",
-        "metin": "Süre geçtiyse miras kural olarak kabul edilmiş sayılır. Ancak miras bırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse \"hükmen ret\" yoluna başvurulabilir (TMK m. 605/2). Bu, asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Ayrıca önemli bir sebep varsa sulh hâkimi süreyi uzatabilir (TMK m. 615). Vakit kaybetmeden bir avukata veya baroların adli yardım bürolarına danışın.",
+        "metin": "Süre geçtiyse miras kural olarak kabul edilmiş sayılır. Ancak mirasbırakanın ölüm tarihinde borçlarını ödeyemeyecek durumda olduğu açıkça belliyse \"hükmen ret\" yoluna başvurulabilir (TMK m. 605/2). Bu, asliye hukuk mahkemesinde açılan çekişmeli bir davadır ve bu sitenin kapsamı dışındadır. Ayrıca önemli bir sebep varsa sulh hâkimi süreyi uzatabilir (TMK m. 615). Vakit kaybetmeden bir avukata veya baroların adli yardım bürolarına danışın.",
         "islem": "mirasin-reddi"
       },
       "nufus-duzeltme": {

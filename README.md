@@ -6,7 +6,7 @@
 Kullanıcı işlemini ve il/ilçesini seçer; nereye başvuracağını, hangi belgelere ihtiyaç duyduğunu görür ve
 dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 
-> Bu site bağımsız bir öğrenci projesidir. Hiçbir resmi kurum, baro veya hukuk bürosuyla bağlantısı yoktur.
+> Bu site bağımsız bir öğrenci projesidir. Hiçbir resmî kurum, baro veya hukuk bürosuyla bağlantısı yoktur.
 > İçerik genel bilgilendirme amaçlıdır ve hukuki tavsiye yerine geçmez.
 
 ## Kapsanan işlemler
@@ -18,12 +18,12 @@ dilekçesini tarayıcıda doldurup yazdırabilir veya PDF olarak indirebilir.
 | Tapuda kimlik bilgisi düzeltme | Önce tapu müdürlüğü, sonra sulh hukuk mahkemesi | TMK m. 1027 |
 | Ergin kılınma | Sulh hukuk mahkemesi | TMK m. 12, HMK m. 383 |
 | Evlenme izni (16 yaş) | Aile mahkemesi | TMK m. 124/2, 4787 s. K. m. 4 |
-| Mirasın reddi | Sulh hukuk mahkemesi (miras bırakanın son yerleşim yeri) | TMK m. 605–610 |
+| Mirasın reddi | Sulh hukuk mahkemesi (mirasbırakanın son yerleşim yeri) | TMK m. 605–610 |
 | Kadın için bekleme süresinin kaldırılması | Aile mahkemesi | TMK m. 132 |
 | Vasi atanması (kısıtlama) | Sulh hukuk mahkemesi (vesayet makamı) | TMK m. 397, 404–415; HMK m. 382/2-b-19 |
 | Kıymetli evrak (çek / senet) iptali | Asliye ticaret mahkemesi | TTK m. 4, 5, 651–652, 757–765, 778, 818 |
 | Gaiplik kararı | Sulh hukuk mahkemesi | TMK m. 32–35; HMK m. 382/2-a-4, 383 |
-| Vasiyetnamenin açılması | Sulh hâkimi (miras bırakanın yerleşim yeri) | TMK m. 595–598 |
+| Vasiyetnamenin açılması | Sulh hâkimi (mirasbırakanın yerleşim yeri) | TMK m. 595–598 |
 
 Mahkemeye başvurulan her işlemin başvuru bilgisinde, UYAP Vatandaş Portalı'ndan e-imzayla elektronik başvuru yapılabileceğini anlatan kısa bir kutu vardır (HMK m. 445/2, 445/4 ve Adalet Bakanlığı'nın portal kullanım kılavuzu). Portalda hangi seçenekle başvurulacağı doğrulanamadığı için yazılmaz; adliyenin ön bürosuna sorulması önerilir. Belge listelerindeki harç satırlarının yanında, harcın portaldaki harç hesaplama hizmetiyle de hesaplanabileceği yazar (tutar yazılmaz).
 

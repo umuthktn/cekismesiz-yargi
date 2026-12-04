@@ -185,7 +185,7 @@ it('çok uzun metin ve satır sonları PDF düzenini bozmaz', async () => {
 });
 
 describe('koşullu zorunlu alan', () => {
-  it('mirasçı başvurusunda miras bırakan adı boş olsa da açıklama satırı düşmez (noktalı yer kalır)', () => {
+  it('mirasçı başvurusunda mirasbırakan adı boş olsa da açıklama satırı düşmez (noktalı yer kalır)', () => {
     const tapu = veri.islemler.find((i) => i.id === 'tapu').dilekce;
     const m = dilekceModeli(tapu, { sifat: 'taşınmazın maliki olan kişinin mirasçısı' });
     const ac = m.bolumler.find((b) => b.etiket === 'AÇIKLAMALAR').ogeler;

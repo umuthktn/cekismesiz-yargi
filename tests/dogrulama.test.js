@@ -105,8 +105,8 @@ describe('sureDoldu (bekleme süresi)', () => {
 describe('gerekliEger (tapu: mirasçı başvurusu)', () => {
   const alanlar = veri.islemler.find((i) => i.id === 'tapu').dilekce.alanlar;
   const malik = alanlar.find((a) => a.id === 'malikAdSoyad');
-  it('mirasçı seçildiyse miras bırakanın adı zorunlu', () => {
-    expect(alanlarArasiDenetle(malik, alanlar, { sifat: malik.gerekliEger.deger, malikAdSoyad: '' })).toMatch(/miras bırakanın/);
+  it('mirasçı seçildiyse mirasbırakanın adı zorunlu', () => {
+    expect(alanlarArasiDenetle(malik, alanlar, { sifat: malik.gerekliEger.deger, malikAdSoyad: '' })).toMatch(/mirasbırakanın/);
   });
   it('malik seçildiyse boş bırakılabilir', () => {
     expect(alanlarArasiDenetle(malik, alanlar, { sifat: 'taşınmazın maliki', malikAdSoyad: '' })).toBeNull();
