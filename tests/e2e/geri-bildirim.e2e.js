@@ -132,8 +132,7 @@ test.describe('Nasıl Yapılır?', () => {
     expect(sayimlar).toEqual([]);
   });
 
-  test('axe: satırlar görünürken ihlal yok', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'axe Chromium\'da çalışır');
+  test('axe: satırlar görünürken ihlal yok', async ({ page }) => {
     await istatistikAcikAc(page, 'prosedurler.html');
     await satir(page, 'veraset').getByRole('button', { name: 'Hayır' }).click();
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -178,7 +177,7 @@ test.describe('dilekçe', () => {
     for (const deger of ['Ayşe', 'Yılmazoğlu', '10000000146', 'Caferağa']) for (const x of sayimlar) expect(decodeURIComponent(x)).not.toContain(deger);
   });
 
-  test('Hayır → hata bildir dilekçe bilgisiyle açılır; ✕ satırı kapatır', async ({ page, browserName }) => {
+  test('Hayır → hata bildir dilekçe bilgisiyle açılır; ✕ satırı kapatır', async ({ page }) => {
     const sayimlar = [];
     await ac(page, sayimlar);
     await formuDoldur(page, islemBul('veraset'), gercekciOrnekler.veraset);
@@ -192,10 +191,8 @@ test.describe('dilekçe', () => {
     expect(github.searchParams.get('bolum')).toBe(islemBul('veraset').dilekce.baslik);
     expect(github.searchParams.get('adres')).toBe(`${DENEME_KOK}/dilekce.html?tur=veraset`);
     await page.keyboard.press('Escape');
-    if (browserName === 'chromium') {
-      const { violations } = await new AxeBuilder({ page }).include('#dilekce-geri-bildirim').analyze();
-      expect(violations.map((v) => v.id)).toEqual([]);
-    }
+    const { violations } = await new AxeBuilder({ page }).include('#dilekce-geri-bildirim').analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
     await s.getByRole('button', { name: 'Kapat' }).click();
     await expect(page.locator('#dilekce-geri-bildirim')).toBeHidden();
     expect(olaylar(sayimlar)).toHaveLength(2);

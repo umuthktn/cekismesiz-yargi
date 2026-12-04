@@ -20,7 +20,7 @@ describe('CI iş akışı (testler.yml)', () => {
 
   it('adımların sırası: npm ci, testler, build, tarayıcı testleri, ağsız üreticiler, git diff', () => {
     const komutlar = yml.split('\n').map((s) => s.trim().replace(/^run: /, '')).filter((s) => /^(npm|npx|node|git) /.test(s));
-    expect(komutlar).toEqual(['npm ci', 'npm test', 'npm run build', 'npx playwright install --with-deps chromium webkit', 'npm run test:e2e', 'npm run veri:il-ilce', 'npm run veri:adliye', 'npm run veri:tapu', 'npm run veri:ikon', 'npm run veri:font', 'node scripts/mevzuat-al.mjs --yalniz-alinti', 'git diff --exit-code']);
+    expect(komutlar).toEqual(['npm ci', 'npm test', 'npm run build', 'npx playwright install --with-deps chromium firefox webkit', 'npm run test:e2e', 'npm run veri:il-ilce', 'npm run veri:adliye', 'npm run veri:tapu', 'npm run veri:ikon', 'npm run veri:font', 'node scripts/mevzuat-al.mjs --yalniz-alinti', 'git diff --exit-code']);
     const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
     for (const k of komutlar) if (k.startsWith('npm run ')) expect(scripts).toHaveProperty([k.slice(8)]);
   });
@@ -33,7 +33,18 @@ describe('tarayıcı testleri (Playwright)', () => {
   it('hata olursa rapor yüklenir; yalnızca gereken tarayıcılar kurulur', () => {
     expect(yml).toMatch(/- name: Playwright raporu\n {8}if: failure\(\)\n {8}uses: actions\/upload-artifact@v7/);
     expect(yml).toContain('playwright-report/');
-    for (const p of ['chromium-masaustu', 'chromium-mobil', 'webkit-iphone']) expect(ayar).toContain(`name: '${p}'`);
+    for (const p of ['chromium-masaustu', 'chromium-mobil', 'firefox-masaustu', 'webkit-iphone']) expect(ayar).toContain(`name: '${p}'`);
+    // Kurulan tarayıcılar, projelerin kullandığı tarayıcıların tamamı
+    const kurulan = yml.match(/npx playwright install --with-deps ([a-z ]+)/)[1].split(' ').sort();
+    const kullanilan = [...new Set([...ayar.matchAll(/name: '([a-z]+)-/g)].map((m) => m[1]))].sort();
+    expect(kurulan).toEqual(kullanilan);
+  });
+
+  it('Firefox masaüstü bütün senaryoları çalıştırır; WebKit yalnızca @temel akışları', () => {
+    const satir = (ad) => ayar.split('\n').find((s) => s.includes(`name: '${ad}'`));
+    expect(satir('firefox-masaustu')).toContain("...devices['Desktop Firefox']");
+    expect(satir('firefox-masaustu')).not.toContain('grep');
+    expect(satir('webkit-iphone')).toContain('grep: /@temel/');
   });
 
   it('kararsız test gizlenmez (yeniden deneme yok); Vitest e2e dosyalarını çalıştırmaz', () => {

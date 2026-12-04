@@ -1,4 +1,4 @@
-// i) Erişilebilirlik: axe ile 6 sayfa (dilekçede üç ayrı işlem) × masaüstü ve mobil → ihlal yok
+// i) Erişilebilirlik: axe ile 6 sayfa (dilekçede üç ayrı işlem) × Chromium masaüstü ve mobil, Firefox masaüstü → ihlal yok
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './yardimci.js';
 
@@ -17,8 +17,7 @@ const ETIKETLER = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best
 const ozet = (ihlaller) => ihlaller.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 
 for (const adres of ADRESLER) {
-  test(`axe: ${adres}`, async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'axe Chromium\'da masaüstü ve mobil olarak çalışır');
+  test(`axe: ${adres}`, async ({ page }) => {
     await page.goto(adres);
     if (adres.startsWith('dilekce')) await expect(page.locator('#dilekce-kok')).not.toHaveClass(/dk-hazirlaniyor/);
     await page.waitForLoadState('networkidle');
@@ -27,8 +26,7 @@ for (const adres of ADRESLER) {
   });
 }
 
-test('axe: işlem penceresi açık ve başvuru bilgisi dolu', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'axe Chromium\'da çalışır');
+test('axe: işlem penceresi açık ve başvuru bilgisi dolu', async ({ page }) => {
   await page.goto('islemler.html?islem=tapu');
   await page.locator('#il').selectOption({ label: 'Bursa' });
   await page.locator('#ilce').selectOption({ label: 'Nilüfer' });

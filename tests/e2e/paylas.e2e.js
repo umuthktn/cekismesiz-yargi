@@ -62,9 +62,9 @@ test('paylaşım menüsü kapatılırsa hata mesajı yok, pano kullanılmaz', as
 });
 
 test('paylaşım menüsü yoksa (masaüstü) adres panoya kopyalanır', async ({ page, context, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Pano izni Chromium\'da verilir');
   await paylasimYok(page);
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Chromium panoya erişim için izin ister; Firefox'ta tıklamayla yazmaya izin gerekmez (izin adı da tanınmaz)
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('prosedurler.html?adliye=Of');
   const dugme = page.getByRole('button', { name: /^Paylaş: Vasi Atanması/ });
   await dugme.click();

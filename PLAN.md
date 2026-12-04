@@ -237,6 +237,17 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **SSS: yeni dört işlem** (gaiplik, çek/senet iptali, vasi atanması, vasiyetname); SSS 8 → 12. Cevaplar yalnızca işlemin
   sitedeki içeriğinden; test, her cevaptaki atıfın işlemin kendi metninde zaten geçtiğini denetler. Her cevabın sonunda rehbere bağlantı
 
+### ✅ Geçmiş taraması, Firefox, son okuma (5 Aralık 2026)
+- [x] **Git geçmişi taraması:** sonuç ve yayın günü yapılacaklar Faz 4'te ("Git geçmişi, yayın günü"). Geçmiş değiştirilmedi
+- [x] **Firefox masaüstü** (`firefox-masaustu`, 1280×800) bütün senaryoları çalıştırır: dilekçe PDF'i, sihirbaz, işlem penceresi,
+  paylaş (pano yedeği dahil), axe. Sayfa geçişi testleri yalnızca Chromium'da; Firefox'ta sayfaların geçişsiz ve tam görünür açıldığı
+  ayrıca denetleniyor. "Yazdır" (yeni sekmedeki PDF) yalnızca Chromium'da. CI üç tarayıcıyı da kurar
+  - [ ] Yerelde çalıştırılamadı: Windows, Playwright'ın indirdiği firefox.exe'yi başlatmıyor (`spawn UNKNOWN`). Umut engeli
+    kaldırırsa proje iki kez üst üste çalıştırılacak; yoksa ilk sonuç repo GitHub'a çıkınca CI'da (Linux) görülür
+- [x] **Son okuma:** "mirasbırakan" bitişik (Medeni Kanun'daki yazım; sitede 59 yer + test ve belgeler), ergin kılınmada "velâyet"
+  (2 yer), yasal uyarıda "resmî kurum" (footer, Hakkımızda, README). Son kontrol tarihi 5 Aralık 2026. `tests/yazim.test.js`
+  - Not: resmî TMK metninin kendisinde de 2 yerde ayrı yazım var (m. 25 ve m. 505); kaynak metne dokunulmadı
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)

@@ -32,9 +32,9 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Tarayıcı testleri (Playwright): Chromium masaüstü ve mobil, WebKit (iPhone) temel akışlar
+      # Tarayıcı testleri (Playwright): Chromium masaüstü ve mobil, Firefox masaüstü, WebKit (iPhone) temel akışlar
       - name: Tarayıcıları kur
-        run: npx playwright install --with-deps chromium webkit
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Tarayıcı testleri
         run: npm run test:e2e

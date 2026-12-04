@@ -4,8 +4,9 @@
 //  - istatistik açık build (dist-e2e): yalnızca deneme alan adında sayım açık. "Anlaşılır mıydı?" satırı ve sayım
 //    istekleri bununla denenir; testler deneme alan adını ağ yakalamayla bu sunucuya yönlendirir. Üretim build'inde
 //    hiçbir test kapısı yoktur (ayar vite.config.js'te, yalnızca E2E_ISTATISTIK_ALAN_ADI tanımlıyken).
-// Projeler: Chromium masaüstü ve mobil her senaryoyu çalıştırır; WebKit (iPhone Safari) yalnızca @temel etiketli
-// akışları çalıştırır.
+// Projeler: Chromium masaüstü ve mobil ile Firefox masaüstü her senaryoyu çalıştırır (sayfa geçişi testleri yalnızca
+// Chromium'da: Firefox belgeler arası geçişi desteklemiyor, sayfa normal açılır); WebKit (iPhone Safari) yalnızca @temel
+// etiketli akışları çalıştırır.
 import { defineConfig, devices } from '@playwright/test';
 import { DENEME_ALAN_ADI, ISTATISTIK_PORT, PORT } from './tests/e2e/ayarlar.js';
 
@@ -34,6 +35,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium-masaustu', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
     { name: 'chromium-mobil', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
+    { name: 'firefox-masaustu', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } } },
     { name: 'webkit-iphone', use: { ...devices['iPhone 14'] }, grep: /@temel/ },
   ],
   webServer: [
