@@ -319,6 +319,33 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
     commit ettiği için (ayda bir bot commit'i) repo hareketli kalır. Üç denetim de iki ay üst üste değişiklik bulur veya hata verirse
     commit olmaz; o durumda GitHub e-postayla uyarır, iş Actions sayfasından tek tıkla açılır
   - main dalına koruma (branch protection) konursa github-actions bot'unun doğrudan push'una izin verilmeli; yoksa tarih işi düşer
+- [ ] **Git geçmişi, yayın günü (tarama 5 Aralık 2026; geçmiş bu tarihte değiştirilmedi).** Kapsam: `git rev-list --all` ile ulaşılan
+  69 commit, her commit'teki her dosyanın tam içeriği (599 blob, 15'i ikili; ikililerde yazdırılabilir dizgiler), bütün commit mesajları ve
+  kimlikleri. gitleaks kurulu değil; aynı kapsamda tek seferlik betik kullanıldı (repoya eklenmedi). Gizli anahtar (BEGIN … PRIVATE KEY,
+  sk-ant-, sk-, ghp_, github_pat_, gho_, AIza, AKIA, xox, eyJ…) **yok**. Öğrenci numarası **yok**. Bu bilgisayarın yerel yolları **yok**.
+  Temizlenecekler:
+  - Commit kimliği: 69 commit'in hepsi `Umut Haktan Toprucak <umzi@local>`. Yazar/işleyen e-postası gerçek adrese veya GitHub'ın
+    noreply adresine çevrilmeli (`git filter-repo --mailmap`); sonra `git config user.email` de değişir
+  - Commit mesajı: 6 commit'te `Claude-Session: https://claude.ai/code/session_…` satırı (d64fb98, d5e9cb6, d5f1618, 4480754,
+    98efc4b, 8bdfc34). Bağlantı girişsiz açılmaz ama oturum kimliğini gösterir → satır silinmeli (`--message-callback`)
+  - Dosya: `tools/__pycache__/sablon.cpython-310.pyc` (30a433c'de eklendi, 7f68342'de silindi). Python derleme artığı; içinde bulut
+    oturumunun yolu var (`/sessions/rcw-…/mnt/cursorproje/tools/sablon.py`, aynı oturum kimliği) → geçmişten çıkarılmalı
+    (`--path tools/__pycache__ --invert-paths`)
+  - Karar Umut'ta: CLAUDE.md (bugünkü hâli de) kişisel çalışma notları içeriyor: ad, lakap, sınıf, iletişim tercihleri, e-posta adresi.
+    Repo açılınca herkes görür; istenirse dosyadan çıkarılır (geçmişteki eski sürümleri de aynı bilgiyi taşıyor)
+  Zararsız (dokunulmayacak):
+  - `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` (mevzuat-bekcisi.yml): gizli değer değil, GitHub'ın kendi değişkenine atıf
+  - E-postalar: 975 TKGM tapu müdürlüğü adresi (970 @tkgm.gov.tr, 1 @tkgm.gov, 4 hotmail, 1 windowslive; hepsi TKGM'nin herkese
+    açık listesinden, sitede şüpheliler gizli), Liberation yazı tipi lisansındaki 5 adres, testlerdeki uydurma `parola@ornek.com`,
+    ilk commit'teki (beec7c1) sahte `info@cekismesizyargi.com` (7f68342'de kaldırıldı)
+  - T.C.: bilinen dört numara dışında algoritmaya uyan yalnızca `10000000078` (tests/dilekce-ornekleri.js; dosya başında "test numarası" diye yazıyor)
+  - Yol: tests/istatistik.test.js'teki `file:///C:/Users/Ayse/dilekce.html` uydurma deneme adresi
+  - public/og-gorsel.png'de C2PA içerik bilgisi ("Claude provided this file…"); kişisel bilgi yok
+  - `.claude/launch.json` (npm run dev 5173, preview 4173) ve `.claude/settings.json` (izin listesi, git push yasak): kişisel yol veya bilgi yok
+  - Dosyalar: geçmişte 156 yol, 19'u yalnızca geçmişte (eski statik site: css/, js/, documents/*.html, kontrol-listesi.html,
+    tools/*.py ve yukarıdaki .pyc). .env, .tar, .zip, .pdf, settings.local.json **hiç yok**; 1 MiB'ı aşan blob yok (en büyüğü
+    TTK metni, 1.047.132 bayt ≈ 0,999 MiB)
+  Yayın günü sıra: yedek klon → filter-repo (kimlik, mesaj, .pyc) → aynı taramayı tekrar çalıştır → ilk push
 - [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü
 - [ ] LinkedIn paylaşımı
 
