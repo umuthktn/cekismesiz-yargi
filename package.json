@@ -24,7 +24,7 @@
     "bekci:adliye": "node scripts/bekci.mjs --yalniz adliye",
     "bekci:tapu": "node scripts/bekci.mjs --yalniz tapu"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.65.1",
