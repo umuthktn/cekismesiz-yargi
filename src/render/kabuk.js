@@ -2,6 +2,7 @@ import { githubRepoUrl, istatistik } from '../data/site.js';
 import { hataBildirBaglantisi } from '../lib/hata-bildir.js';
 import { alanAdlari, ayarGecerli } from '../lib/istatistik.js';
 import { denetimCumlesi } from '../lib/denetim.js';
+import { betaMi, betaRozeti } from './yayin.js';
 
 // Ortak menü ve footer HTML'i. Saf fonksiyonlar (DOM kullanmaz): build sırasında Vite eklentisi
 // tarafından HTML'e gömülür, böylece sayfa JavaScript beklemeden hazır gelir.
@@ -31,6 +32,7 @@ export function ustMenu(aktif) {
     return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium hover:text-bakir-200 ${secili ? 'border-l-4 border-white' : 'hover:border-l-4 hover:border-white'} pl-2 transition-all duration-300 flex items-center"><i class="fas ${m.ikon} mr-2" aria-hidden="true"></i>${m.metin}</a>`;
   }).join('');
 
+  // Beta rozeti 768–1023 px'te menüye yer bırakmıyordu; bu aralıkta, yalnızca beta dönemince terazi ikonu gizlenir.
   // Mobil menü düğmesinin dokunma alanı 44×44 px (WCAG 2.5.5). Görünen ikon eski yerinde kalsın diye düğme sağdan
   // 13 px, satır yüksekliği değişmesin diye üstten ve alttan 4 px taşar (logonun yüksekliği 36 px).
   return `
@@ -39,13 +41,13 @@ export function ustMenu(aktif) {
     <div class="container">
       <div class="flex justify-between items-center py-4">
         <a href="index.html" class="flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
-          <i class="fas fa-balance-scale text-3xl md:text-2xl lg:text-3xl text-bakir" aria-hidden="true"></i>
-          <span class="text-xl md:text-base lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>
+          <i class="fas fa-balance-scale text-3xl md:text-2xl lg:text-3xl text-bakir${betaMi() ? ' md:hidden lg:inline-block' : ''}" aria-hidden="true"></i>
+          <span class="text-xl md:text-base lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>${betaRozeti()}
         </a>
         <button id="menu-toggle" type="button" class="md:hidden w-11 h-11 -my-1 -mr-[13px] inline-flex items-center justify-center rounded-md text-white hover:text-bakir-200 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü aç">
           <i class="fas fa-bars text-xl" aria-hidden="true"></i>
         </button>
-        <div class="hidden md:flex md:space-x-3 lg:space-x-5 xl:space-x-10">${masaustu}</div>
+        <div class="hidden md:flex md:space-x-2 lg:space-x-5 xl:space-x-10">${masaustu}</div>
       </div>
     </div>
     <div id="mobile-menu" class="md:hidden hidden bg-lacivert-900/95 backdrop-blur-sm">

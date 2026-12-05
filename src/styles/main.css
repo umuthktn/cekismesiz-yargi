@@ -357,6 +357,30 @@ nav[aria-label='Ana menü'] + header {
   margin-top: 0.15rem;
 }
 
+/* Yayın durumu 'beta' iken (src/data/site.js → SITE.yayinDurumu; src/render/yayin.js): logonun yanındaki rozet ve
+   Hakkımızda'daki beta notu. 'acik' olunca ikisi de HTML'e hiç girmez. */
+.beta-rozet {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: theme('colors.lacivert.DEFAULT');
+  background: theme('colors.white');
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+.beta-notu {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.85rem;
+  color: theme('colors.gray.800');
+  background: theme('colors.lacivert.50');
+  border-left: 4px solid theme('colors.lacivert.600');
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
 /* "Anlaşılır mıydı?" geri bildirimi (src/render/geri-bildirim.js). Yalnızca istatistik sayımı bu ziyarette açıksa
    görünür: karar <head>'deki satır içi betikte, sayfa çizilmeden verilir (<html class="sayim-acik">, kabuk.js →
    sayimKarari). Sayım kapalıyken satır hiç görünmez; sonradan eklenip içeriği kaydırmaz. */

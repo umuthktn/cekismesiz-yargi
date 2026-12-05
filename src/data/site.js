@@ -1,8 +1,17 @@
-// Sitenin iletişim ayarları. Hata bildirimleri bu adreslere gider.
+// Sitenin genel ayarları.
+//  - adres: sitenin yayındaki adresi (https://, sonda / yok). Canonical, paylaşım (og:url, og:image), sitemap.xml,
+//    robots.txt ve istatistiğin alan adı build sırasında yalnızca buradan okunur; adres değişirse yalnızca bu satır değişir.
+//  - yayinDurumu: 'beta' iken her sayfada noindex (meta + vercel.json'daki X-Robots-Tag), menüde "Beta" rozeti ve yasal
+//    şeritte/Hakkımızda'da beta cümlesi var. 'acik' olunca hepsi kalkar (src/render/yayin.js).
+//  - eposta, github: hata bildirimlerinin gittiği adresler.
 export const SITE = {
+  adres: 'https://cekismesiz-yargi.vercel.app',
+  yayinDurumu: 'beta',
   eposta: 'umuthaktantopur@gmail.com',
   github: 'umuthktn/cekismesiz-yargi',
 };
+
+export const YAYIN_DURUMLARI = ['beta', 'acik'];
 
 export const githubRepoUrl = `https://github.com/${SITE.github}`;
 

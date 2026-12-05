@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { altBilgi, gecis, hataBildir, istatistikNotu, sayimKarari, ustMenu } from './src/render/kabuk.js';
@@ -6,6 +6,8 @@ import { dilekceGeriBildirim } from './src/render/geri-bildirim.js';
 import { githubRepoUrl, istatistik } from './src/data/site.js';
 import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
+import { betaNotu, robotsMeta } from './src/render/yayin.js';
+import { vercelJson } from './scripts/lib/vercel-ayari.mjs';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
@@ -27,6 +29,8 @@ const denetimOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 's
 function parcaEkle() {
   const parcalar = {
     gecis: () => gecis(),
+    robots: (sayfa) => robotsMeta(sayfa),
+    betaNotu: (yer) => betaNotu(yer),
     menu: (aktif) => ustMenu(aktif),
     footer: () => altBilgi({ denetim: denetimOku() }),
     hataBildir: (sayfa) => hataBildir(sayfa),
@@ -95,8 +99,23 @@ function e2eIstatistik() {
   };
 }
 
+/**
+ * Üretim build'inin sonunda repo kökündeki vercel.json'u yeniden yazar (scripts/lib/vercel-ayari.mjs). Dosya elle
+ * düzenlenmez; CI build'den sonra güncel olduğunu denetler (git diff --exit-code). Tarayıcı testlerinin build'i yazmaz.
+ */
+function vercelYaz() {
+  return {
+    name: 'vercel-yaz',
+    apply: 'build',
+    closeBundle() {
+      if (e2eAlanAdi) return;
+      writeFileSync(resolve(import.meta.dirname, 'vercel.json'), vercelJson());
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [parcaEkle(), sihirbazVerisi(), e2eIstatistik()],
+  plugins: [parcaEkle(), sihirbazVerisi(), e2eIstatistik(), vercelYaz()],
   // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
   // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
   // geliştirme sunucusunun (npm run dev) ayarı değişmez.

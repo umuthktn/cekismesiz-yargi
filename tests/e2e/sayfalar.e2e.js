@@ -1,4 +1,7 @@
 // a) Sayfalar, menüler, "İçeriğe geç", ana sayfa kartları · b) JavaScript kapalıyken · j) istatistik isteği yok
+// · yayın durumu (beta: noindex, rozet, beta cümlesi)
+import { SITE } from '../../src/data/site.js';
+import { BETA_CUMLESI } from '../../src/render/yayin.js';
 import { SAYFALAR, expect, test, veri } from './yardimci.js';
 
 const MENU = ['Ana Sayfa', 'İşlem Bul', 'Nasıl Yapılır?', 'Başvuru ve Dilekçe', 'Hakkımızda'];
@@ -16,6 +19,27 @@ test.describe('sayfalar', () => {
       await expect(page.locator('footer')).toContainText(/Mevzuat, adliye ve tapu bilgileri en son \d{1,2} \S+ \d{4}'(de|da|te|ta) otomatik olarak denetlendi\./);
     });
   }
+
+  test(`yayın durumu "${SITE.yayinDurumu}": arama motoru etiketi, menüdeki rozet, yasal şerit ve Hakkımızda`, { tag: '@temel' }, async ({ page }) => {
+    const beta = SITE.yayinDurumu === 'beta';
+    for (const s of SAYFALAR) {
+      await page.goto(adres(s));
+      const robots = page.locator('head meta[name="robots"]');
+      if (beta) await expect(robots, s).toHaveAttribute('content', 'noindex, nofollow');
+      else await expect(robots, s).toHaveCount(0);
+      const logo = page.getByRole('navigation', { name: 'Ana menü' }).locator('a[href="index.html"]').first();
+      await expect(logo).toHaveText(beta ? 'Çekişmesiz YargıBeta' : 'Çekişmesiz Yargı');
+    }
+    await page.goto('islemler.html?islem=veraset');
+    const serit = page.locator('#yasal-serit');
+    await expect(serit).toBeVisible();
+    if (beta) await expect(serit).toContainText(BETA_CUMLESI);
+    else await expect(serit).not.toContainText('beta');
+    await page.goto('hakkimizda.html');
+    const not = page.locator('[data-beta-notu]');
+    if (beta) await expect(not).toHaveText(BETA_CUMLESI);
+    else await expect(not).toHaveCount(0);
+  });
 
   test('istatistik: hiçbir sayfada GoatCounter isteği yok (alan adı listesi boş)', async ({ page }) => {
     const istekler = [];
