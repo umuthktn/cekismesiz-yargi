@@ -27,7 +27,7 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
 npm install          # ilk kurulumda
 npm run dev          # geliştirme sunucusu: http://localhost:5173
 npm run build        # dist/ üretir
-npm test             # Vitest birim testleri (1144 test, hepsi geçmeli)
+npm test             # Vitest birim testleri (1225 test, hepsi geçmeli)
 npm run test:e2e     # Playwright tarayıcı testleri (build + önizleme kendiliğinden; ilk kurulumda: npx playwright install chromium firefox webkit)
 npm run veri:il-ilce # il-ilçe verisini yeniden üretir
 npm run veri:adliye  # ilçe → bağlı adliye verisini kayıtlı HSK kaynağından üretir (kaynağı güncellemek: node scripts/adliye-uret.mjs --indir)
@@ -219,10 +219,11 @@ Her durumda sıra aynı: raporu oku → kaynağı güncelle → yeniden üret �
    nedeniyle evliliğin feshinde görevli mahkeme ve diğerleri).
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
-3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası.
+3. Yayın günü: PLAN.md → "Yayın günü kontrol listesi" (B geçmiş temizliği, C GitHub, D Vercel, E canlı kontroller,
+   yayından sonra). Kod hazırlıkları (bölüm A) bitti.
 4. Ziyaretçi istatistiği açık (yalnızca `SITE.adres`'te sayar). Yayından sonra GoatCounter panelinde sayımın geldiği kontrol edilecek (PLAN.md).
-5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 11; ~10'u geçince
-   düşünülecekti, artık sırası gelmiş olabilir).
+5. Kararlar (PLAN.md → "Kararlar"): lisans yok (tüm hakları saklı, LICENSE ekleme), site içi arama iptal, yapay zekâ
+   yönlendirme asistanı ertelendi.
 6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları
    14 pt (yaklaşık 5 mm) aralıklı. Elle doldurma zor gelirse boş formda alt sınır yükseltilebilir.
 7. **Faz 4 (deploy) yalnızca Umut isteyince.**

@@ -50,8 +50,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 ### Faz 0 — Altyapı (~30 dk)
 - [x] git init + orijinal halin commit'i
 - [x] Acil güven düzeltmeleri (sahte kurum ifadesi, yanıltıcı metinler)
-- [ ] GitHub'da repo aç, push et (git e-posta ayarını gerçek GitHub e-postanla değiştir)
-- [ ] LICENSE (MIT) ekle
+- [ ] GitHub'da repo aç, push et (git e-posta ayarını gerçek GitHub e-postanla değiştir) → "Yayın günü kontrol listesi", B ve C
+- [x] ~~LICENSE (MIT) ekle~~ → karar (5 Aralık 2026): lisans verilmiyor, tüm hakları saklı ("Kararlar")
 
 ### Faz 1 — İçerik doğruluğu (~2-3 saat) (!)
 - [x] Her işlem için kaynak bulundu (TMK, HMK, Noterlik Kanunu, 4787 s. Kanun)
@@ -94,7 +94,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Birim testleri (Vitest, 42 test): T.C. doğrulama, yaş/tarih, HTML kaçışı, Türkçe büyük harf, veri tutarlılığı, build HTML'i
 - [x] Lighthouse (mobil, yerel sunucu): Erişilebilirlik 100, En İyi Uygulamalar 100, SEO 100, Performans 89–93
   - Performanstaki kayıp yerel test sunucusundan (sıkıştırma/önbellek yok); Vercel/Netlify bunları otomatik sağlar → Faz 4'te tekrar ölçülecek
-- [ ] sitemap.xml, robots.txt ve og:image'ın tam adresi → alan adı belli olunca (Faz 4)
+- [x] sitemap.xml, robots.txt ve og:image'ın tam adresi (5 Aralık 2026, `SITE.adres`'ten build sırasında)
 
 ### Faz 3.5 — İçerik ve özellik genişletme ✅ (20 Kasım 2026)
 - [x] Yeni işlem: **Mirasın reddi** (TMK 605–610, 615; sulh hukuk; 3 aylık süre; hükmen ret kapsam dışı olarak açıklandı)
@@ -248,6 +248,90 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   (2 yer), yasal uyarıda "resmî kurum" (footer, Hakkımızda, README). Son kontrol tarihi 5 Aralık 2026. `tests/yazim.test.js`
   - Not: resmî TMK metninin kendisinde de 2 yerde ayrı yazım var (m. 25 ve m. 505); kaynak metne dokunulmadı
 
+### ✅ Yayın günü, bölüm A: kod hazırlıkları (5 Aralık 2026)
+Git geçmişine dokunulmadı; push ve deploy yok. Her madde ayrı commit.
+- [x] **Tek ayar:** `src/data/site.js` → `SITE.adres` (https://cekismesiz-yargi.vercel.app) ve `SITE.yayinDurumu` (`'beta'` | `'acik'`).
+  Canonical, og:url, og:image, sitemap.xml, robots.txt ve istatistiğin alan adı yalnızca buradan okunur; adres kaynakta başka hiçbir
+  yerde yazılı değil (test denetler)
+- [x] **CLAUDE.md:** kişisel satırlar çıkarıldı (ad, lakap, sınıf, iletişim ve üslup tercihleri, e-posta). Proje kuralları kaldı
+- [x] **Beta:** her sayfada `noindex, nofollow` ve vercel.json'da `X-Robots-Tag`; menüde "Beta" rozeti; yasal şeritte ve Hakkımızda'da
+  "Site deneme (beta) aşamasındadır. İçerik resmî kaynaklarla doğrulandı; bir hukukçu tarafından henüz gözden geçirilmedi."
+  `'acik'` olunca hepsi kalkar (iki durum da testli). Rozet 768 px'te menüye sığmadığı için md–lg arasında logo ikonu gizleniyor
+- [x] **404 sayfası:** sitenin menüsü, footer'ı ve tasarımıyla; Ana Sayfa ve İşlem Bul bağlantıları; her zaman noindex. Vercel bulunamayan
+  her adreste çıktı kökündeki 404.html'i gösterir; sayfa her derinlikte (`/a/b/c`) çalışsın diye bağlantılar köke göre. Sayım adresle
+  değil sabit `/404.html` yoluyla (yazılan adres kişisel bilgi içerebilir)
+- [x] **Arama motoru ve paylaşım:** robots.txt (Disallow yok: noindex görülebilsin), sitemap.xml (6 sayfa), her sayfada canonical,
+  og:url, tam adresli og:image (1200 × 630, boyutlar dosyadan okunur) ve twitter:card. 404'te canonical yok
+- [x] **vercel.json (build sırasında üretilir):** build ve çıktı, güvenlik başlıkları, zorunlu `frame-ancestors 'none'`, hash'li
+  CSP (Report-Only), `/assets/` için bir yıl önbellek. Node sürümü `package.json` → `engines` (22.x)
+  - CSP doğrulaması: tarayıcı testlerindeki `chromium-csp` projesi politikayı zorunlu modda uygular. @temel akışlar (dilekçe PDF'i,
+    sihirbaz, işlem penceresi, paylaş, istatistik açık adreste geri bildirim satırı), sayfa geçişi ve Yazdır'da ihlal **sıfır**.
+    Bir yem testi, izinsiz satır içi betiğin ve izinsiz dış isteğin gerçekten engellendiğini gösterir
+  - `data:` ve `blob:` izni gerekmedi. `object-src 'none'` ile Chrome'un PDF görüntüleyicisi blob sekmesinde PDF'i yine açıyor
+    (kurulu Chrome ile ayrıca denendi). Bulunan tek ihlal kaynağı düzeltildi: Yazdır'ın yeni sekmesindeki `style="…"`lı bekleme yazısı
+- [x] **İstatistik açık:** `alanAdlari` = `SITE.adres`'in alan adı. Vercel önizleme adresleri (`…-git-…`, dağıtım kimlikli), www'li hâl,
+  tünel ve yerel adresler sayılmaz (testli). Hakkımızda'daki istatistik notu görünüyor. Tarayıcı testlerindeki ayrı istatistik build'i
+  (dist-e2e) kaldırıldı; tek build, sitenin adresi ağ yakalamayla yerel sunucuya yönlendiriliyor
+- [x] **README son hâli** (ekran görüntüleri için yer tutucu: `docs/ekran/`), `package.json` lisansı `UNLICENSED`
+- [x] **Lighthouse (yerel üretim build'i, 6 sayfa ve 404, mobil ve masaüstü):** Performans, Erişilebilirlik ve En iyi uygulamalar
+  bölüm A'dan önceki ölçümle aynı (mobil performans 98–100, masaüstü 100; diğerleri 100). SEO 91–92 → 63–69: beta'daki `noindex`
+  yüzünden bilerek ("dizine eklenebilir mi" denetimi); önceden düşen robots.txt denetimi artık geçiyor.
+  Tek fark: dilekçe sayfası mobil performans 100 → 99 (simüle LCP 1,51 → 1,56–1,67 sn; tarayıcının gerçekte ölçtüğü LCP iki build'de
+  de ~0,13 sn). Nedeni ölçüldü: beta rozeti ve notunun CSS'i (sıkıştırılmış ~100 bayt) Lighthouse'un yavaş ağ simülasyonunda bir
+  gidiş-dönüş fazladan hesaplatıyor; eski CSS'le aynı sayfa 100'e dönüyor, yalnızca beta notunun kuralını çıkarmak yetmiyor.
+  Bayt kırpılmadı (eşik birkaç on bayt, sonraki her değişiklikte yeniden kayar). Canlıda (HTTP/2) yeniden ölçülecek
+
+### 🧭 Kararlar (5 Aralık 2026)
+- **Lisans yok.** "Bu projenin kodu ve içeriği için bir lisans verilmemiştir; tüm hakları saklıdır. Kodu inceleyebilirsiniz; izinsiz
+  kopyalanamaz ve kullanılamaz." LICENSE dosyası eklenmez; `package.json` → `"license": "UNLICENSED"`
+- **Repo herkese açık** (`umuthktn/cekismesiz-yargi`). Bu yüzden CLAUDE.md'den kişisel satırlar çıkarıldı; geçmiş B'de temizlenecek
+- **Adres:** https://cekismesiz-yargi.vercel.app (alan adı alınmadı). Değişirse yalnızca `SITE.adres` değişir, build vercel.json'u yeniler
+- **Site içi arama iptal.** Neden (repodaki duruma göre): 11 işleme menü, ana sayfadaki kartlar, Nasıl Yapılır?'daki bölüm listesi ve
+  İşlem Bul sihirbazı zaten götürüyor; arama ayrı bir dizin ve arayüz bakımı demek
+- **Yapay zekâ yönlendirme asistanı ertelendi** (Faz 5 duruyor). Neden (repodaki notlara göre): site tamamen statik ve kişisel veri
+  tarayıcıdan çıkmıyor; asistan sunucu, gizli API anahtarı, istek ve maliyet sınırı ister; cevapların yalnızca doğrulanmış içerikten
+  gelmesi ve Avukatlık Kanunu m. 35 sınırı ayrı tasarım ve test gerektirir
+  - Not: bu iki kararın gerekçesi claude.ai sohbetinde farklı konuşulduysa burası düzeltilecek
+
+### 🚀 Yayın günü kontrol listesi
+Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
+
+**B. Git geçmişi temizliği** (tarama ve ayrıntı: Faz 4 → "Git geçmişi, yayın günü")
+- [ ] Yedek klon (`git clone --mirror`), çalışma ayrı bir klonda
+- [ ] `git filter-repo`: commit e-postası (`umzi@local`) → GitHub'ın noreply adresi (`--mailmap`); 6 commit'teki `Claude-Session:` satırı
+  (`--message-callback`); `tools/__pycache__/` (`--path … --invert-paths`)
+- [ ] Karar: CLAUDE.md'nin eski sürümlerindeki kişisel satırlar (ad, lakap, sınıf, e-posta) geçmişte kalsın mı? Kalırsa herkese açık
+  repoda görünür; temizlenecekse filter-repo'ya eklenir
+- [ ] Aynı taramayı yeniden çalıştır (5 Aralık'ta 69 commit tarandı; bugün 79+), sonra `git config user.email` yeni adrese
+**C. GitHub**
+- [ ] Herkese açık repo `umuthktn/cekismesiz-yargi` (ad `SITE.github` ile aynı olmalı: hata bildir bağlantıları ve rozet buna gider), ilk push
+- [ ] Actions → "Testler" yeşil (ilk Linux çalıştırması; Firefox da ilk kez burada koşacak). README'deki rozet o zaman görünür
+- [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli
+- [ ] Settings → Code security: "Dependabot alerts" ve "Dependabot security updates" açık
+- [ ] Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow (elle ilk çalıştırma; etiketleri kendisi oluşturur). Erişim hatası olursa
+  yedek plan: ayda bir yerelde `npm run bekci`. Dal koruması konursa github-actions bot'unun push'una izin verilmeli
+**D. Vercel**
+- [ ] GitHub reposunu içe aktar; proje adı `cekismesiz-yargi` (adres buradan gelir; alınmışsa başka ad → `SITE.adres` değişir → build → commit)
+- [ ] Ayarlar vercel.json'dan gelir: `npm run build` → `dist`; Node 22.x (`engines`). Ortam değişkeni yok
+- [ ] Önizleme dağıtımları (her PR/dal) istatistikte sayılmaz; Vercel'in önizleme koruması açık kalabilir
+**E. Canlı kontroller**
+- [ ] Başlıklar: `curl -I https://cekismesiz-yargi.vercel.app/` → X-Robots-Tag, Content-Security-Policy(-Report-Only), X-Frame-Options,
+  nosniff, Referrer-Policy, Permissions-Policy; `/assets/…` → `Cache-Control: public, max-age=31536000, immutable`
+- [ ] `/robots.txt`, `/sitemap.xml` açılıyor; `/olmayan/sayfa` → 404 durum kodu ve sitenin 404 sayfası (stilli)
+- [ ] Tarayıcı konsolu (masaüstü Chrome ve telefon): ana sayfa, İşlem Bul, işlem penceresi, dilekçe PDF'i, Yazdır, paylaş → "Report Only"
+  CSP uyarısı yok
+- [ ] Paylaşım önizlemesi: bir sayfa bağlantısı LinkedIn Post Inspector'da veya bir mesajlaşma uygulamasında görsel ve başlıkla görünüyor
+- [ ] GoatCounter panelinde (cekismesiz-yargi.goatcounter.com) sayfa görüntülemesi geliyor; önizleme adresinden gelmiyor
+- [ ] Telefonda: dilekçe doldurma, PDF indirme, Yazdır, paylaş menüsü
+- [ ] Lighthouse'u canlı adresten çalıştır (6 sayfa ve 404, mobil ve masaüstü) → README'deki tabloyu güncelle
+**Yayından sonra**
+- [ ] Kullanıcı testi: 3–5 kişiye gerçek bir senaryo verip (ör. "babanız vefat etti, ne yapmalısınız?") izlemek; takıldıkları yerler not edilir
+- [ ] Avukat kontrolü ("Avukat kontrolü listesi"); bitince README'deki ve beta cümlesindeki "gözden geçirilmedi" ifadesi güncellenir
+- [ ] Beta'yı kaldırma: `SITE.yayinDurumu = 'acik'` → build → test → commit (noindex, X-Robots-Tag, rozet ve beta cümlesi kalkar)
+- [ ] CSP: canlıda birkaç hafta "Report Only" uyarısı görülmezse zorunlu moda geçirmek (`scripts/lib/vercel-ayari.mjs`, başlık adı)
+- [ ] Google Search Console: mülkü doğrula (vercel.app alt adresi için HTML etiketi veya dosya), sitemap.xml'i gönder (beta kalktıktan sonra)
+- [ ] LinkedIn paylaşımı (ekran görüntüleri ve tanıtım animasyonu hazırlanınca: `docs/ekran/`)
+
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
 - [ ] Alan açıklamaları, "nereden bulunur" ve örnek metinleri (`islemler.json` → her alanın `aciklama`, `nereden`, `ornek`)
@@ -293,8 +377,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 ### ⏳ Bekleyenler ve hatırlatmalar (Umut'un istekleri)
 - [x] **İçerikte hata bildir** (20 Kasım 2026): her prosedür bölümünde, işlem penceresinde, dilekçe önizlemesinin altında ve footer'da. E-posta (umuthaktantopur@gmail.com) veya GitHub Issues (umuthktn/cekismesiz-yargi; repo açılınca çalışır). Ayar: `src/data/site.js`
 - [x] "İçeriğe geç" (skip link) bağlantısı eklendi
-- [ ] **Yapay zekâ yönlendirme asistanı** → bir sonraki adımda konuşulacak (Faz 5)
-- [ ] **Site içi arama** → işlem sayısı ~10'u geçince eklenecek (şu an 7)
+- [ ] **Yapay zekâ yönlendirme asistanı** → ertelendi (5 Aralık 2026, "Kararlar"); Faz 5 duruyor
+- [x] ~~**Site içi arama**~~ → iptal (5 Aralık 2026, "Kararlar")
 - [ ] **Süre hesaplayıcı** → eklenmedi: sürenin başlangıcı kişiye göre değişiyor, son günün tatile denk gelmesi kuralı kaynaklarda farklı yorumlanıyor; %100 tutarlılık sağlanamadığı için yalnızca uyarı var
 - [x] **İşlemler kartları sıkılaştı (25 Kasım 2026):** telefonda yatay kart; 375 px'te 7 kartın yüksekliği 2728 → 1266 px
 - [x] **Menü isimleri (25 Kasım 2026):** "Prosedürler" → "Nasıl Yapılır?", "İşlemler" → "Başvuru ve Dilekçe" (dosya adları ve URL'ler aynı)
@@ -315,8 +399,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] Mantık taraması düzeltmeleri: 300 günlük bekleme yalnızca kadınlar için (SSS + sihirbaz), 4787 m. 2 atfı, ölümü öğrenme < ölüm tarihi, 300 gün dolmuşsa uyarı, iki kişiye aynı T.C. no, tapuda mirasçı başvurusunda mirasbırakan adı zorunlu, kapsam dışı sonucunda işlem listesi
 
 ### Faz 4 — Yayın ve vitrin (~1-2 saat)
-- [ ] Vercel/Netlify deploy, GitHub'a bağla (her push'ta otomatik yayın)
-- [ ] **İstatistik, yayın günü:** `src/data/site.js` → `istatistik.alanAdlari` listesine sitenin gerçek adresi eklenecek (tam alan adı; www'li hâli ayrıca). Güvenlik başlıklarında (CSP) `connect-src`'ye `https://cekismesiz-yargi.goatcounter.com` izni verilecek
+- [ ] Vercel deploy, GitHub'a bağla (her push'ta otomatik yayın) → "Yayın günü kontrol listesi", D
+- [x] **İstatistik** (5 Aralık 2026): `alanAdlari` = `SITE.adres`'in alan adı; CSP `connect-src`'de GoatCounter izni var
 - [ ] **Dependabot, repo açılınca:** Settings → Code security → "Dependabot alerts" ve "Dependabot security updates" açılacak
   (sürüm güncellemeleri `.github/dependabot.yml` ile kendiliğinden gelir: npm ve Actions ayda bir, küçükler tek PR'da, yeni sürüm
   14 gün beklenir). Bir paket güncellemesi yazı tipi veya ikon çıktısını değiştirirse CI'daki veri tutarlılığı adımı düşer;
@@ -342,8 +426,7 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
   - Dosya: `tools/__pycache__/sablon.cpython-310.pyc` (30a433c'de eklendi, 7f68342'de silindi). Python derleme artığı; içinde bulut
     oturumunun yolu var (`/sessions/rcw-…/mnt/cursorproje/tools/sablon.py`, aynı oturum kimliği) → geçmişten çıkarılmalı
     (`--path tools/__pycache__ --invert-paths`)
-  - Karar Umut'ta: CLAUDE.md (bugünkü hâli de) kişisel çalışma notları içeriyor: ad, lakap, sınıf, iletişim tercihleri, e-posta adresi.
-    Repo açılınca herkes görür; istenirse dosyadan çıkarılır (geçmişteki eski sürümleri de aynı bilgiyi taşıyor)
+  - CLAUDE.md'deki kişisel satırlar 5 Aralık 2026'da dosyadan çıkarıldı; geçmişteki eski sürümleri için karar B'de ("Yayın günü kontrol listesi")
   Zararsız (dokunulmayacak):
   - `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` (mevzuat-bekcisi.yml): gizli değer değil, GitHub'ın kendi değişkenine atıf
   - E-postalar: 975 TKGM tapu müdürlüğü adresi (970 @tkgm.gov.tr, 1 @tkgm.gov, 4 hotmail, 1 windowslive; hepsi TKGM'nin herkese
@@ -357,8 +440,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
     tools/*.py ve yukarıdaki .pyc). .env, .tar, .zip, .pdf, settings.local.json **hiç yok**; 1 MiB'ı aşan blob yok (en büyüğü
     TTK metni, 1.047.132 bayt ≈ 0,999 MiB)
   Yayın günü sıra: yedek klon → filter-repo (kimlik, mesaj, .pyc) → aynı taramayı tekrar çalıştır → ilk push
-- [ ] README: canlı link, ekran görüntüleri/GIF, teknoloji listesi, mimari şeması, Lighthouse skorları, "neden bu proje" bölümü
-- [ ] LinkedIn paylaşımı
+- [x] README: canlı link, mimari şeması, Lighthouse skorları, "neden bu proje" (5 Aralık 2026). Ekran görüntüleri ve tanıtım animasyonu: yer tutucu, `docs/ekran/`
+- [ ] LinkedIn paylaşımı → "Yayın günü kontrol listesi", yayından sonra
 
 ### Faz 5 — Yapay zeka yönlendirme asistanı (opsiyonel, 2-3 gün)
 - [ ] Kullanıcı durumunu anlatır → asistan hangi işlem, hangi merci, hangi belgeler diye yönlendirir
