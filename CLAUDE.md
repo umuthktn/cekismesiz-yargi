@@ -47,7 +47,7 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
 - **Vite 8** çok sayfalı site, **Tailwind CSS v3**, vanilla JS (ES modülleri). Framework yok.
 - Sayfalar (menüdeki adıyla): `index.html` (Ana Sayfa), `yardim.html` (İşlem Bul sihirbazı),
   `prosedurler.html` (Nasıl Yapılır?), `islemler.html` (Başvuru ve Dilekçe), `hakkimizda.html`,
-  `dilekce.html?tur=<id>`. Dosya adları ve URL'ler eski hâliyle kalıyor; yalnızca görünen adlar değişti.
+  `dilekce.html?tur=<id>`, `404.html`. Dosya adları ve URL'ler eski hâliyle kalıyor; yalnızca görünen adlar değişti.
 - **Build sırasında HTML üretimi:** `vite.config.js` içindeki `parcaEkle` eklentisi
   `<!--@menu:aktif-->`, `<!--@footer-->`, `<!--@islemKartlari-->`, `<!--@prosedurIcerik-->`,
   `<!--@hataBildir:sayfa-->`, `<!--@repoUrl-->`, `<!--@sihirbazIlkSoru-->` (İşlem Bul'un ilk sorusu),
@@ -60,6 +60,21 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   çünkü "Font Awesome" OFL'de ayrılmış ad). Sayfa sonradan JS ile çizilecekse yerini baştan ayır veya HTML'e göm.
 - **Sayfa geçişi:** izin her sayfanın `<head>`'inde, stil dosyasından önce `<!--@gecis-->` (CSS'te dursa geçiş bazen iptal olur).
   Adlı olan yalnızca menü ve işlem penceresidir; hareket `root`'tadır: hero dahil her şey tek parça kayar; içeriğe ayrı ad verme (`tests/gecis.test.js`).
+- **Yayın, arama motoru ve Vercel.** Adres ve yayın durumu tek yerde: `src/data/site.js` → `SITE.adres`, `SITE.yayinDurumu`
+  (`'beta'` | `'acik'`).
+  - `src/render/yayin.js`: beta iken her sayfada noindex (`<!--@robots:sayfa-->`), menüde "Beta" rozeti, yasal şeritte ve
+    Hakkımızda'da beta cümlesi (`<!--@betaNotu:serit|hakkimizda-->`); `'acik'` olunca hepsi kalkar. 404 her zaman noindex.
+  - `src/render/arama-motoru.js`: `<!--@paylasim:sayfa-->` (canonical, og:url, tam adresli og:image, boyutları PNG'nin
+    kendisinden, twitter:card); robots.txt (Disallow yok) ve sitemap.xml (6 sayfa) build'de çıktı köküne yazılır.
+    Adres kaynakta yalnızca `site.js`'te yazılıdır (test denetler).
+  - `404.html`: Vercel, çıktı kökündeki 404.html'i kendiliğinden kullanır. Her derinlikteki adreste açılabileceği için menü,
+    footer ve sayfa bağlantıları köke göre (`/…`, `kabuk.js → kokYolu`). Sayım adresle değil sabit `/404.html` yoluyla.
+  - `vercel.json` ÜRETİLİR, elle düzenleme: build sonunda `vercelYaz` (`scripts/lib/vercel-ayari.mjs`) yazar. İçinde güvenlik
+    başlıkları, zorunlu `frame-ancestors 'none'`, CSP Report-Only (satır içi betik ve stil yalnızca sha256 hash'iyle; hash'ler
+    çıktıdaki HTML'den), `/assets/` için bir yıl önbellek ve beta'da X-Robots-Tag var. Node sürümü `package.json` → `engines`
+    (Vercel .nvmrc'yi okumaz; test aynı ana sürümü denetler). Yeni satır içi `<script>`/`<style>` sorun değil (hash'i build
+    hesaplar); `style="…"` özniteliği, `onclick=` gibi işleyiciler ve `document.write` kullanma (build veya test düşer).
+    Tarayıcı testlerindeki `chromium-csp` projesi CSP'yi zorunlu modda uygular; @temel ve @csp testlerinde ihlal sıfır olmalı.
 - **Tüm içerik veride:** `src/data/islemler.json` (prosedür metinleri, başvuru blokları, belgeler,
   dilekçe şablonları, sihirbaz ağacı, SSS, mevzuat kaynakları, her işlemin "Dikkat edilmesi gerekenler"
   maddeleri `sikHatalar`). Yeni işlem eklemek çoğunlukla JSON işidir. `sikHatalar` maddesinin dayanağı

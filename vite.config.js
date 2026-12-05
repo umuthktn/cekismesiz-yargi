@@ -8,7 +8,7 @@ import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedur
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 import { betaNotu, robotsMeta } from './src/render/yayin.js';
 import { OG_GORSEL, paylasimEtiketleri, pngBoyutu, robotsTxt, sitemapXml } from './src/render/arama-motoru.js';
-import { vercelJson } from './scripts/lib/vercel-ayari.mjs';
+import { satirIciHashler, vercelJson } from './scripts/lib/vercel-ayari.mjs';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce', '404'];
@@ -98,15 +98,21 @@ function aramaMotoruDosyalari() {
 }
 
 /**
- * Üretim build'inin sonunda repo kökündeki vercel.json'u yeniden yazar (scripts/lib/vercel-ayari.mjs). Dosya elle
- * düzenlenmez; CI build'den sonra güncel olduğunu denetler (git diff --exit-code).
+ * Üretim build'inin sonunda repo kökündeki vercel.json'u yeniden yazar (scripts/lib/vercel-ayari.mjs). CSP'deki satır içi
+ * betik ve stil hash'leri çıktıdaki HTML'den hesaplanır. Dosya elle düzenlenmez; CI build'den sonra güncel olduğunu
+ * denetler (git diff --exit-code).
  */
 function vercelYaz() {
+  let cikti;
   return {
     name: 'vercel-yaz',
     apply: 'build',
+    configResolved(c) {
+      cikti = resolve(c.root, c.build.outDir);
+    },
     closeBundle() {
-      writeFileSync(resolve(import.meta.dirname, 'vercel.json'), vercelJson());
+      const htmller = sayfalar.map((s) => readFileSync(resolve(cikti, `${s}.html`), 'utf8'));
+      writeFileSync(resolve(import.meta.dirname, 'vercel.json'), vercelJson({ hashler: satirIciHashler(htmller) }));
     },
   };
 }

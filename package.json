@@ -4,6 +4,9 @@
   "private": true,
   "description": "Çekişmesiz yargı işleri için bilgilendirme rehberi ve örnek dilekçe hazırlayıcı",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

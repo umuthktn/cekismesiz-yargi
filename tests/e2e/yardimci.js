@@ -1,6 +1,8 @@
 // Tarayıcı testlerinin ortak parçaları. Her testte kendiliğinden denetlenir:
 //  - konsolda hata ve yakalanmamış JavaScript hatası yok
 //  - site, kendi sunucusu dışında hiçbir adrese istek göndermiyor (yerel adreste sayım yok; yazı tipleri ve ikonlar yerel)
+//  - "chromium-csp" projesinde: vercel.json'daki güvenlik başlıkları her belgeye eklenir, CSP ZORUNLU modda (Report-Only
+//    yerine Content-Security-Policy); securitypolicyviolation olayı ve konsolda CSP hatası yok
 import { readFileSync } from 'node:fs';
 import { expect, test as temel } from '@playwright/test';
 import { SITE, istatistik } from '../../src/data/site.js';
@@ -21,6 +23,34 @@ export const TC = ['10000000146', '10000000214', '10000002058', '10000002126'];
 // versin diye tarayıcının saati sabitlenir. Örnek değerler (tests/dilekce-ornekleri.js) bu güne göre geçerlidir:
 // ör. mirasın reddinde ölümü öğrenmenin üzerinden henüz üç ay geçmemiştir.
 export const BUGUN = new Date('2026-11-10T10:00:00+03:00');
+
+/**
+ * vercel.json'da bütün yanıtlara giden başlıklar, CSP zorunlu modda: Report-Only politikası Content-Security-Policy olarak
+ * gönderilir (yalnızca frame-ancestors içeren zorunlu başlığın yerine; tam politika onu da içerir). Dosya test sırasında
+ * okunur: tarayıcı testlerinin sunucusu başlarken build vercel.json'u yeniden yazmıştır.
+ */
+export function zorunluGuvenlikBasliklari() {
+  const ayar = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const basliklar = {};
+  for (const { key, value } of ayar.headers.find((h) => h.source === '/(.*)').headers) {
+    if (key === 'Content-Security-Policy') continue;
+    basliklar[key === 'Content-Security-Policy-Report-Only' ? 'content-security-policy' : key.toLowerCase()] = value;
+  }
+  if (!basliklar['content-security-policy']) throw new Error('vercel.json: Content-Security-Policy-Report-Only bulunamadı');
+  return basliklar;
+}
+
+// Bağlam → zorunlu başlıklar (yalnızca chromium-csp projesinde dolu). Testlerin kendi ağ yakalamaları da belgeye ekler.
+const cspBasliklari = new WeakMap();
+const AKTARILMAYAN = new Set(['content-encoding', 'content-length', 'transfer-encoding']);
+
+/** route.fetch yanıtını iletir; CSP projesindeyse ve istek bir belgeyse güvenlik başlıklarını ekler */
+async function yanitiIlet(route, yanit, context) {
+  const ek = route.request().resourceType() === 'document' ? cspBasliklari.get(context) : null;
+  if (!ek) return route.fulfill({ response: yanit });
+  const basliklar = Object.fromEntries(Object.entries(yanit.headers()).filter(([k]) => !AKTARILMAYAN.has(k)));
+  return route.fulfill({ response: yanit, headers: { ...basliklar, ...ek } });
+}
 
 export const test = temel.extend({
   // Her testin sonunda: konsol hatası yok
@@ -47,6 +77,35 @@ export const test = temel.extend({
       });
       await use(disarisi);
       expect(disarisi, 'site dış adrese istek göndermemeli').toEqual([]);
+    },
+    { auto: true },
+  ],
+  // chromium-csp projesi: vercel.json'daki CSP zorunlu modda uygulanır; her testin sonunda CSP ihlali yok
+  cspZorunlu: [false, { option: true }],
+  cspIhlalleri: [
+    async ({ context, baseURL, cspZorunlu }, use) => {
+      const ihlaller = [];
+      if (cspZorunlu) {
+        cspBasliklari.set(context, zorunluGuvenlikBasliklari());
+        // Bağlam düzeyinde: yeni sekmeler (Yazdır) dahil bütün sayfalar
+        await context.exposeBinding('__cspIhlali', (_, ihlal) => ihlaller.push(ihlal));
+        await context.addInitScript(() => {
+          addEventListener(
+            'securitypolicyviolation',
+            (e) => window.__cspIhlali(`${e.effectiveDirective}: ${e.blockedURI} (${e.sourceFile || location.href}:${e.lineNumber}) ${e.sample}`),
+            true,
+          );
+        });
+        context.on('console', (m) => {
+          if (/Content.Security.Policy/i.test(m.text())) ihlaller.push(`console (${m.type()}): ${m.text()}`);
+        });
+        await context.route(`${new URL(baseURL).origin}/**`, async (route) => {
+          if (route.request().resourceType() !== 'document') return route.fallback();
+          return yanitiIlet(route, await route.fetch(), context);
+        });
+      }
+      await use(ihlaller);
+      expect(ihlaller, 'CSP ihlali olmamalı (vercel.json\'daki politika zorunlu modda)').toEqual([]);
     },
     { auto: true },
   ],
@@ -99,7 +158,7 @@ export const YEREL_KOK = `http://127.0.0.1:${PORT}`;
 export async function yereleYonlendir(page, kok) {
   await page.route(`${kok}/**`, async (route) => {
     const u = new URL(route.request().url());
-    await route.fulfill({ response: await route.fetch({ url: `${YEREL_KOK}${u.pathname}${u.search}` }) });
+    await yanitiIlet(route, await route.fetch({ url: `${YEREL_KOK}${u.pathname}${u.search}` }), page.context());
   });
 }
 

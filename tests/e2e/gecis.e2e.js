@@ -28,7 +28,7 @@ test.describe('Chromium', () => {
     return page.evaluate(() => window.__gecis);
   }
 
-  test('logo, menü, footer bağlantısı ve geri tuşu: her iç geçişte viewTransition var ve animasyonlu', async ({ page, isMobile }) => {
+  test('logo, menü, footer bağlantısı ve geri tuşu: her iç geçişte viewTransition var ve animasyonlu', { tag: '@csp' }, async ({ page, isMobile }) => {
     await page.goto('yardim.html');
     expect(await page.evaluate(() => window.__gecis.var)).toBe(false); // ilk açılışta geçiş yok
 
@@ -54,7 +54,7 @@ test.describe('Chromium', () => {
     for (const s of sonuclar) expect(s.animasyon).toBeGreaterThan(0);
   });
 
-  test('hareket azaltma tercihi açıkken geçiş var ama animasyonsuz', async ({ page }) => {
+  test('hareket azaltma tercihi açıkken geçiş var ama animasyonsuz', { tag: '@csp' }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('index.html');
     const s = await gecis(page, () => page.locator('footer').getByRole('link', { name: 'İşlem Bul' }).click(), /yardim\.html$/);

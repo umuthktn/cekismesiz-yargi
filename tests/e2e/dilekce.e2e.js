@@ -230,7 +230,7 @@ test.describe('gizlilik', () => {
   }
 });
 
-test('yazdır: dilekçenin PDF\'i yeni sekmede açılır', async ({ page, browserName }) => {
+test('yazdır: dilekçenin PDF\'i yeni sekmede açılır', { tag: '@csp' }, async ({ page, browserName }) => {
   // Tarayıcının yazdırma penceresi otomasyonla açılıp denetlenemez; denenen, "Yazdır" düğmesinin dilekçenin PDF'ini yeni
   // sekmede açması. Ekransız (headless) Chromium'da PDF görüntüleyicisi olmadığı için yeni sekme PDF'i dosya olarak
   // alır; test o dosyayı okur. Ekranlı tarayıcıda aynı sekmede PDF görüntüleyicisi açılır.

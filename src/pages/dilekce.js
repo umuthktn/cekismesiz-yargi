@@ -500,7 +500,14 @@ function dilekceKur(islem) {
     const buton = e.currentTarget;
     kontrolluCalistir('yazdır', () => {
       const sekme = window.open('', '_blank');
-      if (sekme) sekme.document.write('<p style="font-family:sans-serif;padding:2rem">Dilekçe hazırlanıyor…</p>');
+      if (sekme) {
+        // Bekleme yazısı DOM ile kurulur: yeni sekme sayfanın CSP'sini devralır; HTML olarak yazılan satır içi stil
+        // özniteliği CSP'ye takılırdı, stil özelliklerini JavaScript'le (CSSOM) atamak takılmaz.
+        const yazi = sekme.document.createElement('p');
+        yazi.textContent = 'Dilekçe hazırlanıyor…';
+        Object.assign(yazi.style, { fontFamily: 'sans-serif', padding: '2rem' });
+        sekme.document.body.append(yazi);
+      }
       return mesgulIken(buton, async () => {
         const blob = await pdfUret(d, false, degerler());
         if (sekme && !sekme.closed) sekme.location.href = URL.createObjectURL(blob);

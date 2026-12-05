@@ -33,7 +33,7 @@ describe('tarayıcı testleri (Playwright)', () => {
   it('hata olursa rapor yüklenir; yalnızca gereken tarayıcılar kurulur', () => {
     expect(yml).toMatch(/- name: Playwright raporu\n {8}if: failure\(\)\n {8}uses: actions\/upload-artifact@v7/);
     expect(yml).toContain('playwright-report/');
-    for (const p of ['chromium-masaustu', 'chromium-mobil', 'firefox-masaustu', 'webkit-iphone']) expect(ayar).toContain(`name: '${p}'`);
+    for (const p of ['chromium-masaustu', 'chromium-mobil', 'firefox-masaustu', 'webkit-iphone', 'chromium-csp']) expect(ayar).toContain(`name: '${p}'`);
     // Kurulan tarayıcılar, projelerin kullandığı tarayıcıların tamamı
     const kurulan = yml.match(/npx playwright install --with-deps ([a-z ]+)/)[1].split(' ').sort();
     const kullanilan = [...new Set([...ayar.matchAll(/name: '([a-z]+)-/g)].map((m) => m[1]))].sort();
@@ -45,6 +45,9 @@ describe('tarayıcı testleri (Playwright)', () => {
     expect(satir('firefox-masaustu')).toContain("...devices['Desktop Firefox']");
     expect(satir('firefox-masaustu')).not.toContain('grep');
     expect(satir('webkit-iphone')).toContain('grep: /@temel/');
+    // CSP doğrulaması: vercel.json'daki politika zorunlu modda, @temel akışlar ve @csp etiketli testler
+    expect(satir('chromium-csp')).toContain('cspZorunlu: true');
+    expect(satir('chromium-csp')).toContain('grep: /@temel|@csp/');
   });
 
   it('kararsız test gizlenmez (yeniden deneme yok); Vitest e2e dosyalarını çalıştırmaz', () => {
