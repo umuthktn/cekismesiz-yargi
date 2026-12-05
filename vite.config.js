@@ -7,6 +7,7 @@ import { githubRepoUrl, istatistik } from './src/data/site.js';
 import { dilekceOnBilgi, hizmetKartlari, islemKartlari, prosedurIcerik, prosedurMenu } from './src/render/icerik.js';
 import { sihirbazIlkSoru } from './src/render/sihirbaz.js';
 import { betaNotu, robotsMeta } from './src/render/yayin.js';
+import { OG_GORSEL, paylasimEtiketleri, pngBoyutu, robotsTxt, sitemapXml } from './src/render/arama-motoru.js';
 import { vercelJson } from './scripts/lib/vercel-ayari.mjs';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
@@ -20,6 +21,8 @@ const istatistikAyari = e2eAlanAdi ? { ...istatistik, alanAdlari: [e2eAlanAdi] }
 
 // Son otomatik denetim tarihleri (bekçi iş akışı yazar); footer'da gösterilir
 const denetimOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/denetim.json'), 'utf8'));
+// Paylaşım görselinin boyutları dosyanın kendisinden okunur (og:image:width/height elle yazılmaz)
+const ogGorselBoyutu = () => pngBoyutu(readFileSync(resolve(import.meta.dirname, `public${OG_GORSEL.yol}`)));
 
 /**
  * HTML'deki <!--@parca--> ve <!--@parca:arguman--> işaretlerini build sırasında gerçek HTML ile değiştirir.
@@ -30,6 +33,7 @@ function parcaEkle() {
   const parcalar = {
     gecis: () => gecis(),
     robots: (sayfa) => robotsMeta(sayfa),
+    paylasim: (sayfa) => paylasimEtiketleri(sayfa, ogGorselBoyutu()),
     betaNotu: (yer) => betaNotu(yer),
     menu: (aktif) => ustMenu(aktif),
     footer: (sayfa) => altBilgi({ denetim: denetimOku(), sayfa }),
@@ -100,6 +104,20 @@ function e2eIstatistik() {
 }
 
 /**
+ * Arama motoru dosyaları: robots.txt ve sitemap.xml çıktı köküne yazılır (src/render/arama-motoru.js, SITE.adres'ten).
+ */
+function aramaMotoruDosyalari() {
+  return {
+    name: 'arama-motoru-dosyalari',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml() });
+    },
+  };
+}
+
+/**
  * Üretim build'inin sonunda repo kökündeki vercel.json'u yeniden yazar (scripts/lib/vercel-ayari.mjs). Dosya elle
  * düzenlenmez; CI build'den sonra güncel olduğunu denetler (git diff --exit-code). Tarayıcı testlerinin build'i yazmaz.
  */
@@ -115,7 +133,7 @@ function vercelYaz() {
 }
 
 export default defineConfig({
-  plugins: [parcaEkle(), sihirbazVerisi(), e2eIstatistik(), vercelYaz()],
+  plugins: [parcaEkle(), sihirbazVerisi(), aramaMotoruDosyalari(), e2eIstatistik(), vercelYaz()],
   // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
   // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
   // geliştirme sunucusunun (npm run dev) ayarı değişmez.
