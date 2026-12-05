@@ -14,10 +14,6 @@ import { vercelJson } from './scripts/lib/vercel-ayari.mjs';
 const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce', '404'];
 
 const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/islemler.json'), 'utf8'));
-// Yalnızca tarayıcı testleri için (playwright.config.js): istatistiği bir deneme alan adında AÇIK derleyen ayrı build.
-// Çıktısı dist-e2e'ye gider. Üretim build'i (npm run build) bu değişkeni görmez; dist'te hiçbir test kapısı yoktur.
-const e2eAlanAdi = process.env.E2E_ISTATISTIK_ALAN_ADI;
-const istatistikAyari = e2eAlanAdi ? { ...istatistik, alanAdlari: [e2eAlanAdi] } : istatistik;
 
 // Son otomatik denetim tarihleri (bekçi iş akışı yazar); footer'da gösterilir
 const denetimOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/denetim.json'), 'utf8'));
@@ -39,13 +35,13 @@ function parcaEkle() {
     footer: (sayfa) => altBilgi({ denetim: denetimOku(), sayfa }),
     hataBildir: (sayfa) => hataBildir(sayfa),
     repoUrl: () => githubRepoUrl,
-    istatistikNotu: () => istatistikNotu(istatistikAyari),
-    sayimKarari: () => sayimKarari(istatistikAyari),
-    dilekceGeriBildirim: () => dilekceGeriBildirim(istatistikAyari),
+    istatistikNotu: () => istatistikNotu(istatistik),
+    sayimKarari: () => sayimKarari(istatistik),
+    dilekceGeriBildirim: () => dilekceGeriBildirim(istatistik),
     hizmetKartlari: () => hizmetKartlari(veriOku()),
     islemKartlari: () => islemKartlari(veriOku()),
     prosedurMenu: () => prosedurMenu(veriOku()),
-    prosedurIcerik: () => prosedurIcerik(veriOku(), { ayar: istatistikAyari }),
+    prosedurIcerik: () => prosedurIcerik(veriOku(), { ayar: istatistik }),
     sihirbazIlkSoru: () => sihirbazIlkSoru(veriOku()),
     dilekceOnBilgi: () => dilekceOnBilgi(veriOku()),
   };
@@ -88,22 +84,6 @@ function sihirbazVerisi() {
 }
 
 /**
- * Tarayıcı testlerinin istatistik açık build'i: sayfalardaki kodun gördüğü alan adı listesini (src/data/site.js) deneme
- * alan adıyla değiştirir. Yalnızca E2E_ISTATISTIK_ALAN_ADI tanımlıysa çalışır.
- */
-function e2eIstatistik() {
-  return {
-    name: 'e2e-istatistik',
-    transform(kod, id) {
-      if (!e2eAlanAdi || !id.replaceAll('\\', '/').endsWith('/src/data/site.js')) return null;
-      const yeni = kod.replace('alanAdlari: []', `alanAdlari: ${JSON.stringify([e2eAlanAdi])}`);
-      if (yeni === kod) throw new Error('e2e-istatistik: site.js içinde "alanAdlari: []" bulunamadı');
-      return yeni;
-    },
-  };
-}
-
-/**
  * Arama motoru dosyaları: robots.txt ve sitemap.xml çıktı köküne yazılır (src/render/arama-motoru.js, SITE.adres'ten).
  */
 function aramaMotoruDosyalari() {
@@ -119,29 +99,27 @@ function aramaMotoruDosyalari() {
 
 /**
  * Üretim build'inin sonunda repo kökündeki vercel.json'u yeniden yazar (scripts/lib/vercel-ayari.mjs). Dosya elle
- * düzenlenmez; CI build'den sonra güncel olduğunu denetler (git diff --exit-code). Tarayıcı testlerinin build'i yazmaz.
+ * düzenlenmez; CI build'den sonra güncel olduğunu denetler (git diff --exit-code).
  */
 function vercelYaz() {
   return {
     name: 'vercel-yaz',
     apply: 'build',
     closeBundle() {
-      if (e2eAlanAdi) return;
       writeFileSync(resolve(import.meta.dirname, 'vercel.json'), vercelJson());
     },
   };
 }
 
 export default defineConfig({
-  plugins: [parcaEkle(), sihirbazVerisi(), aramaMotoruDosyalari(), e2eIstatistik(), vercelYaz()],
+  plugins: [parcaEkle(), sihirbazVerisi(), aramaMotoruDosyalari(), vercelYaz()],
   // Telefondan deneme için geçici Cloudflare tüneli (npx cloudflared tunnel --url http://localhost:4173).
   // Yalnızca build önizlemesi (npm run preview) *.trycloudflare.com adresinden gelen isteklere izin verir;
   // geliştirme sunucusunun (npm run dev) ayarı değişmez.
   preview: {
-    allowedHosts: ['.trycloudflare.com', ...(e2eAlanAdi ? [e2eAlanAdi] : [])],
+    allowedHosts: ['.trycloudflare.com'],
   },
   build: {
-    outDir: e2eAlanAdi ? 'dist-e2e' : 'dist',
     // PDF motoru (pdf-lib + fontkit, ~1,3 MB) yalnızca PDF oluşturulurken dinamik olarak yüklenir; sayfa açılışını etkilemez.
     chunkSizeWarningLimit: 1400,
     rollupOptions: {

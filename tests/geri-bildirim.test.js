@@ -1,5 +1,5 @@
 // "Anlaşılır mıydı?" geri bildirimi: olay adları, satırın HTML'i, oy kuralı ve ilk boyamadan önce karar veren betiğin
-// src/lib/istatistik.js → sayimAcik ile aynı kararı verdiği. Sitenin ayarı (alan adı listesi boş) ile hiçbir satır yok.
+// src/lib/istatistik.js → sayimAcik ile aynı kararı verdiği. İstatistik kapalıyken (boş liste, geçersiz ayar) hiçbir satır yok.
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
@@ -50,12 +50,15 @@ describe('olaylar', () => {
 
 describe('satır', () => {
   it('istatistik kapalıyken hiç HTML üretilmez (sitenin ayarı, boş liste, geçersiz ayar)', () => {
-    for (const ayar of [siteAyari, KAPALI, { ...ACIK, kimlik: '' }, { ...ACIK, alanAdlari: ['localhost'] }, null]) {
+    for (const ayar of [KAPALI, { ...ACIK, kimlik: '' }, { ...ACIK, alanAdlari: ['localhost'] }, null]) {
       expect(satir({ ayar })).toBe('');
       expect(dilekceGeriBildirim(ayar)).toBe('');
       expect(sayimKarari(ayar)).toBe('');
     }
-    expect(prosedurIcerik(veri)).not.toContain('geri-bildirim');
+    expect(prosedurIcerik(veri, { ayar: KAPALI })).not.toContain('geri-bildirim');
+    // Sitenin ayarı açık: satırlar ve karar betiği build'e girer (görünüp görünmemesine sayfada, adrese göre karar verilir)
+    expect(prosedurIcerik(veri)).toContain('class="geri-bildirim');
+    expect(sayimKarari(siteAyari)).toContain('<script>');
   });
 
   it('düğmelerde görünür yazı; ikonlar ekran okuyucudan gizli; ✕ "Kapat"; teşekkür mesajı canlı bölgede', () => {

@@ -1,14 +1,12 @@
 // Tarayıcı testleri (Playwright): npm run test:e2e. Testler tests/e2e/*.e2e.js; Vitest bunları çalıştırmaz.
-// İki sunucu (tests/e2e/ayarlar.js):
-//  - üretim build'i (dist) + vite preview: sitenin yayına çıkacak hâli; istatistik kapalı
-//  - istatistik açık build (dist-e2e): yalnızca deneme alan adında sayım açık. "Anlaşılır mıydı?" satırı ve sayım
-//    istekleri bununla denenir; testler deneme alan adını ağ yakalamayla bu sunucuya yönlendirir. Üretim build'inde
-//    hiçbir test kapısı yoktur (ayar vite.config.js'te, yalnızca E2E_ISTATISTIK_ALAN_ADI tanımlıyken).
+// Sunucu: üretim build'i (dist) + vite preview, yani sitenin yayına çıkacak hâli; test kapısı yok (tests/e2e/ayarlar.js).
+// İstatistik yalnızca sitenin kendi alan adında sayar: "Anlaşılır mıydı?" satırı ve sayım istekleri, sitenin adresi ağ
+// yakalamayla bu sunucuya yönlendirilerek denenir.
 // Projeler: Chromium masaüstü ve mobil ile Firefox masaüstü her senaryoyu çalıştırır (sayfa geçişi testleri yalnızca
 // Chromium'da: Firefox belgeler arası geçişi desteklemiyor, sayfa normal açılır); WebKit (iPhone Safari) yalnızca @temel
 // etiketli akışları çalıştırır.
 import { defineConfig, devices } from '@playwright/test';
-import { DENEME_ALAN_ADI, ISTATISTIK_PORT, PORT } from './tests/e2e/ayarlar.js';
+import { PORT } from './tests/e2e/ayarlar.js';
 
 const CI = Boolean(process.env.CI);
 
@@ -38,19 +36,10 @@ export default defineConfig({
     { name: 'firefox-masaustu', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } } },
     { name: 'webkit-iphone', use: { ...devices['iPhone 14'] }, grep: /@temel/ },
   ],
-  webServer: [
-    {
-      command: `npm run build && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
-      url: `http://127.0.0.1:${PORT}/index.html`,
-      reuseExistingServer: false,
-      timeout: 120_000,
-    },
-    {
-      command: `npx vite build && npx vite preview --outDir dist-e2e --host 127.0.0.1 --port ${ISTATISTIK_PORT} --strictPort`,
-      url: `http://127.0.0.1:${ISTATISTIK_PORT}/index.html`,
-      env: { E2E_ISTATISTIK_ALAN_ADI: DENEME_ALAN_ADI },
-      reuseExistingServer: false,
-      timeout: 120_000,
-    },
-  ],
+  webServer: {
+    command: `npm run build && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+    url: `http://127.0.0.1:${PORT}/index.html`,
+    reuseExistingServer: false,
+    timeout: 120_000,
+  },
 });

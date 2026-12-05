@@ -1,13 +1,27 @@
-// "Anlaşılır mıydı?" geri bildirimi. Görünür hâli istatistik açık build'de (dist-e2e) denenir: deneme alan adı
-// (tests/e2e/ayarlar.js) ağ yakalamayla bu build'e yönlendirilir ve sayım istekleri yakalanır; gerçek GoatCounter'a hiçbir
-// şey gitmez. Üretim build'inde (istatistik kapalı) satırın hiç olmadığı ayrıca denetlenir.
+// "Anlaşılır mıydı?" geri bildirimi. Satır yalnızca sayımın açık olduğu adreste (SITE.adres) görünür: sitenin adresi ağ
+// yakalamayla yerel build'e yönlendirilir ve sayım istekleri yakalanır; gerçek siteye ve GoatCounter'a hiçbir şey gitmez.
+// Listede olmayan adreslerde (yerel sunucu, Vercel önizleme adresleri) satırın kaldırıldığı ve sayım olmadığı ayrıca denetlenir.
 import AxeBuilder from '@axe-core/playwright';
 import { gercekciOrnekler } from '../dilekce-ornekleri.js';
-import { ISTATISTIK_PORT } from './ayarlar.js';
-import { BUGUN, DENEME_KOK, SAYIM_KOKU, expect, formuDoldur, indir, islemBul, istatistikAcikAc, sayimParametreleri, test, veri } from './yardimci.js';
+import { SITE } from '../../src/data/site.js';
+import {
+  BUGUN,
+  SAYIM_KOKU,
+  SITE_KOKU,
+  expect,
+  formuDoldur,
+  indir,
+  islemBul,
+  istatistikAcikAc,
+  otomasyonuGizle,
+  sayimlariYakala,
+  sayimParametreleri,
+  test,
+  veri,
+  yereleYonlendir,
+} from './yardimci.js';
 
-const ISTATISTIK_KOKU = `http://127.0.0.1:${ISTATISTIK_PORT}`;
-test.use({ izinliKokler: [DENEME_KOK, SAYIM_KOKU, ISTATISTIK_KOKU] });
+test.use({ izinliKokler: [SITE_KOKU, SAYIM_KOKU] });
 
 const satir = (page, islemId) => page.locator(`.geri-bildirim[data-geri-bildirim="${islemId}"]`);
 const olaylar = (sayimlar) => sayimlar.map((s) => new URL(s).searchParams).filter((p) => p.get('e') === '1').map((p) => p.get('p'));
@@ -107,7 +121,7 @@ test.describe('Nasıl Yapılır?', () => {
     const github = new URL(await hata.locator('[data-github]').getAttribute('href'));
     expect(github.searchParams.get('sayfa')).toBe('Nasıl Yapılır?');
     expect(github.searchParams.get('bolum')).toBe(islem.baslik);
-    expect(github.searchParams.get('adres')).toBe(`${DENEME_KOK}/prosedurler.html#${islem.bolumId}`);
+    expect(github.searchParams.get('adres')).toBe(`${SITE_KOKU}/prosedurler.html#${islem.bolumId}`);
     izinliVeri(sayimlar);
   });
 
@@ -189,7 +203,7 @@ test.describe('dilekçe', () => {
     const github = new URL(await page.locator('dialog#hata-bildir [data-github]').getAttribute('href'));
     expect(github.searchParams.get('sayfa')).toBe('Dilekçe');
     expect(github.searchParams.get('bolum')).toBe(islemBul('veraset').dilekce.baslik);
-    expect(github.searchParams.get('adres')).toBe(`${DENEME_KOK}/dilekce.html?tur=veraset`);
+    expect(github.searchParams.get('adres')).toBe(`${SITE_KOKU}/dilekce.html?tur=veraset`);
     await page.keyboard.press('Escape');
     const { violations } = await new AxeBuilder({ page }).include('#dilekce-geri-bildirim').analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
@@ -199,24 +213,36 @@ test.describe('dilekçe', () => {
   });
 });
 
-test.describe('istatistik kapalıyken satır yok', () => {
-  test('üretim build\'i: Nasıl Yapılır? ve dilekçede satır, yer ve karar betiği hiç yok', { tag: '@temel' }, async ({ page }) => {
-    for (const yol of ['prosedurler.html', 'dilekce.html?tur=veraset']) {
-      const yanit = await page.goto(yol);
-      const html = await yanit.text();
-      expect(html, yol).not.toMatch(/class="geri-bildirim|id="dilekce-geri-bildirim|sayim-acik|data-oy=/);
-      await expect(page.locator('html')).not.toHaveClass(/sayim-acik/);
-      await expect(page.locator('.geri-bildirim, #dilekce-geri-bildirim')).toHaveCount(0);
-    }
+/** Listede olmayan adreste: karar betiği sınıf eklemez, JavaScript satırları ve dilekçedeki yeri kaldırır, sayım yok */
+async function sayimYok(page, kok) {
+  const sayimlar = await sayimlariYakala(page);
+  await otomasyonuGizle(page); // otomasyon olduğu için değil, adres listede olmadığı için sayılmadığı görülsün
+  for (const yol of ['prosedurler.html', 'dilekce.html?tur=veraset']) {
+    await page.goto(`${kok}/${yol}`);
+    await expect(page.locator('html'), yol).not.toHaveClass(/sayim-acik/);
+    await expect(page.locator('.geri-bildirim, #dilekce-geri-bildirim'), yol).toHaveCount(0);
+    await page.waitForLoadState('networkidle');
+  }
+  expect(sayimlar).toEqual([]);
+}
+
+test.describe('sayım yalnızca sitenin kendi adresinde', () => {
+  test('yerel sunucuda: satır yok, sayım yok', { tag: '@temel' }, async ({ page, baseURL }) => {
+    await sayimYok(page, new URL(baseURL).origin);
   });
 
-  test('istatistik açık build, listede olmayan adreste: satırlar kaldırılır, istek yok', async ({ page }) => {
-    const sayimlar = [];
-    await page.route(`${SAYIM_KOKU}/**`, (r) => (sayimlar.push(r.request().url()), r.fulfill({ status: 204 })));
-    await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
-    await page.goto(`${ISTATISTIK_KOKU}/prosedurler.html`);
-    await expect(page.locator('.geri-bildirim')).toHaveCount(0);
-    await page.waitForLoadState('networkidle');
-    expect(sayimlar).toEqual([]);
+  // Vercel önizleme adresleri: <proje>-git-<dal>-<hesap>.vercel.app ve <proje>-<kimlik>-<hesap>.vercel.app.
+  // Sitenin adıyla başlasalar da birebir eşleşmedikleri için sayılmazlar.
+  const proje = new URL(SITE.adres).hostname.split('.')[0];
+  const hesap = SITE.github.split('/')[0];
+  const ONIZLEMELER = [`https://${proje}-git-main-${hesap}.vercel.app`, `https://${proje}-k3j9x2a1b-${hesap}.vercel.app`];
+  test.describe('Vercel önizlemesi', () => {
+    test.use({ izinliKokler: [...ONIZLEMELER, SAYIM_KOKU] });
+    for (const kok of ONIZLEMELER) {
+      test(`${new URL(kok).hostname}: satır yok, sayım yok`, async ({ page }) => {
+        await yereleYonlendir(page, kok);
+        await sayimYok(page, kok);
+      });
+    }
   });
 });

@@ -95,8 +95,9 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   "en son … otomatik olarak denetlendi" satırı build sırasında bundan gelir (en eski tarih; biri boşsa satır yok; `src/lib/denetim.js`).
   Elle değiştirme; bekçi iş akışının "tarih" işi yazar (`scripts/denetim-tarihi.mjs`). Bu tarih "Son kontrol" (insan) değildir.
 - `src/data/site.js`: iletişim ayarları (hata bildirimi e-postası, GitHub repo adı) ve ziyaretçi istatistiği
-  ayarı `istatistik` (GoatCounter kodu yazılı, `alanAdlari: []` = KAPALI; sayım yalnızca alan adı listede birebir varsa
-  yapılır, Hakkımızda'daki not da aynı koşula bağlıdır). Gönderim `src/lib/istatistik.js`:
+  ayarı `istatistik` (GoatCounter; AÇIK: `alanAdlari` = `SITE.adres`'in alan adı. Sayım yalnızca alan adı listede birebir
+  varsa yapılır: Vercel önizleme adresleri, tünel ve yerel adresler sayılmaz. Kapatmak: `alanAdlari: []`; Hakkımızda'daki not
+  da build sırasında aynı ayara bağlıdır). Gönderim `src/lib/istatistik.js`:
   GoatCounter, betik yüklemeden, çerezsiz; yalnızca sayfa yolu (+ ?tur/?islem), sayfa görüntülemede başka siteden
   gelindiyse o sitenin kökü (`gelisKaynagi`; yol, sorgu, port gitmez, olaylarda hiç yok) ve işlem kimlikli olaylar
   (`islem-ac`, `pdf-indir`, `bos-form-indir`, `sihirbaz-sonuc`, `sihirbaz-bilgi`, "Anlaşılır mıydı?" oyları `anlasilir-evet|hayir`,
@@ -109,8 +110,8 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
   bölümünde ve dilekçede PDF indirilince. YALNIZCA sayım bu ziyarette açıksa görünür: istatistik ayarı kapalıyken HTML'i hiç
   üretilmez; açıkken `<head>`'deki `<!--@sayimKarari-->` betiği sayfa çizilmeden `<html class="sayim-acik">` der (koşullar
   `sayimAcik` ile aynı, test karşılaştırır). Dilekçede satırın yeri baştan ayrılır (CLS yok). Tarayıcıda hiçbir şey saklanmaz.
-  Tarayıcı testleri görünür hâli ayrı bir build'de dener: `E2E_ISTATISTIK_ALAN_ADI` (vite.config.js) yalnızca o build'de
-  `alanAdlari`'nı deneme adıyla doldurur ve `dist-e2e`'ye yazar; testler bu adı ağ yakalamayla yönlendirir. Üretim build'inde test kapısı yok.
+  Tarayıcı testleri tek build'le (üretim build'i, test kapısı yok) çalışır: görünür hâl, sitenin adresi ağ yakalamayla yerel
+  sunucuya yönlendirilerek denenir (`istatistikAcikAc`, `tests/e2e/yardimci.js`); gerçek siteye ve GoatCounter'a istek gitmez.
 - **Dilekçe/PDF:** `src/lib/dilekce-model.js` (şablon → bölümler; önizleme ve PDF aynı modeli kullanır),
   `src/lib/pdf.js` (pdf-lib + fontkit, A4, 2,5 cm kenar, 12 pt Liberation Serif, doldurulabilir AcroForm
   boş form). Dilekçeler HMK m. 119 düzeninde: başlık, taraflar, KONU, AÇIKLAMALAR, DELİLLER,
@@ -156,7 +157,7 @@ dosyayı elle düzenlersen veya kaynağı değiştirip yeniden üretmezsen CI d�
 - Yeni Font Awesome ikonu kullanırsan yalnızca "solid" setten seç ve `npm run veri:ikon` çalıştır
   (ikon testi, kullanılan her ikonun alt kümede olduğunu kontrol eder).
 - **İstatistik:** olay adına yalnızca işlem/bilgi kimliği girer (`olay('pdf-indir', islem.id)`). Form değeri,
-  il/ilçe, adliye/tapu adı asla gönderilmez (test kontrol eder). İstatistiği Umut açar; kendin açma.
+  il/ilçe, adliye/tapu adı asla gönderilmez (test kontrol eder). İstatistik ayarını (açma, kapama, alan adı) Umut değiştirir; kendin değiştirme.
 - Dilekçe formu tek sütun; alan parçaları arasındaki boşluk `.dk-alan` kuralından gelir. 13 px altı yazı kullanma
   (`text-xs` dilekçe sayfasında yok; test kontrol eder). Dokunma alanları en az 24 px.
 - Dilekçe şablonlarında `{alan}'` gibi ek-kesme kalıbı kullanma (test kontrol eder).
@@ -204,7 +205,7 @@ Her durumda sıra aynı: raporu oku → kaynağı güncelle → yeniden üret �
 2. Küçük adliyelerde ayrı sulh hukuk / aile mahkemesi olmayabilir; dilekçe başlığı yine
    "SULH HUKUK MAHKEMESİ'NE" diyor (adliye yönlendirir ama ideal değil; güvenilir veri yok).
 3. Yayın öncesi: 404 sayfası, GitHub reposu, git e-postası.
-4. Ziyaretçi istatistiği: site kodu yazıldı, alan adı listesi boş (kapalı). Yayın günü `alanAdlari`'na gerçek adres eklenecek (PLAN.md Faz 4).
+4. Ziyaretçi istatistiği açık (yalnızca `SITE.adres`'te sayar). Yayından sonra GoatCounter panelinde sayımın geldiği kontrol edilecek (PLAN.md).
 5. Sonraya: yapay zekâ yönlendirme asistanı (sunucu gerekir), site içi arama (işlem sayısı 11; ~10'u geçince
    düşünülecekti, artık sırası gelmiş olabilir).
 6. Boş formda tapu dilekçesi tek sayfaya en sıkı düzenlerden biriyle sığıyor; elle yazma satırları

@@ -1,9 +1,11 @@
 // Tarayıcı testlerinin ortak parçaları. Her testte kendiliğinden denetlenir:
 //  - konsolda hata ve yakalanmamış JavaScript hatası yok
-//  - site, kendi sunucusu dışında hiçbir adrese istek göndermiyor (istatistik kapalı; yazı tipleri ve ikonlar yerel)
+//  - site, kendi sunucusu dışında hiçbir adrese istek göndermiyor (yerel adreste sayım yok; yazı tipleri ve ikonlar yerel)
 import { readFileSync } from 'node:fs';
 import { expect, test as temel } from '@playwright/test';
-import { DENEME_ALAN_ADI, ISTATISTIK_PORT } from './ayarlar.js';
+import { SITE, istatistik } from '../../src/data/site.js';
+import { SAGLAYICILAR } from '../../src/lib/istatistik.js';
+import { PORT } from './ayarlar.js';
 import { PDFDocument } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
@@ -88,27 +90,40 @@ export async function pdfOku(bayt) {
   return { sayfa: pdf.numPages, metin, duz: metin.replace(/\s+/g, ' '), alanSayisi };
 }
 
-// ---- İstatistik açık build (dist-e2e): deneme alan adında sayım açık
-export const DENEME_KOK = `https://${DENEME_ALAN_ADI}`;
-export const SAYIM_KOKU = 'https://cekismesiz-yargi.goatcounter.com';
+// ---- İstatistik: yalnızca sitenin kendi alan adında (SITE.adres) sayım açık
+export const SITE_KOKU = SITE.adres;
+export const SAYIM_KOKU = new URL(SAGLAYICILAR[istatistik.saglayici](istatistik.kimlik)).origin;
+export const YEREL_KOK = `http://127.0.0.1:${PORT}`;
 
-/**
- * Sayfayı deneme alan adında açar: istekler ağ yakalamayla istatistik açık build'e yönlendirilir, sayım istekleri yakalanıp
- * `sayimlar` listesine yazılır (gerçek GoatCounter'a hiçbir istek gitmez). Otomasyon tarayıcıları sayılmadığı için
- * (navigator.webdriver) testte bu değer false yapılır; bu ayar yalnızca test tarayıcısındadır, sitede değil.
- */
-export async function istatistikAcikAc(page, yol, { sayimlar = [], otomasyonGizle = true } = {}) {
-  if (otomasyonGizle) await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
-  await page.route(`${DENEME_KOK}/**`, async (route) => {
+/** Bir kökün bütün isteklerini yerel build'e yönlendirir (sayfa o adresteymiş gibi açılır; o adrese istek gitmez). */
+export async function yereleYonlendir(page, kok) {
+  await page.route(`${kok}/**`, async (route) => {
     const u = new URL(route.request().url());
-    const yanit = await route.fetch({ url: `http://127.0.0.1:${ISTATISTIK_PORT}${u.pathname}${u.search}` });
-    await route.fulfill({ response: yanit });
+    await route.fulfill({ response: await route.fetch({ url: `${YEREL_KOK}${u.pathname}${u.search}` }) });
   });
+}
+
+/** Sayım isteklerini yakalar ve `sayimlar` listesine yazar; gerçek GoatCounter'a hiçbir istek gitmez. */
+export async function sayimlariYakala(page, sayimlar = []) {
   await page.route(`${SAYIM_KOKU}/**`, (route) => {
     sayimlar.push(route.request().url());
     return route.fulfill({ status: 204 });
   });
-  await page.goto(`${DENEME_KOK}/${yol}`);
+  return sayimlar;
+}
+
+/** Otomasyon tarayıcıları sayılmaz (navigator.webdriver); testte bu değer false yapılır. Yalnızca test tarayıcısında. */
+export const otomasyonuGizle = (page) => page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+
+/**
+ * Sayfayı sitenin gerçek adresinde açar: istekler ağ yakalamayla yerel build'e yönlendirilir, sayım istekleri yakalanıp
+ * `sayimlar` listesine yazılır. Gerçek siteye ve GoatCounter'a hiçbir istek gitmez.
+ */
+export async function istatistikAcikAc(page, yol, { sayimlar = [] } = {}) {
+  await otomasyonuGizle(page);
+  await yereleYonlendir(page, SITE_KOKU);
+  await sayimlariYakala(page, sayimlar);
+  await page.goto(`${SITE_KOKU}/${yol}`);
   return sayimlar;
 }
 

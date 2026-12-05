@@ -1,7 +1,6 @@
 // "Paylaş" düğmesi: paylaşım menüsü (navigator.share testte sahtelenir), pano yedeği, seçilebilir alan yedeği,
 // menüyü kapatınca mesaj yok; paylaşılan adres yalnızca rehberin bölümü; istatistik açıksa "paylas:<işlem>" olayı.
-import { ISTATISTIK_PORT } from './ayarlar.js';
-import { DENEME_KOK, SAYIM_KOKU, expect, islemBul, istatistikAcikAc, test } from './yardimci.js';
+import { SAYIM_KOKU, SITE_KOKU, expect, islemBul, istatistikAcikAc, test } from './yardimci.js';
 
 /** navigator.share'i sahteler: çağrılar window.__paylasimlar'a yazılır; hata verilirse o adla reddeder */
 const sahtePaylasim = (page, hata = null) =>
@@ -89,7 +88,7 @@ test('pano da çalışmazsa adres seçilebilir bir alanda gösterilir', async ({
 });
 
 test.describe('istatistik açıkken', () => {
-  test.use({ izinliKokler: [DENEME_KOK, SAYIM_KOKU, `http://127.0.0.1:${ISTATISTIK_PORT}`] });
+  test.use({ izinliKokler: [SITE_KOKU, SAYIM_KOKU] });
 
   test('düğmeye basılınca yalnızca "paylas:<işlem>" sayılır', async ({ page }) => {
     await sahtePaylasim(page);

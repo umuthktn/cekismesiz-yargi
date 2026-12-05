@@ -1,7 +1,5 @@
-// Tarayıcı testlerinin sunucu ayarları (playwright.config.js ve testler ortak kullanır).
-// Üretim build'i: dist, istatistik kapalı (sitenin gerçek ayarı).
-// İstatistik açık build: dist-e2e. Yalnızca deneme alan adında sayım açıktır (E2E_ISTATISTIK_ALAN_ADI, vite.config.js);
-// testler bu adı ağ yakalamayla yerel sunucuya yönlendirir. Gerçek GoatCounter'a hiçbir istek gitmez (testte yakalanır).
+// Tarayıcı testlerinin sunucu ayarı (playwright.config.js ve testler ortak kullanır): üretim build'i (dist) + vite preview.
+// İstatistik bu build'de sitenin gerçek ayarıyla açıktır ama yalnızca SITE.adres'in alan adında sayar; testlerin açtığı
+// yerel adreste (127.0.0.1) sayım yoktur. Sayımın açık olduğu hâl, sitenin adresi ağ yakalamayla bu sunucuya
+// yönlendirilerek denenir (tests/e2e/yardimci.js → istatistikAcikAc); gerçek siteye ve GoatCounter'a hiçbir istek gitmez.
 export const PORT = 4174;
-export const ISTATISTIK_PORT = 4176;
-export const DENEME_ALAN_ADI = 'rehber.example'; // .example, alan adları için ayrılmış; gerçek bir siteye gitmez

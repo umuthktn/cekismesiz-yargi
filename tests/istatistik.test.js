@@ -1,8 +1,8 @@
-// Ziyaretçi istatistiği: kapalıyken hiçbir istek gitmediğini, açıkken gönderilen veride form değeri,
-// il/ilçe veya adliye/tapu parametresi bulunmadığını denetler (src/lib/istatistik.js).
+// Ziyaretçi istatistiği: sitenin ayarı (yalnızca SITE.adres'in alan adında açık), kapalıyken hiçbir istek gitmediği,
+// açıkken gönderilen veride form değeri, il/ilçe veya adliye/tapu parametresi bulunmadığı (src/lib/istatistik.js).
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { istatistik as siteAyari } from '../src/data/site.js';
+import { SITE, istatistik as siteAyari } from '../src/data/site.js';
 import { alanAdlari, gelisKaynagi, olay, olayAdi, sayfaGoruntulendi, sayimAcik, takipIstenmiyor, temizYol } from '../src/lib/istatistik.js';
 import { istatistikNotu } from '../src/render/kabuk.js';
 import veri from '../src/data/islemler.json';
@@ -20,16 +20,48 @@ function ortam({ href = ADRES, navigator = {}, window = {}, referrer = '' } = {}
 }
 const gonderilen = (o) => o.fetch.mock.calls.map(([adres, secenek]) => ({ adres: decodeURIComponent(adres), secenek }));
 
-describe('istatistik kapalıyken', () => {
-  it('sitenin ayarı: GoatCounter kodu yazılı; alanAdlari yalnızca gerçek alan adlarından oluşan bir liste', () => {
+describe('sitenin ayarı', () => {
+  const ALAN = new URL(SITE.adres).hostname;
+  const proje = ALAN.split('.')[0];
+  const hesap = SITE.github.split('/')[0];
+
+  it('açık: GoatCounter kodu yazılı; alan adı listesi yalnızca SITE.adres\'in alan adı', () => {
     expect(siteAyari).toMatchObject({ saglayici: 'goatcounter', kimlik: 'cekismesiz-yargi' });
+    expect(siteAyari.alanAdlari).toEqual([ALAN]);
     // Listedeki her ad geçerli sayılmalı (yazım hatası olan ad sessizce sayım dışı kalırdı); tünel ve önizleme adresi girmemeli
     expect(alanAdlari(siteAyari)).toEqual(siteAyari.alanAdlari);
     for (const a of siteAyari.alanAdlari) expect(a).not.toMatch(/trycloudflare|ngrok|-git-|localhost/);
   });
 
+  it('sitenin adresinde sayılır', () => {
+    const o = ortam({ href: `${SITE.adres}/dilekce.html?tur=veraset&adliye=Kad%C4%B1k%C3%B6y` });
+    expect(sayfaGoruntulendi(siteAyari, o)).toBe(true);
+    expect(gonderilen(o).map((g) => g.adres)).toEqual(['https://cekismesiz-yargi.goatcounter.com/count?p=/dilekce.html?tur=veraset']);
+  });
+
+  it.each([
+    ['Vercel önizlemesi (dal)', `https://${proje}-git-main-${hesap}.vercel.app/`],
+    ['Vercel önizlemesi (dağıtım kimliği)', `https://${proje}-k3j9x2a1b-${hesap}.vercel.app/`],
+    ['Vercel önizlemesi (hesap adıyla)', `https://${proje}-${hesap}.vercel.app/`],
+    ['www\'li hâli', `https://www.${ALAN}/`],
+    ['Cloudflare tüneli', 'https://brave-sky-1.trycloudflare.com/'],
+    ['yerel önizleme', 'http://127.0.0.1:4173/'],
+  ])('birebir eşleşmeyen adreste sayılmaz: %s', (_, href) => {
+    const o = ortam({ href });
+    expect(sayimAcik(siteAyari, o)).toBe(false);
+    expect(sayfaGoruntulendi(siteAyari, o)).toBe(false);
+    expect(olay('pdf-indir', 'veraset', siteAyari, o)).toBe(false);
+    expect(o.fetch).not.toHaveBeenCalled();
+  });
+
+  it('Hakkımızda\'daki istatistik açıklaması build\'e girer', () => {
+    expect(istatistikNotu(siteAyari)).toContain('Ziyaretçi istatistiği:');
+  });
+});
+
+describe('istatistik kapalıyken', () => {
   it('boş listede hiçbir istek gitmez (sayfa görüntüleme ve bütün olaylar, hangi adreste olursa olsun)', () => {
-    for (const href of [ADRES, 'https://cekismesiz-yargi.example/', 'https://cekismesiz-yargi.vercel.app/', 'http://localhost:4173/']) {
+    for (const href of [ADRES, 'https://cekismesiz-yargi.example/', `${SITE.adres}/`, 'http://localhost:4173/']) {
       const o = ortam({ href });
       expect(sayimAcik(KAPALI, o)).toBe(false);
       expect(sayfaGoruntulendi(KAPALI, o)).toBe(false);
@@ -89,8 +121,8 @@ describe('alan adı listesi', () => {
 
   it.each([
     ['Cloudflare tüneli', 'https://brave-sky-1.trycloudflare.com/index.html'],
-    ['Vercel önizlemesi', 'https://cekismesiz-yargi-git-main-umuthktn.vercel.app/'],
-    ['Vercel varsayılan adresi', 'https://cekismesiz-yargi.vercel.app/'],
+    ['Vercel önizlemesi', 'https://cekismesiz-git-main-hesap.vercel.app/'],
+    ['başka bir site', `${SITE.adres}/`],
     ['yerel geliştirme', 'http://localhost:5173/index.html'],
     ['yerel ağ adresi', 'http://192.168.1.20:4173/index.html'],
     ['başka alt alan adı', 'https://deneme.cekismesiz.example/'],

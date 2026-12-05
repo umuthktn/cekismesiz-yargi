@@ -1,8 +1,8 @@
-// a) Sayfalar, menüler, "İçeriğe geç", ana sayfa kartları · b) JavaScript kapalıyken · j) istatistik isteği yok
-// · yayın durumu (beta: noindex, rozet, beta cümlesi)
+// a) Sayfalar, menüler, "İçeriğe geç", ana sayfa kartları · b) JavaScript kapalıyken · j) istatistik: yerel adreste istek
+// yok, sitenin kendi adresinde sayfa başına bir sayım · yayın durumu (beta: noindex, rozet, beta cümlesi)
 import { SITE } from '../../src/data/site.js';
 import { BETA_CUMLESI } from '../../src/render/yayin.js';
-import { SAYFALAR, expect, test, veri } from './yardimci.js';
+import { SAYFALAR, SAYIM_KOKU, SITE_KOKU, expect, otomasyonuGizle, sayimlariYakala, test, veri, yereleYonlendir } from './yardimci.js';
 
 const MENU = ['Ana Sayfa', 'İşlem Bul', 'Nasıl Yapılır?', 'Başvuru ve Dilekçe', 'Hakkımızda'];
 const adres = (s) => (s === 'dilekce' ? 'dilekce.html?tur=veraset' : `${s}.html`);
@@ -41,7 +41,8 @@ test.describe('sayfalar', () => {
     else await expect(not).toHaveCount(0);
   });
 
-  test('istatistik: hiçbir sayfada GoatCounter isteği yok (alan adı listesi boş)', async ({ page }) => {
+  test('istatistik: yerel adreste (listede yok) hiçbir sayfada GoatCounter isteği yok', async ({ page }) => {
+    await otomasyonuGizle(page); // sayılmamasının nedeni adres olsun, otomasyon tarayıcısı değil
     const istekler = [];
     page.on('request', (r) => istekler.push(r.url()));
     for (const s of SAYFALAR) {
@@ -57,6 +58,24 @@ test.describe('sayfalar', () => {
     await page.waitForLoadState('networkidle');
     expect(istekler.length).toBeGreaterThan(20);
     expect(istekler.filter((u) => /goatcounter\.com|gc\.zgo\.at/.test(u))).toEqual([]);
+  });
+
+  test.describe('sitenin kendi adresinde', () => {
+    test.use({ izinliKokler: [SITE_KOKU, SAYIM_KOKU] });
+
+    test('istatistik açık: her sayfa bir kez, yalnızca yoluyla sayılır; Hakkımızda\'da istatistik açıklaması görünür', { tag: '@temel' }, async ({ page }) => {
+      await otomasyonuGizle(page);
+      await yereleYonlendir(page, SITE_KOKU);
+      const sayimlar = await sayimlariYakala(page);
+      for (const [i, s] of SAYFALAR.entries()) {
+        await page.goto(`${SITE_KOKU}/${adres(s)}`);
+        await expect.poll(() => sayimlar.length, s).toBe(i + 1);
+      }
+      expect(sayimlar.map((u) => [...new URL(u).searchParams])).toEqual(SAYFALAR.map((s) => [['p', `/${adres(s)}`]]));
+      await page.goto(`${SITE_KOKU}/hakkimizda.html`);
+      await expect(page.getByText('Ziyaretçi istatistiği:')).toBeVisible();
+      await expect(page.getByText(/Sayılmayanlar:.*dilekçeye yazdığınız hiçbir bilgi/)).toBeVisible();
+    });
   });
 
   test('masaüstü menü: beş bağlantı, bulunulan sayfa işaretli, her biri doğru sayfaya gider', async ({ page, isMobile }) => {
