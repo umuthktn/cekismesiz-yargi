@@ -86,6 +86,9 @@ test.describe('sayfalar', () => {
     for (const [i, ad] of MENU.entries()) {
       await menu.getByRole('link', { name: ad, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${SAYFALAR[i]}\\.html$`));
+      // Stil dosyası uygulanmadan önceki kısa anda mobil menü de "görünür" sayılır; önce gizlendiği beklenir
+      // (yük altında aksi hâlde iki bağlantı bulunup strict mode hatası veriyordu)
+      await expect(page.locator('#mobile-menu')).toBeHidden();
       await expect(page.getByRole('navigation', { name: 'Ana menü' }).locator('[aria-current="page"]:visible')).toHaveText(ad);
     }
   });
