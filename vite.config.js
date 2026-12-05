@@ -10,7 +10,7 @@ import { betaNotu, robotsMeta } from './src/render/yayin.js';
 import { vercelJson } from './scripts/lib/vercel-ayari.mjs';
 
 // Çok sayfalı (multi-page) yapı: her HTML dosyası ayrı bir giriş noktası.
-const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
+const sayfalar = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce', '404'];
 
 const veriOku = () => JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/data/islemler.json'), 'utf8'));
 // Yalnızca tarayıcı testleri için (playwright.config.js): istatistiği bir deneme alan adında AÇIK derleyen ayrı build.
@@ -32,7 +32,7 @@ function parcaEkle() {
     robots: (sayfa) => robotsMeta(sayfa),
     betaNotu: (yer) => betaNotu(yer),
     menu: (aktif) => ustMenu(aktif),
-    footer: () => altBilgi({ denetim: denetimOku() }),
+    footer: (sayfa) => altBilgi({ denetim: denetimOku(), sayfa }),
     hataBildir: (sayfa) => hataBildir(sayfa),
     repoUrl: () => githubRepoUrl,
     istatistikNotu: () => istatistikNotu(istatistikAyari),

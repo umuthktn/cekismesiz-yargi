@@ -3,9 +3,10 @@
 import { hataBildirKur } from '../lib/hata-bildir.js';
 import { sayfaGoruntulendi } from '../lib/istatistik.js';
 
-export function sayfaHazirla() {
+/** sayimYolu: sayfa görüntülemesinde adres yerine sayılacak sabit yol (404 sayfası) */
+export function sayfaHazirla({ sayimYolu } = {}) {
   hataBildirKur();
-  sayfaGoruntulendi(); // istatistik kapalıyken hiçbir şey yapmaz; bkz. src/lib/istatistik.js
+  sayfaGoruntulendi(undefined, undefined, { yol: sayimYolu }); // istatistik kapalıyken hiçbir şey yapmaz; bkz. src/lib/istatistik.js
   const buton = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   buton?.addEventListener('click', () => {

@@ -133,6 +133,15 @@ describe('alan adı listesi', () => {
 });
 
 describe('istatistik açıkken', () => {
+  it('404 sayfası: bulunamayan adres gitmez, yalnızca sabit "/404.html" sayılır', () => {
+    const o = ortam({ href: 'https://cekismesiz.example/Ay%C5%9Fe-Y%C4%B1lmaz/10000000146?tur=tapu' });
+    expect(sayfaGoruntulendi(ACIK, o, { yol: '/404.html' })).toBe(true);
+    const [{ adres }] = gonderilen(o);
+    expect([...new URL(adres).searchParams]).toEqual([['p', '/404.html']]);
+    for (const deger of ['Ayşe', 'Yılmaz', '10000000146', 'tapu']) expect(adres).not.toContain(deger);
+    expect(readFileSync('src/pages/bulunamadi.js', 'utf8')).toContain("sayfaHazirla({ sayimYolu: '/404.html' })");
+  });
+
   it('sayfa görüntülemede yalnızca yol ve ?tur= gider; adliye, tapu, kişisel değer ve # gitmez', () => {
     const o = ortam();
     expect(sayfaGoruntulendi(ACIK, o)).toBe(true);

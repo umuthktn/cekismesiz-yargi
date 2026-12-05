@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { prosedurIcerik } from '../src/render/icerik.js';
 
-const SAYFALAR = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
+const SAYFALAR = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce', '404'];
 const html = (s) => readFileSync(`${s}.html`, 'utf8').replace(/\r\n/g, '\n');
 const veri = JSON.parse(readFileSync('src/data/islemler.json', 'utf8'));
 

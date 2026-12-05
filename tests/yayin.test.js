@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SITE, YAYIN_DURUMLARI } from '../src/data/site.js';
 import { BETA_CUMLESI, betaMi, betaNotu, betaRozeti, robotsMeta } from '../src/render/yayin.js';
-import { ustMenu } from '../src/render/kabuk.js';
+import { altBilgi, ustMenu } from '../src/render/kabuk.js';
 import { vercelAyari, vercelJson } from '../scripts/lib/vercel-ayari.mjs';
 
 const SAYFALAR = ['index', 'yardim', 'prosedurler', 'islemler', 'hakkimizda', 'dilekce'];
@@ -51,7 +51,7 @@ describe("'acik'", () => {
 });
 
 describe('sayfalara bağlantı', () => {
-  it.each(SAYFALAR.map((s) => [s]))('%s: <head> içinde kendi robots işareti bir kez', (s) => {
+  it.each([...SAYFALAR, '404'].map((s) => [s]))('%s: <head> içinde kendi robots işareti bir kez', (s) => {
     const h = html(s);
     expect(h.match(/<!--@robots:\w+-->/g)).toEqual([`<!--@robots:${s}-->`]);
     expect(h.indexOf(`<!--@robots:${s}-->`)).toBeLessThan(h.indexOf('</head>'));
@@ -65,5 +65,24 @@ describe('sayfalara bağlantı', () => {
   });
   it('vercel.json bugünkü ayardan üretilmiş (elle düzenlenmemiş)', () => {
     expect(readFileSync('vercel.json', 'utf8').replace(/\r\n/g, '\n')).toBe(vercelJson());
+  });
+});
+
+describe('404 sayfası', () => {
+  const bag = (h) => [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|mailto:|#)/.test(u));
+  it('herhangi bir derinlikteki adreste çalışır: menü, footer ve sayfadaki bağlantılar köke göre', () => {
+    const yollar = [...bag(ustMenu('404')), ...bag(altBilgi({ sayfa: '404' })), ...bag(html('404'))];
+    expect(yollar.length).toBeGreaterThan(15);
+    for (const u of yollar) expect(u, u).toMatch(/^\//);
+    expect(html('404')).toContain('<!--@footer:404-->');
+    expect(html('404')).toMatch(/<script type="module" src="\/src\/pages\/bulunamadi\.js"><\/script>/);
+  });
+  it('diğer sayfaların bağlantıları değişmedi (göreli)', () => {
+    expect(ustMenu('index')).toContain('<a href="yardim.html"');
+    expect(altBilgi({})).toContain('<a href="hakkimizda.html"');
+  });
+  it('Vite girişlerinde; menüde değil', () => {
+    expect(readFileSync('vite.config.js', 'utf8')).toMatch(/const sayfalar = \[[^\]]*'404'\]/);
+    expect(ustMenu('index')).not.toContain('404');
   });
 });

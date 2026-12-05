@@ -149,10 +149,13 @@ function gonder(ayar, ortam, veri) {
   }
 }
 
-/** Sayfa görüntülemesini sayar (her sayfada bir kez, src/components/layout.js) */
-export function sayfaGoruntulendi(ayar = varsayilanAyar, ortam = tarayici()) {
+/**
+ * Sayfa görüntülemesini sayar (her sayfada bir kez, src/components/layout.js). yol verilirse adres yerine o sayılır
+ * (404 sayfası: bulunamayan adres kullanıcının yazdığı herhangi bir şey olabilir, gönderilmez).
+ */
+export function sayfaGoruntulendi(ayar = varsayilanAyar, ortam = tarayici(), { yol } = {}) {
   if (!sayimAcik(ayar, ortam)) return false;
-  gonder(ayar, ortam, { yol: temizYol(ortam.location.href), kaynak: gelisKaynagi(ayar, ortam) });
+  gonder(ayar, ortam, { yol: yol ?? temizYol(ortam.location.href), kaynak: gelisKaynagi(ayar, ortam) });
   return true;
 }
 

@@ -22,14 +22,18 @@ const MENU = [
  */
 export const gecis = () => '<style>@view-transition{navigation:auto}</style>';
 
+/** 404 sayfası herhangi bir derinlikteki adreste (/a/b/c) açılabilir: bağlantıları köke göre (/index.html) yazılır */
+const kokYolu = (sayfa) => (sayfa === '404' ? '/' : '');
+
 export function ustMenu(aktif) {
+  const kok = kokYolu(aktif);
   const masaustu = MENU.map((m) => {
     const secili = m.id === aktif;
-    return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium text-sm lg:text-base hover:text-bakir-200 ${secili ? 'border-b-2 border-white' : 'hover:border-b-2 hover:border-white'} transition-all duration-300 flex items-center whitespace-nowrap"><i class="fas ${m.ikon} mr-2 hidden xl:inline-block" aria-hidden="true"></i>${m.metin}</a>`;
+    return `<a href="${kok}${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium text-sm lg:text-base hover:text-bakir-200 ${secili ? 'border-b-2 border-white' : 'hover:border-b-2 hover:border-white'} transition-all duration-300 flex items-center whitespace-nowrap"><i class="fas ${m.ikon} mr-2 hidden xl:inline-block" aria-hidden="true"></i>${m.metin}</a>`;
   }).join('');
   const mobil = MENU.map((m) => {
     const secili = m.id === aktif;
-    return `<a href="${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium hover:text-bakir-200 ${secili ? 'border-l-4 border-white' : 'hover:border-l-4 hover:border-white'} pl-2 transition-all duration-300 flex items-center"><i class="fas ${m.ikon} mr-2" aria-hidden="true"></i>${m.metin}</a>`;
+    return `<a href="${kok}${m.href}" ${secili ? 'aria-current="page"' : ''} class="font-medium hover:text-bakir-200 ${secili ? 'border-l-4 border-white' : 'hover:border-l-4 hover:border-white'} pl-2 transition-all duration-300 flex items-center"><i class="fas ${m.ikon} mr-2" aria-hidden="true"></i>${m.metin}</a>`;
   }).join('');
 
   // Beta rozeti 768–1023 px'te menüye yer bırakmıyordu; bu aralıkta, yalnızca beta dönemince terazi ikonu gizlenir.
@@ -40,7 +44,7 @@ export function ustMenu(aktif) {
   <nav class="no-print bg-lacivert text-white shadow-lg sticky top-0 z-50" aria-label="Ana menü">
     <div class="container">
       <div class="flex justify-between items-center py-4">
-        <a href="index.html" class="flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
+        <a href="${kok}index.html" class="flex items-center space-x-2 shrink-0 hover:opacity-80 transition-opacity">
           <i class="fas fa-balance-scale text-3xl md:text-2xl lg:text-3xl text-bakir${betaMi() ? ' md:hidden lg:inline-block' : ''}" aria-hidden="true"></i>
           <span class="text-xl md:text-base lg:text-2xl font-bold text-white tracking-wide">Çekişmesiz Yargı</span>${betaRozeti()}
         </a>
@@ -57,13 +61,14 @@ export function ustMenu(aktif) {
 }
 
 /**
- * Footer. denetim: src/data/denetim.json (vite.config.js build sırasında okur). Üç denetimin de tarihi varsa en eskisi
+ * Footer (<!--@footer--> veya 404 için <!--@footer:404-->). denetim: src/data/denetim.json (vite.config.js build sırasında okur). Üç denetimin de tarihi varsa en eskisi
  * "otomatik olarak denetlendi" satırında yazılır; yoksa satır hiç görünmez.
  */
-export function altBilgi({ denetim } = {}) {
+export function altBilgi({ denetim, sayfa } = {}) {
+  const kok = kokYolu(sayfa);
   const cumle = denetimCumlesi(denetim);
-  const denetimSatiri = cumle ? `<p class="text-sm mt-2">${cumle} <a href="hakkimizda.html#denetim" class="text-gray-300 underline hover:text-white">Nasıl?</a></p>` : '';
-  const linkler = MENU.map((m) => `<li><a href="${m.href}" class="text-gray-400 hover:text-white">${m.metin}</a></li>`).join('');
+  const denetimSatiri = cumle ? `<p class="text-sm mt-2">${cumle} <a href="${kok}hakkimizda.html#denetim" class="text-gray-300 underline hover:text-white">Nasıl?</a></p>` : '';
+  const linkler = MENU.map((m) => `<li><a href="${kok}${m.href}" class="text-gray-400 hover:text-white">${m.metin}</a></li>`).join('');
   return `
   <footer class="no-print bg-gray-800 text-white py-12">
     <div class="container">
