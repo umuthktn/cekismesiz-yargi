@@ -11,15 +11,16 @@ ve **örnek dilekçe hazırlayıcı**. Kullanıcı işlemini ve il/ilçesini se�
 gereken belgeleri görür, dilekçesini doldurup resmî formatta PDF indirir.
 Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m. 35).
 
-## Kullanıcı ve çalışma düzeni
-- **Dil:** Türkçe.
+## Çalışma düzeni
+- **Dil:** içerik, kod içi açıklamalar ve commit mesajları Türkçe.
 - **İş bölümü:** Fikirler ve kararlar ayrı bir Claude sohbetinde (claude.ai) konuşuluyor.
   Umut oradan çıkan talimatları buraya getirir; sen kodlar, test eder, commit edersin.
   O sohbet de aynı klasörü okuyabilir. Bu yüzden:
   - İşe başlamadan `git status` ve `git log --oneline -5` ile son durumu kontrol et.
-  - Her işi bitirince **commit et** (yarım iş bırakma). Commit mesajları Türkçe.
+  - Her işi bitirince **commit et** (yarım iş bırakma).
   - İstenmeyen işi yapma. Emin olmadığın kararı sor.
 - **Faz 4'e (deploy, GitHub push, yayın) Umut açıkça istemeden geçme.** `git push` yapma.
+- Push'tan önce: commit'lerdeki git e-postası değiştirilecek (PLAN.md → yayın günü kontrol listesi).
 
 ## Komutlar
 ```bash
