@@ -17,7 +17,7 @@
       "Bash(git add:*)",
       "Bash(git commit:*)"
     ],
-    "deny": [
+    "ask": [
       "Bash(git push)",
       "Bash(git push:*)"
     ]

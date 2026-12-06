@@ -19,8 +19,10 @@ Umut'un (umuthktn) portfolyo projesi. Hukuki tavsiye vermez (Avukatlık Kanunu m
   - İşe başlamadan `git status` ve `git log --oneline -5` ile son durumu kontrol et.
   - Her işi bitirince **commit et** (yarım iş bırakma).
   - İstenmeyen işi yapma. Emin olmadığın kararı sor.
-- **Faz 4'e (deploy, GitHub push, yayın) Umut açıkça istemeden geçme.** `git push` yapma.
-- Push'tan önce: commit'lerdeki git e-postası değiştirilecek (PLAN.md → yayın günü kontrol listesi).
+- **Deploy ve yayına Umut açıkça istemeden geçme.** `git push` yalnızca Umut isteyince ve onayıyla: her push'ta izin
+  sorulur (`.claude/settings.json` → `ask`). Repo şimdilik özel; herkese açmak Umut'un kararı.
+- Commit kimliği bu repoda GitHub'ın noreply adresi (`git config user.email`, yalnızca bu repo). Geçmiş 6 Aralık 2026'da
+  `git filter-repo` ile temizlendi (PLAN.md → yayın günü kontrol listesi, B).
 
 ## Komutlar
 ```bash
