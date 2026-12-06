@@ -242,8 +242,8 @@ Durum işaretleri: [x] bitti · [ ] yapılacak · (!) kritik
 - [x] **Firefox masaüstü** (`firefox-masaustu`, 1280×800) bütün senaryoları çalıştırır: dilekçe PDF'i, sihirbaz, işlem penceresi,
   paylaş (pano yedeği dahil), axe. Sayfa geçişi testleri yalnızca Chromium'da; Firefox'ta sayfaların geçişsiz ve tam görünür açıldığı
   ayrıca denetleniyor. "Yazdır" (yeni sekmedeki PDF) yalnızca Chromium'da. CI üç tarayıcıyı da kurar
-  - [ ] Yerelde çalıştırılamadı: Windows, Playwright'ın indirdiği firefox.exe'yi başlatmıyor (`spawn UNKNOWN`). Umut engeli
-    kaldırırsa proje iki kez üst üste çalıştırılacak; yoksa ilk sonuç repo GitHub'a çıkınca CI'da (Linux) görülür
+  - [x] Yerelde çalıştırılamadı (Windows, Playwright'ın firefox.exe'sini başlatmıyor: `spawn UNKNOWN`). İlk sonuç CI'da (Linux,
+    6 Aralık 2026): iki test altyapısı sorunu düzeltildi, Firefox 145 geçti, 0 düştü (ayrıntı: "Yayın günü kontrol listesi", C)
 - [x] **Son okuma:** "mirasbırakan" bitişik (Medeni Kanun'daki yazım; sitede 59 yer + test ve belgeler), ergin kılınmada "velâyet"
   (2 yer), yasal uyarıda "resmî kurum" (footer, Hakkımızda, README). Son kontrol tarihi 5 Aralık 2026. `tests/yazim.test.js`
   - Not: resmî TMK metninin kendisinde de 2 yerde ayrı yazım var (m. 25 ve m. 505); kaynak metne dokunulmadı
@@ -309,14 +309,18 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 **C. GitHub**
 - [x] (6 Aralık 2026) Repo `umuthktn/cekismesiz-yargi` (ad `SITE.github` ile aynı: hata bildir bağlantıları ve rozet buna gider), ilk
   push (`main`). Repo şimdilik **özel**; herkese açmak Umut'un kararı (açılınca README'deki rozet ve issue bağlantıları herkese çalışır)
-- [ ] Actions → "Testler" yeşil. İlk çalıştırma (Linux): birim testleri ve build geçti; tarayıcı testlerinde Chromium masaüstü 147,
+- [x] Actions → "Testler" yeşil (6 Aralık 2026, üçüncü çalıştırma, 66299fa): birim testleri, build, tarayıcı testleri ve veri
+  tutarlılığı geçti. Tarayıcı testleri 514 geçti, 0 düştü, 22 atlandı: Chromium masaüstü 147/0/6, Chromium mobil 148/0/5,
+  **Firefox 145/0/8**, WebKit 36/0/0, CSP 38/0/3 (geçen/düşen/atlanan; atlananlar yalnızca mobil, yalnızca Chromium veya yalnızca
+  CSP projesine ait testler). Oraya kadar:
+  İlk çalıştırma (Linux): birim testleri ve build geçti; tarayıcı testlerinde Chromium masaüstü 147,
   Chromium mobil 148, WebKit 36, CSP 38 test geçti, düşen yok. **Firefox (ilk sonuç): 136 geçti, 9 düştü, 8 atlandı.** Düşenlerin
   hepsi istatistik açık adresteki testler; neden testin yönlendirme yardımcısı: Firefox özgün Host başlığını da gönderiyor, yerel
   vite preview onu engelliyordu (sitenin hatası değil). Bu çalıştırmada "Veri tutarlılığı" adımı önceki adım düştüğü için çalışmadı.
   İkinci çalıştırma (düzeltmeyle): o 9 test geçti; Firefox 144 geçti, 1 düştü (ilk çalıştırmada geçen "yerel sunucuda: satır yok,
   sayım yok"). Neden yine test: ağ yakalama açıkken bütün istekler bittiği hâlde Firefox "networkidle"a hiç geçmedi (60 sn).
   "Sayım yapılmadı" denetimleri `sayimYapilmadi` yardımcısına alındı (load + bir görev turu; sayım load'dan önce gönderilir).
-  Bu beklemenin sayımı yakaladığı Chromium ve WebKit'te 150 denemede doğrulandı; Firefox sonucu bir sonraki CI'da
+  Bu beklemenin sayımı yakaladığı Chromium ve WebKit'te 150 denemede doğrulandı; üçüncü çalıştırmada Firefox'ta da geçti
 - [ ] Dependabot ilk gün 2 PR açtı: Tailwind 3 → 4 (build düşüyor) ve Font Awesome 6 → 7 (tarayıcı testleri düşüyor). İkisi de büyük
   sürüm geçişi; birleştirilmedi, karar Umut'ta
 - [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli
@@ -421,7 +425,8 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 - [ ] **Issue şablonu, repo açılınca:** Issues → Labels'ta `icerik-hatasi` etiketi oluşturulacak (etiket yoksa GitHub formdan
   gelen issue'ya eklemez). "New issue" sayfasında "İçerik hatası" formu ve "E-posta ile bildir" bağlantısı görünmeli
   (`mailto:` bağlantısının iletişim bağlantılarında çalıştığı GitHub belgelerinde açıkça yazmıyor; görünmezse sitenin Hakkımızda sayfasına bağlanır)
-- [ ] **CI, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Testler" yeşil olmalı (Linux'ta henüz denenmedi; README'deki rozet o zaman görünür)
+- [x] **CI, ilk çalıştırma:** Actions → "Testler" yeşil (6 Aralık 2026; ayrıntı: "Yayın günü kontrol listesi", C). README'deki rozet
+  repo herkese açılınca herkese görünür
 - [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır. Bekçi "değişiklik yok" dedikçe son denetim tarihini
     commit ettiği için (ayda bir bot commit'i) repo hareketli kalır. Üç denetim de iki ay üst üste değişiklik bulur veya hata verirse
