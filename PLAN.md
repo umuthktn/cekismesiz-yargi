@@ -307,8 +307,15 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
   tarama (81 commit): mesaj bulgusu 0, içerik bulguları yalnızca zararsızlar (+ PLAN.md'nin bu taramayı anlatan metni). `user.email`
   bu repoda noreply. Not: PLAN.md'de geçen eski commit kimlikleri (30a433c, 7f68342, beec7c1, d64fb98…) yeniden yazımdan önceki geçmişe ait
 **C. GitHub**
-- [ ] Herkese açık repo `umuthktn/cekismesiz-yargi` (ad `SITE.github` ile aynı olmalı: hata bildir bağlantıları ve rozet buna gider), ilk push
-- [ ] Actions → "Testler" yeşil (ilk Linux çalıştırması; Firefox da ilk kez burada koşacak). README'deki rozet o zaman görünür
+- [x] (6 Aralık 2026) Repo `umuthktn/cekismesiz-yargi` (ad `SITE.github` ile aynı: hata bildir bağlantıları ve rozet buna gider), ilk
+  push (`main`). Repo şimdilik **özel**; herkese açmak Umut'un kararı (açılınca README'deki rozet ve issue bağlantıları herkese çalışır)
+- [ ] Actions → "Testler" yeşil. İlk çalıştırma (Linux): birim testleri ve build geçti; tarayıcı testlerinde Chromium masaüstü 147,
+  Chromium mobil 148, WebKit 36, CSP 38 test geçti, düşen yok. **Firefox (ilk sonuç): 136 geçti, 9 düştü, 8 atlandı.** Düşenlerin
+  hepsi istatistik açık adresteki testler; neden testin yönlendirme yardımcısı: Firefox özgün Host başlığını da gönderiyor, yerel
+  vite preview onu engelliyordu (sitenin hatası değil). Düzeltme yerelde commit'lendi, push Umut'un onayını bekliyor. Bu çalıştırmada
+  "Veri tutarlılığı" adımı önceki adım düştüğü için çalışmadı
+- [ ] Dependabot ilk gün 2 PR açtı: Tailwind 3 → 4 (build düşüyor) ve Font Awesome 6 → 7 (tarayıcı testleri düşüyor). İkisi de büyük
+  sürüm geçişi; birleştirilmedi, karar Umut'ta
 - [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli
 - [ ] Settings → Code security: "Dependabot alerts" ve "Dependabot security updates" açık
 - [ ] Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow (elle ilk çalıştırma; etiketleri kendisi oluşturur). Erişim hatası olursa
