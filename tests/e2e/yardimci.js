@@ -174,6 +174,17 @@ export async function sayimlariYakala(page, sayimlar = []) {
   return sayimlar;
 }
 
+/**
+ * Sayım yapılmadığını denetler. Sayfa görüntülemesi sayfa betikleri çalışırken, load'dan önce gönderilir
+ * (src/components/layout.js); load beklenir, sayfanın görev kuyruğu bir tur boşaltılır, sonra liste boş olmalı.
+ * networkidle kullanılmaz: Firefox'ta ağ yakalama açıkken bütün istekler bitse de "ağ boşta" bazen hiç gelmiyor (CI).
+ */
+export async function sayimYapilmadi(page, sayimlar) {
+  await page.waitForLoadState('load');
+  await page.evaluate(() => new Promise((bitti) => setTimeout(bitti, 0)));
+  expect(sayimlar).toEqual([]);
+}
+
 /** Otomasyon tarayıcıları sayılmaz (navigator.webdriver); testte bu değer false yapılır. Yalnızca test tarayıcısında. */
 export const otomasyonuGizle = (page) => page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
 

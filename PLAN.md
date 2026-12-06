@@ -312,8 +312,11 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 - [ ] Actions → "Testler" yeşil. İlk çalıştırma (Linux): birim testleri ve build geçti; tarayıcı testlerinde Chromium masaüstü 147,
   Chromium mobil 148, WebKit 36, CSP 38 test geçti, düşen yok. **Firefox (ilk sonuç): 136 geçti, 9 düştü, 8 atlandı.** Düşenlerin
   hepsi istatistik açık adresteki testler; neden testin yönlendirme yardımcısı: Firefox özgün Host başlığını da gönderiyor, yerel
-  vite preview onu engelliyordu (sitenin hatası değil). Düzeltme yerelde commit'lendi, push Umut'un onayını bekliyor. Bu çalıştırmada
-  "Veri tutarlılığı" adımı önceki adım düştüğü için çalışmadı
+  vite preview onu engelliyordu (sitenin hatası değil). Bu çalıştırmada "Veri tutarlılığı" adımı önceki adım düştüğü için çalışmadı.
+  İkinci çalıştırma (düzeltmeyle): o 9 test geçti; Firefox 144 geçti, 1 düştü (ilk çalıştırmada geçen "yerel sunucuda: satır yok,
+  sayım yok"). Neden yine test: ağ yakalama açıkken bütün istekler bittiği hâlde Firefox "networkidle"a hiç geçmedi (60 sn).
+  "Sayım yapılmadı" denetimleri `sayimYapilmadi` yardımcısına alındı (load + bir görev turu; sayım load'dan önce gönderilir).
+  Bu beklemenin sayımı yakaladığı Chromium ve WebKit'te 150 denemede doğrulandı; Firefox sonucu bir sonraki CI'da
 - [ ] Dependabot ilk gün 2 PR açtı: Tailwind 3 → 4 (build düşüyor) ve Font Awesome 6 → 7 (tarayıcı testleri düşüyor). İkisi de büyük
   sürüm geçişi; birleştirilmedi, karar Umut'ta
 - [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli

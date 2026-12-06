@@ -16,6 +16,7 @@ import {
   otomasyonuGizle,
   sayimlariYakala,
   sayimParametreleri,
+  sayimYapilmadi,
   test,
   veri,
   yereleYonlendir,
@@ -142,8 +143,7 @@ test.describe('Nasıl Yapılır?', () => {
     const sayimlar = await istatistikAcikAc(page, 'prosedurler.html');
     await expect(page.locator('html')).not.toHaveClass(/sayim-acik/);
     await expect(page.locator('.geri-bildirim')).toHaveCount(0); // JavaScript satırları kaldırır
-    await page.waitForLoadState('networkidle');
-    expect(sayimlar).toEqual([]);
+    await sayimYapilmadi(page, sayimlar);
   });
 
   test('axe: satırlar görünürken ihlal yok', async ({ page }) => {
@@ -221,9 +221,8 @@ async function sayimYok(page, kok) {
     await page.goto(`${kok}/${yol}`);
     await expect(page.locator('html'), yol).not.toHaveClass(/sayim-acik/);
     await expect(page.locator('.geri-bildirim, #dilekce-geri-bildirim'), yol).toHaveCount(0);
-    await page.waitForLoadState('networkidle');
+    await sayimYapilmadi(page, sayimlar);
   }
-  expect(sayimlar).toEqual([]);
 }
 
 test.describe('sayım yalnızca sitenin kendi adresinde', () => {
