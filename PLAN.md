@@ -297,12 +297,15 @@ Git geçmişine dokunulmadı; push ve deploy yok. Her madde ayrı commit.
 Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 
 **B. Git geçmişi temizliği** (tarama ve ayrıntı: Faz 4 → "Git geçmişi, yayın günü")
-- [ ] Yedek klon (`git clone --mirror`), çalışma ayrı bir klonda
-- [ ] `git filter-repo`: commit e-postası (`umzi@local`) → GitHub'ın noreply adresi (`--mailmap`); 6 commit'teki `Claude-Session:` satırı
-  (`--message-callback`); `tools/__pycache__/` (`--path … --invert-paths`)
-- [ ] Karar: CLAUDE.md'nin eski sürümlerindeki kişisel satırlar (ad, lakap, sınıf, e-posta) geçmişte kalsın mı? Kalırsa herkese açık
-  repoda görünür; temizlenecekse filter-repo'ya eklenir
-- [ ] Aynı taramayı yeniden çalıştır (5 Aralık'ta 69 commit tarandı; bugün 79+), sonra `git config user.email` yeni adrese
+- [x] (6 Aralık 2026) Yedek: `git bundle create … --all` → `cekismesiz-yargi-yedek-2026-12-05.bundle` (Masaüstünde, proje klasörünün
+  dışında; tam geçmiş, eski HEAD cfa786f; `git bundle verify` geçti). Yeniden yazım önce bu yedekten açılan bir klonda denendi
+- [x] `git filter-repo` (tek seferde): yazar ve işleyen `umzi@local` → `212724184+umuthktn@users.noreply.github.com` (`--mailmap`);
+  6 commit'teki `Claude-Session:` satırı silindi, boş satır artığı yok; 78581dc'nin mesajındaki "Claude-Session satırı" ifadesi
+  "oturum bağlantısı satırı" oldu (`--message-callback`); `tools/__pycache__/` çıkarıldı (`--path … --invert-paths`)
+- [x] Karar: CLAUDE.md'nin eski 27 sürümündeki 4 kişisel satır da silindi (`--replace-text`; "Dil: Türkçe." kuralı kaldı)
+- [x] Doğrulama: HEAD'in ağacı aynı (6ae38a2), commit sayısı 81 (silinen yok), tek kimlik noreply, "Claude-Session" 0, pycache yok,
+  tarama (81 commit): mesaj bulgusu 0, içerik bulguları yalnızca zararsızlar (+ PLAN.md'nin bu taramayı anlatan metni). `user.email`
+  bu repoda noreply. Not: PLAN.md'de geçen eski commit kimlikleri (30a433c, 7f68342, beec7c1, d64fb98…) yeniden yazımdan önceki geçmişe ait
 **C. GitHub**
 - [ ] Herkese açık repo `umuthktn/cekismesiz-yargi` (ad `SITE.github` ile aynı olmalı: hata bildir bağlantıları ve rozet buna gider), ilk push
 - [ ] Actions → "Testler" yeşil (ilk Linux çalıştırması; Firefox da ilk kez burada koşacak). README'deki rozet o zaman görünür
