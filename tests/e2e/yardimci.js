@@ -158,7 +158,10 @@ export const YEREL_KOK = `http://127.0.0.1:${PORT}`;
 export async function yereleYonlendir(page, kok) {
   await page.route(`${kok}/**`, async (route) => {
     const u = new URL(route.request().url());
-    await yanitiIlet(route, await route.fetch({ url: `${YEREL_KOK}${u.pathname}${u.search}` }), page.context());
+    // Firefox isteğin başlıklarına özgün Host'u (sitenin alan adı) da koyar; route.fetch onu yerel sunucuya taşırsa vite
+    // preview tanımadığı Host'u engeller ("Blocked request"). Host atılır, yerel adresten yeniden hesaplanır.
+    const { host, ...headers } = route.request().headers();
+    await yanitiIlet(route, await route.fetch({ url: `${YEREL_KOK}${u.pathname}${u.search}`, headers }), page.context());
   });
 }
 
