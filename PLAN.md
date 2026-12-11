@@ -325,21 +325,25 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
   sürüm geçişi; birleştirilmedi, karar Umut'ta
 - [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli
 - [ ] Settings → Code security: "Dependabot alerts" ve "Dependabot security updates" açık
-- [ ] Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow (elle ilk çalıştırma; etiketleri kendisi oluşturur). Erişim hatası olursa
-  yedek plan: ayda bir yerelde `npm run bekci`. Dal koruması konursa github-actions bot'unun push'una izin verilmeli
-**D. Vercel**
-- [ ] GitHub reposunu içe aktar; proje adı `cekismesiz-yargi` (adres buradan gelir; alınmışsa başka ad → `SITE.adres` değişir → build → commit)
-- [ ] Ayarlar vercel.json'dan gelir: `npm run build` → `dist`; Node 22.x (`engines`). Ortam değişkeni yok
-- [ ] Önizleme dağıtımları (her PR/dal) istatistikte sayılmaz; Vercel'in önizleme koruması açık kalabilir
-**E. Canlı kontroller**
-- [ ] Başlıklar: `curl -I https://cekismesiz-yargi.vercel.app/` → X-Robots-Tag, Content-Security-Policy(-Report-Only), X-Frame-Options,
-  nosniff, Referrer-Policy, Permissions-Policy; `/assets/…` → `Cache-Control: public, max-age=31536000, immutable`
-- [ ] `/robots.txt`, `/sitemap.xml` açılıyor; `/olmayan/sayfa` → 404 durum kodu ve sitenin 404 sayfası (stilli)
-- [ ] Tarayıcı konsolu (masaüstü Chrome ve telefon): ana sayfa, İşlem Bul, işlem penceresi, dilekçe PDF'i, Yazdır, paylaş → "Report Only"
-  CSP uyarısı yok
-- [ ] Paylaşım önizlemesi: bir sayfa bağlantısı LinkedIn Post Inspector'da veya bir mesajlaşma uygulamasında görsel ve başlıkla görünüyor
+- [x] Actions → "Bekçi (mevzuat, adliye, tapu)": ilk çalıştırma GitHub'da 6 Aralık 2026. Mevzuat ve adliyede değişiklik yok (bot son
+  denetim tarihini commit'ledi: 8db0e71, yani bot'un push'u çalışıyor). Tapu bekçisi TKGM listesinde 3 iletişim bilgisi değişikliği
+  yakaladı (#3: Hınıs adresi, Silifke ve Arsin telefonu; önemli değişiklik yok) ve bunlar veriye işlendi (11 Aralık 2026). İşlenirken
+  TKGM'de #3'ten sonra gelen bir değişiklik daha vardı (Bağcılar telefonu); Umut'un onayıyla o da işlendi. Ham liste 11.12.2026
+**D. Vercel** ✅ (6 Aralık 2026): site yayında, https://cekismesiz-yargi.vercel.app; `main`'e her push'ta Vercel siteyi yeniden yayınlıyor
+- [x] GitHub reposu içe aktarıldı; proje adı `cekismesiz-yargi` (adres `SITE.adres` ile aynı)
+- [x] Ayarlar vercel.json'dan: `npm run build` → `dist`; Node 22.x (`engines`). Ortam değişkeni yok
+- [x] Önizleme dağıtımları (her PR/dal) istatistikte sayılmaz (testli)
+**E. Canlı kontroller** (sonuçlar Umut'un canlı sitedeki kontrolünden; kaydedildi: 11 Aralık 2026)
+- [x] Güvenlik başlıkları bütün sayfalarda ve dosyalarda var. Aynı siteden bile çerçeve içinde açılma engelli
+- [x] noindex hem `X-Robots-Tag` başlığında hem meta etiketinde var
+- [x] Olmayan adres 404 durum koduyla sitenin özel 404 sayfasını gösteriyor
+- [x] robots.txt ve sitemap.xml (6 sayfa) canlı adresi gösteriyor. canonical ve og:url doğru, og-gorsel.png açılıyor
+- [x] `/assets/` dosyaları `Cache-Control: … max-age=31536000, immutable` ile geliyor
+- [x] Konsolda CSP ihlali yok. Sayfalarda localhost, rehber.example veya gc.zgo.at izi yok
+- [x] "Anlaşılır mıydı?" satırları görünüyor
 - [ ] GoatCounter panelinde (cekismesiz-yargi.goatcounter.com) sayfa görüntülemesi geliyor; önizleme adresinden gelmiyor
-- [ ] Telefonda: dilekçe doldurma, PDF indirme, Yazdır, paylaş menüsü
+- [ ] iPhone: dilekçe doldurma, PDF indirme, Yazdır, paylaş menüsü
+- [ ] Paylaşım önizlemesi: WhatsApp'ta bir sayfa bağlantısı görsel ve başlıkla görünüyor
 - [ ] Lighthouse'u canlı adresten çalıştır (6 sayfa ve 404, mobil ve masaüstü) → README'deki tabloyu güncelle
 **Yayından sonra**
 - [ ] Kullanıcı testi: 3–5 kişiye gerçek bir senaryo verip (ör. "babanız vefat etti, ne yapmalısınız?") izlemek; takıldıkları yerler not edilir
@@ -427,7 +431,7 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
   (`mailto:` bağlantısının iletişim bağlantılarında çalıştığı GitHub belgelerinde açıkça yazmıyor; görünmezse sitenin Hakkımızda sayfasına bağlanır)
 - [x] **CI, ilk çalıştırma:** Actions → "Testler" yeşil (6 Aralık 2026; ayrıntı: "Yayın günü kontrol listesi", C). README'deki rozet
   repo herkese açılınca herkese görünür
-- [ ] **Bekçi, ilk çalıştırma:** repo GitHub'a çıkınca Actions → "Bekçi (mevzuat, adliye, tapu)" → Run workflow ile elle çalıştırılacak. GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
+- [x] **Bekçi, ilk çalıştırma** (6 Aralık 2026; sonuç: "Yayın günü kontrol listesi", C). GitHub sunucuları bu sitelerden birine (mevzuat.gov.tr, hsk.gov.tr, adalet.gov.tr, tkgm.gov.tr) erişemezse o denetim "bekci-hatasi" açar; yedek plan: bekçi ayda bir yerelde çalıştırılır (`npm run bekci`)
   - Herkese açık repoda 60 gün hareket olmazsa GitHub zamanlanmış işi kapatır. Bekçi "değişiklik yok" dedikçe son denetim tarihini
     commit ettiği için (ayda bir bot commit'i) repo hareketli kalır. Üç denetim de iki ay üst üste değişiklik bulur veya hata verirse
     commit olmaz; o durumda GitHub e-postayla uyarır, iş Actions sayfasından tek tıkla açılır
