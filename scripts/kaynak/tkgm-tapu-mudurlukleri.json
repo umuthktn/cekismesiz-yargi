@@ -2,7 +2,7 @@
  "kaynak": {
   "ad": "TKGM bölge müdürlükleri, Bağlı Müdürlükler sayfaları",
   "url": "https://www.tkgm.gov.tr/tasra",
-  "tarih": "02.12.2026",
+  "tarih": "11.12.2026",
   "not": "Sayfalara gömülü müdürlük verisinden yalnızca tapu müdürlükleri alınmıştır. Alanlar olduğu gibi aktarılmış, yalnızca adreslerdeki satır sonu ve fazla boşluklar temizlenmiştir.",
   "sayfalar": [
    {
@@ -3244,11 +3244,11 @@
   {
    "ad": "HINIS TAPU MÜDÜRLÜĞÜ",
    "il": "ERZURUM",
-   "adres": "Yukarı Kayabaşı Mahallesi Erzurum Caddesi Hükümet Konağı Kat:3 - Hınıs/ERZURUM",
+   "adres": "Yeşilbahçe Mahallesi Nüve Caddesi ESMEK Binası Dış Kapı No:1 İç Kapı No:3 - Hınıs / ERZURUM",
    "telefon": "0442 280 1153",
    "ePosta": "hinis-tsm@tkgm.gov.tr.",
    "bolge": "Tapu ve Kadastro VIII. Erzurum Bölge Müdürlüğü",
-   "sayfa": "https://www.tkgm.gov.tr/erzurum-bm/bagli-mudurlukler/hinis-tapu-mudurlugu"
+   "sayfa": "https://www.tkgm.gov.tr/erzurum-bm/bagli-mudurlukler/erzurum-bm-hinis-tapu-mudurlugu"
   },
   {
    "ad": "HORASAN TAPU MÜDÜRLÜĞÜ",
@@ -4172,10 +4172,10 @@
    "ad": "BAĞCILAR TAPU MÜDÜRLÜĞÜ",
    "il": "İSTANBUL",
    "adres": "Yavuzselim Mah. 1000.Sok. No:14 Kat.1 Hükümet Konağı Bağcılar/İSTANBUL",
-   "telefon": "0 212 3951641 - 3952437",
+   "telefon": "0 212 3952439 - 3951645",
    "ePosta": "bagcilar-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro II. İstanbul Bölge Müdürlüğü",
-   "sayfa": "https://www.tkgm.gov.tr/istanbul-bm/bagli-mudurlukler/bagcilar-tapu-mudurlugu"
+   "sayfa": "https://www.tkgm.gov.tr/istanbul-bm/bagli-mudurlukler/istanbul-bm-bagcilar-tapu-mudurlugu"
   },
   {
    "ad": "BAHÇELİEVLER TAPU MÜDÜRLÜĞÜ",
@@ -6548,10 +6548,10 @@
    "ad": "SİLİFKE TAPU MÜDÜRLÜĞÜ",
    "il": "MERSİN",
    "adres": "Saray Mah. Eski Adliye Binası Silifke / MERSİN",
-   "telefon": "0324 280 12 95",
+   "telefon": "0324 280 2002",
    "ePosta": "silifke-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro XII. Hatay Bölge Müdürlüğü",
-   "sayfa": "https://www.tkgm.gov.tr/hatay-bm/bagli-mudurlukler/silifke-tapu-mudurlugu"
+   "sayfa": "https://www.tkgm.gov.tr/hatay-bm/bagli-mudurlukler/hatay-bm-silifke-tapu-mudurlugu"
   },
   {
    "ad": "TARSUS TAPU MÜDÜRLÜĞÜ",
@@ -8222,7 +8222,7 @@
    "ad": "ARSİN TAPU MÜDÜRLÜĞÜ",
    "il": "TRABZON",
    "adres": "Yeşiltepe Mah. Hükümet Konağı Zemin Kat",
-   "telefon": "0 (462) 280 14 11",
+   "telefon": "0 (462) 280 10 19",
    "ePosta": "arsin-tsm@tkgm.gov.tr",
    "bolge": "Tapu ve Kadastro IX. Trabzon Bölge Müdürlüğü",
    "sayfa": "https://www.tkgm.gov.tr/trabzon-bm/bagli-mudurlukler/trabzon-bm-arsin-tapu-mudurlugu"
