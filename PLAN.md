@@ -323,7 +323,8 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
   Bu beklemenin sayımı yakaladığı Chromium ve WebKit'te 150 denemede doğrulandı; üçüncü çalıştırmada Firefox'ta da geçti
 - [ ] Dependabot ilk gün 2 PR açtı: Tailwind 3 → 4 (build düşüyor) ve Font Awesome 6 → 7 (tarayıcı testleri düşüyor). İkisi de büyük
   sürüm geçişi; birleştirilmedi, karar Umut'ta
-- [ ] Issues → Labels: `icerik-hatasi`. "New issue" sayfasında "İçerik hatası" formu görünmeli
+- [x] "New issue" sayfasında "İçerik hatası" formu görünüyor (Umut, 11 Aralık 2026)
+- [ ] Issues → Labels: `icerik-hatasi` etiketi oluşturulacak (12 Aralık 2026'da GitHub'da yoktu; yoksa formdan gelen issue etiketsiz kalır)
 - [ ] Settings → Code security: "Dependabot alerts" ve "Dependabot security updates" açık
 - [x] Actions → "Bekçi (mevzuat, adliye, tapu)": ilk çalıştırma GitHub'da 6 Aralık 2026. Mevzuat ve adliyede değişiklik yok (bot son
   denetim tarihini commit'ledi: 8db0e71, yani bot'un push'u çalışıyor). Tapu bekçisi TKGM listesinde 3 iletişim bilgisi değişikliği
@@ -333,7 +334,7 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 - [x] GitHub reposu içe aktarıldı; proje adı `cekismesiz-yargi` (adres `SITE.adres` ile aynı)
 - [x] Ayarlar vercel.json'dan: `npm run build` → `dist`; Node 22.x (`engines`). Ortam değişkeni yok
 - [x] Önizleme dağıtımları (her PR/dal) istatistikte sayılmaz (testli)
-**E. Canlı kontroller** (sonuçlar Umut'un canlı sitedeki kontrolünden; kaydedildi: 11 Aralık 2026)
+**E. Canlı kontroller** (sonuçlar Claude'un canlı sitedeki kontrolünden, 6 Aralık 2026)
 - [x] Güvenlik başlıkları bütün sayfalarda ve dosyalarda var. Aynı siteden bile çerçeve içinde açılma engelli
 - [x] noindex hem `X-Robots-Tag` başlığında hem meta etiketinde var
 - [x] Olmayan adres 404 durum koduyla sitenin özel 404 sayfasını gösteriyor
@@ -341,17 +342,18 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
 - [x] `/assets/` dosyaları `Cache-Control: … max-age=31536000, immutable` ile geliyor
 - [x] Konsolda CSP ihlali yok. Sayfalarda localhost, rehber.example veya gc.zgo.at izi yok
 - [x] "Anlaşılır mıydı?" satırları görünüyor
-- [ ] GoatCounter panelinde (cekismesiz-yargi.goatcounter.com) sayfa görüntülemesi geliyor; önizleme adresinden gelmiyor
-- [ ] iPhone: dilekçe doldurma, PDF indirme, Yazdır, paylaş menüsü
-- [ ] Paylaşım önizlemesi: WhatsApp'ta bir sayfa bağlantısı görsel ve başlıkla görünüyor
-- [ ] Lighthouse'u canlı adresten çalıştır (6 sayfa ve 404, mobil ve masaüstü) → README'deki tabloyu güncelle
+- [x] GoatCounter (cekismesiz-yargi.goatcounter.com): ziyaretler panelde görünüyor (Umut, 11 Aralık 2026). Önizleme adreslerinin
+  sayılmadığı testli
+- [x] iPhone kontrolü (dilekçe doldurma, PDF indirme, Yazdır, paylaş menüsü): çalışıyor (Umut, 11 Aralık 2026)
+- [x] Paylaşım önizlemesi: WhatsApp'ta paylaşım görseli çıkıyor (Umut, 11 Aralık 2026)
+- [ ] (İsteğe bağlı) Lighthouse'u canlı adresten çalıştır (6 sayfa ve 404, mobil ve masaüstü) → README'deki tabloyu güncelle
 **Yayından sonra**
 - [ ] Kullanıcı testi: 3–5 kişiye gerçek bir senaryo verip (ör. "babanız vefat etti, ne yapmalısınız?") izlemek; takıldıkları yerler not edilir
 - [ ] Avukat kontrolü ("Avukat kontrolü listesi"); bitince README'deki ve beta cümlesindeki "gözden geçirilmedi" ifadesi güncellenir
 - [ ] Beta'yı kaldırma: `SITE.yayinDurumu = 'acik'` → build → test → commit (noindex, X-Robots-Tag, rozet ve beta cümlesi kalkar)
 - [ ] CSP: canlıda birkaç hafta "Report Only" uyarısı görülmezse zorunlu moda geçirmek (`scripts/lib/vercel-ayari.mjs`, başlık adı)
 - [ ] Google Search Console: mülkü doğrula (vercel.app alt adresi için HTML etiketi veya dosya), sitemap.xml'i gönder (beta kalktıktan sonra)
-- [ ] LinkedIn paylaşımı (ekran görüntüleri ve tanıtım animasyonu hazırlanınca: `docs/ekran/`)
+- [ ] LinkedIn paylaşımı (ekran görüntüleri ve tanıtım animasyonu hazır: `docs/ekran/`)
 
 ### ⚖️ Avukat kontrolü listesi (yayın öncesi) — "Avukata sorulacaklar"
 - [ ] Yedi dilekçenin metni (HMK m. 119 düzeni, talep cümleleri, deliller, ekler)
@@ -427,7 +429,8 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
   14 gün beklenir). Bir paket güncellemesi yazı tipi veya ikon çıktısını değiştirirse CI'daki veri tutarlılığı adımı düşer;
   o PR'da `npm run veri:font` / `npm run veri:ikon` çalıştırılıp çıktı commit edilir
 - [ ] **Issue şablonu, repo açılınca:** Issues → Labels'ta `icerik-hatasi` etiketi oluşturulacak (etiket yoksa GitHub formdan
-  gelen issue'ya eklemez). "New issue" sayfasında "İçerik hatası" formu ve "E-posta ile bildir" bağlantısı görünmeli
+  gelen issue'ya eklemez; 12 Aralık 2026'da henüz yoktu). "New issue" sayfasında "İçerik hatası" formu görünüyor (Umut, 11 Aralık 2026);
+  "E-posta ile bildir" bağlantısı görünmeli
   (`mailto:` bağlantısının iletişim bağlantılarında çalıştığı GitHub belgelerinde açıkça yazmıyor; görünmezse sitenin Hakkımızda sayfasına bağlanır)
 - [x] **CI, ilk çalıştırma:** Actions → "Testler" yeşil (6 Aralık 2026; ayrıntı: "Yayın günü kontrol listesi", C). README'deki rozet
   repo herkese açılınca herkese görünür
@@ -462,7 +465,7 @@ Sıra: B → C → D → E. Her adımdan sonra durum buraya işlenir.
     tools/*.py ve yukarıdaki .pyc). .env, .tar, .zip, .pdf, settings.local.json **hiç yok**; 1 MiB'ı aşan blob yok (en büyüğü
     TTK metni, 1.047.132 bayt ≈ 0,999 MiB)
   Yayın günü sıra: yedek klon → filter-repo (kimlik, mesaj, .pyc) → aynı taramayı tekrar çalıştır → ilk push
-- [x] README: canlı link, mimari şeması, Lighthouse skorları, "neden bu proje" (5 Aralık 2026). Ekran görüntüleri ve tanıtım animasyonu: yer tutucu, `docs/ekran/`
+- [x] README: canlı link, mimari şeması, Lighthouse skorları, "neden bu proje" (5 Aralık 2026). Ekran görüntüleri ve tanıtım animasyonu README'de (12 Aralık 2026, `docs/ekran/`)
 - [ ] LinkedIn paylaşımı → "Yayın günü kontrol listesi", yayından sonra
 
 ### Faz 5 — Yapay zeka yönlendirme asistanı (opsiyonel, 2-3 gün)
