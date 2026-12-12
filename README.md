@@ -8,13 +8,10 @@
 
 [![Testler](https://github.com/umuthktn/cekismesiz-yargi/actions/workflows/testler.yml/badge.svg)](https://github.com/umuthktn/cekismesiz-yargi/actions/workflows/testler.yml)
 
-<!-- Ekran görüntüleri ve tanıtım animasyonu: dosyalar hazırlanınca bu yorum kaldırılıp aşağıdaki satırlar açılacak.
 ![İşlem Bul'dan dilekçeye: tanıtım animasyonu](docs/ekran/tanitim.gif)
 ![Başvuru ve Dilekçe: il ve ilçeye göre adliye ve belgeler](docs/ekran/basvuru.png)
-![Dilekçe hazırlayıcı ve önizleme](docs/ekran/dilekce.png)
-![Telefonda Nasıl Yapılır?](docs/ekran/telefon.png)
--->
-> Ekran görüntüleri ve tanıtım animasyonu hazırlanıyor (`docs/ekran/`).
+![Dilekçe hazırlayıcı ve önizleme (örnek, uydurma bilgilerle)](docs/ekran/dilekce.png)
+<img src="docs/ekran/telefon.png" alt="Telefonda Nasıl Yapılır?" width="320">
 
 ## Neden bu proje?
 
